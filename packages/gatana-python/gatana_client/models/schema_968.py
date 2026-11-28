@@ -1,47 +1,90 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import Any, TypeVar
+from typing import TYPE_CHECKING, Any, TypeVar
 
 from attrs import define as _attrs_define
-from attrs import field as _attrs_field
+
+from ..models.schema_969 import Schema969
+from ..types import UNSET, Unset
+
+if TYPE_CHECKING:
+    from ..models.schema_970 import Schema970
+    from ..models.schema_971 import Schema971
+
 
 T = TypeVar("T", bound="Schema968")
 
 
 @_attrs_define
 class Schema968:
-    """ """
+    """
+    Attributes:
+        mode (Schema969 | Unset):
+        actions (Schema970 | Unset): Actions for On mode. Missing targets use organization defaults or built-in values
+        settings (Schema971 | Unset):
+    """
 
-    additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
+    mode: Schema969 | Unset = UNSET
+    actions: Schema970 | Unset = UNSET
+    settings: Schema971 | Unset = UNSET
 
     def to_dict(self) -> dict[str, Any]:
+        mode: str | Unset = UNSET
+        if not isinstance(self.mode, Unset):
+            mode = self.mode.value
+
+        actions: dict[str, Any] | Unset = UNSET
+        if not isinstance(self.actions, Unset):
+            actions = self.actions.to_dict()
+
+        settings: dict[str, Any] | Unset = UNSET
+        if not isinstance(self.settings, Unset):
+            settings = self.settings.to_dict()
 
         field_dict: dict[str, Any] = {}
-        field_dict.update(self.additional_properties)
+
+        field_dict.update({})
+        if mode is not UNSET:
+            field_dict["mode"] = mode
+        if actions is not UNSET:
+            field_dict["actions"] = actions
+        if settings is not UNSET:
+            field_dict["settings"] = settings
 
         return field_dict
 
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+        from ..models.schema_970 import Schema970
+        from ..models.schema_971 import Schema971
+
         d = dict(src_dict)
-        schema_968 = cls()
+        _mode = d.pop("mode", UNSET)
+        mode: Schema969 | Unset
+        if isinstance(_mode, Unset):
+            mode = UNSET
+        else:
+            mode = Schema969(_mode)
 
-        schema_968.additional_properties = d
+        _actions = d.pop("actions", UNSET)
+        actions: Schema970 | Unset
+        if isinstance(_actions, Unset):
+            actions = UNSET
+        else:
+            actions = Schema970.from_dict(_actions)
+
+        _settings = d.pop("settings", UNSET)
+        settings: Schema971 | Unset
+        if isinstance(_settings, Unset):
+            settings = UNSET
+        else:
+            settings = Schema971.from_dict(_settings)
+
+        schema_968 = cls(
+            mode=mode,
+            actions=actions,
+            settings=settings,
+        )
+
         return schema_968
-
-    @property
-    def additional_keys(self) -> list[str]:
-        return list(self.additional_properties.keys())
-
-    def __getitem__(self, key: str) -> Any:
-        return self.additional_properties[key]
-
-    def __setitem__(self, key: str, value: Any) -> None:
-        self.additional_properties[key] = value
-
-    def __delitem__(self, key: str) -> None:
-        del self.additional_properties[key]
-
-    def __contains__(self, key: str) -> bool:
-        return key in self.additional_properties

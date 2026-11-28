@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import Any, TypeVar, cast
+from typing import Any, TypeVar
 
 from attrs import define as _attrs_define
 
@@ -12,30 +12,39 @@ T = TypeVar("T", bound="Schema1487")
 class Schema1487:
     """
     Attributes:
-        id (str):
-        slug (str):
-        last_tool_refresh_at (None | str): Time of the last tool refresh, which also reads the skills
+        path (str): File path in the skill folder, as written in the URI
+        size_bytes (float):
+        digest (str): SHA-256 digest of the file, as "sha256:<hex>"
+        mime_type (str): Set by Gatana from the file extension
+        uri (str): URI of the file as the server publishes it
     """
 
-    id: str
-    slug: str
-    last_tool_refresh_at: None | str
+    path: str
+    size_bytes: float
+    digest: str
+    mime_type: str
+    uri: str
 
     def to_dict(self) -> dict[str, Any]:
-        id = self.id
+        path = self.path
 
-        slug = self.slug
+        size_bytes = self.size_bytes
 
-        last_tool_refresh_at: None | str
-        last_tool_refresh_at = self.last_tool_refresh_at
+        digest = self.digest
+
+        mime_type = self.mime_type
+
+        uri = self.uri
 
         field_dict: dict[str, Any] = {}
 
         field_dict.update(
             {
-                "id": id,
-                "slug": slug,
-                "lastToolRefreshAt": last_tool_refresh_at,
+                "path": path,
+                "sizeBytes": size_bytes,
+                "digest": digest,
+                "mimeType": mime_type,
+                "uri": uri,
             }
         )
 
@@ -44,21 +53,22 @@ class Schema1487:
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
         d = dict(src_dict)
-        id = d.pop("id")
+        path = d.pop("path")
 
-        slug = d.pop("slug")
+        size_bytes = d.pop("sizeBytes")
 
-        def _parse_last_tool_refresh_at(data: object) -> None | str:
-            if data is None:
-                return data
-            return cast(None | str, data)
+        digest = d.pop("digest")
 
-        last_tool_refresh_at = _parse_last_tool_refresh_at(d.pop("lastToolRefreshAt"))
+        mime_type = d.pop("mimeType")
+
+        uri = d.pop("uri")
 
         schema_1487 = cls(
-            id=id,
-            slug=slug,
-            last_tool_refresh_at=last_tool_refresh_at,
+            path=path,
+            size_bytes=size_bytes,
+            digest=digest,
+            mime_type=mime_type,
+            uri=uri,
         )
 
         return schema_1487

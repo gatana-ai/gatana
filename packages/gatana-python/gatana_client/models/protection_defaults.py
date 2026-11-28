@@ -8,9 +8,9 @@ from attrs import define as _attrs_define
 from ..types import UNSET, Unset
 
 if TYPE_CHECKING:
-    from ..models.schema_964 import Schema964
-    from ..models.schema_969 import Schema969
-    from ..models.schema_970 import Schema970
+    from ..models.schema_968 import Schema968
+    from ..models.schema_973 import Schema973
+    from ..models.schema_974 import Schema974
 
 
 T = TypeVar("T", bound="ProtectionDefaults")
@@ -22,14 +22,14 @@ class ProtectionDefaults:
     all defaults
 
         Attributes:
-            secrets (Schema964 | Unset):
-            pii (Schema969 | Unset):
-            injection (Schema970 | Unset):
+            secrets (Schema968 | Unset):
+            pii (Schema973 | Unset):
+            injection (Schema974 | Unset):
     """
 
-    secrets: Schema964 | Unset = UNSET
-    pii: Schema969 | Unset = UNSET
-    injection: Schema970 | Unset = UNSET
+    secrets: Schema968 | Unset = UNSET
+    pii: Schema973 | Unset = UNSET
+    injection: Schema974 | Unset = UNSET
 
     def to_dict(self) -> dict[str, Any]:
         secrets: dict[str, Any] | Unset = UNSET
@@ -58,31 +58,31 @@ class ProtectionDefaults:
 
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
-        from ..models.schema_964 import Schema964
-        from ..models.schema_969 import Schema969
-        from ..models.schema_970 import Schema970
+        from ..models.schema_968 import Schema968
+        from ..models.schema_973 import Schema973
+        from ..models.schema_974 import Schema974
 
         d = dict(src_dict)
         _secrets = d.pop("secrets", UNSET)
-        secrets: Schema964 | Unset
+        secrets: Schema968 | Unset
         if isinstance(_secrets, Unset):
             secrets = UNSET
         else:
-            secrets = Schema964.from_dict(_secrets)
+            secrets = Schema968.from_dict(_secrets)
 
         _pii = d.pop("pii", UNSET)
-        pii: Schema969 | Unset
+        pii: Schema973 | Unset
         if isinstance(_pii, Unset):
             pii = UNSET
         else:
-            pii = Schema969.from_dict(_pii)
+            pii = Schema973.from_dict(_pii)
 
         _injection = d.pop("injection", UNSET)
-        injection: Schema970 | Unset
+        injection: Schema974 | Unset
         if isinstance(_injection, Unset):
             injection = UNSET
         else:
-            injection = Schema970.from_dict(_injection)
+            injection = Schema974.from_dict(_injection)
 
         protection_defaults = cls(
             secrets=secrets,

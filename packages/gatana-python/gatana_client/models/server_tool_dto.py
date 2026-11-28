@@ -6,11 +6,11 @@ from typing import TYPE_CHECKING, Any, TypeVar, cast
 from attrs import define as _attrs_define
 
 if TYPE_CHECKING:
-    from ..models.schema_829 import Schema829
-    from ..models.schema_831 import Schema831
     from ..models.schema_833 import Schema833
     from ..models.schema_835 import Schema835
-    from ..models.schema_840 import Schema840
+    from ..models.schema_837 import Schema837
+    from ..models.schema_839 import Schema839
+    from ..models.schema_844 import Schema844
 
 
 T = TypeVar("T", bound="ServerToolDto")
@@ -23,14 +23,14 @@ class ServerToolDto:
         tenant_id (str): ID of the tenant that owns the tool
         tool_name (str): Tool name as reported by the MCP server
         description (str): Tool description as reported by the MCP server
-        schema (Schema829): JSON schema for the tool input
-        output_schema (None | Schema831): JSON schema for the tool output, or null if the server does not provide one
-        annotations (None | Schema833): Tool annotations as reported by the MCP server, or null if none
-        meta (None | Schema835): Tool metadata (_meta) from the MCP server, excluding Gatana keys. Null if absent
+        schema (Schema833): JSON schema for the tool input
+        output_schema (None | Schema835): JSON schema for the tool output, or null if the server does not provide one
+        annotations (None | Schema837): Tool annotations as reported by the MCP server, or null if none
+        meta (None | Schema839): Tool metadata (_meta) from the MCP server, excluding Gatana keys. Null if absent
         is_enabled (bool): Whether the tool is enabled and exposed to clients
         tool_name_override (str): Replacement tool name, applied when overrideToolName is true
         description_override (str): Replacement description, applied when overrideDescription is true
-        input_schema_override (None | Schema840): Use this schema when overrideInputSchema is true. Null means there is
+        input_schema_override (None | Schema844): Use this schema when overrideInputSchema is true. Null means there is
             no replacement.
         override_tool_name (bool): Whether toolNameOverride replaces the original tool name
         override_description (bool): Whether descriptionOverride replaces the original description
@@ -43,14 +43,14 @@ class ServerToolDto:
     tenant_id: str
     tool_name: str
     description: str
-    schema: Schema829
-    output_schema: None | Schema831
-    annotations: None | Schema833
-    meta: None | Schema835
+    schema: Schema833
+    output_schema: None | Schema835
+    annotations: None | Schema837
+    meta: None | Schema839
     is_enabled: bool
     tool_name_override: str
     description_override: str
-    input_schema_override: None | Schema840
+    input_schema_override: None | Schema844
     override_tool_name: bool
     override_description: bool
     override_input_schema: bool | None
@@ -59,10 +59,10 @@ class ServerToolDto:
     universal_name: str
 
     def to_dict(self) -> dict[str, Any]:
-        from ..models.schema_831 import Schema831
-        from ..models.schema_833 import Schema833
         from ..models.schema_835 import Schema835
-        from ..models.schema_840 import Schema840
+        from ..models.schema_837 import Schema837
+        from ..models.schema_839 import Schema839
+        from ..models.schema_844 import Schema844
 
         tenant_id = self.tenant_id
 
@@ -73,19 +73,19 @@ class ServerToolDto:
         schema = self.schema.to_dict()
 
         output_schema: dict[str, Any] | None
-        if isinstance(self.output_schema, Schema831):
+        if isinstance(self.output_schema, Schema835):
             output_schema = self.output_schema.to_dict()
         else:
             output_schema = self.output_schema
 
         annotations: dict[str, Any] | None
-        if isinstance(self.annotations, Schema833):
+        if isinstance(self.annotations, Schema837):
             annotations = self.annotations.to_dict()
         else:
             annotations = self.annotations
 
         meta: dict[str, Any] | None
-        if isinstance(self.meta, Schema835):
+        if isinstance(self.meta, Schema839):
             meta = self.meta.to_dict()
         else:
             meta = self.meta
@@ -97,7 +97,7 @@ class ServerToolDto:
         description_override = self.description_override
 
         input_schema_override: dict[str, Any] | None
-        if isinstance(self.input_schema_override, Schema840):
+        if isinstance(self.input_schema_override, Schema844):
             input_schema_override = self.input_schema_override.to_dict()
         else:
             input_schema_override = self.input_schema_override
@@ -143,11 +143,11 @@ class ServerToolDto:
 
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
-        from ..models.schema_829 import Schema829
-        from ..models.schema_831 import Schema831
         from ..models.schema_833 import Schema833
         from ..models.schema_835 import Schema835
-        from ..models.schema_840 import Schema840
+        from ..models.schema_837 import Schema837
+        from ..models.schema_839 import Schema839
+        from ..models.schema_844 import Schema844
 
         d = dict(src_dict)
         tenant_id = d.pop("tenantId")
@@ -156,39 +156,9 @@ class ServerToolDto:
 
         description = d.pop("description")
 
-        schema = Schema829.from_dict(d.pop("schema"))
+        schema = Schema833.from_dict(d.pop("schema"))
 
-        def _parse_output_schema(data: object) -> None | Schema831:
-            if data is None:
-                return data
-            try:
-                if not isinstance(data, dict):
-                    raise TypeError()
-                componentsschemas_schema830_type_0 = Schema831.from_dict(data)
-
-                return componentsschemas_schema830_type_0
-            except (TypeError, ValueError, AttributeError, KeyError):
-                pass
-            return cast(None | Schema831, data)
-
-        output_schema = _parse_output_schema(d.pop("outputSchema"))
-
-        def _parse_annotations(data: object) -> None | Schema833:
-            if data is None:
-                return data
-            try:
-                if not isinstance(data, dict):
-                    raise TypeError()
-                componentsschemas_schema832_type_0 = Schema833.from_dict(data)
-
-                return componentsschemas_schema832_type_0
-            except (TypeError, ValueError, AttributeError, KeyError):
-                pass
-            return cast(None | Schema833, data)
-
-        annotations = _parse_annotations(d.pop("annotations"))
-
-        def _parse_meta(data: object) -> None | Schema835:
+        def _parse_output_schema(data: object) -> None | Schema835:
             if data is None:
                 return data
             try:
@@ -201,6 +171,36 @@ class ServerToolDto:
                 pass
             return cast(None | Schema835, data)
 
+        output_schema = _parse_output_schema(d.pop("outputSchema"))
+
+        def _parse_annotations(data: object) -> None | Schema837:
+            if data is None:
+                return data
+            try:
+                if not isinstance(data, dict):
+                    raise TypeError()
+                componentsschemas_schema836_type_0 = Schema837.from_dict(data)
+
+                return componentsschemas_schema836_type_0
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(None | Schema837, data)
+
+        annotations = _parse_annotations(d.pop("annotations"))
+
+        def _parse_meta(data: object) -> None | Schema839:
+            if data is None:
+                return data
+            try:
+                if not isinstance(data, dict):
+                    raise TypeError()
+                componentsschemas_schema838_type_0 = Schema839.from_dict(data)
+
+                return componentsschemas_schema838_type_0
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(None | Schema839, data)
+
         meta = _parse_meta(d.pop("meta"))
 
         is_enabled = d.pop("isEnabled")
@@ -209,18 +209,18 @@ class ServerToolDto:
 
         description_override = d.pop("descriptionOverride")
 
-        def _parse_input_schema_override(data: object) -> None | Schema840:
+        def _parse_input_schema_override(data: object) -> None | Schema844:
             if data is None:
                 return data
             try:
                 if not isinstance(data, dict):
                     raise TypeError()
-                componentsschemas_schema839_type_0 = Schema840.from_dict(data)
+                componentsschemas_schema843_type_0 = Schema844.from_dict(data)
 
-                return componentsschemas_schema839_type_0
+                return componentsschemas_schema843_type_0
             except (TypeError, ValueError, AttributeError, KeyError):
                 pass
-            return cast(None | Schema840, data)
+            return cast(None | Schema844, data)
 
         input_schema_override = _parse_input_schema_override(d.pop("inputSchemaOverride"))
 

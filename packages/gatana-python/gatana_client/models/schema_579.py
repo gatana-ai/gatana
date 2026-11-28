@@ -5,7 +5,7 @@ from typing import TYPE_CHECKING, Any, TypeVar
 
 from attrs import define as _attrs_define
 
-from ..models.schema_553 import Schema553
+from ..models.schema_556 import Schema556
 
 if TYPE_CHECKING:
     from ..models.profile_assignment import ProfileAssignment
@@ -22,7 +22,7 @@ class Schema579:
         tenant_id (str): ID of the tenant that owns the user
         name (str): Display name of the user
         email (str): Email address of the user
-        role (Schema553):
+        role (Schema556):
         is_super_administrator (bool): Whether the user is a super administrator
         is_disabled (bool): Whether the user is disabled
         is_service_account (bool): Whether the user is a service account
@@ -38,7 +38,7 @@ class Schema579:
     tenant_id: str
     name: str
     email: str
-    role: Schema553
+    role: Schema556
     is_super_administrator: bool
     is_disabled: bool
     is_service_account: bool
@@ -69,9 +69,9 @@ class Schema579:
         is_invited = self.is_invited
 
         profile_ids = []
-        for componentsschemas_schema557_item_data in self.profile_ids:
-            componentsschemas_schema557_item = componentsschemas_schema557_item_data.to_dict()
-            profile_ids.append(componentsschemas_schema557_item)
+        for componentsschemas_schema560_item_data in self.profile_ids:
+            componentsschemas_schema560_item = componentsschemas_schema560_item_data.to_dict()
+            profile_ids.append(componentsschemas_schema560_item)
 
         is_scim_managed = self.is_scim_managed
 
@@ -117,7 +117,7 @@ class Schema579:
 
         email = d.pop("email")
 
-        role = Schema553(d.pop("role"))
+        role = Schema556(d.pop("role"))
 
         is_super_administrator = d.pop("isSuperAdministrator")
 
@@ -129,10 +129,10 @@ class Schema579:
 
         profile_ids = []
         _profile_ids = d.pop("profileIds")
-        for componentsschemas_schema557_item_data in _profile_ids:
-            componentsschemas_schema557_item = ProfileAssignment.from_dict(componentsschemas_schema557_item_data)
+        for componentsschemas_schema560_item_data in _profile_ids:
+            componentsschemas_schema560_item = ProfileAssignment.from_dict(componentsschemas_schema560_item_data)
 
-            profile_ids.append(componentsschemas_schema557_item)
+            profile_ids.append(componentsschemas_schema560_item)
 
         is_scim_managed = d.pop("isScimManaged")
 

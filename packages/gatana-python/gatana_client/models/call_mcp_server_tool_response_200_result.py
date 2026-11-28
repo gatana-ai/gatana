@@ -14,7 +14,7 @@ if TYPE_CHECKING:
     from ..models.call_mcp_server_tool_response_200_result_structured_content import (
         CallMcpServerToolResponse200ResultStructuredContent,
     )
-    from ..models.schema_849 import Schema849
+    from ..models.schema_853 import Schema853
 
 
 T = TypeVar("T", bound="CallMcpServerToolResponse200Result")
@@ -29,7 +29,7 @@ class CallMcpServerToolResponse200Result:
         error_message (str | Unset):
         structured_content (CallMcpServerToolResponse200ResultStructuredContent | Unset):
         content (list[CallMcpServerToolResponse200ResultContentItem] | Unset):
-        field_meta (Schema849 | Unset):
+        field_meta (Schema853 | Unset):
     """
 
     is_error: bool | Unset = UNSET
@@ -37,7 +37,7 @@ class CallMcpServerToolResponse200Result:
     error_message: str | Unset = UNSET
     structured_content: CallMcpServerToolResponse200ResultStructuredContent | Unset = UNSET
     content: list[CallMcpServerToolResponse200ResultContentItem] | Unset = UNSET
-    field_meta: Schema849 | Unset = UNSET
+    field_meta: Schema853 | Unset = UNSET
 
     def to_dict(self) -> dict[str, Any]:
         is_error = self.is_error
@@ -87,7 +87,7 @@ class CallMcpServerToolResponse200Result:
         from ..models.call_mcp_server_tool_response_200_result_structured_content import (
             CallMcpServerToolResponse200ResultStructuredContent,
         )
-        from ..models.schema_849 import Schema849
+        from ..models.schema_853 import Schema853
 
         d = dict(src_dict)
         is_error = d.pop("isError", UNSET)
@@ -113,11 +113,11 @@ class CallMcpServerToolResponse200Result:
                 content.append(content_item)
 
         _field_meta = d.pop("_meta", UNSET)
-        field_meta: Schema849 | Unset
+        field_meta: Schema853 | Unset
         if isinstance(_field_meta, Unset):
             field_meta = UNSET
         else:
-            field_meta = Schema849.from_dict(_field_meta)
+            field_meta = Schema853.from_dict(_field_meta)
 
         call_mcp_server_tool_response_200_result = cls(
             is_error=is_error,

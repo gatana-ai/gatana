@@ -1,16 +1,11 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar
+from typing import Any, TypeVar
 
 from attrs import define as _attrs_define
 
-from ..models.schema_1403 import Schema1403
-
-if TYPE_CHECKING:
-    from ..models.schema_1466 import Schema1466
-    from ..models.schema_1469 import Schema1469
-
+from ..models.schema_1471 import Schema1471
 
 T = TypeVar("T", bound="Schema1473")
 
@@ -19,45 +14,35 @@ T = TypeVar("T", bound="Schema1473")
 class Schema1473:
     """
     Attributes:
-        collection_id (str):
-        collection_name (str):
-        visibility (Schema1403):
-        users (list[Schema1466]): User accounts with access, oldest share first
-        teams (list[Schema1469]): Teams with access, oldest share first; every member of a team has it
+        id (str):
+        name (str):
+        member_count (float):
+        role (Schema1471): 'read' (the default) opens it to the principal; 'maintain' gives them the same rights as the
+            creator and the organization owners
     """
 
-    collection_id: str
-    collection_name: str
-    visibility: Schema1403
-    users: list[Schema1466]
-    teams: list[Schema1469]
+    id: str
+    name: str
+    member_count: float
+    role: Schema1471
 
     def to_dict(self) -> dict[str, Any]:
-        collection_id = self.collection_id
+        id = self.id
 
-        collection_name = self.collection_name
+        name = self.name
 
-        visibility = self.visibility.value
+        member_count = self.member_count
 
-        users = []
-        for componentsschemas_schema1465_item_data in self.users:
-            componentsschemas_schema1465_item = componentsschemas_schema1465_item_data.to_dict()
-            users.append(componentsschemas_schema1465_item)
-
-        teams = []
-        for componentsschemas_schema1468_item_data in self.teams:
-            componentsschemas_schema1468_item = componentsschemas_schema1468_item_data.to_dict()
-            teams.append(componentsschemas_schema1468_item)
+        role = self.role.value
 
         field_dict: dict[str, Any] = {}
 
         field_dict.update(
             {
-                "collectionId": collection_id,
-                "collectionName": collection_name,
-                "visibility": visibility,
-                "users": users,
-                "teams": teams,
+                "id": id,
+                "name": name,
+                "memberCount": member_count,
+                "role": role,
             }
         )
 
@@ -65,36 +50,20 @@ class Schema1473:
 
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
-        from ..models.schema_1466 import Schema1466
-        from ..models.schema_1469 import Schema1469
-
         d = dict(src_dict)
-        collection_id = d.pop("collectionId")
+        id = d.pop("id")
 
-        collection_name = d.pop("collectionName")
+        name = d.pop("name")
 
-        visibility = Schema1403(d.pop("visibility"))
+        member_count = d.pop("memberCount")
 
-        users = []
-        _users = d.pop("users")
-        for componentsschemas_schema1465_item_data in _users:
-            componentsschemas_schema1465_item = Schema1466.from_dict(componentsschemas_schema1465_item_data)
-
-            users.append(componentsschemas_schema1465_item)
-
-        teams = []
-        _teams = d.pop("teams")
-        for componentsschemas_schema1468_item_data in _teams:
-            componentsschemas_schema1468_item = Schema1469.from_dict(componentsschemas_schema1468_item_data)
-
-            teams.append(componentsschemas_schema1468_item)
+        role = Schema1471(d.pop("role"))
 
         schema_1473 = cls(
-            collection_id=collection_id,
-            collection_name=collection_name,
-            visibility=visibility,
-            users=users,
-            teams=teams,
+            id=id,
+            name=name,
+            member_count=member_count,
+            role=role,
         )
 
         return schema_1473

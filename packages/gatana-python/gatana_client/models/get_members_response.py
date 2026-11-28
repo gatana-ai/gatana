@@ -6,8 +6,8 @@ from typing import TYPE_CHECKING, Any, TypeVar
 from attrs import define as _attrs_define
 
 if TYPE_CHECKING:
-    from ..models.schema_851_item import Schema851Item
-    from ..models.schema_852_item import Schema852Item
+    from ..models.schema_855_item import Schema855Item
+    from ..models.schema_856_item import Schema856Item
 
 
 T = TypeVar("T", bound="GetMembersResponse")
@@ -17,23 +17,23 @@ T = TypeVar("T", bound="GetMembersResponse")
 class GetMembersResponse:
     """
     Attributes:
-        teams (list[Schema851Item]):
-        users (list[Schema852Item]):
+        teams (list[Schema855Item]):
+        users (list[Schema856Item]):
     """
 
-    teams: list[Schema851Item]
-    users: list[Schema852Item]
+    teams: list[Schema855Item]
+    users: list[Schema856Item]
 
     def to_dict(self) -> dict[str, Any]:
         teams = []
-        for componentsschemas_schema851_item_data in self.teams:
-            componentsschemas_schema851_item = componentsschemas_schema851_item_data.to_dict()
-            teams.append(componentsschemas_schema851_item)
+        for componentsschemas_schema855_item_data in self.teams:
+            componentsschemas_schema855_item = componentsschemas_schema855_item_data.to_dict()
+            teams.append(componentsschemas_schema855_item)
 
         users = []
-        for componentsschemas_schema852_item_data in self.users:
-            componentsschemas_schema852_item = componentsschemas_schema852_item_data.to_dict()
-            users.append(componentsschemas_schema852_item)
+        for componentsschemas_schema856_item_data in self.users:
+            componentsschemas_schema856_item = componentsschemas_schema856_item_data.to_dict()
+            users.append(componentsschemas_schema856_item)
 
         field_dict: dict[str, Any] = {}
 
@@ -48,23 +48,23 @@ class GetMembersResponse:
 
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
-        from ..models.schema_851_item import Schema851Item
-        from ..models.schema_852_item import Schema852Item
+        from ..models.schema_855_item import Schema855Item
+        from ..models.schema_856_item import Schema856Item
 
         d = dict(src_dict)
         teams = []
         _teams = d.pop("teams")
-        for componentsschemas_schema851_item_data in _teams:
-            componentsschemas_schema851_item = Schema851Item.from_dict(componentsschemas_schema851_item_data)
+        for componentsschemas_schema855_item_data in _teams:
+            componentsschemas_schema855_item = Schema855Item.from_dict(componentsschemas_schema855_item_data)
 
-            teams.append(componentsschemas_schema851_item)
+            teams.append(componentsschemas_schema855_item)
 
         users = []
         _users = d.pop("users")
-        for componentsschemas_schema852_item_data in _users:
-            componentsschemas_schema852_item = Schema852Item.from_dict(componentsschemas_schema852_item_data)
+        for componentsschemas_schema856_item_data in _users:
+            componentsschemas_schema856_item = Schema856Item.from_dict(componentsschemas_schema856_item_data)
 
-            users.append(componentsschemas_schema852_item)
+            users.append(componentsschemas_schema856_item)
 
         get_members_response = cls(
             teams=teams,

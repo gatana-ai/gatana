@@ -21,16 +21,17 @@ export type V2CreateServerRequest = {
     outputCompressionThresholdBytes?: Schema159;
     isSkillServingEnabled?: Schema161;
     isAppServingEnabled?: Schema163;
-    firewallRules?: Schema165;
-    protections?: Schema171;
-    visibility?: Schema182;
-    id?: Schema183;
-    tenantId?: Schema185;
-    lastToolRefreshAt?: Schema187;
-    mcpProtocolVersion?: Schema189;
-    mcpProtocolDetectedAt?: Schema191;
-    createdAt?: Schema193;
-    updatedAt?: Schema195;
+    codeModeListedTools?: Schema165;
+    firewallRules?: Schema167;
+    protections?: Schema173;
+    visibility?: Schema184;
+    id?: Schema185;
+    tenantId?: Schema187;
+    lastToolRefreshAt?: Schema189;
+    mcpProtocolVersion?: Schema191;
+    mcpProtocolDetectedAt?: Schema193;
+    createdAt?: Schema195;
+    updatedAt?: Schema197;
 };
 
 export type HttpStreamingTransportConfig = {
@@ -176,9 +177,9 @@ export type ProtectionCheckType = 'secrets' | 'pii' | 'injection';
 export type ProtectionCheckTarget = 'arguments' | 'result';
 
 export type ServerProtection = {
-    mode: Schema173;
+    mode: Schema175;
     actions?: ProtectionActions;
-    settings?: Schema177;
+    settings?: Schema179;
 };
 
 export type ProtectionMode = 'off' | 'audit' | 'on';
@@ -187,8 +188,8 @@ export type ProtectionMode = 'off' | 'audit' | 'on';
  * Actions for On mode. Missing targets use organization defaults or built-in values
  */
 export type ProtectionActions = {
-    arguments?: Schema175;
-    result?: Schema176;
+    arguments?: Schema177;
+    result?: Schema178;
 };
 
 export type ProtectionOnAction = 'off' | 'audit' | 'redact' | 'block';
@@ -205,10 +206,10 @@ export type ServerProtections = {
 export type ServerVisibility = 'private' | 'organization';
 
 export type V2UpdateServerRequest = {
-    slug?: Schema198;
+    slug?: Schema200;
     description?: Schema94;
     authorization?: Schema96;
-    transportConfig?: Schema202;
+    transportConfig?: Schema204;
     oauthMetadata?: Schema105;
     oauthClientConfiguration?: Schema130;
     isEnabled?: Schema147;
@@ -220,26 +221,27 @@ export type V2UpdateServerRequest = {
     outputCompressionThresholdBytes?: Schema159;
     isSkillServingEnabled?: Schema161;
     isAppServingEnabled?: Schema163;
-    firewallRules?: Schema165;
-    protections?: Schema171;
-    visibility?: Schema182;
-    id?: Schema218;
-    tenantId?: Schema220;
-    name?: Schema222;
-    lastToolRefreshAt?: Schema224;
-    mcpProtocolVersion?: Schema226;
-    mcpProtocolDetectedAt?: Schema228;
-    createdAt?: Schema230;
-    updatedAt?: Schema232;
+    codeModeListedTools?: Schema165;
+    firewallRules?: Schema167;
+    protections?: Schema173;
+    visibility?: Schema184;
+    id?: Schema221;
+    tenantId?: Schema223;
+    name?: Schema225;
+    lastToolRefreshAt?: Schema227;
+    mcpProtocolVersion?: Schema229;
+    mcpProtocolDetectedAt?: Schema231;
+    createdAt?: Schema233;
+    updatedAt?: Schema235;
 };
 
 export type V2PatchServerRequest = {
-    [key in Schema234]?: Schema235;
+    [key in Schema237]?: Schema238;
 };
 
 export type V2TestFirewallRulesRequest = {
-    rules: Schema236;
-    call: Schema237;
+    rules: Schema239;
+    call: Schema240;
 };
 
 /**
@@ -963,90 +965,90 @@ export type Schema163 = boolean;
 export type Schema164 = Schema165;
 
 /**
+ * Tools of this server that a Code Mode session lists for a client that supports MCP Apps. "app-tools" lists the tools with an app. "all-tools" lists every tool. Has an effect only when isAppServingEnabled is true and the server has a tool with an app
+ */
+export type Schema165 = 'app-tools' | 'all-tools';
+
+export type Schema166 = Schema167;
+
+/**
  * Rules in order. Rules with a condition run before the call and the first deny stops it. A rule with a protection replaces the default of that protection for its tools
  */
-export type Schema165 = Array<Schema166>;
+export type Schema167 = Array<Schema168>;
 
-export type Schema166 = {
+export type Schema168 = {
     /**
      * Names of the tools that the rule applies to; empty applies it to every tool call
      */
-    tools?: Schema167;
+    tools?: Schema169;
     /**
      * CEL condition on the call; empty matches every call. Must be empty when check is set
      */
-    condition?: Schema168;
+    condition?: Schema170;
     /**
      * A protection instead of a condition. The rule then sets the action of that protection for its tools and replaces the default of the protection
      */
-    check?: Schema169;
+    check?: Schema171;
     /**
      * Condition actions: deny, audit or allow. Allow makes protections record matches without blocking or redacting. Deny rules still apply. Protection actions: block, redact or audit. Block refuses calls with argument matches or withholds results with matches. Redact replaces matched text. Audit records matches and changes nothing
      */
     action: 'deny' | 'audit' | 'block' | 'redact' | 'allow';
 };
 
-export type Schema167 = Array<string>;
+export type Schema169 = Array<string>;
 
-export type Schema168 = string;
+export type Schema170 = string;
 
-export type Schema169 = {
+export type Schema171 = {
     type: ProtectionCheckType;
     target: ProtectionCheckTarget;
 };
 
-export type Schema170 = Schema171;
+export type Schema172 = Schema173;
 
 /**
  * Built-in protections that scan tool calls and results. Replaces all protections on update
  */
-export type Schema171 = ServerProtections;
+export type Schema173 = ServerProtections;
 
-export type Schema172 = ServerProtection;
+export type Schema174 = ServerProtection;
 
 /**
  * off skips scans, audit records matches without changing text, on applies the protection actions
  */
-export type Schema173 = ProtectionMode;
+export type Schema175 = ProtectionMode;
 
-export type Schema174 = ProtectionActions;
+export type Schema176 = ProtectionActions;
 
 /**
  * The action on a match in the tool arguments
  */
-export type Schema175 = ProtectionOnAction;
+export type Schema177 = ProtectionOnAction;
 
 /**
  * The action on a match in the tool result, an upstream error message or a progress message
  */
-export type Schema176 = ProtectionOnAction;
+export type Schema178 = ProtectionOnAction;
 
 /**
  * Check options. These also apply to protection rules. Missing options use organization defaults or built-in values. Secrets: includeGeneric (boolean) also detects generic key=value secrets. Prompt injection: phrases (boolean, default true) detects injection phrases. Set false to scan only for hidden characters
  */
-export type Schema177 = Schema178;
+export type Schema179 = Schema180;
 
-export type Schema178 = {
+export type Schema180 = {
     [key: string]: unknown;
 };
 
-export type Schema179 = ServerProtection;
+export type Schema181 = ServerProtection;
 
-export type Schema180 = ServerProtection;
+export type Schema182 = ServerProtection;
 
-export type Schema181 = Schema182;
+export type Schema183 = Schema184;
 
 /**
  * Who can see the server: only members or the whole organization
  */
-export type Schema182 = ServerVisibility;
-
-/**
- * Read-only; input is ignored
- */
-export type Schema183 = Schema184;
-
-export type Schema184 = string;
+export type Schema184 = ServerVisibility;
 
 /**
  * Read-only; input is ignored
@@ -1060,28 +1062,28 @@ export type Schema186 = string;
  */
 export type Schema187 = Schema188;
 
-export type Schema188 = string | null;
+export type Schema188 = string;
 
 /**
  * Read-only; input is ignored
  */
 export type Schema189 = Schema190;
 
-export type Schema190 = string;
+export type Schema190 = string | null;
 
 /**
  * Read-only; input is ignored
  */
 export type Schema191 = Schema192;
 
-export type Schema192 = string | null;
+export type Schema192 = string;
 
 /**
  * Read-only; input is ignored
  */
 export type Schema193 = Schema194;
 
-export type Schema194 = string;
+export type Schema194 = string | null;
 
 /**
  * Read-only; input is ignored
@@ -1090,25 +1092,32 @@ export type Schema195 = Schema196;
 
 export type Schema196 = string;
 
-export type Schema197 = string;
+/**
+ * Read-only; input is ignored
+ */
+export type Schema197 = Schema198;
+
+export type Schema198 = string;
+
+export type Schema199 = string;
 
 /**
  * URL-friendly name of the server, unique within the tenant
  */
-export type Schema198 = Schema199;
+export type Schema200 = Schema201;
 
-export type Schema199 = string;
+export type Schema201 = string;
 
-export type Schema200 = Schema94;
+export type Schema202 = Schema94;
 
-export type Schema201 = Schema96;
+export type Schema203 = Schema96;
 
 /**
  * Transport configuration used to connect to the server
  */
-export type Schema202 = HttpStreamingTransportConfig | StdioTransportConfig | SseTransportConfig | Schema203 | HostedTransportConfig | OpenApiTransportConfig | EmailTransportConfig;
+export type Schema204 = HttpStreamingTransportConfig | StdioTransportConfig | SseTransportConfig | Schema205 | HostedTransportConfig | OpenApiTransportConfig | EmailTransportConfig;
 
-export type Schema203 = {
+export type Schema205 = {
     /**
      * Transport type discriminator, always "self"
      */
@@ -1119,100 +1128,102 @@ export type Schema203 = {
     id: string;
 };
 
-export type Schema204 = Schema105;
+export type Schema206 = Schema105;
 
-export type Schema205 = Schema130;
+export type Schema207 = Schema130;
 
-export type Schema206 = Schema147;
+export type Schema208 = Schema147;
 
-export type Schema207 = Schema149;
+export type Schema209 = Schema149;
 
-export type Schema208 = Schema151;
+export type Schema210 = Schema151;
 
-export type Schema209 = Schema153;
+export type Schema211 = Schema153;
 
-export type Schema210 = Schema155;
+export type Schema212 = Schema155;
 
-export type Schema211 = Schema157;
+export type Schema213 = Schema157;
 
-export type Schema212 = Schema159;
+export type Schema214 = Schema159;
 
-export type Schema213 = Schema161;
+export type Schema215 = Schema161;
 
-export type Schema214 = Schema163;
+export type Schema216 = Schema163;
 
-export type Schema215 = Schema165;
+export type Schema217 = Schema165;
 
-export type Schema216 = Schema171;
+export type Schema218 = Schema167;
 
-export type Schema217 = Schema182;
+export type Schema219 = Schema173;
 
-/**
- * Read-only; input is ignored
- */
-export type Schema218 = Schema219;
-
-export type Schema219 = string;
+export type Schema220 = Schema184;
 
 /**
  * Read-only; input is ignored
  */
-export type Schema220 = Schema221;
+export type Schema221 = Schema222;
 
-export type Schema221 = string;
+export type Schema222 = string;
+
+/**
+ * Read-only; input is ignored
+ */
+export type Schema223 = Schema224;
+
+export type Schema224 = string;
 
 /**
  * Deprecated; accepted and ignored
  */
-export type Schema222 = Schema223;
+export type Schema225 = Schema226;
 
-export type Schema223 = string;
-
-/**
- * Read-only; input is ignored
- */
-export type Schema224 = Schema225;
-
-export type Schema225 = string | null;
+export type Schema226 = string;
 
 /**
  * Read-only; input is ignored
  */
-export type Schema226 = Schema227;
+export type Schema227 = Schema228;
 
-export type Schema227 = string;
-
-/**
- * Read-only; input is ignored
- */
-export type Schema228 = Schema229;
-
-export type Schema229 = string | null;
+export type Schema228 = string | null;
 
 /**
  * Read-only; input is ignored
  */
-export type Schema230 = Schema231;
+export type Schema229 = Schema230;
 
-export type Schema231 = string;
+export type Schema230 = string;
 
 /**
  * Read-only; input is ignored
  */
-export type Schema232 = Schema233;
+export type Schema231 = Schema232;
 
-export type Schema233 = string;
+export type Schema232 = string | null;
+
+/**
+ * Read-only; input is ignored
+ */
+export type Schema233 = Schema234;
 
 export type Schema234 = string;
 
-export type Schema235 = unknown;
+/**
+ * Read-only; input is ignored
+ */
+export type Schema235 = Schema236;
+
+export type Schema236 = string;
+
+export type Schema237 = string;
+
+export type Schema238 = unknown;
 
 /**
  * Rules in evaluation order; they do not need to be saved
  */
-export type Schema236 = Array<Schema166>;
+export type Schema239 = Array<Schema168>;
 
-export type Schema237 = {
+export type Schema240 = {
     /**
      * Tool name on this server, without the server prefix
      */
@@ -1221,7 +1232,7 @@ export type Schema237 = {
      * Tool call arguments
      */
     args: {
-        [key in Schema238]?: Schema239;
+        [key in Schema241]?: Schema242;
     };
     /**
      * User ID for the call; rules use this user and their current teams
@@ -1230,79 +1241,80 @@ export type Schema237 = {
     /**
      * IDs of profiles through which the call is made
      */
-    profiles?: Schema240;
+    profiles?: Schema243;
     /**
      * Token claims for the call
      */
-    claims?: Schema241;
+    claims?: Schema244;
     /**
      * Authentication method, such as session-cookie
      */
-    authMethod?: Schema242;
+    authMethod?: Schema245;
 };
 
-export type Schema238 = string;
+export type Schema241 = string;
 
-export type Schema239 = unknown;
+export type Schema242 = unknown;
 
-export type Schema240 = Array<string>;
+export type Schema243 = Array<string>;
 
-export type Schema241 = {
+export type Schema244 = {
     [key: string]: unknown;
 };
 
-export type Schema242 = string;
+export type Schema245 = string;
 
-export type Schema243 = string;
+export type Schema246 = string;
 
-export type Schema244 = string;
+export type Schema247 = string;
 
 export type V2ListServersResponse = {
-    servers: Schema245;
+    servers: Schema248;
 };
 
 export type V2ServerDto = {
-    id: Schema246;
-    slug: Schema247;
-    tenantId: Schema248;
-    description: Schema249;
-    authorization: Schema250;
-    transportConfig: Schema258;
-    oauthClientConfiguration: Schema348;
-    oauthMetadata: Schema364;
-    visibility: Schema388;
-    isEnabled: Schema389;
-    lastToolRefreshAt: Schema390;
-    mcpProtocolVersion: Schema392;
-    mcpProtocolDetectedAt: Schema393;
-    mcpCapabilities: Schema395;
-    timeoutProtocol: Schema397;
-    timeoutTotal: Schema398;
-    resetTimeoutOnProgressNotification: Schema399;
-    isOutputCompressionEnabled: Schema400;
-    isOutputCompressionTransformEnabled: Schema401;
-    outputCompressionThresholdBytes: Schema402;
-    isSkillServingEnabled: Schema403;
-    isAppServingEnabled: Schema404;
-    firewallRules: Schema405;
-    protections: Schema410;
-    createdAt: Schema420;
-    updatedAt: Schema421;
-    resolvedProtections: Schema422;
-    serverInfo: Schema430;
-    hasApps: Schema442;
-    hasSkills: Schema443;
+    id: Schema249;
+    slug: Schema250;
+    tenantId: Schema251;
+    description: Schema252;
+    authorization: Schema253;
+    transportConfig: Schema261;
+    oauthClientConfiguration: Schema351;
+    oauthMetadata: Schema367;
+    visibility: Schema391;
+    isEnabled: Schema392;
+    lastToolRefreshAt: Schema393;
+    mcpProtocolVersion: Schema395;
+    mcpProtocolDetectedAt: Schema396;
+    mcpCapabilities: Schema398;
+    timeoutProtocol: Schema400;
+    timeoutTotal: Schema401;
+    resetTimeoutOnProgressNotification: Schema402;
+    isOutputCompressionEnabled: Schema403;
+    isOutputCompressionTransformEnabled: Schema404;
+    outputCompressionThresholdBytes: Schema405;
+    isSkillServingEnabled: Schema406;
+    isAppServingEnabled: Schema407;
+    codeModeListedTools: Schema408;
+    firewallRules: Schema409;
+    protections: Schema414;
+    createdAt: Schema424;
+    updatedAt: Schema425;
+    resolvedProtections: Schema426;
+    serverInfo: Schema434;
+    hasApps: Schema446;
+    hasSkills: Schema447;
 };
 
 export type ResolvedProtection = {
-    actions: Schema423;
-    settings: Schema427;
+    actions: Schema427;
+    settings: Schema431;
 };
 
 export type ResolvedProtectionAction = {
     action: ProtectionOnAction;
     source: ProtectionValueSource;
-    inherited: Schema425;
+    inherited: Schema429;
 };
 
 export type ProtectionValueSource = 'server' | 'organization' | 'builtin';
@@ -1317,49 +1329,49 @@ export type ResolvedProtections = {
  * Unverified metadata from the server. Each tool refresh saves the latest server/discover result
  */
 export type ServerInfo = {
-    title: Schema431;
-    version: Schema432;
-    websiteUrl: Schema433;
-    description: Schema434;
-    icons: Schema435;
+    title: Schema435;
+    version: Schema436;
+    websiteUrl: Schema437;
+    description: Schema438;
+    icons: Schema439;
 };
 
 export type ServerInfoIcon = {
-    mimeType?: Schema436;
-    sizes?: Schema438;
-    theme?: Schema440;
+    mimeType?: Schema440;
+    sizes?: Schema442;
+    theme?: Schema444;
 };
 
 export type FirewallTestResult = {
-    outcome: Schema444;
-    ruleIndex?: Schema445;
-    allowRuleIndex?: Schema447;
-    stoppedBy?: Schema449;
-    rules: Schema450;
-    argumentChecks: Schema453;
-    context: Schema458;
+    outcome: Schema448;
+    ruleIndex?: Schema449;
+    allowRuleIndex?: Schema451;
+    stoppedBy?: Schema453;
+    rules: Schema454;
+    argumentChecks: Schema457;
+    context: Schema462;
 };
 
 export type ProtectionCheckAction = 'redact' | 'block' | 'audit';
 
 export type CredentialDtoV2 = {
-    id: Schema478;
-    tenantId: Schema479;
-    scope: Schema480;
-    userId: Schema481;
-    profileId: Schema483;
-    lastUsedAt: Schema485;
-    authorizedAt: Schema487;
-    authorizedByUserId: Schema488;
-    type: Schema490;
-    createdAt: Schema491;
-    updatedAt: Schema492;
-    serverSlug: Schema493;
-    userEmail: Schema494;
-    userName: Schema496;
-    profileName: Schema498;
-    authorizedByName: Schema500;
-    authorizedByEmail: Schema502;
+    id: Schema482;
+    tenantId: Schema483;
+    scope: Schema484;
+    userId: Schema485;
+    profileId: Schema487;
+    lastUsedAt: Schema489;
+    authorizedAt: Schema491;
+    authorizedByUserId: Schema492;
+    type: Schema494;
+    createdAt: Schema495;
+    updatedAt: Schema496;
+    serverSlug: Schema497;
+    userEmail: Schema498;
+    userName: Schema500;
+    profileName: Schema502;
+    authorizedByName: Schema504;
+    authorizedByEmail: Schema506;
 };
 
 export type ServerCredentialsCredential = ({
@@ -1371,119 +1383,119 @@ export type ServerCredentialsCredential = ({
 } & ServerCredentialsOauthClientCredentials);
 
 export type ServerCredentialsApiKeys = {
-    type: Schema504;
-    apikeys: Schema505;
+    type: Schema508;
+    apikeys: Schema509;
 };
 
 export type ServerCredentialsOauthTokens = {
-    type: Schema507;
-    tokenSet: Schema508;
-    resource?: Schema517;
+    type: Schema511;
+    tokenSet: Schema512;
+    resource?: Schema521;
 };
 
 export type ServerCredentialsOauthClientCredentials = {
-    type: Schema519;
+    type: Schema523;
     clientConfig?: ServerOAuthClientConfigurationClientCredentials;
-    tokenSet?: Schema521;
+    tokenSet?: Schema525;
 };
 
 /**
  * Client configuration for OAuth client credentials
  */
-export type ServerOAuthClientConfigurationClientCredentials = Schema520;
+export type ServerOAuthClientConfigurationClientCredentials = Schema524;
 
 export type CredentialRefreshResponse = {
-    id: Schema522;
-    accessTokenExpiresAt: Schema523;
+    id: Schema526;
+    accessTokenExpiresAt: Schema527;
 };
 
 export type PaginatedCredentialAuditLog = {
-    pagination: Schema525;
-    data: Schema532;
+    pagination: Schema529;
+    data: Schema536;
 };
 
 export type CredentialAuditLog = {
-    tenantId: Schema533;
-    id: Schema534;
-    credentialId: Schema535;
-    userId: Schema536;
-    eventName: Schema538;
-    details: Schema539;
-    createdAt: Schema542;
-    updatedAt: Schema543;
+    tenantId: Schema537;
+    id: Schema538;
+    credentialId: Schema539;
+    userId: Schema540;
+    eventName: Schema542;
+    details: Schema543;
+    createdAt: Schema546;
+    updatedAt: Schema547;
 };
 
-export type Schema245 = Array<V2ServerDto>;
+export type Schema248 = Array<V2ServerDto>;
 
 /**
  * Unique ID of the server
  */
-export type Schema246 = string;
+export type Schema249 = string;
 
 /**
  * URL-friendly name of the server, unique within the tenant
  */
-export type Schema247 = string;
+export type Schema250 = string;
 
 /**
  * ID of the tenant that owns the server
  */
-export type Schema248 = string;
+export type Schema251 = string;
 
 /**
  * Human-readable description of the server
  */
-export type Schema249 = string;
+export type Schema252 = string;
 
 /**
  * Authorization configuration for the server
  */
-export type Schema250 = ServerAuthorizationOutput;
+export type Schema253 = ServerAuthorizationOutput;
 
 /**
  * Authorization method that the server uses
  */
-export type Schema251 = 'none' | 'oauth' | 'oauth-client-credentials' | 'apikey';
+export type Schema254 = 'none' | 'oauth' | 'oauth-client-credentials' | 'apikey';
 
 /**
  * Whether credentials are shared for the whole server or stored per user
  */
-export type Schema252 = Schema253 | Schema254;
+export type Schema255 = Schema256 | Schema257;
 
-export type Schema253 = 'server';
+export type Schema256 = 'server';
 
-export type Schema254 = 'user';
+export type Schema257 = 'user';
 
 /**
  * Names of the API keys that the server expects
  */
-export type Schema255 = Schema256;
+export type Schema258 = Schema259;
 
-export type Schema256 = Array<string>;
+export type Schema259 = Array<string>;
 
-export type Schema257 = 'server-scoped' | 'skip' | 'any';
+export type Schema260 = 'server-scoped' | 'skip' | 'any';
 
 /**
  * Transport configuration used to connect to the server
  */
-export type Schema258 = HttpStreamingTransportConfigOutput | StdioTransportConfigOutput | SseTransportConfigOutput | Schema295 | HostedTransportConfigOutput | OpenApiTransportConfigOutput | EmailTransportConfigOutput;
+export type Schema261 = HttpStreamingTransportConfigOutput | StdioTransportConfigOutput | SseTransportConfigOutput | Schema298 | HostedTransportConfigOutput | OpenApiTransportConfigOutput | EmailTransportConfigOutput;
 
 /**
  * Transport type discriminator, always "httpstreaming"
  */
-export type Schema259 = 'httpstreaming';
+export type Schema262 = 'httpstreaming';
 
 /**
  * URL of the MCP streamable HTTP endpoint
  */
-export type Schema260 = string;
+export type Schema263 = string;
 
 /**
  * Extra HTTP headers to send with each request, as [name, value] pairs
  */
-export type Schema261 = Schema262;
+export type Schema264 = Schema265;
 
-export type Schema262 = Array<[
+export type Schema265 = Array<[
     string,
     string
 ]>;
@@ -1491,26 +1503,26 @@ export type Schema262 = Array<[
 /**
  * Transport type discriminator, always "stdio"
  */
-export type Schema263 = 'stdio';
+export type Schema266 = 'stdio';
 
 /**
  * Command line that starts the MCP server process
  */
-export type Schema264 = string;
+export type Schema267 = string;
 
 /**
  * Docker image that the command runs in
  */
-export type Schema265 = Schema266;
+export type Schema268 = Schema269;
 
-export type Schema266 = string;
+export type Schema269 = string;
 
 /**
  * Environment variables for the process, as [name, value] pairs
  */
-export type Schema267 = Schema268;
+export type Schema270 = Schema271;
 
-export type Schema268 = Array<[
+export type Schema271 = Array<[
     string,
     string
 ]>;
@@ -1518,28 +1530,28 @@ export type Schema268 = Array<[
 /**
  * Protocol that the launched process speaks
  */
-export type Schema269 = 'sse' | 'httpstreaming' | 'stdio';
+export type Schema272 = 'sse' | 'httpstreaming' | 'stdio';
 
 /**
  * Port that the process listens on when transport is HTTP-based
  */
-export type Schema270 = Schema271 | null;
+export type Schema273 = Schema274 | null;
 
-export type Schema271 = number;
+export type Schema274 = number;
 
 /**
  * URL path of the MCP endpoint when transport is HTTP-based
  */
-export type Schema272 = Schema273 | null;
+export type Schema275 = Schema276 | null;
 
-export type Schema273 = string;
+export type Schema276 = string;
 
 /**
  * HTTP health check configuration for the process
  */
-export type Schema274 = Schema275;
+export type Schema277 = Schema278;
 
-export type Schema275 = {
+export type Schema278 = {
     /**
      * Whether the health check is active
      */
@@ -1547,77 +1559,77 @@ export type Schema275 = {
     /**
      * URL that the health check polls
      */
-    url: Schema276;
+    url: Schema279;
     /**
      * Seconds to wait before the first health check
      */
-    delaySeconds: Schema277 | null;
+    delaySeconds: Schema280 | null;
     /**
      * Seconds between health checks
      */
-    intervalSeconds: Schema278 | null;
+    intervalSeconds: Schema281 | null;
     /**
      * Number of consecutive failures before the process counts as unhealthy
      */
-    failureThreshold: Schema279 | null;
+    failureThreshold: Schema282 | null;
 };
 
-export type Schema276 = string;
+export type Schema279 = string;
 
-export type Schema277 = number;
+export type Schema280 = number;
 
-export type Schema278 = number;
+export type Schema281 = number;
 
-export type Schema279 = number;
+export type Schema282 = number;
 
 /**
  * Deprecated: former resource ceiling, no longer applied to deployments. Use requests to reserve capacity instead
  */
-export type Schema280 = Schema281 | null;
+export type Schema283 = Schema284 | null;
 
-export type Schema281 = {
-    cpu?: Schema282;
-    memory?: Schema283;
+export type Schema284 = {
+    cpu?: Schema285;
+    memory?: Schema286;
 };
 
 /**
  * CPU limit in Kubernetes quantity format (e.g. "500m" or "1")
  */
-export type Schema282 = string;
+export type Schema285 = string;
 
 /**
  * Memory limit in Kubernetes quantity format (e.g. "512Mi" or "1Gi")
  */
-export type Schema283 = string;
+export type Schema286 = string;
 
 /**
  * Resources reserved for the process: the minimum it is guaranteed when the hardware is busy. Overrides the organization default
  */
-export type Schema284 = Schema285 | null;
+export type Schema287 = Schema288 | null;
 
-export type Schema285 = {
-    cpu?: Schema286;
-    memory?: Schema287;
+export type Schema288 = {
+    cpu?: Schema289;
+    memory?: Schema290;
 };
 
 /**
  * CPU reserved for the deployment, in Kubernetes quantity format (e.g. "250m" or "1"). This is the minimum the deployment is guaranteed when the hardware is busy; when capacity is free it may use more. Reserved capacity counts against the organization total even while the server idles, so keep it at what the server needs, not what it may burst to
  */
-export type Schema286 = string;
+export type Schema289 = string;
 
 /**
  * Memory reserved for the deployment, in Kubernetes quantity format (e.g. "384Mi" or "1Gi"). Unlike CPU this is also the hard ceiling: a process that exceeds it is terminated
  */
-export type Schema287 = string;
+export type Schema290 = string;
 
-export type Schema288 = {
+export type Schema291 = {
     /**
      * Whether the server gets a persistent volume
      */
     enabled: boolean;
 };
 
-export type Schema289 = {
+export type Schema292 = {
     /**
      * Whether the server joins the tailnet
      */
@@ -1629,32 +1641,32 @@ export type Schema289 = {
     /**
      * Machine name on the tailnet. Defaults to gatana-<server slug>
      */
-    hostname?: Schema290 | null;
+    hostname?: Schema293 | null;
 };
 
-export type Schema290 = string;
+export type Schema293 = string;
 
 /**
  * Transport type discriminator, always "sse"
  */
-export type Schema291 = 'sse';
+export type Schema294 = 'sse';
 
 /**
  * URL of the MCP SSE endpoint
  */
-export type Schema292 = string;
+export type Schema295 = string;
 
 /**
  * Extra HTTP headers to send with each request, as [name, value] pairs
  */
-export type Schema293 = Schema294;
+export type Schema296 = Schema297;
 
-export type Schema294 = Array<[
+export type Schema297 = Array<[
     string,
     string
 ]>;
 
-export type Schema295 = {
+export type Schema298 = {
     /**
      * Transport type discriminator, always "self"
      */
@@ -1668,19 +1680,19 @@ export type Schema295 = {
 /**
  * Transport type discriminator, always "hosted"
  */
-export type Schema296 = 'hosted';
+export type Schema299 = 'hosted';
 
 /**
  * Runtime that executes the hosted tool functions
  */
-export type Schema297 = 'node24' | 'python313';
+export type Schema300 = 'node24' | 'python313';
 
 /**
  * Environment variables for the hosted runtime, as [name, value] pairs
  */
-export type Schema298 = Schema299;
+export type Schema301 = Schema302;
 
-export type Schema299 = Array<[
+export type Schema302 = Array<[
     string,
     string
 ]>;
@@ -1688,31 +1700,31 @@ export type Schema299 = Array<[
 /**
  * Deprecated: former resource ceiling, no longer applied to deployments. Use requests to reserve capacity instead
  */
-export type Schema300 = Schema301 | null;
+export type Schema303 = Schema304 | null;
 
-export type Schema301 = {
-    cpu?: Schema282;
-    memory?: Schema283;
+export type Schema304 = {
+    cpu?: Schema285;
+    memory?: Schema286;
 };
 
 /**
  * Resources reserved for the hosted runtime: the minimum it is guaranteed when the hardware is busy. Overrides the organization default
  */
-export type Schema302 = Schema303 | null;
+export type Schema305 = Schema306 | null;
 
-export type Schema303 = {
-    cpu?: Schema286;
-    memory?: Schema287;
+export type Schema306 = {
+    cpu?: Schema289;
+    memory?: Schema290;
 };
 
-export type Schema304 = {
+export type Schema307 = {
     /**
      * Whether the server gets a persistent volume
      */
     enabled: boolean;
 };
 
-export type Schema305 = {
+export type Schema308 = {
     /**
      * Whether the server joins the tailnet
      */
@@ -1724,48 +1736,48 @@ export type Schema305 = {
     /**
      * Machine name on the tailnet. Defaults to gatana-<server slug>
      */
-    hostname?: Schema306 | null;
+    hostname?: Schema309 | null;
 };
 
-export type Schema306 = string;
+export type Schema309 = string;
 
 /**
  * Transport type discriminator, always "openapi"
  */
-export type Schema307 = 'openapi';
+export type Schema310 = 'openapi';
 
 /**
  * How the OpenAPI spec is supplied: from a URL or as inline content
  */
-export type Schema308 = 'specUrl' | 'spec';
+export type Schema311 = 'specUrl' | 'spec';
 
 /**
  * URL to fetch the OpenAPI spec from, used when method is "specUrl"
  */
-export type Schema309 = Schema310;
+export type Schema312 = Schema313;
 
-export type Schema310 = string | '';
+export type Schema313 = string | '';
 
 /**
  * Inline OpenAPI spec content, used when method is "spec"
  */
-export type Schema311 = Schema312;
+export type Schema314 = Schema315;
 
-export type Schema312 = string;
+export type Schema315 = string;
 
 /**
  * Base URL for the API requests generated from the spec
  */
-export type Schema313 = Schema314;
+export type Schema316 = Schema317;
 
-export type Schema314 = string | '';
+export type Schema317 = string | '';
 
 /**
  * Extra HTTP headers to send with each request, as [name, value] pairs
  */
-export type Schema315 = Schema316;
+export type Schema318 = Schema319;
 
-export type Schema316 = Array<[
+export type Schema319 = Array<[
     string,
     string
 ]>;
@@ -1773,16 +1785,16 @@ export type Schema316 = Array<[
 /**
  * Transport type discriminator, always "email"
  */
-export type Schema317 = 'email';
+export type Schema320 = 'email';
 
-export type Schema318 = EmailPreset | null;
+export type Schema321 = EmailPreset | null;
 
-export type Schema319 = EmailAccessLevel;
+export type Schema322 = EmailAccessLevel;
 
 /**
  * Mailbox connection settings. The protocol cannot change after server creation
  */
-export type Schema320 = ({
+export type Schema323 = ({
     protocol: 'imap';
 } & EmailImapConnectionOutput) | ({
     protocol: 'jmap';
@@ -1791,94 +1803,94 @@ export type Schema320 = ({
 /**
  * Protocol discriminator, always "imap"
  */
-export type Schema321 = 'imap';
+export type Schema324 = 'imap';
 
 /**
  * Host name of the IMAP server, for example imap.gmail.com
  */
-export type Schema322 = Schema323;
+export type Schema325 = Schema326;
 
-export type Schema323 = string;
+export type Schema326 = string;
 
 /**
  * Port of the IMAP server: usually 993 with "tls" and 143 with "starttls"
  */
-export type Schema324 = Schema325;
+export type Schema327 = Schema328;
 
-export type Schema325 = number;
+export type Schema328 = number;
 
 /**
  * Encryption method. "tls" encrypts from the start. "starttls" requires a TLS upgrade before sign-in and stops if the upgrade fails
  */
-export type Schema326 = Schema327;
+export type Schema329 = Schema330;
 
-export type Schema327 = 'tls' | 'starttls';
+export type Schema330 = 'tls' | 'starttls';
 
 /**
  * User name for the login, usually the email address. Can reference credentials and secrets
  */
-export type Schema328 = Schema329;
+export type Schema331 = Schema332;
 
-export type Schema329 = string;
+export type Schema332 = string;
 
 /**
  * Password for the login, for example an app password. Can reference credentials and secrets
  */
-export type Schema330 = Schema331;
+export type Schema333 = Schema334;
 
-export type Schema331 = string;
+export type Schema334 = string;
 
 /**
  * The server that sends mail. Without one, the server cannot send
  */
-export type Schema332 = Schema333;
+export type Schema335 = Schema336;
 
-export type Schema333 = EmailSmtpServerOutput | null;
+export type Schema336 = EmailSmtpServerOutput | null;
 
 /**
  * Host name of the SMTP server, for example smtp.gmail.com
  */
-export type Schema334 = string;
+export type Schema337 = string;
 
 /**
  * Port of the SMTP server: usually 465 with "tls" and 587 with "starttls"
  */
-export type Schema335 = Schema336;
+export type Schema338 = Schema339;
 
-export type Schema336 = number;
+export type Schema339 = number;
 
 /**
  * How the connection is encrypted. "starttls" refuses to continue if the server cannot upgrade the connection
  */
-export type Schema337 = Schema338;
+export type Schema340 = Schema341;
 
-export type Schema338 = 'tls' | 'starttls';
+export type Schema341 = 'tls' | 'starttls';
 
 /**
  * Save a copy in Sent after sending. Disable if the SMTP server saves a copy automatically, as Gmail does
  */
-export type Schema339 = Schema340;
+export type Schema342 = Schema343;
 
-export type Schema340 = boolean;
+export type Schema343 = boolean;
 
 /**
  * Protocol discriminator, always "jmap"
  */
-export type Schema341 = 'jmap';
+export type Schema344 = 'jmap';
 
 /**
  * URL of the JMAP session resource, for example https://api.fastmail.com/jmap/session
  */
-export type Schema342 = Schema343;
+export type Schema345 = Schema346;
 
-export type Schema343 = string | '';
+export type Schema346 = string | '';
 
 /**
  * HTTP headers to send with each JMAP request, as [name, value] pairs. Values can reference credentials and secrets
  */
-export type Schema344 = Schema345;
+export type Schema347 = Schema348;
 
-export type Schema345 = Array<[
+export type Schema348 = Array<[
     string,
     string
 ]>;
@@ -1886,301 +1898,306 @@ export type Schema345 = Array<[
 /**
  * ID of the JMAP account to use. Defaults to the primary mail account of the session
  */
-export type Schema346 = Schema347 | null;
+export type Schema349 = Schema350 | null;
 
-export type Schema347 = string;
+export type Schema350 = string;
 
 /**
  * OAuth client configuration, or null when not configured
  */
-export type Schema348 = Schema349 | ServerOAuthClientConfigurationOutput;
+export type Schema351 = Schema352 | ServerOAuthClientConfigurationOutput;
 
-export type Schema349 = null;
+export type Schema352 = null;
 
 /**
  * OAuth client ID
  */
-export type Schema350 = Schema351;
+export type Schema353 = Schema354;
 
-export type Schema351 = string;
+export type Schema354 = string;
 
 /**
  * OAuth client secret
  */
-export type Schema352 = Schema353;
+export type Schema355 = Schema356;
 
-export type Schema353 = string;
+export type Schema356 = string;
 
 /**
  * OAuth grant type used to obtain tokens
  */
-export type Schema354 = OAuthGrantType;
+export type Schema357 = OAuthGrantType;
 
 /**
  * Client authentication method used at the token endpoint
  */
-export type Schema355 = Schema356 | Schema357 | Schema358 | Schema359;
+export type Schema358 = Schema359 | Schema360 | Schema361 | Schema362;
 
-export type Schema356 = 'client_secret_basic';
+export type Schema359 = 'client_secret_basic';
 
-export type Schema357 = 'client_secret_post';
+export type Schema360 = 'client_secret_post';
 
-export type Schema358 = 'none';
+export type Schema361 = 'none';
 
-export type Schema359 = string;
+export type Schema362 = string;
 
 /**
  * Space-separated OAuth scopes to request
  */
-export type Schema360 = Schema361;
+export type Schema363 = Schema364;
 
-export type Schema361 = string;
+export type Schema364 = string;
 
 /**
  * Whether the client ID is the URL of the client ID metadata document that Gatana publishes for this server. Gatana sets it when the server is saved; a value in a request is ignored
  */
-export type Schema362 = Schema363;
+export type Schema365 = Schema366;
 
-export type Schema363 = boolean;
+export type Schema366 = boolean;
 
 /**
  * Discovered OAuth metadata, or null when not discovered
  */
-export type Schema364 = Schema365 | ServerOAuthMetadataOutput;
+export type Schema367 = Schema368 | ServerOAuthMetadataOutput;
 
-export type Schema365 = null;
+export type Schema368 = null;
 
 /**
  * Discovered protected resource metadata (RFC 9728)
  */
-export type Schema366 = Schema367;
+export type Schema369 = Schema370;
 
-export type Schema367 = {
+export type Schema370 = {
     /**
      * Resource identifier from the protected resource metadata
      */
-    id: Schema368;
+    id: Schema371;
     /**
      * Scopes that the protected resource supports
      */
-    availableScopes: Schema369;
+    availableScopes: Schema372;
     /**
      * URL where the protected resource metadata was fetched from
      */
-    metadataUrl: Schema370;
+    metadataUrl: Schema373;
 };
 
-export type Schema368 = string;
+export type Schema371 = string;
 
-export type Schema369 = Array<string>;
+export type Schema372 = Array<string>;
 
-export type Schema370 = string;
+export type Schema373 = string;
 
 /**
  * Discovered authorization server metadata (RFC 8414)
  */
-export type Schema371 = Schema372;
+export type Schema374 = Schema375;
 
-export type Schema372 = {
+export type Schema375 = {
     /**
      * Issuer identifier of the authorization server
      */
-    issuer: Schema373;
+    issuer: Schema376;
     /**
      * URL of the authorization endpoint
      */
-    authorizeEndpoint: Schema374;
+    authorizeEndpoint: Schema377;
     /**
      * URL of the device authorization endpoint
      */
-    deviceAuthorizationEndpoint: Schema375;
+    deviceAuthorizationEndpoint: Schema378;
     /**
      * URL of the token endpoint
      */
-    tokenEndpoint: Schema376;
+    tokenEndpoint: Schema379;
     /**
      * Extra query parameters to add to the authorization request
      */
-    extraAuthorizationParameters: Schema377;
+    extraAuthorizationParameters: Schema380;
     /**
      * Omit the resource parameter (RFC 8707) from all OAuth requests if the authorization server rejects it
      */
-    omitResourceIndicator: Schema378;
+    omitResourceIndicator: Schema381;
     /**
      * URL of the dynamic client registration endpoint
      */
-    registrationEndpoint?: Schema379;
+    registrationEndpoint?: Schema382;
     /**
      * Whether the authorization server supports PKCE
      */
-    supportsPKCE: Schema380;
+    supportsPKCE: Schema383;
     /**
      * Client authentication methods that the token endpoint supports
      */
-    supportedClientAuthMethods: Schema381;
+    supportedClientAuthMethods: Schema384;
     /**
      * Whether the authorization server supports dynamic client registration
      */
-    supportsDynamicClientRegistration: Schema382;
+    supportsDynamicClientRegistration: Schema385;
     /**
      * Reason why dynamic client registration is not available
      */
-    noDynamicClientRegistrationReason?: Schema383;
+    noDynamicClientRegistrationReason?: Schema386;
     /**
      * Whether the authorization server accepts the URL of a client ID metadata document as client ID
      */
-    supportsClientIdMetadataDocument: Schema384;
+    supportsClientIdMetadataDocument: Schema387;
     /**
      * URL of the authorization server documentation
      */
-    serviceDocumentation: Schema385;
+    serviceDocumentation: Schema388;
     /**
      * URL where the authorization server metadata was fetched from
      */
-    metadataUrl: Schema386;
+    metadataUrl: Schema389;
     /**
      * Scopes that the authorization server supports
      */
-    availableScopes: Schema387;
+    availableScopes: Schema390;
 };
-
-export type Schema373 = string;
-
-export type Schema374 = string;
-
-export type Schema375 = string;
 
 export type Schema376 = string;
 
 export type Schema377 = string;
 
-export type Schema378 = boolean;
+export type Schema378 = string;
 
 export type Schema379 = string;
 
-export type Schema380 = boolean;
+export type Schema380 = string;
 
-export type Schema381 = Array<string>;
+export type Schema381 = boolean;
 
-export type Schema382 = boolean;
+export type Schema382 = string;
 
-export type Schema383 = string | null;
+export type Schema383 = boolean;
 
-export type Schema384 = boolean;
+export type Schema384 = Array<string>;
 
-export type Schema385 = string;
+export type Schema385 = boolean;
 
-export type Schema386 = string;
+export type Schema386 = string | null;
 
-export type Schema387 = Array<string>;
+export type Schema387 = boolean;
+
+export type Schema388 = string;
+
+export type Schema389 = string;
+
+export type Schema390 = Array<string>;
 
 /**
  * Who can see the server: only members or the whole organization
  */
-export type Schema388 = ServerVisibility;
+export type Schema391 = ServerVisibility;
 
 /**
  * Whether the server is enabled
  */
-export type Schema389 = boolean;
+export type Schema392 = boolean;
 
 /**
  * Time of the last tool refresh, or null if tools were never refreshed
- */
-export type Schema390 = Schema391 | null;
-
-export type Schema391 = string;
-
-/**
- * Last detected MCP protocol version, or an empty string if unknown
- */
-export type Schema392 = string;
-
-/**
- * Time of the last MCP protocol detection, or null if unknown
  */
 export type Schema393 = Schema394 | null;
 
 export type Schema394 = string;
 
 /**
+ * Last detected MCP protocol version, or an empty string if unknown
+ */
+export type Schema395 = string;
+
+/**
+ * Time of the last MCP protocol detection, or null if unknown
+ */
+export type Schema396 = Schema397 | null;
+
+export type Schema397 = string;
+
+/**
  * MCP capabilities from the last tool refresh. Extensions appear under "extensions". Null if no capabilities were recorded
  */
-export type Schema395 = Schema396 | null;
+export type Schema398 = Schema399 | null;
 
-export type Schema396 = {
+export type Schema399 = {
     [key: string]: unknown;
 };
 
 /**
  * Timeout in seconds for a single protocol request to the server
  */
-export type Schema397 = number;
+export type Schema400 = number;
 
 /**
  * Total timeout in seconds for a tool call, including progress notifications
  */
-export type Schema398 = number;
+export type Schema401 = number;
 
 /**
  * Whether a progress notification resets the protocol timeout
  */
-export type Schema399 = boolean;
+export type Schema402 = boolean;
 
 /**
  * Whether large tool outputs are compressed before they are returned to the client
  */
-export type Schema400 = boolean;
+export type Schema403 = boolean;
 
 /**
  * Whether the compression transform step is applied to tool outputs
  */
-export type Schema401 = boolean;
+export type Schema404 = boolean;
 
 /**
  * Minimum output size in bytes before compression is applied
  */
-export type Schema402 = number;
+export type Schema405 = number;
 
 /**
  * Whether to serve this server's MCP skills to agents with access to the server
  */
-export type Schema403 = boolean;
+export type Schema406 = boolean;
 
 /**
  * Whether clients can open MCP Apps from this server
  */
-export type Schema404 = boolean;
+export type Schema407 = boolean;
+
+/**
+ * Tools of this server that a Code Mode session lists for a client that supports MCP Apps. "app-tools" lists the tools with an app. "all-tools" lists every tool. Has an effect only when isAppServingEnabled is true and the server has a tool with an app
+ */
+export type Schema408 = 'app-tools' | 'all-tools';
 
 /**
  * Rules in order. Rules with a condition run before the call and the first deny stops it. A rule with a protection replaces the default of that protection for its tools
  */
-export type Schema405 = Array<Schema406>;
+export type Schema409 = Array<Schema410>;
 
-export type Schema406 = {
+export type Schema410 = {
     /**
      * Names of the tools that the rule applies to; empty applies it to every tool call
      */
-    tools: Schema407;
+    tools: Schema411;
     /**
      * CEL condition on the call; empty matches every call. Must be empty when check is set
      */
-    condition: Schema408;
+    condition: Schema412;
     /**
      * A protection instead of a condition. The rule then sets the action of that protection for its tools and replaces the default of the protection
      */
-    check?: Schema409;
+    check?: Schema413;
     /**
      * Condition actions: deny, audit or allow. Allow makes protections record matches without blocking or redacting. Deny rules still apply. Protection actions: block, redact or audit. Block refuses calls with argument matches or withholds results with matches. Redact replaces matched text. Audit records matches and changes nothing
      */
     action: 'deny' | 'audit' | 'block' | 'redact' | 'allow';
 };
 
-export type Schema407 = Array<string>;
+export type Schema411 = Array<string>;
 
-export type Schema408 = string;
+export type Schema412 = string;
 
-export type Schema409 = {
+export type Schema413 = {
     type: ProtectionCheckType;
     target: ProtectionCheckTarget;
 };
@@ -2188,82 +2205,82 @@ export type Schema409 = {
 /**
  * Built-in protections that scan tool calls and results. Replaces all protections on update
  */
-export type Schema410 = ServerProtectionsOutput;
+export type Schema414 = ServerProtectionsOutput;
 
-export type Schema411 = ServerProtectionOutput;
+export type Schema415 = ServerProtectionOutput;
 
 /**
  * off skips scans, audit records matches without changing text, on applies the protection actions
  */
-export type Schema412 = ProtectionMode;
+export type Schema416 = ProtectionMode;
 
-export type Schema413 = ProtectionActionsOutput;
+export type Schema417 = ProtectionActionsOutput;
 
 /**
  * The action on a match in the tool arguments
  */
-export type Schema414 = ProtectionOnAction;
+export type Schema418 = ProtectionOnAction;
 
 /**
  * The action on a match in the tool result, an upstream error message or a progress message
  */
-export type Schema415 = ProtectionOnAction;
+export type Schema419 = ProtectionOnAction;
 
 /**
  * Check options. These also apply to protection rules. Missing options use organization defaults or built-in values. Secrets: includeGeneric (boolean) also detects generic key=value secrets. Prompt injection: phrases (boolean, default true) detects injection phrases. Set false to scan only for hidden characters
  */
-export type Schema416 = Schema417;
+export type Schema420 = Schema421;
 
-export type Schema417 = {
+export type Schema421 = {
     [key: string]: unknown;
 };
 
-export type Schema418 = ServerProtectionOutput;
+export type Schema422 = ServerProtectionOutput;
 
-export type Schema419 = ServerProtectionOutput;
+export type Schema423 = ServerProtectionOutput;
 
 /**
  * Time when the server was created
  */
-export type Schema420 = string;
+export type Schema424 = string;
 
 /**
  * Time when the server was last updated
  */
-export type Schema421 = string;
+export type Schema425 = string;
 
 /**
  * Read-only. Actions and settings for On mode, with defaults applied
  */
-export type Schema422 = ResolvedProtections;
+export type Schema426 = ResolvedProtections;
 
 /**
  * Actions for each supported target in On mode, regardless of the current mode
  */
-export type Schema423 = {
+export type Schema427 = {
     arguments?: ResolvedProtectionAction;
     result?: ResolvedProtectionAction;
 };
 
-export type Schema424 = ResolvedProtectionAction;
+export type Schema428 = ResolvedProtectionAction;
 
 /**
  * The value used when the server has no override
  */
-export type Schema425 = ProtectionOnAction;
+export type Schema429 = ProtectionOnAction;
 
-export type Schema426 = ResolvedProtectionAction;
+export type Schema430 = ResolvedProtectionAction;
 
 /**
  * The value and source of each option
  */
-export type Schema427 = {
-    [key in Schema428]?: Schema429;
+export type Schema431 = {
+    [key in Schema432]?: Schema433;
 };
 
-export type Schema428 = string;
+export type Schema432 = string;
 
-export type Schema429 = {
+export type Schema433 = {
     value: unknown;
     source: ProtectionValueSource;
     /**
@@ -2275,94 +2292,94 @@ export type Schema429 = {
 /**
  * Read-only. Null when the server omits metadata or uses MCP before 2026-07-28
  */
-export type Schema430 = ServerInfo | null;
+export type Schema434 = ServerInfo | null;
 
 /**
  * Display name of the server, or an empty string
  */
-export type Schema431 = string;
+export type Schema435 = string;
 
 /**
  * Version of the server software
  */
-export type Schema432 = string;
+export type Schema436 = string;
 
 /**
  * http: or https: URL of the website, or an empty string
  */
-export type Schema433 = string;
+export type Schema437 = string;
 
 /**
  * Description of the server, or an empty string
  */
-export type Schema434 = string;
+export type Schema438 = string;
 
 /**
  * Server icons, up to one per theme. A signed-in browser can load an image from GET /api/v1/mcp-servers/{slug}/icon?theme=light|dark
  */
-export type Schema435 = Array<ServerInfoIcon>;
+export type Schema439 = Array<ServerInfoIcon>;
 
 /**
  * Image media type, if supplied by the server
  */
-export type Schema436 = Schema437;
+export type Schema440 = Schema441;
 
-export type Schema437 = string;
+export type Schema441 = string;
 
 /**
  * Image sizes, such as 48x48 or any
  */
-export type Schema438 = Schema439;
+export type Schema442 = Schema443;
 
-export type Schema439 = Array<string>;
+export type Schema443 = Array<string>;
 
 /**
  * Theme for the image
  */
-export type Schema440 = Schema441;
+export type Schema444 = Schema445;
 
-export type Schema441 = 'light' | 'dark';
+export type Schema445 = 'light' | 'dark';
 
 /**
  * Read-only. True if an enabled tool visible to models opens an MCP App
  */
-export type Schema442 = boolean;
+export type Schema446 = boolean;
 
 /**
  * Read-only. True if the server has an attached skill or published one at the last tool refresh
  */
-export type Schema443 = boolean;
+export type Schema447 = boolean;
 
 /**
  * Call outcome; refused means a rule could not be evaluated
  */
-export type Schema444 = 'allowed' | 'denied' | 'refused';
+export type Schema448 = 'allowed' | 'denied' | 'refused';
 
 /**
  * Zero-based index of the rule that denied or refused the call
  */
-export type Schema445 = Schema446;
+export type Schema449 = Schema450;
 
-export type Schema446 = number;
+export type Schema450 = number;
 
 /**
  * Zero-based index of the first Allow rule that matched. Protections then only record matches
  */
-export type Schema447 = Schema448;
+export type Schema451 = Schema452;
 
-export type Schema448 = number;
+export type Schema452 = number;
 
 /**
  * Protection that blocked the arguments or failed to scan them. Absent if a condition rule stopped the call or the call is allowed
  */
-export type Schema449 = ProtectionCheckType;
+export type Schema453 = ProtectionCheckType;
 
 /**
  * Results in request order
  */
-export type Schema450 = Array<Schema451>;
+export type Schema454 = Array<Schema455>;
 
-export type Schema451 = {
+export type Schema455 = {
     /**
      * Condition or protection result. A missing key means no match. not-tested means no tool result is available. shadowed means an earlier rule for the same protection and target applies to the tool
      */
@@ -2370,21 +2387,21 @@ export type Schema451 = {
     /**
      * Evaluation error message
      */
-    error?: Schema452;
+    error?: Schema456;
     /**
      * Whether a real call reaches this rule before another rule or protection stops it
      */
     reached: boolean;
 };
 
-export type Schema452 = string;
+export type Schema456 = string;
 
 /**
  * Argument protection results for the test call
  */
-export type Schema453 = Schema454;
+export type Schema457 = Schema458;
 
-export type Schema454 = Array<{
+export type Schema458 = Array<{
     check: ProtectionCheckType;
     action: ProtectionCheckAction;
     /**
@@ -2398,7 +2415,7 @@ export type Schema454 = Array<{
     /**
      * Zero-based index of the rule that selected the action. Absent if the protection mode selected it
      */
-    ruleIndex?: Schema455;
+    ruleIndex?: Schema459;
     /**
      * Matches in the test arguments
      */
@@ -2406,105 +2423,105 @@ export type Schema454 = Array<{
     /**
      * IDs of the detection rules that matched, never the matched text
      */
-    rules: Array<Schema456>;
+    rules: Array<Schema460>;
     /**
      * Why the protection could not scan the arguments
      */
-    error?: Schema457;
+    error?: Schema461;
     /**
      * Whether a real call reaches this scan before a condition rule or earlier protection stops it
      */
     reached: boolean;
 }>;
 
-export type Schema455 = number;
+export type Schema459 = number;
 
-export type Schema456 = string;
+export type Schema460 = string;
 
-export type Schema457 = string;
+export type Schema461 = string;
 
 /**
  * Values used to evaluate the conditions
  */
-export type Schema458 = {
-    tool: Schema459;
-    args: Schema460;
-    user: Schema463;
-    teams: Schema470;
-    profiles: Schema472;
-    claims?: Schema474;
-    authMethod: Schema476;
+export type Schema462 = {
+    tool: Schema463;
+    args: Schema464;
+    user: Schema467;
+    teams: Schema474;
+    profiles: Schema476;
+    claims?: Schema478;
+    authMethod: Schema480;
 };
 
-export type Schema459 = string;
+export type Schema463 = string;
 
 /**
  * The arguments of the tool call, which might have been modified by earlier firewall rules
  */
-export type Schema460 = {
-    [key in Schema461]?: Schema462;
+export type Schema464 = {
+    [key in Schema465]?: Schema466;
 };
 
-export type Schema461 = string;
+export type Schema465 = string;
 
-export type Schema462 = unknown;
+export type Schema466 = unknown;
 
-export type Schema463 = {
-    id: Schema464;
-    name: Schema465;
-    email: Schema466;
-    role: Schema467;
-    isDisabled: Schema468;
-    isServiceAccount: Schema469;
+export type Schema467 = {
+    id: Schema468;
+    name: Schema469;
+    email: Schema470;
+    role: Schema471;
+    isDisabled: Schema472;
+    isServiceAccount: Schema473;
 };
 
 /**
  * Unique ID of the user
  */
-export type Schema464 = string;
+export type Schema468 = string;
 
 /**
  * Display name of the user
  */
-export type Schema465 = string;
+export type Schema469 = string;
 
 /**
  * Email address of the user
  */
-export type Schema466 = string;
+export type Schema470 = string;
 
 /**
  * Role of the user in the tenant: member or owner
  */
-export type Schema467 = 'member' | 'owner';
+export type Schema471 = 'member' | 'owner';
 
 /**
  * Whether the user is disabled
  */
-export type Schema468 = boolean;
+export type Schema472 = boolean;
 
 /**
  * Whether the user is a service account
  */
-export type Schema469 = boolean;
+export type Schema473 = boolean;
 
-export type Schema470 = Array<Schema471>;
+export type Schema474 = Array<Schema475>;
 
-export type Schema471 = string;
+export type Schema475 = string;
 
-export type Schema472 = Array<Schema473>;
+export type Schema476 = Array<Schema477>;
 
-export type Schema473 = string;
+export type Schema477 = string;
 
-export type Schema474 = Schema475;
+export type Schema478 = Schema479;
 
-export type Schema475 = {
+export type Schema479 = {
     [key: string]: unknown;
 };
 
-export type Schema476 = string;
+export type Schema480 = string;
 
-export type Schema477 = {
+export type Schema481 = {
     /**
      * Credentials the caller can read, without secret values
      */
@@ -2514,117 +2531,117 @@ export type Schema477 = {
 /**
  * Unique ID of the credential record
  */
-export type Schema478 = string;
+export type Schema482 = string;
 
 /**
  * ID of the tenant that owns the credential
  */
-export type Schema479 = string;
+export type Schema483 = string;
 
 /**
  * Scope that the credential applies to: server, user, or profile
  */
-export type Schema480 = 'server' | 'user' | 'profile';
+export type Schema484 = 'server' | 'user' | 'profile';
 
 /**
  * ID of the owning user, or null
- */
-export type Schema481 = Schema482 | null;
-
-export type Schema482 = string;
-
-/**
- * ID of the owning profile when scope is "profile", otherwise null
- */
-export type Schema483 = Schema484 | null;
-
-export type Schema484 = string;
-
-/**
- * Time when the credential was last used, or null if never used
  */
 export type Schema485 = Schema486 | null;
 
 export type Schema486 = string;
 
 /**
+ * ID of the owning profile when scope is "profile", otherwise null
+ */
+export type Schema487 = Schema488 | null;
+
+export type Schema488 = string;
+
+/**
+ * Time when the credential was last used, or null if never used
+ */
+export type Schema489 = Schema490 | null;
+
+export type Schema490 = string;
+
+/**
  * Time when the credential was authorized
- */
-export type Schema487 = string;
-
-/**
- * Last authorizing user ID, or null if unknown
- */
-export type Schema488 = Schema489 | null;
-
-export type Schema489 = string;
-
-/**
- * Authorization method that the credential was created with
- */
-export type Schema490 = 'oauth' | 'apikey' | 'oauth-client-credentials';
-
-/**
- * Time when the credential record was created
  */
 export type Schema491 = string;
 
 /**
+ * Last authorizing user ID, or null if unknown
+ */
+export type Schema492 = Schema493 | null;
+
+export type Schema493 = string;
+
+/**
+ * Authorization method that the credential was created with
+ */
+export type Schema494 = 'oauth' | 'apikey' | 'oauth-client-credentials';
+
+/**
+ * Time when the credential record was created
+ */
+export type Schema495 = string;
+
+/**
  * Time when the credential record was last updated
  */
-export type Schema492 = string;
+export type Schema496 = string;
 
 /**
  * Slug of the server that the credential authorizes access to
  */
-export type Schema493 = string;
-
-/**
- * Email address of the owning user, or null
- */
-export type Schema494 = Schema495 | null;
-
-export type Schema495 = string;
-
-/**
- * Display name of the owning user, or null
- */
-export type Schema496 = Schema497 | null;
-
 export type Schema497 = string;
 
 /**
- * Name of the owning profile, or null
+ * Email address of the owning user, or null
  */
 export type Schema498 = Schema499 | null;
 
 export type Schema499 = string;
 
 /**
- * Last authorizing user name, or null
+ * Display name of the owning user, or null
  */
 export type Schema500 = Schema501 | null;
 
 export type Schema501 = string;
 
 /**
- * Last authorizing user email, or null
+ * Name of the owning profile, or null
  */
 export type Schema502 = Schema503 | null;
 
 export type Schema503 = string;
 
 /**
+ * Last authorizing user name, or null
+ */
+export type Schema504 = Schema505 | null;
+
+export type Schema505 = string;
+
+/**
+ * Last authorizing user email, or null
+ */
+export type Schema506 = Schema507 | null;
+
+export type Schema507 = string;
+
+/**
  * Credential type discriminator, always "apikey"
  */
-export type Schema504 = 'apikey';
+export type Schema508 = 'apikey';
 
 /**
  * API keys as [name, value] pairs
  */
-export type Schema505 = Array<Schema506>;
+export type Schema509 = Array<Schema510>;
 
-export type Schema506 = [
+export type Schema510 = [
     string,
     string
 ];
@@ -2632,206 +2649,206 @@ export type Schema506 = [
 /**
  * Credential type discriminator, always "oauth"
  */
-export type Schema507 = 'oauth';
+export type Schema511 = 'oauth';
 
 /**
  * OAuth tokens obtained from the authorization flow
  */
-export type Schema508 = Schema516;
+export type Schema512 = Schema520;
 
 /**
  * OAuth access token
  */
-export type Schema509 = string;
+export type Schema513 = string;
 
 /**
  * Expiry time of the access token, as a Unix epoch timestamp in milliseconds
  */
-export type Schema510 = Schema511;
+export type Schema514 = Schema515;
 
-export type Schema511 = number;
+export type Schema515 = number;
 
 /**
  * OpenID Connect ID token, if the authorization server issued one
  */
-export type Schema512 = Schema513;
+export type Schema516 = Schema517;
 
-export type Schema513 = string;
+export type Schema517 = string;
 
 /**
  * OAuth refresh token, if the authorization server issued one
  */
-export type Schema514 = Schema515;
+export type Schema518 = Schema519;
 
-export type Schema515 = string;
+export type Schema519 = string;
 
-export type Schema516 = {
-    accessToken: Schema509;
-    accessTokenExpiresAt?: Schema510;
-    idToken?: Schema512;
-    refreshToken?: Schema514;
+export type Schema520 = {
+    accessToken: Schema513;
+    accessTokenExpiresAt?: Schema514;
+    idToken?: Schema516;
+    refreshToken?: Schema518;
 };
 
 /**
  * Resource parameter (RFC 8707) used to obtain these tokens and reused for token refresh unless disabled
  */
-export type Schema517 = Schema518;
+export type Schema521 = Schema522;
 
-export type Schema518 = string;
+export type Schema522 = string;
 
 /**
  * Credential type discriminator, always "oauth-client-credentials"
  */
-export type Schema519 = 'oauth-client-credentials';
+export type Schema523 = 'oauth-client-credentials';
 
-export type Schema520 = {
-    clientId: Schema350;
-    clientSecret: Schema352;
-    clientAuthMethod: Schema355;
-    scopes: Schema360;
+export type Schema524 = {
+    clientId: Schema353;
+    clientSecret: Schema355;
+    clientAuthMethod: Schema358;
+    scopes: Schema363;
 };
 
 /**
  * Cached tokenset for client credentials
  */
-export type Schema521 = Schema516;
+export type Schema525 = Schema520;
 
 /**
  * ID of the refreshed credential
  */
-export type Schema522 = string;
+export type Schema526 = string;
 
 /**
  * Expiry time of the refreshed access token, as a Unix epoch timestamp, or null if unknown
  */
-export type Schema523 = Schema524 | null;
+export type Schema527 = Schema528 | null;
 
-export type Schema524 = number;
+export type Schema528 = number;
 
 /**
  * Pagination metadata
  */
-export type Schema525 = {
-    page: Schema526;
-    limit: Schema527;
-    total: Schema528;
-    totalPages: Schema529;
-    hasNext: Schema530;
-    hasPrev: Schema531;
+export type Schema529 = {
+    page: Schema530;
+    limit: Schema531;
+    total: Schema532;
+    totalPages: Schema533;
+    hasNext: Schema534;
+    hasPrev: Schema535;
 };
 
 /**
  * Current page number
  */
-export type Schema526 = number;
+export type Schema530 = number;
 
 /**
  * Maximum number of items per page
  */
-export type Schema527 = number;
+export type Schema531 = number;
 
 /**
  * Total number of items across all pages
  */
-export type Schema528 = number;
+export type Schema532 = number;
 
 /**
  * Total number of pages
  */
-export type Schema529 = number;
+export type Schema533 = number;
 
 /**
  * Whether a next page exists
  */
-export type Schema530 = boolean;
+export type Schema534 = boolean;
 
 /**
  * Whether a previous page exists
  */
-export type Schema531 = boolean;
+export type Schema535 = boolean;
 
 /**
  * Items on the current page
  */
-export type Schema532 = Array<CredentialAuditLog>;
+export type Schema536 = Array<CredentialAuditLog>;
 
 /**
  * ID of the tenant that owns the entry
  */
-export type Schema533 = string;
+export type Schema537 = string;
 
 /**
  * Unique ID of the audit log entry
  */
-export type Schema534 = string;
+export type Schema538 = string;
 
 /**
  * ID of the credential that the entry belongs to
  */
-export type Schema535 = string;
+export type Schema539 = string;
 
 /**
  * ID of the user who performed the action, or null
  */
-export type Schema536 = Schema537 | null;
+export type Schema540 = Schema541 | null;
 
-export type Schema537 = string;
+export type Schema541 = string;
 
 /**
  * Name of the audited event (e.g. "create", "update", "delete")
  */
-export type Schema538 = string;
+export type Schema542 = string;
 
 /**
  * Event-specific details; update events include a diff of the change
  */
-export type Schema539 = {
-    [key in Schema540]?: Schema541;
+export type Schema543 = {
+    [key in Schema544]?: Schema545;
 };
 
-export type Schema540 = string;
+export type Schema544 = string;
 
-export type Schema541 = unknown;
+export type Schema545 = unknown;
 
 /**
  * Time when the entry was created
  */
-export type Schema542 = string;
+export type Schema546 = string;
 
 /**
  * Time when the entry was last updated
  */
-export type Schema543 = string;
+export type Schema547 = string;
 
 /**
  * Controls how tool refresh is authorized. "server-scoped" means only server-scoped credentials are required, "skip" means refresh is done without authorization, and "any" means any available credentials (server, user, profile) can be used. Defaults to "server-scoped".
  */
-export type ToolRefreshCredentialPolicyOutput = Schema257;
+export type ToolRefreshCredentialPolicyOutput = Schema260;
 
 export type ServerAuthorizationOutput = {
-    method: Schema251;
-    credentialsScope: Schema252;
-    apikeys?: Schema255;
+    method: Schema254;
+    credentialsScope: Schema255;
+    apikeys?: Schema258;
     toolRefreshCredentialPolicy: ToolRefreshCredentialPolicyOutput;
 };
 
 export type HttpStreamingTransportConfigOutput = {
-    type: Schema259;
-    url: Schema260;
-    headers?: Schema261;
+    type: Schema262;
+    url: Schema263;
+    headers?: Schema264;
 };
 
 export type StdioTransportConfigOutput = {
-    type: Schema263;
-    command: Schema264;
-    dockerImage?: Schema265;
-    env?: Schema267;
-    transport: Schema269;
-    httpPort?: Schema270;
-    urlPath?: Schema272;
-    healthCheck?: Schema274;
-    limits?: Schema280;
-    requests?: Schema284;
+    type: Schema266;
+    command: Schema267;
+    dockerImage?: Schema268;
+    env?: Schema270;
+    transport: Schema272;
+    httpPort?: Schema273;
+    urlPath?: Schema275;
+    healthCheck?: Schema277;
+    limits?: Schema283;
+    requests?: Schema287;
     storage?: StdioTransportStorageOutput;
     tailscale?: StdioTransportTailscaleOutput;
 };
@@ -2839,25 +2856,25 @@ export type StdioTransportConfigOutput = {
 /**
  * Persistent storage for the server. When enabled the server keeps one volume, mounted at the path in GATANA_DATA_DIR, which survives restarts and the idle stop. The size is fixed by the deployment and counts against the organization storage quota
  */
-export type StdioTransportStorageOutput = Schema288 | null;
+export type StdioTransportStorageOutput = Schema291 | null;
 
 /**
  * Egress-only Tailscale access. When enabled the server can open connections to hosts on your tailnet, and to the subnets its routers advertise. Nothing on the tailnet can reach the server
  */
-export type StdioTransportTailscaleOutput = Schema289 | null;
+export type StdioTransportTailscaleOutput = Schema292 | null;
 
 export type SseTransportConfigOutput = {
-    type: Schema291;
-    url: Schema292;
-    headers?: Schema293;
+    type: Schema294;
+    url: Schema295;
+    headers?: Schema296;
 };
 
 export type HostedTransportConfigOutput = {
-    type: Schema296;
-    runtime: Schema297;
-    env?: Schema298;
-    limits?: Schema300;
-    requests?: Schema302;
+    type: Schema299;
+    runtime: Schema300;
+    env?: Schema301;
+    limits?: Schema303;
+    requests?: Schema305;
     storage?: HostedTransportStorageOutput;
     tailscale?: HostedTransportTailscaleOutput;
 };
@@ -2865,82 +2882,82 @@ export type HostedTransportConfigOutput = {
 /**
  * Persistent storage for the server. When enabled the server keeps one volume, mounted at the path in GATANA_DATA_DIR, which survives restarts and the idle stop. The size is fixed by the deployment and counts against the organization storage quota
  */
-export type HostedTransportStorageOutput = Schema304 | null;
+export type HostedTransportStorageOutput = Schema307 | null;
 
 /**
  * Egress-only Tailscale access. When enabled the server can open connections to hosts on your tailnet, and to the subnets its routers advertise. Nothing on the tailnet can reach the server
  */
-export type HostedTransportTailscaleOutput = Schema305 | null;
+export type HostedTransportTailscaleOutput = Schema308 | null;
 
 export type OpenApiTransportConfigOutput = {
-    type: Schema307;
-    method: Schema308;
-    specUrl: Schema309;
-    spec: Schema311;
-    baseUrl: Schema313;
-    headers?: Schema315;
+    type: Schema310;
+    method: Schema311;
+    specUrl: Schema312;
+    spec: Schema314;
+    baseUrl: Schema316;
+    headers?: Schema318;
 };
 
 export type EmailTransportConfigOutput = {
-    type: Schema317;
-    preset?: Schema318;
-    access: Schema319;
-    connection: Schema320;
+    type: Schema320;
+    preset?: Schema321;
+    access: Schema322;
+    connection: Schema323;
 };
 
 export type EmailImapConnectionOutput = {
-    protocol: Schema321;
-    host: Schema322;
-    port: Schema324;
-    security: Schema326;
-    username: Schema328;
-    password: Schema330;
-    smtp: Schema332;
-    saveSentCopy: Schema339;
+    protocol: Schema324;
+    host: Schema325;
+    port: Schema327;
+    security: Schema329;
+    username: Schema331;
+    password: Schema333;
+    smtp: Schema335;
+    saveSentCopy: Schema342;
 };
 
 /**
  * SMTP server used to send mail. Uses the same credentials as IMAP
  */
 export type EmailSmtpServerOutput = {
-    host: Schema334;
-    port: Schema335;
-    security: Schema337;
+    host: Schema337;
+    port: Schema338;
+    security: Schema340;
 };
 
 export type EmailJmapConnectionOutput = {
-    protocol: Schema341;
-    sessionUrl: Schema342;
-    headers: Schema344;
-    accountId?: Schema346;
+    protocol: Schema344;
+    sessionUrl: Schema345;
+    headers: Schema347;
+    accountId?: Schema349;
 };
 
 export type ServerOAuthClientConfigurationOutput = {
-    clientId: Schema350;
-    clientSecret: Schema352;
-    grantType: Schema354;
-    clientAuthMethod: Schema355;
-    scopes: Schema360;
-    isClientIdMetadataDocument: Schema362;
+    clientId: Schema353;
+    clientSecret: Schema355;
+    grantType: Schema357;
+    clientAuthMethod: Schema358;
+    scopes: Schema363;
+    isClientIdMetadataDocument: Schema365;
 };
 
 export type ServerOAuthMetadataOutput = {
-    resource?: Schema366;
-    as?: Schema371;
+    resource?: Schema369;
+    as?: Schema374;
 };
 
 export type ServerProtectionOutput = {
-    mode: Schema412;
+    mode: Schema416;
     actions?: ProtectionActionsOutput;
-    settings: Schema416;
+    settings: Schema420;
 };
 
 /**
  * Actions for On mode. Missing targets use organization defaults or built-in values
  */
 export type ProtectionActionsOutput = {
-    arguments?: Schema414;
-    result?: Schema415;
+    arguments?: Schema418;
+    result?: Schema419;
 };
 
 /**
@@ -2987,7 +3004,7 @@ export type CreateServerV2Response = CreateServerV2Responses[keyof CreateServerV
 export type DeleteServerV2Data = {
     body?: never;
     path: {
-        slug: Schema197;
+        slug: Schema199;
     };
     query?: never;
     url: '/servers/{slug}';
@@ -3003,7 +3020,7 @@ export type DeleteServerV2Responses = {
 export type GetServerV2Data = {
     body?: never;
     path: {
-        slug: Schema197;
+        slug: Schema199;
     };
     query?: never;
     url: '/servers/{slug}';
@@ -3021,7 +3038,7 @@ export type GetServerV2Response = GetServerV2Responses[keyof GetServerV2Response
 export type PatchServerV2Data = {
     body?: V2PatchServerRequest;
     path: {
-        slug: Schema197;
+        slug: Schema199;
     };
     query?: never;
     url: '/servers/{slug}';
@@ -3039,7 +3056,7 @@ export type PatchServerV2Response = PatchServerV2Responses[keyof PatchServerV2Re
 export type UpdateServerV2Data = {
     body?: V2UpdateServerRequest;
     path: {
-        slug: Schema197;
+        slug: Schema199;
     };
     query?: never;
     url: '/servers/{slug}';
@@ -3057,7 +3074,7 @@ export type UpdateServerV2Response = UpdateServerV2Responses[keyof UpdateServerV
 export type TestServerFirewallV2Data = {
     body?: V2TestFirewallRulesRequest;
     path: {
-        slug: Schema197;
+        slug: Schema199;
     };
     query?: never;
     url: '/servers/{slug}/firewall/test';
@@ -3079,11 +3096,11 @@ export type ListCredentialsV2Data = {
         /**
          * Filter to credentials of a single server, by server ID
          */
-        serverId?: Schema243;
+        serverId?: Schema246;
         /**
          * Filter credentials with user scope by user ID
          */
-        userId?: Schema244;
+        userId?: Schema247;
     };
     url: '/credentials';
 };
@@ -3092,7 +3109,7 @@ export type ListCredentialsV2Responses = {
     /**
      * Successful response
      */
-    200: Schema477;
+    200: Schema481;
 };
 
 export type ListCredentialsV2Response = ListCredentialsV2Responses[keyof ListCredentialsV2Responses];
@@ -3113,7 +3130,7 @@ export type DeleteCredentialV2Responses = {
     /**
      * Successful response
      */
-    200: Schema477;
+    200: Schema481;
 };
 
 export type DeleteCredentialV2Response = DeleteCredentialV2Responses[keyof DeleteCredentialV2Responses];

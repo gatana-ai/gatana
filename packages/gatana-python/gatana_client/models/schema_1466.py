@@ -14,35 +14,44 @@ T = TypeVar("T", bound="Schema1466")
 class Schema1466:
     """
     Attributes:
-        id (str):
-        name (str):
-        email (str):
-        role (Schema1467): 'read' (the default) opens it to the principal; 'maintain' gives them the same rights as the
-            creator and the organization owners
+        path (str): Path in the skill folder, with / as the separator, e.g. "SKILL.md"
+        size_bytes (float):
+        digest (str): SHA-256 digest of the file, as "sha256:<hex>"
+        mime_type (str): Set by Gatana from the file extension
+        encoding (Schema1467): base64 when the bytes are not valid UTF-8
+        content (str):
     """
 
-    id: str
-    name: str
-    email: str
-    role: Schema1467
+    path: str
+    size_bytes: float
+    digest: str
+    mime_type: str
+    encoding: Schema1467
+    content: str
 
     def to_dict(self) -> dict[str, Any]:
-        id = self.id
+        path = self.path
 
-        name = self.name
+        size_bytes = self.size_bytes
 
-        email = self.email
+        digest = self.digest
 
-        role = self.role.value
+        mime_type = self.mime_type
+
+        encoding = self.encoding.value
+
+        content = self.content
 
         field_dict: dict[str, Any] = {}
 
         field_dict.update(
             {
-                "id": id,
-                "name": name,
-                "email": email,
-                "role": role,
+                "path": path,
+                "sizeBytes": size_bytes,
+                "digest": digest,
+                "mimeType": mime_type,
+                "encoding": encoding,
+                "content": content,
             }
         )
 
@@ -51,19 +60,25 @@ class Schema1466:
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
         d = dict(src_dict)
-        id = d.pop("id")
+        path = d.pop("path")
 
-        name = d.pop("name")
+        size_bytes = d.pop("sizeBytes")
 
-        email = d.pop("email")
+        digest = d.pop("digest")
 
-        role = Schema1467(d.pop("role"))
+        mime_type = d.pop("mimeType")
+
+        encoding = Schema1467(d.pop("encoding"))
+
+        content = d.pop("content")
 
         schema_1466 = cls(
-            id=id,
-            name=name,
-            email=email,
-            role=role,
+            path=path,
+            size_bytes=size_bytes,
+            digest=digest,
+            mime_type=mime_type,
+            encoding=encoding,
+            content=content,
         )
 
         return schema_1466

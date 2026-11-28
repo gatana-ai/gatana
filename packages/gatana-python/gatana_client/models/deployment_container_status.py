@@ -5,7 +5,7 @@ from typing import Any, TypeVar
 
 from attrs import define as _attrs_define
 
-from ..models.schema_1068 import Schema1068
+from ..models.schema_1072 import Schema1072
 from ..types import UNSET, Unset
 
 T = TypeVar("T", bound="DeploymentContainerStatus")
@@ -16,7 +16,7 @@ class DeploymentContainerStatus:
     """
     Attributes:
         name (str): Name of the container
-        status (Schema1068): State of the container right now
+        status (Schema1072): State of the container right now
         restarts (float): Number of times the container has restarted
         started_at (str | Unset):
         finished_at (str | Unset):
@@ -25,7 +25,7 @@ class DeploymentContainerStatus:
     """
 
     name: str
-    status: Schema1068
+    status: Schema1072
     restarts: float
     started_at: str | Unset = UNSET
     finished_at: str | Unset = UNSET
@@ -72,7 +72,7 @@ class DeploymentContainerStatus:
         d = dict(src_dict)
         name = d.pop("name")
 
-        status = Schema1068(d.pop("status"))
+        status = Schema1072(d.pop("status"))
 
         restarts = d.pop("restarts")
 
