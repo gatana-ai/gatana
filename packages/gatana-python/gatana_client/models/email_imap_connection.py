@@ -6,7 +6,7 @@ from typing import TYPE_CHECKING, Any, Literal, TypeVar, cast
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
 
-from ..models.schema_130 import Schema130
+from ..models.schema_131 import Schema131
 from ..types import UNSET, Unset
 
 if TYPE_CHECKING:
@@ -23,7 +23,7 @@ class EmailImapConnection:
         protocol (Literal['imap']): Protocol discriminator, always "imap"
         host (str | Unset):
         port (int | Unset):
-        security (Schema130 | Unset):
+        security (Schema131 | Unset):
         username (str | Unset):
         password (str | Unset):
         smtp (EmailSmtpServer | None | Unset):
@@ -33,7 +33,7 @@ class EmailImapConnection:
     protocol: Literal["imap"]
     host: str | Unset = UNSET
     port: int | Unset = UNSET
-    security: Schema130 | Unset = UNSET
+    security: Schema131 | Unset = UNSET
     username: str | Unset = UNSET
     password: str | Unset = UNSET
     smtp: EmailSmtpServer | None | Unset = UNSET
@@ -105,11 +105,11 @@ class EmailImapConnection:
         port = d.pop("port", UNSET)
 
         _security = d.pop("security", UNSET)
-        security: Schema130 | Unset
+        security: Schema131 | Unset
         if isinstance(_security, Unset):
             security = UNSET
         else:
-            security = Schema130(_security)
+            security = Schema131(_security)
 
         username = d.pop("username", UNSET)
 
@@ -123,9 +123,9 @@ class EmailImapConnection:
             try:
                 if not isinstance(data, dict):
                     raise TypeError()
-                componentsschemas_schema136_type_0 = EmailSmtpServer.from_dict(data)
+                componentsschemas_schema137_type_0 = EmailSmtpServer.from_dict(data)
 
-                return componentsschemas_schema136_type_0
+                return componentsschemas_schema137_type_0
             except (TypeError, ValueError, AttributeError, KeyError):
                 pass
             return cast(EmailSmtpServer | None | Unset, data)

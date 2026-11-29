@@ -5,7 +5,7 @@ from typing import Any, TypeVar
 
 from attrs import define as _attrs_define
 
-from ..models.schema_690 import Schema690
+from ..models.schema_691 import Schema691
 
 T = TypeVar("T", bound="EmailSmtpServerOutput")
 
@@ -17,12 +17,12 @@ class EmailSmtpServerOutput:
     Attributes:
         host (str): Host name of the SMTP server, for example smtp.gmail.com
         port (int):
-        security (Schema690):
+        security (Schema691):
     """
 
     host: str
     port: int
-    security: Schema690
+    security: Schema691
 
     def to_dict(self) -> dict[str, Any]:
         host = self.host
@@ -50,7 +50,7 @@ class EmailSmtpServerOutput:
 
         port = d.pop("port")
 
-        security = Schema690(d.pop("security"))
+        security = Schema691(d.pop("security"))
 
         email_smtp_server_output = cls(
             host=host,

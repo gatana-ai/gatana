@@ -6,7 +6,7 @@ from typing import Any, Literal, TypeVar, cast
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
 
-from ..models.schema_317 import Schema317
+from ..models.schema_318 import Schema318
 from ..types import UNSET, Unset
 
 T = TypeVar("T", bound="SiemGcsTargetInput")
@@ -20,14 +20,14 @@ class SiemGcsTargetInput:
         bucket (str): Bucket name
         prefix (str | Unset):
         service_account_key (str | Unset):
-        compression (Schema317 | Unset):
+        compression (Schema318 | Unset):
     """
 
     kind: Literal["gcs"]
     bucket: str
     prefix: str | Unset = UNSET
     service_account_key: str | Unset = UNSET
-    compression: Schema317 | Unset = UNSET
+    compression: Schema318 | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
@@ -74,11 +74,11 @@ class SiemGcsTargetInput:
         service_account_key = d.pop("serviceAccountKey", UNSET)
 
         _compression = d.pop("compression", UNSET)
-        compression: Schema317 | Unset
+        compression: Schema318 | Unset
         if isinstance(_compression, Unset):
             compression = UNSET
         else:
-            compression = Schema317(_compression)
+            compression = Schema318(_compression)
 
         siem_gcs_target_input = cls(
             kind=kind,

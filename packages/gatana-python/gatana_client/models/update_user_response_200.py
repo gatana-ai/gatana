@@ -6,7 +6,7 @@ from typing import TYPE_CHECKING, Any, TypeVar
 from attrs import define as _attrs_define
 
 if TYPE_CHECKING:
-    from ..models.schema_582 import Schema582
+    from ..models.schema_583 import Schema583
 
 
 T = TypeVar("T", bound="UpdateUserResponse200")
@@ -16,10 +16,10 @@ T = TypeVar("T", bound="UpdateUserResponse200")
 class UpdateUserResponse200:
     """
     Attributes:
-        user (Schema582):
+        user (Schema583):
     """
 
-    user: Schema582
+    user: Schema583
 
     def to_dict(self) -> dict[str, Any]:
         user = self.user.to_dict()
@@ -36,10 +36,10 @@ class UpdateUserResponse200:
 
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
-        from ..models.schema_582 import Schema582
+        from ..models.schema_583 import Schema583
 
         d = dict(src_dict)
-        user = Schema582.from_dict(d.pop("user"))
+        user = Schema583.from_dict(d.pop("user"))
 
         update_user_response_200 = cls(
             user=user,

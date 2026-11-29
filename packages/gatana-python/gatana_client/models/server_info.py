@@ -41,9 +41,9 @@ class ServerInfo:
         description = self.description
 
         icons = []
-        for componentsschemas_schema789_item_data in self.icons:
-            componentsschemas_schema789_item = componentsschemas_schema789_item_data.to_dict()
-            icons.append(componentsschemas_schema789_item)
+        for componentsschemas_schema790_item_data in self.icons:
+            componentsschemas_schema790_item = componentsschemas_schema790_item_data.to_dict()
+            icons.append(componentsschemas_schema790_item)
 
         field_dict: dict[str, Any] = {}
 
@@ -74,10 +74,10 @@ class ServerInfo:
 
         icons = []
         _icons = d.pop("icons")
-        for componentsschemas_schema789_item_data in _icons:
-            componentsschemas_schema789_item = ServerInfoIcon.from_dict(componentsschemas_schema789_item_data)
+        for componentsschemas_schema790_item_data in _icons:
+            componentsschemas_schema790_item = ServerInfoIcon.from_dict(componentsschemas_schema790_item_data)
 
-            icons.append(componentsschemas_schema789_item)
+            icons.append(componentsschemas_schema790_item)
 
         server_info = cls(
             title=title,

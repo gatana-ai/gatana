@@ -6,12 +6,12 @@ from typing import TYPE_CHECKING, Any, TypeVar
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
 
-from ..models.schema_202 import Schema202
+from ..models.schema_203 import Schema203
 from ..types import UNSET, Unset
 
 if TYPE_CHECKING:
-    from ..models.schema_203 import Schema203
-    from ..models.schema_206 import Schema206
+    from ..models.schema_204 import Schema204
+    from ..models.schema_207 import Schema207
 
 
 T = TypeVar("T", bound="Schema209")
@@ -21,14 +21,14 @@ T = TypeVar("T", bound="Schema209")
 class Schema209:
     """
     Attributes:
-        mode (Schema202):
-        actions (Schema203 | Unset): Actions for On mode. Missing targets use organization defaults or built-in values
-        settings (Schema206 | Unset):
+        mode (Schema203):
+        actions (Schema204 | Unset): Actions for On mode. Missing targets use organization defaults or built-in values
+        settings (Schema207 | Unset):
     """
 
-    mode: Schema202
-    actions: Schema203 | Unset = UNSET
-    settings: Schema206 | Unset = UNSET
+    mode: Schema203
+    actions: Schema204 | Unset = UNSET
+    settings: Schema207 | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
@@ -58,25 +58,25 @@ class Schema209:
 
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
-        from ..models.schema_203 import Schema203
-        from ..models.schema_206 import Schema206
+        from ..models.schema_204 import Schema204
+        from ..models.schema_207 import Schema207
 
         d = dict(src_dict)
-        mode = Schema202(d.pop("mode"))
+        mode = Schema203(d.pop("mode"))
 
         _actions = d.pop("actions", UNSET)
-        actions: Schema203 | Unset
+        actions: Schema204 | Unset
         if isinstance(_actions, Unset):
             actions = UNSET
         else:
-            actions = Schema203.from_dict(_actions)
+            actions = Schema204.from_dict(_actions)
 
         _settings = d.pop("settings", UNSET)
-        settings: Schema206 | Unset
+        settings: Schema207 | Unset
         if isinstance(_settings, Unset):
             settings = UNSET
         else:
-            settings = Schema206.from_dict(_settings)
+            settings = Schema207.from_dict(_settings)
 
         schema_209 = cls(
             mode=mode,

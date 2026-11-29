@@ -6,7 +6,7 @@ from typing import Any, TypeVar
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
 
-from ..models.schema_268 import Schema268
+from ..models.schema_269 import Schema269
 
 T = TypeVar("T", bound="UpdateTeamMemberBody")
 
@@ -15,10 +15,10 @@ T = TypeVar("T", bound="UpdateTeamMemberBody")
 class UpdateTeamMemberBody:
     """
     Attributes:
-        role (Schema268):
+        role (Schema269):
     """
 
-    role: Schema268
+    role: Schema269
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
@@ -37,7 +37,7 @@ class UpdateTeamMemberBody:
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
         d = dict(src_dict)
-        role = Schema268(d.pop("role"))
+        role = Schema269(d.pop("role"))
 
         update_team_member_body = cls(
             role=role,

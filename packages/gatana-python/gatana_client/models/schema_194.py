@@ -1,9 +1,0 @@
-from enum import Enum
-
-
-class Schema194(str, Enum):
-    ALL_TOOLS = "all-tools"
-    APP_TOOLS = "app-tools"
-
-    def __str__(self) -> str:
-        return str(self.value)

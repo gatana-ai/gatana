@@ -33,34 +33,34 @@ class AuditLogFilterOptions:
 
     def to_dict(self) -> dict[str, Any]:
         event_name = []
-        for componentsschemas_schema509_item_data in self.event_name:
-            componentsschemas_schema509_item = componentsschemas_schema509_item_data.to_dict()
-            event_name.append(componentsschemas_schema509_item)
+        for componentsschemas_schema510_item_data in self.event_name:
+            componentsschemas_schema510_item = componentsschemas_schema510_item_data.to_dict()
+            event_name.append(componentsschemas_schema510_item)
 
         entity_type = []
-        for componentsschemas_schema514_item_data in self.entity_type:
-            componentsschemas_schema514_item = componentsschemas_schema514_item_data.to_dict()
-            entity_type.append(componentsschemas_schema514_item)
+        for componentsschemas_schema515_item_data in self.entity_type:
+            componentsschemas_schema515_item = componentsschemas_schema515_item_data.to_dict()
+            entity_type.append(componentsschemas_schema515_item)
 
         client_id = []
-        for componentsschemas_schema515_item_data in self.client_id:
-            componentsschemas_schema515_item = componentsschemas_schema515_item_data.to_dict()
-            client_id.append(componentsschemas_schema515_item)
+        for componentsschemas_schema516_item_data in self.client_id:
+            componentsschemas_schema516_item = componentsschemas_schema516_item_data.to_dict()
+            client_id.append(componentsschemas_schema516_item)
 
         pat_id = []
-        for componentsschemas_schema516_item_data in self.pat_id:
-            componentsschemas_schema516_item = componentsschemas_schema516_item_data.to_dict()
-            pat_id.append(componentsschemas_schema516_item)
+        for componentsschemas_schema517_item_data in self.pat_id:
+            componentsschemas_schema517_item = componentsschemas_schema517_item_data.to_dict()
+            pat_id.append(componentsschemas_schema517_item)
 
         tool_name = []
-        for componentsschemas_schema517_item_data in self.tool_name:
-            componentsschemas_schema517_item = componentsschemas_schema517_item_data.to_dict()
-            tool_name.append(componentsschemas_schema517_item)
+        for componentsschemas_schema518_item_data in self.tool_name:
+            componentsschemas_schema518_item = componentsschemas_schema518_item_data.to_dict()
+            tool_name.append(componentsschemas_schema518_item)
 
         reason = []
-        for componentsschemas_schema518_item_data in self.reason:
-            componentsschemas_schema518_item = componentsschemas_schema518_item_data.to_dict()
-            reason.append(componentsschemas_schema518_item)
+        for componentsschemas_schema519_item_data in self.reason:
+            componentsschemas_schema519_item = componentsschemas_schema519_item_data.to_dict()
+            reason.append(componentsschemas_schema519_item)
 
         field_dict: dict[str, Any] = {}
 
@@ -84,45 +84,45 @@ class AuditLogFilterOptions:
         d = dict(src_dict)
         event_name = []
         _event_name = d.pop("eventName")
-        for componentsschemas_schema509_item_data in _event_name:
-            componentsschemas_schema509_item = AuditLogFilterOption.from_dict(componentsschemas_schema509_item_data)
+        for componentsschemas_schema510_item_data in _event_name:
+            componentsschemas_schema510_item = AuditLogFilterOption.from_dict(componentsschemas_schema510_item_data)
 
-            event_name.append(componentsschemas_schema509_item)
+            event_name.append(componentsschemas_schema510_item)
 
         entity_type = []
         _entity_type = d.pop("entityType")
-        for componentsschemas_schema514_item_data in _entity_type:
-            componentsschemas_schema514_item = AuditLogFilterOption.from_dict(componentsschemas_schema514_item_data)
+        for componentsschemas_schema515_item_data in _entity_type:
+            componentsschemas_schema515_item = AuditLogFilterOption.from_dict(componentsschemas_schema515_item_data)
 
-            entity_type.append(componentsschemas_schema514_item)
+            entity_type.append(componentsschemas_schema515_item)
 
         client_id = []
         _client_id = d.pop("clientId")
-        for componentsschemas_schema515_item_data in _client_id:
-            componentsschemas_schema515_item = AuditLogFilterOption.from_dict(componentsschemas_schema515_item_data)
+        for componentsschemas_schema516_item_data in _client_id:
+            componentsschemas_schema516_item = AuditLogFilterOption.from_dict(componentsschemas_schema516_item_data)
 
-            client_id.append(componentsschemas_schema515_item)
+            client_id.append(componentsschemas_schema516_item)
 
         pat_id = []
         _pat_id = d.pop("patId")
-        for componentsschemas_schema516_item_data in _pat_id:
-            componentsschemas_schema516_item = AuditLogFilterOption.from_dict(componentsschemas_schema516_item_data)
+        for componentsschemas_schema517_item_data in _pat_id:
+            componentsschemas_schema517_item = AuditLogFilterOption.from_dict(componentsschemas_schema517_item_data)
 
-            pat_id.append(componentsschemas_schema516_item)
+            pat_id.append(componentsschemas_schema517_item)
 
         tool_name = []
         _tool_name = d.pop("toolName")
-        for componentsschemas_schema517_item_data in _tool_name:
-            componentsschemas_schema517_item = AuditLogFilterOption.from_dict(componentsschemas_schema517_item_data)
+        for componentsschemas_schema518_item_data in _tool_name:
+            componentsschemas_schema518_item = AuditLogFilterOption.from_dict(componentsschemas_schema518_item_data)
 
-            tool_name.append(componentsschemas_schema517_item)
+            tool_name.append(componentsschemas_schema518_item)
 
         reason = []
         _reason = d.pop("reason")
-        for componentsschemas_schema518_item_data in _reason:
-            componentsschemas_schema518_item = AuditLogFilterOption.from_dict(componentsschemas_schema518_item_data)
+        for componentsschemas_schema519_item_data in _reason:
+            componentsschemas_schema519_item = AuditLogFilterOption.from_dict(componentsschemas_schema519_item_data)
 
-            reason.append(componentsschemas_schema518_item)
+            reason.append(componentsschemas_schema519_item)
 
         audit_log_filter_options = cls(
             event_name=event_name,

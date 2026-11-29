@@ -7,7 +7,7 @@ from attrs import define as _attrs_define
 from attrs import field as _attrs_field
 
 from ..models.email_preset import EmailPreset
-from ..models.schema_123 import Schema123
+from ..models.schema_124 import Schema124
 from ..types import UNSET, Unset
 
 if TYPE_CHECKING:
@@ -26,14 +26,14 @@ class EmailTransportConfig:
         connection (EmailImapConnection | EmailJmapConnection): Mailbox connection settings. The protocol cannot change
             after server creation
         preset (EmailPreset | None | Unset):
-        access (Schema123 | Unset): What the tools may do. "read" reads mail and attachments. "organize" also flags,
+        access (Schema124 | Unset): What the tools may do. "read" reads mail and attachments. "organize" also flags,
             moves and trashes messages and writes drafts. "send" also sends mail
     """
 
     type_: Literal["email"]
     connection: EmailImapConnection | EmailJmapConnection
     preset: EmailPreset | None | Unset = UNSET
-    access: Schema123 | Unset = UNSET
+    access: Schema124 | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
@@ -88,16 +88,16 @@ class EmailTransportConfig:
             try:
                 if not isinstance(data, dict):
                     raise TypeError()
-                componentsschemas_schema124_type_0 = EmailImapConnection.from_dict(data)
+                componentsschemas_schema125_type_0 = EmailImapConnection.from_dict(data)
 
-                return componentsschemas_schema124_type_0
+                return componentsschemas_schema125_type_0
             except (TypeError, ValueError, AttributeError, KeyError):
                 pass
             if not isinstance(data, dict):
                 raise TypeError()
-            componentsschemas_schema124_type_1 = EmailJmapConnection.from_dict(data)
+            componentsschemas_schema125_type_1 = EmailJmapConnection.from_dict(data)
 
-            return componentsschemas_schema124_type_1
+            return componentsschemas_schema125_type_1
 
         connection = _parse_connection(d.pop("connection"))
 
@@ -109,9 +109,9 @@ class EmailTransportConfig:
             try:
                 if not isinstance(data, str):
                     raise TypeError()
-                componentsschemas_schema122_type_0 = EmailPreset(data)
+                componentsschemas_schema123_type_0 = EmailPreset(data)
 
-                return componentsschemas_schema122_type_0
+                return componentsschemas_schema123_type_0
             except (TypeError, ValueError, AttributeError, KeyError):
                 pass
             return cast(EmailPreset | None | Unset, data)
@@ -119,11 +119,11 @@ class EmailTransportConfig:
         preset = _parse_preset(d.pop("preset", UNSET))
 
         _access = d.pop("access", UNSET)
-        access: Schema123 | Unset
+        access: Schema124 | Unset
         if isinstance(_access, Unset):
             access = UNSET
         else:
-            access = Schema123(_access)
+            access = Schema124(_access)
 
         email_transport_config = cls(
             type_=type_,

@@ -6,7 +6,7 @@ import httpx
 
 from ... import errors
 from ...client import AuthenticatedClient, Client
-from ...models.schema_1124 import Schema1124
+from ...models.schema_1128 import Schema1128
 from ...types import Response
 
 
@@ -24,9 +24,9 @@ def _get_kwargs(
     return _kwargs
 
 
-def _parse_response(*, client: AuthenticatedClient | Client, response: httpx.Response) -> Schema1124 | None:
+def _parse_response(*, client: AuthenticatedClient | Client, response: httpx.Response) -> Schema1128 | None:
     if response.status_code == 200:
-        response_200 = Schema1124.from_dict(response.json())
+        response_200 = Schema1128.from_dict(response.json())
 
         return response_200
 
@@ -36,7 +36,7 @@ def _parse_response(*, client: AuthenticatedClient | Client, response: httpx.Res
         return None
 
 
-def _build_response(*, client: AuthenticatedClient | Client, response: httpx.Response) -> Response[Schema1124]:
+def _build_response(*, client: AuthenticatedClient | Client, response: httpx.Response) -> Response[Schema1128]:
     return Response(
         status_code=HTTPStatus(response.status_code),
         content=response.content,
@@ -49,7 +49,7 @@ def sync_detailed(
     team_id: str,
     *,
     client: AuthenticatedClient | Client,
-) -> Response[Schema1124]:
+) -> Response[Schema1128]:
     """Get a single team
 
     Args:
@@ -60,7 +60,7 @@ def sync_detailed(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[Schema1124]
+        Response[Schema1128]
     """
 
     kwargs = _get_kwargs(
@@ -78,7 +78,7 @@ def sync(
     team_id: str,
     *,
     client: AuthenticatedClient | Client,
-) -> Schema1124 | None:
+) -> Schema1128 | None:
     """Get a single team
 
     Args:
@@ -89,7 +89,7 @@ def sync(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Schema1124
+        Schema1128
     """
 
     return sync_detailed(
@@ -102,7 +102,7 @@ async def asyncio_detailed(
     team_id: str,
     *,
     client: AuthenticatedClient | Client,
-) -> Response[Schema1124]:
+) -> Response[Schema1128]:
     """Get a single team
 
     Args:
@@ -113,7 +113,7 @@ async def asyncio_detailed(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[Schema1124]
+        Response[Schema1128]
     """
 
     kwargs = _get_kwargs(
@@ -129,7 +129,7 @@ async def asyncio(
     team_id: str,
     *,
     client: AuthenticatedClient | Client,
-) -> Schema1124 | None:
+) -> Schema1128 | None:
     """Get a single team
 
     Args:
@@ -140,7 +140,7 @@ async def asyncio(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Schema1124
+        Schema1128
     """
 
     return (

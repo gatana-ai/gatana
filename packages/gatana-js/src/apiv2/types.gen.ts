@@ -965,9 +965,9 @@ export type Schema163 = boolean;
 export type Schema164 = Schema165;
 
 /**
- * Tools of this server that a Code Mode session lists for a client that supports MCP Apps. "app-tools" lists the tools with an app. "all-tools" lists every tool. Has an effect only when isAppServingEnabled is true and the server has a tool with an app
+ * Tools of this server that a Code Mode session lists for a client that supports MCP Apps. "app-tools" lists the tools with an app. "all-tools" lists every tool. "no-tools" lists none, so the apps of this server do not open in Code Mode. Has an effect only when isAppServingEnabled is true and the server has a tool with an app
  */
-export type Schema165 = 'app-tools' | 'all-tools';
+export type Schema165 = 'app-tools' | 'all-tools' | 'no-tools';
 
 export type Schema166 = Schema167;
 
@@ -2165,9 +2165,9 @@ export type Schema406 = boolean;
 export type Schema407 = boolean;
 
 /**
- * Tools of this server that a Code Mode session lists for a client that supports MCP Apps. "app-tools" lists the tools with an app. "all-tools" lists every tool. Has an effect only when isAppServingEnabled is true and the server has a tool with an app
+ * Tools of this server that a Code Mode session lists for a client that supports MCP Apps. "app-tools" lists the tools with an app. "all-tools" lists every tool. "no-tools" lists none, so the apps of this server do not open in Code Mode. Has an effect only when isAppServingEnabled is true and the server has a tool with an app
  */
-export type Schema408 = 'app-tools' | 'all-tools';
+export type Schema408 = 'app-tools' | 'all-tools' | 'no-tools';
 
 /**
  * Rules in order. Rules with a condition run before the call and the first deny stops it. A rule with a protection replaces the default of that protection for its tools

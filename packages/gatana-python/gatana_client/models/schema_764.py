@@ -1,92 +1,53 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar
+from typing import Any, TypeVar
 
 from attrs import define as _attrs_define
 
-from ..types import UNSET, Unset
-
-if TYPE_CHECKING:
-    from ..models.schema_765 import Schema765
-    from ..models.schema_772 import Schema772
-    from ..models.schema_773 import Schema773
-
+from ..models.protection_check_target import ProtectionCheckTarget
+from ..models.protection_check_type import ProtectionCheckType
 
 T = TypeVar("T", bound="Schema764")
 
 
 @_attrs_define
 class Schema764:
-    """Built-in protections of the server. A missing protection is off
-
+    """
     Attributes:
-        secrets (Schema765 | Unset):
-        pii (Schema772 | Unset):
-        injection (Schema773 | Unset):
+        type_ (ProtectionCheckType):
+        target (ProtectionCheckTarget):
     """
 
-    secrets: Schema765 | Unset = UNSET
-    pii: Schema772 | Unset = UNSET
-    injection: Schema773 | Unset = UNSET
+    type_: ProtectionCheckType
+    target: ProtectionCheckTarget
 
     def to_dict(self) -> dict[str, Any]:
-        secrets: dict[str, Any] | Unset = UNSET
-        if not isinstance(self.secrets, Unset):
-            secrets = self.secrets.to_dict()
+        type_ = self.type_.value
 
-        pii: dict[str, Any] | Unset = UNSET
-        if not isinstance(self.pii, Unset):
-            pii = self.pii.to_dict()
-
-        injection: dict[str, Any] | Unset = UNSET
-        if not isinstance(self.injection, Unset):
-            injection = self.injection.to_dict()
+        target = self.target.value
 
         field_dict: dict[str, Any] = {}
 
-        field_dict.update({})
-        if secrets is not UNSET:
-            field_dict["secrets"] = secrets
-        if pii is not UNSET:
-            field_dict["pii"] = pii
-        if injection is not UNSET:
-            field_dict["injection"] = injection
+        field_dict.update(
+            {
+                "type": type_,
+                "target": target,
+            }
+        )
 
         return field_dict
 
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
-        from ..models.schema_765 import Schema765
-        from ..models.schema_772 import Schema772
-        from ..models.schema_773 import Schema773
-
         d = dict(src_dict)
-        _secrets = d.pop("secrets", UNSET)
-        secrets: Schema765 | Unset
-        if isinstance(_secrets, Unset):
-            secrets = UNSET
-        else:
-            secrets = Schema765.from_dict(_secrets)
+        type_ = ProtectionCheckType(d.pop("type"))
 
-        _pii = d.pop("pii", UNSET)
-        pii: Schema772 | Unset
-        if isinstance(_pii, Unset):
-            pii = UNSET
-        else:
-            pii = Schema772.from_dict(_pii)
-
-        _injection = d.pop("injection", UNSET)
-        injection: Schema773 | Unset
-        if isinstance(_injection, Unset):
-            injection = UNSET
-        else:
-            injection = Schema773.from_dict(_injection)
+        target = ProtectionCheckTarget(d.pop("target"))
 
         schema_764 = cls(
-            secrets=secrets,
-            pii=pii,
-            injection=injection,
+            type_=type_,
+            target=target,
         )
 
         return schema_764

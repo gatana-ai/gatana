@@ -6,11 +6,11 @@ from typing import TYPE_CHECKING, Any, TypeVar
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
 
-from ..models.schema_213 import Schema213
+from ..models.schema_214 import Schema214
 from ..types import UNSET, Unset
 
 if TYPE_CHECKING:
-    from ..models.schema_214 import Schema214
+    from ..models.schema_215 import Schema215
 
 
 T = TypeVar("T", bound="TestOpenApiSpecRequest")
@@ -20,14 +20,14 @@ T = TypeVar("T", bound="TestOpenApiSpecRequest")
 class TestOpenApiSpecRequest:
     """
     Attributes:
-        method (Schema213): Whether to test a spec string or a spec URL.
-        headers (Schema214 | Unset):
+        method (Schema214): Whether to test a spec string or a spec URL.
+        headers (Schema215 | Unset):
         spec (str | Unset):
         spec_url (str | Unset):
     """
 
-    method: Schema213
-    headers: Schema214 | Unset = UNSET
+    method: Schema214
+    headers: Schema215 | Unset = UNSET
     spec: str | Unset = UNSET
     spec_url: str | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
@@ -61,17 +61,17 @@ class TestOpenApiSpecRequest:
 
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
-        from ..models.schema_214 import Schema214
+        from ..models.schema_215 import Schema215
 
         d = dict(src_dict)
-        method = Schema213(d.pop("method"))
+        method = Schema214(d.pop("method"))
 
         _headers = d.pop("headers", UNSET)
-        headers: Schema214 | Unset
+        headers: Schema215 | Unset
         if isinstance(_headers, Unset):
             headers = UNSET
         else:
-            headers = Schema214.from_dict(_headers)
+            headers = Schema215.from_dict(_headers)
 
         spec = d.pop("spec", UNSET)
 

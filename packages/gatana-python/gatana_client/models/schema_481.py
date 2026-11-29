@@ -5,8 +5,8 @@ from typing import Any, TypeVar
 
 from attrs import define as _attrs_define
 
-from ..models.schema_476 import Schema476
 from ..models.schema_477 import Schema477
+from ..models.schema_478 import Schema478
 from ..types import UNSET, Unset
 
 T = TypeVar("T", bound="Schema481")
@@ -16,13 +16,13 @@ T = TypeVar("T", bound="Schema481")
 class Schema481:
     """
     Attributes:
-        status (Schema476): available: the organization can use it. upgrade: the plan does not include it. unavailable:
+        status (Schema477): available: the organization can use it. upgrade: the plan does not include it. unavailable:
             the installation cannot run it
-        reason (Schema477 | Unset): The service or resource missing from the installation
+        reason (Schema478 | Unset): The service or resource missing from the installation
     """
 
-    status: Schema476
-    reason: Schema477 | Unset = UNSET
+    status: Schema477
+    reason: Schema478 | Unset = UNSET
 
     def to_dict(self) -> dict[str, Any]:
         status = self.status.value
@@ -46,14 +46,14 @@ class Schema481:
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
         d = dict(src_dict)
-        status = Schema476(d.pop("status"))
+        status = Schema477(d.pop("status"))
 
         _reason = d.pop("reason", UNSET)
-        reason: Schema477 | Unset
+        reason: Schema478 | Unset
         if isinstance(_reason, Unset):
             reason = UNSET
         else:
-            reason = Schema477(_reason)
+            reason = Schema478(_reason)
 
         schema_481 = cls(
             status=status,

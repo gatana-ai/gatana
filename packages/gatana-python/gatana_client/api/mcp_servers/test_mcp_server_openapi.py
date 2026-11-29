@@ -6,8 +6,8 @@ import httpx
 
 from ... import errors
 from ...client import AuthenticatedClient, Client
-from ...models.schema_827 import Schema827
-from ...models.schema_828 import Schema828
+from ...models.schema_831 import Schema831
+from ...models.schema_832 import Schema832
 from ...models.test_open_api_spec_request import TestOpenApiSpecRequest
 from ...types import UNSET, Response, Unset
 
@@ -35,21 +35,21 @@ def _get_kwargs(
     return _kwargs
 
 
-def _parse_response(*, client: AuthenticatedClient | Client, response: httpx.Response) -> Schema827 | Schema828 | None:
+def _parse_response(*, client: AuthenticatedClient | Client, response: httpx.Response) -> Schema831 | Schema832 | None:
     if response.status_code == 200:
 
-        def _parse_response_200(data: object) -> Schema827 | Schema828:
+        def _parse_response_200(data: object) -> Schema831 | Schema832:
             try:
                 if not isinstance(data, dict):
                     raise TypeError()
-                componentsschemas_test_open_api_spec_response_type_0 = Schema827.from_dict(data)
+                componentsschemas_test_open_api_spec_response_type_0 = Schema831.from_dict(data)
 
                 return componentsschemas_test_open_api_spec_response_type_0
             except (TypeError, ValueError, AttributeError, KeyError):
                 pass
             if not isinstance(data, dict):
                 raise TypeError()
-            componentsschemas_test_open_api_spec_response_type_1 = Schema828.from_dict(data)
+            componentsschemas_test_open_api_spec_response_type_1 = Schema832.from_dict(data)
 
             return componentsschemas_test_open_api_spec_response_type_1
 
@@ -65,7 +65,7 @@ def _parse_response(*, client: AuthenticatedClient | Client, response: httpx.Res
 
 def _build_response(
     *, client: AuthenticatedClient | Client, response: httpx.Response
-) -> Response[Schema827 | Schema828]:
+) -> Response[Schema831 | Schema832]:
     return Response(
         status_code=HTTPStatus(response.status_code),
         content=response.content,
@@ -79,7 +79,7 @@ def sync_detailed(
     *,
     client: AuthenticatedClient | Client,
     body: TestOpenApiSpecRequest | Unset = UNSET,
-) -> Response[Schema827 | Schema828]:
+) -> Response[Schema831 | Schema832]:
     """Fetch a remote OpenAPI/Swagger specification from the given URL and validate that it is a valid spec
 
     Args:
@@ -91,7 +91,7 @@ def sync_detailed(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[Schema827 | Schema828]
+        Response[Schema831 | Schema832]
     """
 
     kwargs = _get_kwargs(
@@ -111,7 +111,7 @@ def sync(
     *,
     client: AuthenticatedClient | Client,
     body: TestOpenApiSpecRequest | Unset = UNSET,
-) -> Schema827 | Schema828 | None:
+) -> Schema831 | Schema832 | None:
     """Fetch a remote OpenAPI/Swagger specification from the given URL and validate that it is a valid spec
 
     Args:
@@ -123,7 +123,7 @@ def sync(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Schema827 | Schema828
+        Schema831 | Schema832
     """
 
     return sync_detailed(
@@ -138,7 +138,7 @@ async def asyncio_detailed(
     *,
     client: AuthenticatedClient | Client,
     body: TestOpenApiSpecRequest | Unset = UNSET,
-) -> Response[Schema827 | Schema828]:
+) -> Response[Schema831 | Schema832]:
     """Fetch a remote OpenAPI/Swagger specification from the given URL and validate that it is a valid spec
 
     Args:
@@ -150,7 +150,7 @@ async def asyncio_detailed(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[Schema827 | Schema828]
+        Response[Schema831 | Schema832]
     """
 
     kwargs = _get_kwargs(
@@ -168,7 +168,7 @@ async def asyncio(
     *,
     client: AuthenticatedClient | Client,
     body: TestOpenApiSpecRequest | Unset = UNSET,
-) -> Schema827 | Schema828 | None:
+) -> Schema831 | Schema832 | None:
     """Fetch a remote OpenAPI/Swagger specification from the given URL and validate that it is a valid spec
 
     Args:
@@ -180,7 +180,7 @@ async def asyncio(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Schema827 | Schema828
+        Schema831 | Schema832
     """
 
     return (

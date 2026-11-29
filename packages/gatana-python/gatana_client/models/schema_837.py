@@ -10,7 +10,7 @@ T = TypeVar("T", bound="Schema837")
 
 @_attrs_define
 class Schema837:
-    """ """
+    """JSON schema for the tool input"""
 
     def to_dict(self) -> dict[str, Any]:
 

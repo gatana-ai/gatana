@@ -6,7 +6,7 @@ from typing import Any, Literal, TypeVar, cast
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
 
-from ..models.schema_317 import Schema317
+from ..models.schema_318 import Schema318
 from ..types import UNSET, Unset
 
 T = TypeVar("T", bound="SiemS3TargetInput")
@@ -24,7 +24,7 @@ class SiemS3TargetInput:
         endpoint (None | str | Unset):
         force_path_style (bool | Unset):
         secret_access_key (str | Unset):
-        compression (Schema317 | Unset):
+        compression (Schema318 | Unset):
     """
 
     kind: Literal["s3"]
@@ -35,7 +35,7 @@ class SiemS3TargetInput:
     endpoint: None | str | Unset = UNSET
     force_path_style: bool | Unset = UNSET
     secret_access_key: str | Unset = UNSET
-    compression: Schema317 | Unset = UNSET
+    compression: Schema318 | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
@@ -116,11 +116,11 @@ class SiemS3TargetInput:
         secret_access_key = d.pop("secretAccessKey", UNSET)
 
         _compression = d.pop("compression", UNSET)
-        compression: Schema317 | Unset
+        compression: Schema318 | Unset
         if isinstance(_compression, Unset):
             compression = UNSET
         else:
-            compression = Schema317(_compression)
+            compression = Schema318(_compression)
 
         siem_s3_target_input = cls(
             kind=kind,

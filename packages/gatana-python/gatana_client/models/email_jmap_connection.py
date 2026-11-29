@@ -40,14 +40,14 @@ class EmailJmapConnection:
         headers: list[list[str]] | Unset = UNSET
         if not isinstance(self.headers, Unset):
             headers = []
-            for componentsschemas_schema148_item_data in self.headers:
-                componentsschemas_schema148_item = []
-                for componentsschemas_schema148_item_item_data in componentsschemas_schema148_item_data:
-                    componentsschemas_schema148_item_item: str
-                    componentsschemas_schema148_item_item = componentsschemas_schema148_item_item_data
-                    componentsschemas_schema148_item.append(componentsschemas_schema148_item_item)
+            for componentsschemas_schema149_item_data in self.headers:
+                componentsschemas_schema149_item = []
+                for componentsschemas_schema149_item_item_data in componentsschemas_schema149_item_data:
+                    componentsschemas_schema149_item_item: str
+                    componentsschemas_schema149_item_item = componentsschemas_schema149_item_item_data
+                    componentsschemas_schema149_item.append(componentsschemas_schema149_item_item)
 
-                headers.append(componentsschemas_schema148_item)
+                headers.append(componentsschemas_schema149_item)
 
         account_id: None | str | Unset
         if isinstance(self.account_id, Unset):
@@ -81,12 +81,12 @@ class EmailJmapConnection:
         def _parse_session_url(data: object) -> Literal[""] | str | Unset:
             if isinstance(data, Unset):
                 return data
-            componentsschemas_schema146_type_1 = cast(Literal[""], data)
-            if componentsschemas_schema146_type_1 != "":
+            componentsschemas_schema147_type_1 = cast(Literal[""], data)
+            if componentsschemas_schema147_type_1 != "":
                 raise ValueError(
-                    f"/components/schemas/__schema146_type_1 must match const '', got '{componentsschemas_schema146_type_1}'"
+                    f"/components/schemas/__schema147_type_1 must match const '', got '{componentsschemas_schema147_type_1}'"
                 )
-            return componentsschemas_schema146_type_1
+            return componentsschemas_schema147_type_1
             return cast(Literal[""] | str | Unset, data)
 
         session_url = _parse_session_url(d.pop("sessionUrl", UNSET))
@@ -95,21 +95,21 @@ class EmailJmapConnection:
         headers: list[list[str]] | Unset = UNSET
         if _headers is not UNSET:
             headers = []
-            for componentsschemas_schema148_item_data in _headers:
-                componentsschemas_schema148_item = []
-                _componentsschemas_schema148_item = componentsschemas_schema148_item_data
-                for componentsschemas_schema148_item_item_data in _componentsschemas_schema148_item:
+            for componentsschemas_schema149_item_data in _headers:
+                componentsschemas_schema149_item = []
+                _componentsschemas_schema149_item = componentsschemas_schema149_item_data
+                for componentsschemas_schema149_item_item_data in _componentsschemas_schema149_item:
 
-                    def _parse_componentsschemas_schema148_item_item(data: object) -> str:
+                    def _parse_componentsschemas_schema149_item_item(data: object) -> str:
                         return cast(str, data)
 
-                    componentsschemas_schema148_item_item = _parse_componentsschemas_schema148_item_item(
-                        componentsschemas_schema148_item_item_data
+                    componentsschemas_schema149_item_item = _parse_componentsschemas_schema149_item_item(
+                        componentsschemas_schema149_item_item_data
                     )
 
-                    componentsschemas_schema148_item.append(componentsschemas_schema148_item_item)
+                    componentsschemas_schema149_item.append(componentsschemas_schema149_item_item)
 
-                headers.append(componentsschemas_schema148_item)
+                headers.append(componentsschemas_schema149_item)
 
         def _parse_account_id(data: object) -> None | str | Unset:
             if data is None:

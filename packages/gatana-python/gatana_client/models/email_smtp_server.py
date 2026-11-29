@@ -6,7 +6,7 @@ from typing import Any, TypeVar
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
 
-from ..models.schema_141 import Schema141
+from ..models.schema_142 import Schema142
 from ..types import UNSET, Unset
 
 T = TypeVar("T", bound="EmailSmtpServer")
@@ -19,12 +19,12 @@ class EmailSmtpServer:
     Attributes:
         host (str): Host name of the SMTP server, for example smtp.gmail.com
         port (int | Unset):
-        security (Schema141 | Unset):
+        security (Schema142 | Unset):
     """
 
     host: str
     port: int | Unset = UNSET
-    security: Schema141 | Unset = UNSET
+    security: Schema142 | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
@@ -58,11 +58,11 @@ class EmailSmtpServer:
         port = d.pop("port", UNSET)
 
         _security = d.pop("security", UNSET)
-        security: Schema141 | Unset
+        security: Schema142 | Unset
         if isinstance(_security, Unset):
             security = UNSET
         else:
-            security = Schema141(_security)
+            security = Schema142(_security)
 
         email_smtp_server = cls(
             host=host,

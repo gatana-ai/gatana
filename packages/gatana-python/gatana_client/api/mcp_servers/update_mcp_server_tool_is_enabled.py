@@ -6,8 +6,8 @@ import httpx
 
 from ... import errors
 from ...client import AuthenticatedClient, Client
-from ...models.schema_225 import Schema225
-from ...models.schema_852 import Schema852
+from ...models.schema_226 import Schema226
+from ...models.schema_856 import Schema856
 from ...types import UNSET, Response, Unset
 
 
@@ -15,7 +15,7 @@ def _get_kwargs(
     server_slug: str,
     tool_name: str,
     *,
-    body: Schema225 | Unset = UNSET,
+    body: Schema226 | Unset = UNSET,
 ) -> dict[str, Any]:
     headers: dict[str, Any] = {}
 
@@ -36,9 +36,9 @@ def _get_kwargs(
     return _kwargs
 
 
-def _parse_response(*, client: AuthenticatedClient | Client, response: httpx.Response) -> Schema852 | None:
+def _parse_response(*, client: AuthenticatedClient | Client, response: httpx.Response) -> Schema856 | None:
     if response.status_code == 200:
-        response_200 = Schema852.from_dict(response.json())
+        response_200 = Schema856.from_dict(response.json())
 
         return response_200
 
@@ -48,7 +48,7 @@ def _parse_response(*, client: AuthenticatedClient | Client, response: httpx.Res
         return None
 
 
-def _build_response(*, client: AuthenticatedClient | Client, response: httpx.Response) -> Response[Schema852]:
+def _build_response(*, client: AuthenticatedClient | Client, response: httpx.Response) -> Response[Schema856]:
     return Response(
         status_code=HTTPStatus(response.status_code),
         content=response.content,
@@ -62,22 +62,22 @@ def sync_detailed(
     tool_name: str,
     *,
     client: AuthenticatedClient | Client,
-    body: Schema225 | Unset = UNSET,
-) -> Response[Schema852]:
+    body: Schema226 | Unset = UNSET,
+) -> Response[Schema856]:
     """Enable or disable a single tool of an MCP server. Tells the connected MCP clients that the tool list
     changed
 
     Args:
         server_slug (str):
         tool_name (str):
-        body (Schema225 | Unset):
+        body (Schema226 | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[Schema852]
+        Response[Schema856]
     """
 
     kwargs = _get_kwargs(
@@ -98,22 +98,22 @@ def sync(
     tool_name: str,
     *,
     client: AuthenticatedClient | Client,
-    body: Schema225 | Unset = UNSET,
-) -> Schema852 | None:
+    body: Schema226 | Unset = UNSET,
+) -> Schema856 | None:
     """Enable or disable a single tool of an MCP server. Tells the connected MCP clients that the tool list
     changed
 
     Args:
         server_slug (str):
         tool_name (str):
-        body (Schema225 | Unset):
+        body (Schema226 | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Schema852
+        Schema856
     """
 
     return sync_detailed(
@@ -129,22 +129,22 @@ async def asyncio_detailed(
     tool_name: str,
     *,
     client: AuthenticatedClient | Client,
-    body: Schema225 | Unset = UNSET,
-) -> Response[Schema852]:
+    body: Schema226 | Unset = UNSET,
+) -> Response[Schema856]:
     """Enable or disable a single tool of an MCP server. Tells the connected MCP clients that the tool list
     changed
 
     Args:
         server_slug (str):
         tool_name (str):
-        body (Schema225 | Unset):
+        body (Schema226 | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[Schema852]
+        Response[Schema856]
     """
 
     kwargs = _get_kwargs(
@@ -163,22 +163,22 @@ async def asyncio(
     tool_name: str,
     *,
     client: AuthenticatedClient | Client,
-    body: Schema225 | Unset = UNSET,
-) -> Schema852 | None:
+    body: Schema226 | Unset = UNSET,
+) -> Schema856 | None:
     """Enable or disable a single tool of an MCP server. Tells the connected MCP clients that the tool list
     changed
 
     Args:
         server_slug (str):
         tool_name (str):
-        body (Schema225 | Unset):
+        body (Schema226 | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Schema852
+        Schema856
     """
 
     return (

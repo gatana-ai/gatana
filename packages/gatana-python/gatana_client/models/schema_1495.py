@@ -1,11 +1,9 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import Any, TypeVar
+from typing import Any, TypeVar, cast
 
 from attrs import define as _attrs_define
-
-from ..models.schema_1467 import Schema1467
 
 T = TypeVar("T", bound="Schema1495")
 
@@ -14,49 +12,30 @@ T = TypeVar("T", bound="Schema1495")
 class Schema1495:
     """
     Attributes:
-        path (str): File path in the skill folder, as written in the URI
-        size_bytes (float):
-        digest (str): SHA-256 digest of the file, as "sha256:<hex>"
-        mime_type (str): MIME type from the server, or from the file extension if absent
-        encoding (Schema1467): base64 when the bytes are not valid UTF-8
-        content (str):
-        uri (str): URI of the file as the server publishes it
+        id (str):
+        slug (str):
+        last_tool_refresh_at (None | str): Time of the last tool refresh, which also reads the skills
     """
 
-    path: str
-    size_bytes: float
-    digest: str
-    mime_type: str
-    encoding: Schema1467
-    content: str
-    uri: str
+    id: str
+    slug: str
+    last_tool_refresh_at: None | str
 
     def to_dict(self) -> dict[str, Any]:
-        path = self.path
+        id = self.id
 
-        size_bytes = self.size_bytes
+        slug = self.slug
 
-        digest = self.digest
-
-        mime_type = self.mime_type
-
-        encoding = self.encoding.value
-
-        content = self.content
-
-        uri = self.uri
+        last_tool_refresh_at: None | str
+        last_tool_refresh_at = self.last_tool_refresh_at
 
         field_dict: dict[str, Any] = {}
 
         field_dict.update(
             {
-                "path": path,
-                "sizeBytes": size_bytes,
-                "digest": digest,
-                "mimeType": mime_type,
-                "encoding": encoding,
-                "content": content,
-                "uri": uri,
+                "id": id,
+                "slug": slug,
+                "lastToolRefreshAt": last_tool_refresh_at,
             }
         )
 
@@ -65,28 +44,21 @@ class Schema1495:
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
         d = dict(src_dict)
-        path = d.pop("path")
+        id = d.pop("id")
 
-        size_bytes = d.pop("sizeBytes")
+        slug = d.pop("slug")
 
-        digest = d.pop("digest")
+        def _parse_last_tool_refresh_at(data: object) -> None | str:
+            if data is None:
+                return data
+            return cast(None | str, data)
 
-        mime_type = d.pop("mimeType")
-
-        encoding = Schema1467(d.pop("encoding"))
-
-        content = d.pop("content")
-
-        uri = d.pop("uri")
+        last_tool_refresh_at = _parse_last_tool_refresh_at(d.pop("lastToolRefreshAt"))
 
         schema_1495 = cls(
-            path=path,
-            size_bytes=size_bytes,
-            digest=digest,
-            mime_type=mime_type,
-            encoding=encoding,
-            content=content,
-            uri=uri,
+            id=id,
+            slug=slug,
+            last_tool_refresh_at=last_tool_refresh_at,
         )
 
         return schema_1495
