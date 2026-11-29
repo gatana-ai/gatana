@@ -1,6 +1,6 @@
 {
   "name": "gatana-sdk",
-  "version": "3.2.1",
+  "version": "3.3.0",
   "description": "Javascript/Typescript SDK for Gatana",
   "homepage": "https://github.com/gatana-ai/gatana/tree/main/packages/gatana-js#readme",
   "bugs": {
