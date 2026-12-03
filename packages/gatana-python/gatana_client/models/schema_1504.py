@@ -1,84 +1,47 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar, cast
+from typing import Any, TypeVar
 
 from attrs import define as _attrs_define
-
-if TYPE_CHECKING:
-    from ..models.schema_1505 import Schema1505
-
+from attrs import field as _attrs_field
 
 T = TypeVar("T", bound="Schema1504")
 
 
 @_attrs_define
 class Schema1504:
-    """
-    Attributes:
-        uri (str): Page URI published by the MCP server
-        html (str): Unscanned HTML from the MCP server
-        meta (None | Schema1505): Page metadata from the MCP server, including network access, permissions and border
-            preferences
-    """
+    """ """
 
-    uri: str
-    html: str
-    meta: None | Schema1505
+    additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
-        from ..models.schema_1505 import Schema1505
-
-        uri = self.uri
-
-        html = self.html
-
-        meta: dict[str, Any] | None
-        if isinstance(self.meta, Schema1505):
-            meta = self.meta.to_dict()
-        else:
-            meta = self.meta
 
         field_dict: dict[str, Any] = {}
-
-        field_dict.update(
-            {
-                "uri": uri,
-                "html": html,
-                "meta": meta,
-            }
-        )
+        field_dict.update(self.additional_properties)
 
         return field_dict
 
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
-        from ..models.schema_1505 import Schema1505
-
         d = dict(src_dict)
-        uri = d.pop("uri")
+        schema_1504 = cls()
 
-        html = d.pop("html")
-
-        def _parse_meta(data: object) -> None | Schema1505:
-            if data is None:
-                return data
-            try:
-                if not isinstance(data, dict):
-                    raise TypeError()
-                meta_type_0 = Schema1505.from_dict(data)
-
-                return meta_type_0
-            except (TypeError, ValueError, AttributeError, KeyError):
-                pass
-            return cast(None | Schema1505, data)
-
-        meta = _parse_meta(d.pop("meta"))
-
-        schema_1504 = cls(
-            uri=uri,
-            html=html,
-            meta=meta,
-        )
-
+        schema_1504.additional_properties = d
         return schema_1504
+
+    @property
+    def additional_keys(self) -> list[str]:
+        return list(self.additional_properties.keys())
+
+    def __getitem__(self, key: str) -> Any:
+        return self.additional_properties[key]
+
+    def __setitem__(self, key: str, value: Any) -> None:
+        self.additional_properties[key] = value
+
+    def __delitem__(self, key: str) -> None:
+        del self.additional_properties[key]
+
+    def __contains__(self, key: str) -> bool:
+        return key in self.additional_properties

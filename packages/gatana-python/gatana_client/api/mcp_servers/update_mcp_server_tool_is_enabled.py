@@ -7,7 +7,7 @@ import httpx
 from ... import errors
 from ...client import AuthenticatedClient, Client
 from ...models.schema_226 import Schema226
-from ...models.schema_856 import Schema856
+from ...models.schema_855 import Schema855
 from ...types import UNSET, Response, Unset
 
 
@@ -36,9 +36,9 @@ def _get_kwargs(
     return _kwargs
 
 
-def _parse_response(*, client: AuthenticatedClient | Client, response: httpx.Response) -> Schema856 | None:
+def _parse_response(*, client: AuthenticatedClient | Client, response: httpx.Response) -> Schema855 | None:
     if response.status_code == 200:
-        response_200 = Schema856.from_dict(response.json())
+        response_200 = Schema855.from_dict(response.json())
 
         return response_200
 
@@ -48,7 +48,7 @@ def _parse_response(*, client: AuthenticatedClient | Client, response: httpx.Res
         return None
 
 
-def _build_response(*, client: AuthenticatedClient | Client, response: httpx.Response) -> Response[Schema856]:
+def _build_response(*, client: AuthenticatedClient | Client, response: httpx.Response) -> Response[Schema855]:
     return Response(
         status_code=HTTPStatus(response.status_code),
         content=response.content,
@@ -63,7 +63,7 @@ def sync_detailed(
     *,
     client: AuthenticatedClient | Client,
     body: Schema226 | Unset = UNSET,
-) -> Response[Schema856]:
+) -> Response[Schema855]:
     """Enable or disable a single tool of an MCP server. Tells the connected MCP clients that the tool list
     changed
 
@@ -77,7 +77,7 @@ def sync_detailed(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[Schema856]
+        Response[Schema855]
     """
 
     kwargs = _get_kwargs(
@@ -99,7 +99,7 @@ def sync(
     *,
     client: AuthenticatedClient | Client,
     body: Schema226 | Unset = UNSET,
-) -> Schema856 | None:
+) -> Schema855 | None:
     """Enable or disable a single tool of an MCP server. Tells the connected MCP clients that the tool list
     changed
 
@@ -113,7 +113,7 @@ def sync(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Schema856
+        Schema855
     """
 
     return sync_detailed(
@@ -130,7 +130,7 @@ async def asyncio_detailed(
     *,
     client: AuthenticatedClient | Client,
     body: Schema226 | Unset = UNSET,
-) -> Response[Schema856]:
+) -> Response[Schema855]:
     """Enable or disable a single tool of an MCP server. Tells the connected MCP clients that the tool list
     changed
 
@@ -144,7 +144,7 @@ async def asyncio_detailed(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[Schema856]
+        Response[Schema855]
     """
 
     kwargs = _get_kwargs(
@@ -164,7 +164,7 @@ async def asyncio(
     *,
     client: AuthenticatedClient | Client,
     body: Schema226 | Unset = UNSET,
-) -> Schema856 | None:
+) -> Schema855 | None:
     """Enable or disable a single tool of an MCP server. Tells the connected MCP clients that the tool list
     changed
 
@@ -178,7 +178,7 @@ async def asyncio(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Schema856
+        Schema855
     """
 
     return (

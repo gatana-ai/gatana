@@ -18,7 +18,6 @@ class Schema485:
         id (str):
         tenant_id (str):
         name (str):
-        api_key (str):
         email (str):
         role (Schema486):
         is_service_account (bool):
@@ -30,7 +29,6 @@ class Schema485:
     id: str
     tenant_id: str
     name: str
-    api_key: str
     email: str
     role: Schema486
     is_service_account: bool
@@ -44,8 +42,6 @@ class Schema485:
         tenant_id = self.tenant_id
 
         name = self.name
-
-        api_key = self.api_key
 
         email = self.email
 
@@ -66,7 +62,6 @@ class Schema485:
                 "id": id,
                 "tenantId": tenant_id,
                 "name": name,
-                "apiKey": api_key,
                 "email": email,
                 "role": role,
                 "isServiceAccount": is_service_account,
@@ -88,8 +83,6 @@ class Schema485:
 
         name = d.pop("name")
 
-        api_key = d.pop("apiKey")
-
         email = d.pop("email")
 
         role = Schema486(d.pop("role"))
@@ -106,7 +99,6 @@ class Schema485:
             id=id,
             tenant_id=tenant_id,
             name=name,
-            api_key=api_key,
             email=email,
             role=role,
             is_service_account=is_service_account,

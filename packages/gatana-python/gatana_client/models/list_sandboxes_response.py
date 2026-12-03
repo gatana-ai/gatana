@@ -23,9 +23,9 @@ class ListSandboxesResponse:
 
     def to_dict(self) -> dict[str, Any]:
         sandboxes = []
-        for componentsschemas_schema1309_item_data in self.sandboxes:
-            componentsschemas_schema1309_item = componentsschemas_schema1309_item_data.to_dict()
-            sandboxes.append(componentsschemas_schema1309_item)
+        for componentsschemas_schema1308_item_data in self.sandboxes:
+            componentsschemas_schema1308_item = componentsschemas_schema1308_item_data.to_dict()
+            sandboxes.append(componentsschemas_schema1308_item)
 
         field_dict: dict[str, Any] = {}
 
@@ -44,10 +44,10 @@ class ListSandboxesResponse:
         d = dict(src_dict)
         sandboxes = []
         _sandboxes = d.pop("sandboxes")
-        for componentsschemas_schema1309_item_data in _sandboxes:
-            componentsschemas_schema1309_item = SandboxDto.from_dict(componentsschemas_schema1309_item_data)
+        for componentsschemas_schema1308_item_data in _sandboxes:
+            componentsschemas_schema1308_item = SandboxDto.from_dict(componentsschemas_schema1308_item_data)
 
-            sandboxes.append(componentsschemas_schema1309_item)
+            sandboxes.append(componentsschemas_schema1308_item)
 
         list_sandboxes_response = cls(
             sandboxes=sandboxes,

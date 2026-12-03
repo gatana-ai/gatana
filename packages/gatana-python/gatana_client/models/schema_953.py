@@ -12,12 +12,8 @@ T = TypeVar("T", bound="Schema953")
 class Schema953:
     """
     Attributes:
-        cpu (str): CPU reserved for the deployment, in Kubernetes quantity format (e.g. "250m" or "1"). This is the
-            minimum the deployment is guaranteed when the hardware is busy; when capacity is free it may use more. Reserved
-            capacity counts against the organization total even while the server idles, so keep it at what the server needs,
-            not what it may burst to
-        memory (str): Memory reserved for the deployment, in Kubernetes quantity format (e.g. "384Mi" or "1Gi"). Unlike
-            CPU this is also the hard ceiling: a process that exceeds it is terminated
+        cpu (str): CPU limit in Kubernetes quantity format (e.g. "500m" or "1")
+        memory (str): Memory limit in Kubernetes quantity format (e.g. "512Mi" or "1Gi")
     """
 
     cpu: str

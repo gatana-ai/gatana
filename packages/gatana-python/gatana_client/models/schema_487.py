@@ -25,7 +25,6 @@ class Schema487:
         id (str):
         is_mcp_authorization_api_key_enabled (bool):
         is_output_compression_allowed (bool):
-        grant_users_install_servers_policy (bool):
         display_name (str):
         is_trial (bool):
         is_per_seat_subscription (bool):
@@ -49,7 +48,6 @@ class Schema487:
     id: str
     is_mcp_authorization_api_key_enabled: bool
     is_output_compression_allowed: bool
-    grant_users_install_servers_policy: bool
     display_name: str
     is_trial: bool
     is_per_seat_subscription: bool
@@ -73,8 +71,6 @@ class Schema487:
         is_mcp_authorization_api_key_enabled = self.is_mcp_authorization_api_key_enabled
 
         is_output_compression_allowed = self.is_output_compression_allowed
-
-        grant_users_install_servers_policy = self.grant_users_install_servers_policy
 
         display_name = self.display_name
 
@@ -121,7 +117,6 @@ class Schema487:
                 "id": id,
                 "isMcpAuthorizationApiKeyEnabled": is_mcp_authorization_api_key_enabled,
                 "isOutputCompressionAllowed": is_output_compression_allowed,
-                "grantUsersInstallServersPolicy": grant_users_install_servers_policy,
                 "displayName": display_name,
                 "isTrial": is_trial,
                 "isPerSeatSubscription": is_per_seat_subscription,
@@ -157,8 +152,6 @@ class Schema487:
         is_mcp_authorization_api_key_enabled = d.pop("isMcpAuthorizationApiKeyEnabled")
 
         is_output_compression_allowed = d.pop("isOutputCompressionAllowed")
-
-        grant_users_install_servers_policy = d.pop("grantUsersInstallServersPolicy")
 
         display_name = d.pop("displayName")
 
@@ -222,7 +215,6 @@ class Schema487:
             id=id,
             is_mcp_authorization_api_key_enabled=is_mcp_authorization_api_key_enabled,
             is_output_compression_allowed=is_output_compression_allowed,
-            grant_users_install_servers_policy=grant_users_install_servers_policy,
             display_name=display_name,
             is_trial=is_trial,
             is_per_seat_subscription=is_per_seat_subscription,

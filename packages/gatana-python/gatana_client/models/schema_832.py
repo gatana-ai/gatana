@@ -1,9 +1,13 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import Any, TypeVar
+from typing import TYPE_CHECKING, Any, TypeVar
 
 from attrs import define as _attrs_define
+
+if TYPE_CHECKING:
+    from ..models.server_tool_dto import ServerToolDto
+
 
 T = TypeVar("T", bound="Schema832")
 
@@ -12,24 +16,22 @@ T = TypeVar("T", bound="Schema832")
 class Schema832:
     """
     Attributes:
-        success (bool):
-        error (str):
+        tools (list[ServerToolDto]):
     """
 
-    success: bool
-    error: str
+    tools: list[ServerToolDto]
 
     def to_dict(self) -> dict[str, Any]:
-        success = self.success
-
-        error = self.error
+        tools = []
+        for tools_item_data in self.tools:
+            tools_item = tools_item_data.to_dict()
+            tools.append(tools_item)
 
         field_dict: dict[str, Any] = {}
 
         field_dict.update(
             {
-                "success": success,
-                "error": error,
+                "tools": tools,
             }
         )
 
@@ -37,14 +39,18 @@ class Schema832:
 
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
-        d = dict(src_dict)
-        success = d.pop("success")
+        from ..models.server_tool_dto import ServerToolDto
 
-        error = d.pop("error")
+        d = dict(src_dict)
+        tools = []
+        _tools = d.pop("tools")
+        for tools_item_data in _tools:
+            tools_item = ServerToolDto.from_dict(tools_item_data)
+
+            tools.append(tools_item)
 
         schema_832 = cls(
-            success=success,
-            error=error,
+            tools=tools,
         )
 
         return schema_832

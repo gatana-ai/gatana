@@ -5,7 +5,7 @@ from typing import Any, TypeVar, cast
 
 from attrs import define as _attrs_define
 
-from ..models.schema_894 import Schema894
+from ..models.schema_893 import Schema893
 from ..types import UNSET, Unset
 
 T = TypeVar("T", bound="GetCredentialTokenResponse")
@@ -15,13 +15,13 @@ T = TypeVar("T", bound="GetCredentialTokenResponse")
 class GetCredentialTokenResponse:
     """
     Attributes:
-        type_ (Schema894):
+        type_ (Schema893):
         access_token (str | Unset):
         expires_at (float | Unset):
         apikeys (list[list[str]] | Unset):
     """
 
-    type_: Schema894
+    type_: Schema893
     access_token: str | Unset = UNSET
     expires_at: float | Unset = UNSET
     apikeys: list[list[str]] | Unset = UNSET
@@ -36,14 +36,14 @@ class GetCredentialTokenResponse:
         apikeys: list[list[str]] | Unset = UNSET
         if not isinstance(self.apikeys, Unset):
             apikeys = []
-            for componentsschemas_schema899_item_data in self.apikeys:
-                componentsschemas_schema899_item = []
-                for componentsschemas_schema899_item_item_data in componentsschemas_schema899_item_data:
-                    componentsschemas_schema899_item_item: str
-                    componentsschemas_schema899_item_item = componentsschemas_schema899_item_item_data
-                    componentsschemas_schema899_item.append(componentsschemas_schema899_item_item)
+            for componentsschemas_schema898_item_data in self.apikeys:
+                componentsschemas_schema898_item = []
+                for componentsschemas_schema898_item_item_data in componentsschemas_schema898_item_data:
+                    componentsschemas_schema898_item_item: str
+                    componentsschemas_schema898_item_item = componentsschemas_schema898_item_item_data
+                    componentsschemas_schema898_item.append(componentsschemas_schema898_item_item)
 
-                apikeys.append(componentsschemas_schema899_item)
+                apikeys.append(componentsschemas_schema898_item)
 
         field_dict: dict[str, Any] = {}
 
@@ -64,7 +64,7 @@ class GetCredentialTokenResponse:
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
         d = dict(src_dict)
-        type_ = Schema894(d.pop("type"))
+        type_ = Schema893(d.pop("type"))
 
         access_token = d.pop("accessToken", UNSET)
 
@@ -74,21 +74,21 @@ class GetCredentialTokenResponse:
         apikeys: list[list[str]] | Unset = UNSET
         if _apikeys is not UNSET:
             apikeys = []
-            for componentsschemas_schema899_item_data in _apikeys:
-                componentsschemas_schema899_item = []
-                _componentsschemas_schema899_item = componentsschemas_schema899_item_data
-                for componentsschemas_schema899_item_item_data in _componentsschemas_schema899_item:
+            for componentsschemas_schema898_item_data in _apikeys:
+                componentsschemas_schema898_item = []
+                _componentsschemas_schema898_item = componentsschemas_schema898_item_data
+                for componentsschemas_schema898_item_item_data in _componentsschemas_schema898_item:
 
-                    def _parse_componentsschemas_schema899_item_item(data: object) -> str:
+                    def _parse_componentsschemas_schema898_item_item(data: object) -> str:
                         return cast(str, data)
 
-                    componentsschemas_schema899_item_item = _parse_componentsschemas_schema899_item_item(
-                        componentsschemas_schema899_item_item_data
+                    componentsschemas_schema898_item_item = _parse_componentsschemas_schema898_item_item(
+                        componentsschemas_schema898_item_item_data
                     )
 
-                    componentsschemas_schema899_item.append(componentsschemas_schema899_item_item)
+                    componentsschemas_schema898_item.append(componentsschemas_schema898_item_item)
 
-                apikeys.append(componentsschemas_schema899_item)
+                apikeys.append(componentsschemas_schema898_item)
 
         get_credential_token_response = cls(
             type_=type_,

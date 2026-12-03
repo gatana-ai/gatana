@@ -20,9 +20,8 @@ class AuditLogResponse:
         event_name (str):
         user_id (None | str):
         details (Any):
-        only_superadmin_visibility (bool):
         created_at (str):
-        user_full_name (str):
+        user_full_name (None | str):
         user_email (None | str):
         team_name (None | str):
         server_slug (None | str):
@@ -38,9 +37,8 @@ class AuditLogResponse:
     event_name: str
     user_id: None | str
     details: Any
-    only_superadmin_visibility: bool
     created_at: str
-    user_full_name: str
+    user_full_name: None | str
     user_email: None | str
     team_name: None | str
     server_slug: None | str
@@ -67,10 +65,9 @@ class AuditLogResponse:
 
         details = self.details
 
-        only_superadmin_visibility = self.only_superadmin_visibility
-
         created_at = self.created_at
 
+        user_full_name: None | str
         user_full_name = self.user_full_name
 
         user_email: None | str
@@ -100,7 +97,6 @@ class AuditLogResponse:
                 "eventName": event_name,
                 "userId": user_id,
                 "details": details,
-                "onlySuperadminVisibility": only_superadmin_visibility,
                 "createdAt": created_at,
                 "userFullName": user_full_name,
                 "userEmail": user_email,
@@ -147,11 +143,14 @@ class AuditLogResponse:
 
         details = d.pop("details")
 
-        only_superadmin_visibility = d.pop("onlySuperadminVisibility")
-
         created_at = d.pop("createdAt")
 
-        user_full_name = d.pop("userFullName")
+        def _parse_user_full_name(data: object) -> None | str:
+            if data is None:
+                return data
+            return cast(None | str, data)
+
+        user_full_name = _parse_user_full_name(d.pop("userFullName"))
 
         def _parse_user_email(data: object) -> None | str:
             if data is None:
@@ -197,7 +196,6 @@ class AuditLogResponse:
             event_name=event_name,
             user_id=user_id,
             details=details,
-            only_superadmin_visibility=only_superadmin_visibility,
             created_at=created_at,
             user_full_name=user_full_name,
             user_email=user_email,

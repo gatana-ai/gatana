@@ -5,12 +5,12 @@ from typing import TYPE_CHECKING, Any, TypeVar
 
 from attrs import define as _attrs_define
 
-from ..models.schema_767 import Schema767
+from ..models.schema_766 import Schema766
 from ..types import UNSET, Unset
 
 if TYPE_CHECKING:
-    from ..models.schema_768 import Schema768
-    from ..models.schema_771 import Schema771
+    from ..models.schema_767 import Schema767
+    from ..models.schema_770 import Schema770
 
 
 T = TypeVar("T", bound="Schema773")
@@ -20,14 +20,14 @@ T = TypeVar("T", bound="Schema773")
 class Schema773:
     """
     Attributes:
-        mode (Schema767):
-        settings (Schema771):
-        actions (Schema768 | Unset): Actions for On mode. Missing targets use organization defaults or built-in values
+        mode (Schema766):
+        settings (Schema770):
+        actions (Schema767 | Unset): Actions for On mode. Missing targets use organization defaults or built-in values
     """
 
-    mode: Schema767
-    settings: Schema771
-    actions: Schema768 | Unset = UNSET
+    mode: Schema766
+    settings: Schema770
+    actions: Schema767 | Unset = UNSET
 
     def to_dict(self) -> dict[str, Any]:
         mode = self.mode.value
@@ -53,20 +53,20 @@ class Schema773:
 
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
-        from ..models.schema_768 import Schema768
-        from ..models.schema_771 import Schema771
+        from ..models.schema_767 import Schema767
+        from ..models.schema_770 import Schema770
 
         d = dict(src_dict)
-        mode = Schema767(d.pop("mode"))
+        mode = Schema766(d.pop("mode"))
 
-        settings = Schema771.from_dict(d.pop("settings"))
+        settings = Schema770.from_dict(d.pop("settings"))
 
         _actions = d.pop("actions", UNSET)
-        actions: Schema768 | Unset
+        actions: Schema767 | Unset
         if isinstance(_actions, Unset):
             actions = UNSET
         else:
-            actions = Schema768.from_dict(_actions)
+            actions = Schema767.from_dict(_actions)
 
         schema_773 = cls(
             mode=mode,

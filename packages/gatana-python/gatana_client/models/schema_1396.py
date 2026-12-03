@@ -2,10 +2,8 @@ from enum import Enum
 
 
 class Schema1396(str, Enum):
-    FRAUNCES = "fraunces"
-    INTER = "inter"
-    SYSTEM_SANS = "system-sans"
-    SYSTEM_SERIF = "system-serif"
+    JETBRAINS_MONO = "jetbrains-mono"
+    SYSTEM_MONO = "system-mono"
 
     def __str__(self) -> str:
         return str(self.value)

@@ -5,7 +5,7 @@ from typing import Any, TypeVar
 
 from attrs import define as _attrs_define
 
-from ..models.schema_919 import Schema919
+from ..models.schema_918 import Schema918
 
 T = TypeVar("T", bound="TenantOidcConfiguration")
 
@@ -25,7 +25,7 @@ class TenantOidcConfiguration:
         jwks_uri (str): URL of the JSON Web Key Set
         client_id (str): OAuth client ID
         client_secret (str): OAuth client secret
-        client_auth_method (Schema919): Client authentication method used at the token endpoint
+        client_auth_method (Schema918): Client authentication method used at the token endpoint
         scopes (str): Space-separated OAuth scopes to request
     """
 
@@ -40,7 +40,7 @@ class TenantOidcConfiguration:
     jwks_uri: str
     client_id: str
     client_secret: str
-    client_auth_method: Schema919
+    client_auth_method: Schema918
     scopes: str
 
     def to_dict(self) -> dict[str, Any]:
@@ -117,7 +117,7 @@ class TenantOidcConfiguration:
 
         client_secret = d.pop("clientSecret")
 
-        client_auth_method = Schema919(d.pop("clientAuthMethod"))
+        client_auth_method = Schema918(d.pop("clientAuthMethod"))
 
         scopes = d.pop("scopes")
 

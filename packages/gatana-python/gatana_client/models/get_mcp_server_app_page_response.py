@@ -6,8 +6,8 @@ from typing import TYPE_CHECKING, Any, TypeVar, cast
 from attrs import define as _attrs_define
 
 if TYPE_CHECKING:
-    from ..models.schema_1504 import Schema1504
-    from ..models.schema_1507 import Schema1507
+    from ..models.schema_1503 import Schema1503
+    from ..models.schema_1506 import Schema1506
 
 
 T = TypeVar("T", bound="GetMcpServerAppPageResponse")
@@ -17,25 +17,25 @@ T = TypeVar("T", bound="GetMcpServerAppPageResponse")
 class GetMcpServerAppPageResponse:
     """
     Attributes:
-        page (None | Schema1504): App page. Null if credentials are missing
-        credential_prompt (None | Schema1507): Prompt for missing server credentials
+        page (None | Schema1503): App page. Null if credentials are missing
+        credential_prompt (None | Schema1506): Prompt for missing server credentials
     """
 
-    page: None | Schema1504
-    credential_prompt: None | Schema1507
+    page: None | Schema1503
+    credential_prompt: None | Schema1506
 
     def to_dict(self) -> dict[str, Any]:
-        from ..models.schema_1504 import Schema1504
-        from ..models.schema_1507 import Schema1507
+        from ..models.schema_1503 import Schema1503
+        from ..models.schema_1506 import Schema1506
 
         page: dict[str, Any] | None
-        if isinstance(self.page, Schema1504):
+        if isinstance(self.page, Schema1503):
             page = self.page.to_dict()
         else:
             page = self.page
 
         credential_prompt: dict[str, Any] | None
-        if isinstance(self.credential_prompt, Schema1507):
+        if isinstance(self.credential_prompt, Schema1506):
             credential_prompt = self.credential_prompt.to_dict()
         else:
             credential_prompt = self.credential_prompt
@@ -53,38 +53,38 @@ class GetMcpServerAppPageResponse:
 
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
-        from ..models.schema_1504 import Schema1504
-        from ..models.schema_1507 import Schema1507
+        from ..models.schema_1503 import Schema1503
+        from ..models.schema_1506 import Schema1506
 
         d = dict(src_dict)
 
-        def _parse_page(data: object) -> None | Schema1504:
+        def _parse_page(data: object) -> None | Schema1503:
             if data is None:
                 return data
             try:
                 if not isinstance(data, dict):
                     raise TypeError()
-                componentsschemas_schema1503_type_0 = Schema1504.from_dict(data)
+                componentsschemas_schema1502_type_0 = Schema1503.from_dict(data)
 
-                return componentsschemas_schema1503_type_0
+                return componentsschemas_schema1502_type_0
             except (TypeError, ValueError, AttributeError, KeyError):
                 pass
-            return cast(None | Schema1504, data)
+            return cast(None | Schema1503, data)
 
         page = _parse_page(d.pop("page"))
 
-        def _parse_credential_prompt(data: object) -> None | Schema1507:
+        def _parse_credential_prompt(data: object) -> None | Schema1506:
             if data is None:
                 return data
             try:
                 if not isinstance(data, dict):
                     raise TypeError()
-                componentsschemas_schema1506_type_0 = Schema1507.from_dict(data)
+                componentsschemas_schema1505_type_0 = Schema1506.from_dict(data)
 
-                return componentsschemas_schema1506_type_0
+                return componentsschemas_schema1505_type_0
             except (TypeError, ValueError, AttributeError, KeyError):
                 pass
-            return cast(None | Schema1507, data)
+            return cast(None | Schema1506, data)
 
         credential_prompt = _parse_credential_prompt(d.pop("credentialPrompt"))
 

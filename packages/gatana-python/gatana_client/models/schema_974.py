@@ -4,65 +4,44 @@ from collections.abc import Mapping
 from typing import Any, TypeVar
 
 from attrs import define as _attrs_define
-
-from ..models.schema_769 import Schema769
-from ..models.schema_770 import Schema770
-from ..types import UNSET, Unset
+from attrs import field as _attrs_field
 
 T = TypeVar("T", bound="Schema974")
 
 
 @_attrs_define
 class Schema974:
-    """Actions for On mode. Missing targets use organization defaults or built-in values
+    """ """
 
-    Attributes:
-        arguments (Schema769 | Unset):
-        result (Schema770 | Unset):
-    """
-
-    arguments: Schema769 | Unset = UNSET
-    result: Schema770 | Unset = UNSET
+    additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
-        arguments: str | Unset = UNSET
-        if not isinstance(self.arguments, Unset):
-            arguments = self.arguments.value
-
-        result: str | Unset = UNSET
-        if not isinstance(self.result, Unset):
-            result = self.result.value
 
         field_dict: dict[str, Any] = {}
-
-        field_dict.update({})
-        if arguments is not UNSET:
-            field_dict["arguments"] = arguments
-        if result is not UNSET:
-            field_dict["result"] = result
+        field_dict.update(self.additional_properties)
 
         return field_dict
 
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
         d = dict(src_dict)
-        _arguments = d.pop("arguments", UNSET)
-        arguments: Schema769 | Unset
-        if isinstance(_arguments, Unset):
-            arguments = UNSET
-        else:
-            arguments = Schema769(_arguments)
+        schema_974 = cls()
 
-        _result = d.pop("result", UNSET)
-        result: Schema770 | Unset
-        if isinstance(_result, Unset):
-            result = UNSET
-        else:
-            result = Schema770(_result)
-
-        schema_974 = cls(
-            arguments=arguments,
-            result=result,
-        )
-
+        schema_974.additional_properties = d
         return schema_974
+
+    @property
+    def additional_keys(self) -> list[str]:
+        return list(self.additional_properties.keys())
+
+    def __getitem__(self, key: str) -> Any:
+        return self.additional_properties[key]
+
+    def __setitem__(self, key: str, value: Any) -> None:
+        self.additional_properties[key] = value
+
+    def __delitem__(self, key: str) -> None:
+        del self.additional_properties[key]
+
+    def __contains__(self, key: str) -> bool:
+        return key in self.additional_properties
