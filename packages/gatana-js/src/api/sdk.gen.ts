@@ -814,7 +814,7 @@ export const getDeploymentsStatus = <ThrowOnError extends boolean = true>(option
 });
 
 /**
- * Get the logs of a container of a pod, or stream them when the Accept header is text/event-stream. Defaults to the server container; set previous=true for the logs of the previous container instance
+ * Get pod container logs with update permission on the server or read permission on the sandbox, with streaming available when the Accept header is text/event-stream
  */
 export const listDeploymentsLogs = <ThrowOnError extends boolean = true>(options: Options<ListDeploymentsLogsData, ThrowOnError>) => (options.client ?? client).get<ListDeploymentsLogsResponses, unknown, ThrowOnError>({
     security: [{ scheme: 'bearer', type: 'http' }, { scheme: 'bearer', type: 'http' }],
@@ -832,7 +832,7 @@ export const listDeploymentsMetrics = <ThrowOnError extends boolean = true>(opti
 });
 
 /**
- * Stream the deployment and pod events of an MCP server as server-sent events. Requires read permission on the server and the Accept header text/event-stream; hostedFunctionId is no longer supported
+ * Stream deployment and pod events with read permission on the MCP server and the Accept header set to text/event-stream
  */
 export const listDeploymentsDeploymentLogs = <ThrowOnError extends boolean = true>(options?: Options<ListDeploymentsDeploymentLogsData, ThrowOnError, ListDeploymentsDeploymentLogsResponse>) => (options?.client ?? client).sse.get<ListDeploymentsDeploymentLogsResponses, unknown, ThrowOnError>({
     security: [{ scheme: 'bearer', type: 'http' }, { scheme: 'bearer', type: 'http' }],

@@ -72,8 +72,8 @@ def sync_detailed(
     container_name: str | Unset = UNSET,
     previous: Schema259 | Unset = UNSET,
 ) -> Response[ListDeploymentsLogsResponse200]:
-    """Get the logs of a container of a pod, or stream them when the Accept header is text/event-stream.
-    Defaults to the server container; set previous=true for the logs of the previous container instance
+    """Get pod container logs with update permission on the server or read permission on the sandbox, with
+    streaming available when the Accept header is text/event-stream
 
     Args:
         pod_name (str): Name of the pod
@@ -108,8 +108,8 @@ def sync(
     container_name: str | Unset = UNSET,
     previous: Schema259 | Unset = UNSET,
 ) -> ListDeploymentsLogsResponse200 | None:
-    """Get the logs of a container of a pod, or stream them when the Accept header is text/event-stream.
-    Defaults to the server container; set previous=true for the logs of the previous container instance
+    """Get pod container logs with update permission on the server or read permission on the sandbox, with
+    streaming available when the Accept header is text/event-stream
 
     Args:
         pod_name (str): Name of the pod
@@ -139,8 +139,8 @@ async def asyncio_detailed(
     container_name: str | Unset = UNSET,
     previous: Schema259 | Unset = UNSET,
 ) -> Response[ListDeploymentsLogsResponse200]:
-    """Get the logs of a container of a pod, or stream them when the Accept header is text/event-stream.
-    Defaults to the server container; set previous=true for the logs of the previous container instance
+    """Get pod container logs with update permission on the server or read permission on the sandbox, with
+    streaming available when the Accept header is text/event-stream
 
     Args:
         pod_name (str): Name of the pod
@@ -173,8 +173,8 @@ async def asyncio(
     container_name: str | Unset = UNSET,
     previous: Schema259 | Unset = UNSET,
 ) -> ListDeploymentsLogsResponse200 | None:
-    """Get the logs of a container of a pod, or stream them when the Accept header is text/event-stream.
-    Defaults to the server container; set previous=true for the logs of the previous container instance
+    """Get pod container logs with update permission on the server or read permission on the sandbox, with
+    streaming available when the Accept header is text/event-stream
 
     Args:
         pod_name (str): Name of the pod

@@ -229,9 +229,8 @@ def sync_detailed(
     | Schema1114
     | Schema1116
 ]:
-    """Stream the deployment and pod events of an MCP server as server-sent events. Requires read
-    permission on the server and the Accept header text/event-stream; hostedFunctionId is no longer
-    supported
+    """Stream deployment and pod events with read permission on the MCP server and the Accept header set to
+    text/event-stream
 
     Args:
         hosted_function_id (str | Unset):
@@ -280,9 +279,8 @@ def sync(
     | Schema1116
     | None
 ):
-    """Stream the deployment and pod events of an MCP server as server-sent events. Requires read
-    permission on the server and the Accept header text/event-stream; hostedFunctionId is no longer
-    supported
+    """Stream deployment and pod events with read permission on the MCP server and the Accept header set to
+    text/event-stream
 
     Args:
         hosted_function_id (str | Unset):
@@ -325,9 +323,8 @@ async def asyncio_detailed(
     | Schema1114
     | Schema1116
 ]:
-    """Stream the deployment and pod events of an MCP server as server-sent events. Requires read
-    permission on the server and the Accept header text/event-stream; hostedFunctionId is no longer
-    supported
+    """Stream deployment and pod events with read permission on the MCP server and the Accept header set to
+    text/event-stream
 
     Args:
         hosted_function_id (str | Unset):
@@ -374,9 +371,8 @@ async def asyncio(
     | Schema1116
     | None
 ):
-    """Stream the deployment and pod events of an MCP server as server-sent events. Requires read
-    permission on the server and the Accept header text/event-stream; hostedFunctionId is no longer
-    supported
+    """Stream deployment and pod events with read permission on the MCP server and the Accept header set to
+    text/event-stream
 
     Args:
         hosted_function_id (str | Unset):
