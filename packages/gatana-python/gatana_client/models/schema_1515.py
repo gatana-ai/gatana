@@ -5,7 +5,7 @@ from typing import Any, TypeVar
 
 from attrs import define as _attrs_define
 
-from ..models.schema_1470 import Schema1470
+from ..models.schema_1487 import Schema1487
 
 T = TypeVar("T", bound="Schema1515")
 
@@ -14,20 +14,20 @@ T = TypeVar("T", bound="Schema1515")
 class Schema1515:
     """
     Attributes:
-        path (str): Path in the skill folder, with / as the separator, e.g. "SKILL.md"
+        path (str): File path in the skill folder, as written in the URI
         size_bytes (float):
         digest (str): SHA-256 digest of the file, as "sha256:<hex>"
-        mime_type (str): Set by Gatana from the file extension
-        encoding (Schema1470): base64 when the bytes are not valid UTF-8
+        mime_type (str): MIME type from the server, or from the file extension if absent
+        encoding (Schema1487): base64 when the bytes are not valid UTF-8
         content (str):
-        uri (str): File URI for agents to use through Gatana
+        uri (str): URI of the file as the server publishes it
     """
 
     path: str
     size_bytes: float
     digest: str
     mime_type: str
-    encoding: Schema1470
+    encoding: Schema1487
     content: str
     uri: str
 
@@ -73,7 +73,7 @@ class Schema1515:
 
         mime_type = d.pop("mimeType")
 
-        encoding = Schema1470(d.pop("encoding"))
+        encoding = Schema1487(d.pop("encoding"))
 
         content = d.pop("content")
 

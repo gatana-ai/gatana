@@ -2,8 +2,9 @@ from enum import Enum
 
 
 class Schema132(str, Enum):
-    STARTTLS = "starttls"
-    TLS = "tls"
+    ORGANIZE = "organize"
+    READ = "read"
+    SEND = "send"
 
     def __str__(self) -> str:
         return str(self.value)

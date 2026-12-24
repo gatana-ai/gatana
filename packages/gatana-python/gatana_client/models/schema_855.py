@@ -10,41 +10,16 @@ T = TypeVar("T", bound="Schema855")
 
 @_attrs_define
 class Schema855:
-    """
-    Attributes:
-        success (bool):
-        message (str):
-    """
-
-    success: bool
-    message: str
+    """ """
 
     def to_dict(self) -> dict[str, Any]:
-        success = self.success
-
-        message = self.message
 
         field_dict: dict[str, Any] = {}
-
-        field_dict.update(
-            {
-                "success": success,
-                "message": message,
-            }
-        )
 
         return field_dict
 
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
-        d = dict(src_dict)
-        success = d.pop("success")
-
-        message = d.pop("message")
-
-        schema_855 = cls(
-            success=success,
-            message=message,
-        )
+        schema_855 = cls()
 
         return schema_855

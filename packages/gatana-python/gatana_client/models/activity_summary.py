@@ -28,16 +28,16 @@ class ActivitySummary:
 
     def to_dict(self) -> dict[str, Any]:
         days = []
-        for componentsschemas_schema520_item_data in self.days:
-            componentsschemas_schema520_item = componentsschemas_schema520_item_data.to_dict()
-            days.append(componentsschemas_schema520_item)
+        for componentsschemas_schema528_item_data in self.days:
+            componentsschemas_schema528_item = componentsschemas_schema528_item_data.to_dict()
+            days.append(componentsschemas_schema528_item)
 
         total = self.total
 
         servers = []
-        for componentsschemas_schema524_item_data in self.servers:
-            componentsschemas_schema524_item = componentsschemas_schema524_item_data.to_dict()
-            servers.append(componentsschemas_schema524_item)
+        for componentsschemas_schema532_item_data in self.servers:
+            componentsschemas_schema532_item = componentsschemas_schema532_item_data.to_dict()
+            servers.append(componentsschemas_schema532_item)
 
         field_dict: dict[str, Any] = {}
 
@@ -59,19 +59,19 @@ class ActivitySummary:
         d = dict(src_dict)
         days = []
         _days = d.pop("days")
-        for componentsschemas_schema520_item_data in _days:
-            componentsschemas_schema520_item = ActivityDay.from_dict(componentsschemas_schema520_item_data)
+        for componentsschemas_schema528_item_data in _days:
+            componentsschemas_schema528_item = ActivityDay.from_dict(componentsschemas_schema528_item_data)
 
-            days.append(componentsschemas_schema520_item)
+            days.append(componentsschemas_schema528_item)
 
         total = d.pop("total")
 
         servers = []
         _servers = d.pop("servers")
-        for componentsschemas_schema524_item_data in _servers:
-            componentsschemas_schema524_item = ActivityServer.from_dict(componentsschemas_schema524_item_data)
+        for componentsschemas_schema532_item_data in _servers:
+            componentsschemas_schema532_item = ActivityServer.from_dict(componentsschemas_schema532_item_data)
 
-            servers.append(componentsschemas_schema524_item)
+            servers.append(componentsschemas_schema532_item)
 
         activity_summary = cls(
             days=days,

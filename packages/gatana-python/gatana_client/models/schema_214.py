@@ -2,8 +2,10 @@ from enum import Enum
 
 
 class Schema214(str, Enum):
-    SPEC = "spec"
-    SPECURL = "specUrl"
+    AUDIT = "audit"
+    BLOCK = "block"
+    OFF = "off"
+    REDACT = "redact"
 
     def __str__(self) -> str:
         return str(self.value)

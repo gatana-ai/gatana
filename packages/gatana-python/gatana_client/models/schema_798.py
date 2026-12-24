@@ -5,51 +5,56 @@ from typing import Any, TypeVar
 
 from attrs import define as _attrs_define
 
-from ..models.transport_config_type import TransportConfigType
-from ..types import UNSET, Unset
+from ..models.protection_value_source import ProtectionValueSource
 
 T = TypeVar("T", bound="Schema798")
 
 
 @_attrs_define
 class Schema798:
-    """Transport type and, when available, the built-in server ID.
-
+    """
     Attributes:
-        type_ (TransportConfigType):
-        id (str | Unset):
+        value (Any):
+        source (ProtectionValueSource):
+        inherited (Any): The value used when the server has no override
     """
 
-    type_: TransportConfigType
-    id: str | Unset = UNSET
+    value: Any
+    source: ProtectionValueSource
+    inherited: Any
 
     def to_dict(self) -> dict[str, Any]:
-        type_ = self.type_.value
+        value = self.value
 
-        id = self.id
+        source = self.source.value
+
+        inherited = self.inherited
 
         field_dict: dict[str, Any] = {}
 
         field_dict.update(
             {
-                "type": type_,
+                "value": value,
+                "source": source,
+                "inherited": inherited,
             }
         )
-        if id is not UNSET:
-            field_dict["id"] = id
 
         return field_dict
 
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
         d = dict(src_dict)
-        type_ = TransportConfigType(d.pop("type"))
+        value = d.pop("value")
 
-        id = d.pop("id", UNSET)
+        source = ProtectionValueSource(d.pop("source"))
+
+        inherited = d.pop("inherited")
 
         schema_798 = cls(
-            type_=type_,
-            id=id,
+            value=value,
+            source=source,
+            inherited=inherited,
         )
 
         return schema_798

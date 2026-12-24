@@ -6,7 +6,7 @@ import httpx
 from ... import errors
 from ...client import AuthenticatedClient, Client
 from ...models.list_deployments_logs_response_200 import ListDeploymentsLogsResponse200
-from ...models.schema_259 import Schema259
+from ...models.schema_267 import Schema267
 from ...types import UNSET, Response, Unset
 
 
@@ -14,7 +14,7 @@ def _get_kwargs(
     *,
     pod_name: str,
     container_name: str | Unset = UNSET,
-    previous: Schema259 | Unset = UNSET,
+    previous: Schema267 | Unset = UNSET,
 ) -> dict[str, Any]:
 
     params: dict[str, Any] = {}
@@ -70,7 +70,7 @@ def sync_detailed(
     client: AuthenticatedClient | Client,
     pod_name: str,
     container_name: str | Unset = UNSET,
-    previous: Schema259 | Unset = UNSET,
+    previous: Schema267 | Unset = UNSET,
 ) -> Response[ListDeploymentsLogsResponse200]:
     """Get pod container logs with update permission on the server or read permission on the sandbox, with
     streaming available when the Accept header is text/event-stream
@@ -78,7 +78,7 @@ def sync_detailed(
     Args:
         pod_name (str): Name of the pod
         container_name (str | Unset):
-        previous (Schema259 | Unset):
+        previous (Schema267 | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -106,7 +106,7 @@ def sync(
     client: AuthenticatedClient | Client,
     pod_name: str,
     container_name: str | Unset = UNSET,
-    previous: Schema259 | Unset = UNSET,
+    previous: Schema267 | Unset = UNSET,
 ) -> ListDeploymentsLogsResponse200 | None:
     """Get pod container logs with update permission on the server or read permission on the sandbox, with
     streaming available when the Accept header is text/event-stream
@@ -114,7 +114,7 @@ def sync(
     Args:
         pod_name (str): Name of the pod
         container_name (str | Unset):
-        previous (Schema259 | Unset):
+        previous (Schema267 | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -137,7 +137,7 @@ async def asyncio_detailed(
     client: AuthenticatedClient | Client,
     pod_name: str,
     container_name: str | Unset = UNSET,
-    previous: Schema259 | Unset = UNSET,
+    previous: Schema267 | Unset = UNSET,
 ) -> Response[ListDeploymentsLogsResponse200]:
     """Get pod container logs with update permission on the server or read permission on the sandbox, with
     streaming available when the Accept header is text/event-stream
@@ -145,7 +145,7 @@ async def asyncio_detailed(
     Args:
         pod_name (str): Name of the pod
         container_name (str | Unset):
-        previous (Schema259 | Unset):
+        previous (Schema267 | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -171,7 +171,7 @@ async def asyncio(
     client: AuthenticatedClient | Client,
     pod_name: str,
     container_name: str | Unset = UNSET,
-    previous: Schema259 | Unset = UNSET,
+    previous: Schema267 | Unset = UNSET,
 ) -> ListDeploymentsLogsResponse200 | None:
     """Get pod container logs with update permission on the server or read permission on the sandbox, with
     streaming available when the Accept header is text/event-stream
@@ -179,7 +179,7 @@ async def asyncio(
     Args:
         pod_name (str): Name of the pod
         container_name (str | Unset):
-        previous (Schema259 | Unset):
+        previous (Schema267 | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.

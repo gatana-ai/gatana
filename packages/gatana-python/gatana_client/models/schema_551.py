@@ -1,100 +1,56 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar
+from typing import Any, TypeVar
 
 from attrs import define as _attrs_define
-
-from ..models.schema_556 import Schema556
-
-if TYPE_CHECKING:
-    from ..models.profile_assignment import ProfileAssignment
-
 
 T = TypeVar("T", bound="Schema551")
 
 
 @_attrs_define
 class Schema551:
-    """The authenticated user
+    """Pagination metadata
 
     Attributes:
-        id (str): Unique ID of the user
-        tenant_id (str): ID of the tenant that owns the user
-        name (str): Display name of the user
-        email (str): Email address of the user
-        role (Schema556):
-        is_disabled (bool): Whether the user is disabled
-        is_service_account (bool): Whether the user is a service account
-        is_invited (bool): Whether the user was invited and has not set a password yet
-        profile_ids (list[ProfileAssignment]): Profile assignments of the user
-        is_scim_managed (bool): Whether the user is managed through SCIM provisioning
-        scim_external_id (str): SCIM external ID of the user
-        created_at (str): Time when the user was created
-        updated_at (str): Time when the user was last updated
+        page (float): Current page number
+        limit (float): Maximum number of items per page
+        total (float): Total number of items across all pages
+        total_pages (float): Total number of pages
+        has_next (bool): Whether a next page exists
+        has_prev (bool): Whether a previous page exists
     """
 
-    id: str
-    tenant_id: str
-    name: str
-    email: str
-    role: Schema556
-    is_disabled: bool
-    is_service_account: bool
-    is_invited: bool
-    profile_ids: list[ProfileAssignment]
-    is_scim_managed: bool
-    scim_external_id: str
-    created_at: str
-    updated_at: str
+    page: float
+    limit: float
+    total: float
+    total_pages: float
+    has_next: bool
+    has_prev: bool
 
     def to_dict(self) -> dict[str, Any]:
-        id = self.id
+        page = self.page
 
-        tenant_id = self.tenant_id
+        limit = self.limit
 
-        name = self.name
+        total = self.total
 
-        email = self.email
+        total_pages = self.total_pages
 
-        role = self.role.value
+        has_next = self.has_next
 
-        is_disabled = self.is_disabled
-
-        is_service_account = self.is_service_account
-
-        is_invited = self.is_invited
-
-        profile_ids = []
-        for componentsschemas_schema560_item_data in self.profile_ids:
-            componentsschemas_schema560_item = componentsschemas_schema560_item_data.to_dict()
-            profile_ids.append(componentsschemas_schema560_item)
-
-        is_scim_managed = self.is_scim_managed
-
-        scim_external_id = self.scim_external_id
-
-        created_at = self.created_at
-
-        updated_at = self.updated_at
+        has_prev = self.has_prev
 
         field_dict: dict[str, Any] = {}
 
         field_dict.update(
             {
-                "id": id,
-                "tenantId": tenant_id,
-                "name": name,
-                "email": email,
-                "role": role,
-                "isDisabled": is_disabled,
-                "isServiceAccount": is_service_account,
-                "isInvited": is_invited,
-                "profileIds": profile_ids,
-                "isScimManaged": is_scim_managed,
-                "scimExternalId": scim_external_id,
-                "createdAt": created_at,
-                "updatedAt": updated_at,
+                "page": page,
+                "limit": limit,
+                "total": total,
+                "totalPages": total_pages,
+                "hasNext": has_next,
+                "hasPrev": has_prev,
             }
         )
 
@@ -102,54 +58,26 @@ class Schema551:
 
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
-        from ..models.profile_assignment import ProfileAssignment
-
         d = dict(src_dict)
-        id = d.pop("id")
+        page = d.pop("page")
 
-        tenant_id = d.pop("tenantId")
+        limit = d.pop("limit")
 
-        name = d.pop("name")
+        total = d.pop("total")
 
-        email = d.pop("email")
+        total_pages = d.pop("totalPages")
 
-        role = Schema556(d.pop("role"))
+        has_next = d.pop("hasNext")
 
-        is_disabled = d.pop("isDisabled")
-
-        is_service_account = d.pop("isServiceAccount")
-
-        is_invited = d.pop("isInvited")
-
-        profile_ids = []
-        _profile_ids = d.pop("profileIds")
-        for componentsschemas_schema560_item_data in _profile_ids:
-            componentsschemas_schema560_item = ProfileAssignment.from_dict(componentsschemas_schema560_item_data)
-
-            profile_ids.append(componentsschemas_schema560_item)
-
-        is_scim_managed = d.pop("isScimManaged")
-
-        scim_external_id = d.pop("scimExternalId")
-
-        created_at = d.pop("createdAt")
-
-        updated_at = d.pop("updatedAt")
+        has_prev = d.pop("hasPrev")
 
         schema_551 = cls(
-            id=id,
-            tenant_id=tenant_id,
-            name=name,
-            email=email,
-            role=role,
-            is_disabled=is_disabled,
-            is_service_account=is_service_account,
-            is_invited=is_invited,
-            profile_ids=profile_ids,
-            is_scim_managed=is_scim_managed,
-            scim_external_id=scim_external_id,
-            created_at=created_at,
-            updated_at=updated_at,
+            page=page,
+            limit=limit,
+            total=total,
+            total_pages=total_pages,
+            has_next=has_next,
+            has_prev=has_prev,
         )
 
         return schema_551

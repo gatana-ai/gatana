@@ -1,10 +1,42 @@
-from enum import Enum
+from __future__ import annotations
+
+from collections.abc import Mapping
+from typing import Any, TypeVar
+
+from attrs import define as _attrs_define
+
+T = TypeVar("T", bound="Schema672")
 
 
-class Schema672(str, Enum):
-    ORGANIZE = "organize"
-    READ = "read"
-    SEND = "send"
+@_attrs_define
+class Schema672:
+    """
+    Attributes:
+        enabled (bool): Whether the server gets a persistent volume
+    """
 
-    def __str__(self) -> str:
-        return str(self.value)
+    enabled: bool
+
+    def to_dict(self) -> dict[str, Any]:
+        enabled = self.enabled
+
+        field_dict: dict[str, Any] = {}
+
+        field_dict.update(
+            {
+                "enabled": enabled,
+            }
+        )
+
+        return field_dict
+
+    @classmethod
+    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+        d = dict(src_dict)
+        enabled = d.pop("enabled")
+
+        schema_672 = cls(
+            enabled=enabled,
+        )
+
+        return schema_672

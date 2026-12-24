@@ -2,8 +2,10 @@ from enum import Enum
 
 
 class Schema794(str, Enum):
-    DARK = "dark"
-    LIGHT = "light"
+    AUDIT = "audit"
+    BLOCK = "block"
+    OFF = "off"
+    REDACT = "redact"
 
     def __str__(self) -> str:
         return str(self.value)

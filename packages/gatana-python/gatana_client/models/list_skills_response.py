@@ -27,14 +27,14 @@ class ListSkillsResponse:
 
     def to_dict(self) -> dict[str, Any]:
         skills = []
-        for componentsschemas_schema1440_item_data in self.skills:
-            componentsschemas_schema1440_item = componentsschemas_schema1440_item_data.to_dict()
-            skills.append(componentsschemas_schema1440_item)
+        for componentsschemas_schema1457_item_data in self.skills:
+            componentsschemas_schema1457_item = componentsschemas_schema1457_item_data.to_dict()
+            skills.append(componentsschemas_schema1457_item)
 
         collections = []
-        for componentsschemas_schema1441_item_data in self.collections:
-            componentsschemas_schema1441_item = componentsschemas_schema1441_item_data.to_dict()
-            collections.append(componentsschemas_schema1441_item)
+        for componentsschemas_schema1458_item_data in self.collections:
+            componentsschemas_schema1458_item = componentsschemas_schema1458_item_data.to_dict()
+            collections.append(componentsschemas_schema1458_item)
 
         field_dict: dict[str, Any] = {}
 
@@ -55,17 +55,17 @@ class ListSkillsResponse:
         d = dict(src_dict)
         skills = []
         _skills = d.pop("skills")
-        for componentsschemas_schema1440_item_data in _skills:
-            componentsschemas_schema1440_item = SkillDto.from_dict(componentsschemas_schema1440_item_data)
+        for componentsschemas_schema1457_item_data in _skills:
+            componentsschemas_schema1457_item = SkillDto.from_dict(componentsschemas_schema1457_item_data)
 
-            skills.append(componentsschemas_schema1440_item)
+            skills.append(componentsschemas_schema1457_item)
 
         collections = []
         _collections = d.pop("collections")
-        for componentsschemas_schema1441_item_data in _collections:
-            componentsschemas_schema1441_item = SkillCollectionDto.from_dict(componentsschemas_schema1441_item_data)
+        for componentsschemas_schema1458_item_data in _collections:
+            componentsschemas_schema1458_item = SkillCollectionDto.from_dict(componentsschemas_schema1458_item_data)
 
-            collections.append(componentsschemas_schema1441_item)
+            collections.append(componentsschemas_schema1458_item)
 
         list_skills_response = cls(
             skills=skills,

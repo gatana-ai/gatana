@@ -25,14 +25,14 @@ class ServerCredentialsApiKeys:
         type_ = self.type_
 
         apikeys = []
-        for componentsschemas_schema234_item_data in self.apikeys:
-            componentsschemas_schema234_item = []
-            for componentsschemas_schema235_item_data in componentsschemas_schema234_item_data:
-                componentsschemas_schema235_item: str
-                componentsschemas_schema235_item = componentsschemas_schema235_item_data
-                componentsschemas_schema234_item.append(componentsschemas_schema235_item)
+        for componentsschemas_schema242_item_data in self.apikeys:
+            componentsschemas_schema242_item = []
+            for componentsschemas_schema243_item_data in componentsschemas_schema242_item_data:
+                componentsschemas_schema243_item: str
+                componentsschemas_schema243_item = componentsschemas_schema243_item_data
+                componentsschemas_schema242_item.append(componentsschemas_schema243_item)
 
-            apikeys.append(componentsschemas_schema234_item)
+            apikeys.append(componentsschemas_schema242_item)
 
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
@@ -54,21 +54,21 @@ class ServerCredentialsApiKeys:
 
         apikeys = []
         _apikeys = d.pop("apikeys")
-        for componentsschemas_schema234_item_data in _apikeys:
-            componentsschemas_schema234_item = []
-            _componentsschemas_schema234_item = componentsschemas_schema234_item_data
-            for componentsschemas_schema235_item_data in _componentsschemas_schema234_item:
+        for componentsschemas_schema242_item_data in _apikeys:
+            componentsschemas_schema242_item = []
+            _componentsschemas_schema242_item = componentsschemas_schema242_item_data
+            for componentsschemas_schema243_item_data in _componentsschemas_schema242_item:
 
-                def _parse_componentsschemas_schema235_item(data: object) -> str:
+                def _parse_componentsschemas_schema243_item(data: object) -> str:
                     return cast(str, data)
 
-                componentsschemas_schema235_item = _parse_componentsschemas_schema235_item(
-                    componentsschemas_schema235_item_data
+                componentsschemas_schema243_item = _parse_componentsschemas_schema243_item(
+                    componentsschemas_schema243_item_data
                 )
 
-                componentsschemas_schema234_item.append(componentsschemas_schema235_item)
+                componentsschemas_schema242_item.append(componentsschemas_schema243_item)
 
-            apikeys.append(componentsschemas_schema234_item)
+            apikeys.append(componentsschemas_schema242_item)
 
         server_credentials_api_keys = cls(
             type_=type_,

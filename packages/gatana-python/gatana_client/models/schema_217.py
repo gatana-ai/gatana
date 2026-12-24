@@ -1,0 +1,104 @@
+from __future__ import annotations
+
+from collections.abc import Mapping
+from typing import TYPE_CHECKING, Any, TypeVar
+
+from attrs import define as _attrs_define
+from attrs import field as _attrs_field
+
+from ..models.schema_211 import Schema211
+from ..types import UNSET, Unset
+
+if TYPE_CHECKING:
+    from ..models.schema_212 import Schema212
+    from ..models.schema_215 import Schema215
+
+
+T = TypeVar("T", bound="Schema217")
+
+
+@_attrs_define
+class Schema217:
+    """
+    Attributes:
+        mode (Schema211):
+        actions (Schema212 | Unset): Actions for On mode. Missing targets use organization defaults or built-in values
+        settings (Schema215 | Unset):
+    """
+
+    mode: Schema211
+    actions: Schema212 | Unset = UNSET
+    settings: Schema215 | Unset = UNSET
+    additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
+
+    def to_dict(self) -> dict[str, Any]:
+        mode = self.mode.value
+
+        actions: dict[str, Any] | Unset = UNSET
+        if not isinstance(self.actions, Unset):
+            actions = self.actions.to_dict()
+
+        settings: dict[str, Any] | Unset = UNSET
+        if not isinstance(self.settings, Unset):
+            settings = self.settings.to_dict()
+
+        field_dict: dict[str, Any] = {}
+        field_dict.update(self.additional_properties)
+        field_dict.update(
+            {
+                "mode": mode,
+            }
+        )
+        if actions is not UNSET:
+            field_dict["actions"] = actions
+        if settings is not UNSET:
+            field_dict["settings"] = settings
+
+        return field_dict
+
+    @classmethod
+    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+        from ..models.schema_212 import Schema212
+        from ..models.schema_215 import Schema215
+
+        d = dict(src_dict)
+        mode = Schema211(d.pop("mode"))
+
+        _actions = d.pop("actions", UNSET)
+        actions: Schema212 | Unset
+        if isinstance(_actions, Unset):
+            actions = UNSET
+        else:
+            actions = Schema212.from_dict(_actions)
+
+        _settings = d.pop("settings", UNSET)
+        settings: Schema215 | Unset
+        if isinstance(_settings, Unset):
+            settings = UNSET
+        else:
+            settings = Schema215.from_dict(_settings)
+
+        schema_217 = cls(
+            mode=mode,
+            actions=actions,
+            settings=settings,
+        )
+
+        schema_217.additional_properties = d
+        return schema_217
+
+    @property
+    def additional_keys(self) -> list[str]:
+        return list(self.additional_properties.keys())
+
+    def __getitem__(self, key: str) -> Any:
+        return self.additional_properties[key]
+
+    def __setitem__(self, key: str, value: Any) -> None:
+        self.additional_properties[key] = value
+
+    def __delitem__(self, key: str) -> None:
+        del self.additional_properties[key]
+
+    def __contains__(self, key: str) -> bool:
+        return key in self.additional_properties

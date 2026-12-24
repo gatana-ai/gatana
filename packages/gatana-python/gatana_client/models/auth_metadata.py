@@ -7,10 +7,10 @@ from attrs import define as _attrs_define
 
 if TYPE_CHECKING:
     from ..models.features import Features
-    from ..models.schema_467 import Schema467
-    from ..models.schema_485 import Schema485
-    from ..models.schema_487 import Schema487
-    from ..models.schema_509 import Schema509
+    from ..models.schema_475 import Schema475
+    from ..models.schema_493 import Schema493
+    from ..models.schema_495 import Schema495
+    from ..models.schema_517 import Schema517
 
 
 T = TypeVar("T", bound="AuthMetadata")
@@ -25,12 +25,12 @@ class AuthMetadata:
         has_assistant (bool):
         has_glama_registry (bool):
         has_sign_in_method (bool): Whether the user has a password or an SSO identity
-        capabilities (Schema467):
+        capabilities (Schema475):
         features (Features):
-        user (Schema485):
-        tenant (Schema487):
+        user (Schema493):
+        tenant (Schema495):
         rules (list[Any]):
-        quota (Schema509):
+        quota (Schema517):
     """
 
     is_playground: bool
@@ -38,12 +38,12 @@ class AuthMetadata:
     has_assistant: bool
     has_glama_registry: bool
     has_sign_in_method: bool
-    capabilities: Schema467
+    capabilities: Schema475
     features: Features
-    user: Schema485
-    tenant: Schema487
+    user: Schema493
+    tenant: Schema495
     rules: list[Any]
-    quota: Schema509
+    quota: Schema517
 
     def to_dict(self) -> dict[str, Any]:
         is_playground = self.is_playground
@@ -91,10 +91,10 @@ class AuthMetadata:
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
         from ..models.features import Features
-        from ..models.schema_467 import Schema467
-        from ..models.schema_485 import Schema485
-        from ..models.schema_487 import Schema487
-        from ..models.schema_509 import Schema509
+        from ..models.schema_475 import Schema475
+        from ..models.schema_493 import Schema493
+        from ..models.schema_495 import Schema495
+        from ..models.schema_517 import Schema517
 
         d = dict(src_dict)
         is_playground = d.pop("isPlayground")
@@ -107,17 +107,17 @@ class AuthMetadata:
 
         has_sign_in_method = d.pop("hasSignInMethod")
 
-        capabilities = Schema467.from_dict(d.pop("capabilities"))
+        capabilities = Schema475.from_dict(d.pop("capabilities"))
 
         features = Features.from_dict(d.pop("features"))
 
-        user = Schema485.from_dict(d.pop("user"))
+        user = Schema493.from_dict(d.pop("user"))
 
-        tenant = Schema487.from_dict(d.pop("tenant"))
+        tenant = Schema495.from_dict(d.pop("tenant"))
 
         rules = cast(list[Any], d.pop("rules"))
 
-        quota = Schema509.from_dict(d.pop("quota"))
+        quota = Schema517.from_dict(d.pop("quota"))
 
         auth_metadata = cls(
             is_playground=is_playground,

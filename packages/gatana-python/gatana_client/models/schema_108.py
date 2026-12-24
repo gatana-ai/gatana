@@ -1,12 +1,10 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import Any, TypeVar
+from typing import Any, Literal, TypeVar, cast
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
-
-from ..types import UNSET, Unset
 
 T = TypeVar("T", bound="Schema108")
 
@@ -15,43 +13,42 @@ T = TypeVar("T", bound="Schema108")
 class Schema108:
     """
     Attributes:
-        cpu (str | Unset): CPU reserved for the deployment, in Kubernetes quantity format (e.g. "250m" or "1"). This is
-            the minimum the deployment is guaranteed when the hardware is busy; when capacity is free it may use more.
-            Reserved capacity counts against the organization total even while the server idles, so keep it at what the
-            server needs, not what it may burst to
-        memory (str | Unset): Memory reserved for the deployment, in Kubernetes quantity format (e.g. "384Mi" or "1Gi").
-            Unlike CPU this is also the hard ceiling: a process that exceeds it is terminated
+        type_ (Literal['self']): Transport type discriminator, always "self"
+        id (str): ID of the built-in server implementation
     """
 
-    cpu: str | Unset = UNSET
-    memory: str | Unset = UNSET
+    type_: Literal["self"]
+    id: str
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
-        cpu = self.cpu
+        type_ = self.type_
 
-        memory = self.memory
+        id = self.id
 
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
-        field_dict.update({})
-        if cpu is not UNSET:
-            field_dict["cpu"] = cpu
-        if memory is not UNSET:
-            field_dict["memory"] = memory
+        field_dict.update(
+            {
+                "type": type_,
+                "id": id,
+            }
+        )
 
         return field_dict
 
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
         d = dict(src_dict)
-        cpu = d.pop("cpu", UNSET)
+        type_ = cast(Literal["self"], d.pop("type"))
+        if type_ != "self":
+            raise ValueError(f"type must match const 'self', got '{type_}'")
 
-        memory = d.pop("memory", UNSET)
+        id = d.pop("id")
 
         schema_108 = cls(
-            cpu=cpu,
-            memory=memory,
+            type_=type_,
+            id=id,
         )
 
         schema_108.additional_properties = d

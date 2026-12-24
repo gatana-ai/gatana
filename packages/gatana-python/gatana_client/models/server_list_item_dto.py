@@ -5,16 +5,16 @@ from typing import TYPE_CHECKING, Any, TypeVar, cast
 
 from attrs import define as _attrs_define
 
-from ..models.schema_741 import Schema741
-from ..models.schema_758 import Schema758
+from ..models.schema_756 import Schema756
+from ..models.schema_773 import Schema773
 
 if TYPE_CHECKING:
-    from ..models.schema_607 import Schema607
-    from ..models.schema_749 import Schema749
-    from ..models.schema_760 import Schema760
+    from ..models.schema_615 import Schema615
     from ..models.schema_764 import Schema764
-    from ..models.schema_776 import Schema776
-    from ..models.schema_798 import Schema798
+    from ..models.schema_775 import Schema775
+    from ..models.schema_779 import Schema779
+    from ..models.schema_791 import Schema791
+    from ..models.schema_813 import Schema813
     from ..models.server_info import ServerInfo
     from ..models.server_o_auth_metadata import ServerOAuthMetadata
 
@@ -31,14 +31,14 @@ class ServerListItemDto:
         slug (str): URL-friendly name of the server, unique within the tenant
         tenant_id (str): ID of the tenant that owns the server
         description (str): Human-readable description of the server
-        authorization (Schema607):
+        authorization (Schema615):
         oauth_metadata (None | ServerOAuthMetadata): Discovered OAuth metadata, or null when not discovered
-        visibility (Schema741):
+        visibility (Schema756):
         is_enabled (bool): Whether the server is enabled
         last_tool_refresh_at (None | str): Time of the last tool refresh, or null if tools were never refreshed
         mcp_protocol_version (str): Last detected MCP protocol version, or an empty string if unknown
         mcp_protocol_detected_at (None | str): Time of the last MCP protocol detection, or null if unknown
-        mcp_capabilities (None | Schema749): MCP capabilities from the last tool refresh. Extensions appear under
+        mcp_capabilities (None | Schema764): MCP capabilities from the last tool refresh. Extensions appear under
             "extensions". Null if no capabilities were recorded
         timeout_protocol (int): Timeout in seconds for a single protocol request to the server
         timeout_total (int): Total timeout in seconds for a tool call, including progress notifications
@@ -50,34 +50,34 @@ class ServerListItemDto:
         output_compression_threshold_bytes (int): Minimum output size in bytes before compression is applied
         is_skill_serving_enabled (bool): Whether to serve this server's MCP skills to agents with access to the server
         is_app_serving_enabled (bool): Whether clients can open MCP Apps from this server
-        code_mode_listed_tools (Schema758): Tools of this server that a Code Mode session lists for a client that
+        code_mode_listed_tools (Schema773): Tools of this server that a Code Mode session lists for a client that
             supports MCP Apps. "app-tools" lists the tools with an app. "all-tools" lists every tool. "no-tools" lists none,
             so the apps of this server do not open in Code Mode. Has an effect only when isAppServingEnabled is true and the
             server has a tool with an app
-        firewall_rules (list[Schema760]): Rules in order. Rules with a condition run before the call and the first deny
+        firewall_rules (list[Schema775]): Rules in order. Rules with a condition run before the call and the first deny
             stops it. A rule with a protection replaces the default of that protection for its tools
-        protections (Schema764): Built-in protections of the server. A missing protection is off
+        protections (Schema779): Built-in protections of the server. A missing protection is off
         created_at (str): Time when the server was created
         updated_at (str): Time when the server was last updated
-        resolved_protections (Schema776):
+        resolved_protections (Schema791):
         server_info (None | ServerInfo): Read-only. Null when the server omits metadata or uses MCP before 2026-07-28
         has_apps (bool): Read-only. True if an enabled tool visible to models opens an MCP App
         has_skills (bool): Read-only. True if the server has an attached skill or published one at the last tool refresh
-        transport_config (Schema798): Transport type and, when available, the built-in server ID.
+        transport_config (Schema813): Transport type and, when available, the built-in server ID.
     """
 
     id: str
     slug: str
     tenant_id: str
     description: str
-    authorization: Schema607
+    authorization: Schema615
     oauth_metadata: None | ServerOAuthMetadata
-    visibility: Schema741
+    visibility: Schema756
     is_enabled: bool
     last_tool_refresh_at: None | str
     mcp_protocol_version: str
     mcp_protocol_detected_at: None | str
-    mcp_capabilities: None | Schema749
+    mcp_capabilities: None | Schema764
     timeout_protocol: int
     timeout_total: int
     reset_timeout_on_progress_notification: bool
@@ -86,19 +86,19 @@ class ServerListItemDto:
     output_compression_threshold_bytes: int
     is_skill_serving_enabled: bool
     is_app_serving_enabled: bool
-    code_mode_listed_tools: Schema758
-    firewall_rules: list[Schema760]
-    protections: Schema764
+    code_mode_listed_tools: Schema773
+    firewall_rules: list[Schema775]
+    protections: Schema779
     created_at: str
     updated_at: str
-    resolved_protections: Schema776
+    resolved_protections: Schema791
     server_info: None | ServerInfo
     has_apps: bool
     has_skills: bool
-    transport_config: Schema798
+    transport_config: Schema813
 
     def to_dict(self) -> dict[str, Any]:
-        from ..models.schema_749 import Schema749
+        from ..models.schema_764 import Schema764
         from ..models.server_info import ServerInfo
         from ..models.server_o_auth_metadata import ServerOAuthMetadata
 
@@ -131,7 +131,7 @@ class ServerListItemDto:
         mcp_protocol_detected_at = self.mcp_protocol_detected_at
 
         mcp_capabilities: dict[str, Any] | None
-        if isinstance(self.mcp_capabilities, Schema749):
+        if isinstance(self.mcp_capabilities, Schema764):
             mcp_capabilities = self.mcp_capabilities.to_dict()
         else:
             mcp_capabilities = self.mcp_capabilities
@@ -155,9 +155,9 @@ class ServerListItemDto:
         code_mode_listed_tools = self.code_mode_listed_tools.value
 
         firewall_rules = []
-        for componentsschemas_schema759_item_data in self.firewall_rules:
-            componentsschemas_schema759_item = componentsschemas_schema759_item_data.to_dict()
-            firewall_rules.append(componentsschemas_schema759_item)
+        for componentsschemas_schema774_item_data in self.firewall_rules:
+            componentsschemas_schema774_item = componentsschemas_schema774_item_data.to_dict()
+            firewall_rules.append(componentsschemas_schema774_item)
 
         protections = self.protections.to_dict()
 
@@ -220,12 +220,12 @@ class ServerListItemDto:
 
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
-        from ..models.schema_607 import Schema607
-        from ..models.schema_749 import Schema749
-        from ..models.schema_760 import Schema760
+        from ..models.schema_615 import Schema615
         from ..models.schema_764 import Schema764
-        from ..models.schema_776 import Schema776
-        from ..models.schema_798 import Schema798
+        from ..models.schema_775 import Schema775
+        from ..models.schema_779 import Schema779
+        from ..models.schema_791 import Schema791
+        from ..models.schema_813 import Schema813
         from ..models.server_info import ServerInfo
         from ..models.server_o_auth_metadata import ServerOAuthMetadata
 
@@ -238,7 +238,7 @@ class ServerListItemDto:
 
         description = d.pop("description")
 
-        authorization = Schema607.from_dict(d.pop("authorization"))
+        authorization = Schema615.from_dict(d.pop("authorization"))
 
         def _parse_oauth_metadata(data: object) -> None | ServerOAuthMetadata:
             if data is None:
@@ -246,16 +246,16 @@ class ServerListItemDto:
             try:
                 if not isinstance(data, dict):
                     raise TypeError()
-                componentsschemas_schema717_type_1 = ServerOAuthMetadata.from_dict(data)
+                componentsschemas_schema732_type_1 = ServerOAuthMetadata.from_dict(data)
 
-                return componentsschemas_schema717_type_1
+                return componentsschemas_schema732_type_1
             except (TypeError, ValueError, AttributeError, KeyError):
                 pass
             return cast(None | ServerOAuthMetadata, data)
 
         oauth_metadata = _parse_oauth_metadata(d.pop("oauthMetadata"))
 
-        visibility = Schema741(d.pop("visibility"))
+        visibility = Schema756(d.pop("visibility"))
 
         is_enabled = d.pop("isEnabled")
 
@@ -275,18 +275,18 @@ class ServerListItemDto:
 
         mcp_protocol_detected_at = _parse_mcp_protocol_detected_at(d.pop("mcpProtocolDetectedAt"))
 
-        def _parse_mcp_capabilities(data: object) -> None | Schema749:
+        def _parse_mcp_capabilities(data: object) -> None | Schema764:
             if data is None:
                 return data
             try:
                 if not isinstance(data, dict):
                     raise TypeError()
-                componentsschemas_schema748_type_0 = Schema749.from_dict(data)
+                componentsschemas_schema763_type_0 = Schema764.from_dict(data)
 
-                return componentsschemas_schema748_type_0
+                return componentsschemas_schema763_type_0
             except (TypeError, ValueError, AttributeError, KeyError):
                 pass
-            return cast(None | Schema749, data)
+            return cast(None | Schema764, data)
 
         mcp_capabilities = _parse_mcp_capabilities(d.pop("mcpCapabilities"))
 
@@ -306,22 +306,22 @@ class ServerListItemDto:
 
         is_app_serving_enabled = d.pop("isAppServingEnabled")
 
-        code_mode_listed_tools = Schema758(d.pop("codeModeListedTools"))
+        code_mode_listed_tools = Schema773(d.pop("codeModeListedTools"))
 
         firewall_rules = []
         _firewall_rules = d.pop("firewallRules")
-        for componentsschemas_schema759_item_data in _firewall_rules:
-            componentsschemas_schema759_item = Schema760.from_dict(componentsschemas_schema759_item_data)
+        for componentsschemas_schema774_item_data in _firewall_rules:
+            componentsschemas_schema774_item = Schema775.from_dict(componentsschemas_schema774_item_data)
 
-            firewall_rules.append(componentsschemas_schema759_item)
+            firewall_rules.append(componentsschemas_schema774_item)
 
-        protections = Schema764.from_dict(d.pop("protections"))
+        protections = Schema779.from_dict(d.pop("protections"))
 
         created_at = d.pop("createdAt")
 
         updated_at = d.pop("updatedAt")
 
-        resolved_protections = Schema776.from_dict(d.pop("resolvedProtections"))
+        resolved_protections = Schema791.from_dict(d.pop("resolvedProtections"))
 
         def _parse_server_info(data: object) -> None | ServerInfo:
             if data is None:
@@ -329,9 +329,9 @@ class ServerListItemDto:
             try:
                 if not isinstance(data, dict):
                     raise TypeError()
-                componentsschemas_schema784_type_0 = ServerInfo.from_dict(data)
+                componentsschemas_schema799_type_0 = ServerInfo.from_dict(data)
 
-                return componentsschemas_schema784_type_0
+                return componentsschemas_schema799_type_0
             except (TypeError, ValueError, AttributeError, KeyError):
                 pass
             return cast(None | ServerInfo, data)
@@ -342,7 +342,7 @@ class ServerListItemDto:
 
         has_skills = d.pop("hasSkills")
 
-        transport_config = Schema798.from_dict(d.pop("transportConfig"))
+        transport_config = Schema813.from_dict(d.pop("transportConfig"))
 
         server_list_item_dto = cls(
             id=id,

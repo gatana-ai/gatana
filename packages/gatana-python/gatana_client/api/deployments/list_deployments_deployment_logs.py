@@ -6,17 +6,17 @@ import httpx
 from ... import errors
 from ...client import AuthenticatedClient, Client
 from ...models.deployment_log_payload_pod_info import DeploymentLogPayloadPodInfo
-from ...models.schema_1062 import Schema1062
-from ...models.schema_1099 import Schema1099
-from ...models.schema_1100 import Schema1100
-from ...models.schema_1102 import Schema1102
-from ...models.schema_1103 import Schema1103
-from ...models.schema_1107 import Schema1107
-from ...models.schema_1108 import Schema1108
-from ...models.schema_1112 import Schema1112
-from ...models.schema_1113 import Schema1113
-from ...models.schema_1114 import Schema1114
+from ...models.schema_1079 import Schema1079
 from ...models.schema_1116 import Schema1116
+from ...models.schema_1117 import Schema1117
+from ...models.schema_1119 import Schema1119
+from ...models.schema_1120 import Schema1120
+from ...models.schema_1124 import Schema1124
+from ...models.schema_1125 import Schema1125
+from ...models.schema_1129 import Schema1129
+from ...models.schema_1130 import Schema1130
+from ...models.schema_1131 import Schema1131
+from ...models.schema_1133 import Schema1133
 from ...types import UNSET, Response, Unset
 
 
@@ -50,17 +50,17 @@ def _parse_response(
     *, client: AuthenticatedClient | Client, response: httpx.Response
 ) -> (
     DeploymentLogPayloadPodInfo
-    | Schema1062
-    | Schema1099
-    | Schema1100
-    | Schema1102
-    | Schema1103
-    | Schema1107
-    | Schema1108
-    | Schema1112
-    | Schema1113
-    | Schema1114
+    | Schema1079
     | Schema1116
+    | Schema1117
+    | Schema1119
+    | Schema1120
+    | Schema1124
+    | Schema1125
+    | Schema1129
+    | Schema1130
+    | Schema1131
+    | Schema1133
     | None
 ):
     if response.status_code == 200:
@@ -69,22 +69,22 @@ def _parse_response(
             data: object,
         ) -> (
             DeploymentLogPayloadPodInfo
-            | Schema1062
-            | Schema1099
-            | Schema1100
-            | Schema1102
-            | Schema1103
-            | Schema1107
-            | Schema1108
-            | Schema1112
-            | Schema1113
-            | Schema1114
+            | Schema1079
             | Schema1116
+            | Schema1117
+            | Schema1119
+            | Schema1120
+            | Schema1124
+            | Schema1125
+            | Schema1129
+            | Schema1130
+            | Schema1131
+            | Schema1133
         ):
             try:
                 if not isinstance(data, dict):
                     raise TypeError()
-                componentsschemas_deployment_log_payload_type_0 = Schema1062.from_dict(data)
+                componentsschemas_deployment_log_payload_type_0 = Schema1079.from_dict(data)
 
                 return componentsschemas_deployment_log_payload_type_0
             except (TypeError, ValueError, AttributeError, KeyError):
@@ -100,7 +100,7 @@ def _parse_response(
             try:
                 if not isinstance(data, dict):
                     raise TypeError()
-                componentsschemas_deployment_log_payload_type_2 = Schema1099.from_dict(data)
+                componentsschemas_deployment_log_payload_type_2 = Schema1116.from_dict(data)
 
                 return componentsschemas_deployment_log_payload_type_2
             except (TypeError, ValueError, AttributeError, KeyError):
@@ -108,7 +108,7 @@ def _parse_response(
             try:
                 if not isinstance(data, dict):
                     raise TypeError()
-                componentsschemas_deployment_log_payload_type_3 = Schema1100.from_dict(data)
+                componentsschemas_deployment_log_payload_type_3 = Schema1117.from_dict(data)
 
                 return componentsschemas_deployment_log_payload_type_3
             except (TypeError, ValueError, AttributeError, KeyError):
@@ -116,7 +116,7 @@ def _parse_response(
             try:
                 if not isinstance(data, dict):
                     raise TypeError()
-                componentsschemas_deployment_log_payload_type_4 = Schema1102.from_dict(data)
+                componentsschemas_deployment_log_payload_type_4 = Schema1119.from_dict(data)
 
                 return componentsschemas_deployment_log_payload_type_4
             except (TypeError, ValueError, AttributeError, KeyError):
@@ -124,7 +124,7 @@ def _parse_response(
             try:
                 if not isinstance(data, dict):
                     raise TypeError()
-                componentsschemas_deployment_log_payload_type_5 = Schema1103.from_dict(data)
+                componentsschemas_deployment_log_payload_type_5 = Schema1120.from_dict(data)
 
                 return componentsschemas_deployment_log_payload_type_5
             except (TypeError, ValueError, AttributeError, KeyError):
@@ -132,7 +132,7 @@ def _parse_response(
             try:
                 if not isinstance(data, dict):
                     raise TypeError()
-                componentsschemas_deployment_log_payload_type_6 = Schema1107.from_dict(data)
+                componentsschemas_deployment_log_payload_type_6 = Schema1124.from_dict(data)
 
                 return componentsschemas_deployment_log_payload_type_6
             except (TypeError, ValueError, AttributeError, KeyError):
@@ -140,7 +140,7 @@ def _parse_response(
             try:
                 if not isinstance(data, dict):
                     raise TypeError()
-                componentsschemas_deployment_log_payload_type_7 = Schema1108.from_dict(data)
+                componentsschemas_deployment_log_payload_type_7 = Schema1125.from_dict(data)
 
                 return componentsschemas_deployment_log_payload_type_7
             except (TypeError, ValueError, AttributeError, KeyError):
@@ -148,7 +148,7 @@ def _parse_response(
             try:
                 if not isinstance(data, dict):
                     raise TypeError()
-                componentsschemas_deployment_log_payload_type_8 = Schema1112.from_dict(data)
+                componentsschemas_deployment_log_payload_type_8 = Schema1129.from_dict(data)
 
                 return componentsschemas_deployment_log_payload_type_8
             except (TypeError, ValueError, AttributeError, KeyError):
@@ -156,7 +156,7 @@ def _parse_response(
             try:
                 if not isinstance(data, dict):
                     raise TypeError()
-                componentsschemas_deployment_log_payload_type_9 = Schema1113.from_dict(data)
+                componentsschemas_deployment_log_payload_type_9 = Schema1130.from_dict(data)
 
                 return componentsschemas_deployment_log_payload_type_9
             except (TypeError, ValueError, AttributeError, KeyError):
@@ -164,14 +164,14 @@ def _parse_response(
             try:
                 if not isinstance(data, dict):
                     raise TypeError()
-                componentsschemas_deployment_log_payload_type_10 = Schema1114.from_dict(data)
+                componentsschemas_deployment_log_payload_type_10 = Schema1131.from_dict(data)
 
                 return componentsschemas_deployment_log_payload_type_10
             except (TypeError, ValueError, AttributeError, KeyError):
                 pass
             if not isinstance(data, dict):
                 raise TypeError()
-            componentsschemas_deployment_log_payload_type_11 = Schema1116.from_dict(data)
+            componentsschemas_deployment_log_payload_type_11 = Schema1133.from_dict(data)
 
             return componentsschemas_deployment_log_payload_type_11
 
@@ -189,17 +189,17 @@ def _build_response(
     *, client: AuthenticatedClient | Client, response: httpx.Response
 ) -> Response[
     DeploymentLogPayloadPodInfo
-    | Schema1062
-    | Schema1099
-    | Schema1100
-    | Schema1102
-    | Schema1103
-    | Schema1107
-    | Schema1108
-    | Schema1112
-    | Schema1113
-    | Schema1114
+    | Schema1079
     | Schema1116
+    | Schema1117
+    | Schema1119
+    | Schema1120
+    | Schema1124
+    | Schema1125
+    | Schema1129
+    | Schema1130
+    | Schema1131
+    | Schema1133
 ]:
     return Response(
         status_code=HTTPStatus(response.status_code),
@@ -217,17 +217,17 @@ def sync_detailed(
     pod_name: str | Unset = UNSET,
 ) -> Response[
     DeploymentLogPayloadPodInfo
-    | Schema1062
-    | Schema1099
-    | Schema1100
-    | Schema1102
-    | Schema1103
-    | Schema1107
-    | Schema1108
-    | Schema1112
-    | Schema1113
-    | Schema1114
+    | Schema1079
     | Schema1116
+    | Schema1117
+    | Schema1119
+    | Schema1120
+    | Schema1124
+    | Schema1125
+    | Schema1129
+    | Schema1130
+    | Schema1131
+    | Schema1133
 ]:
     """Stream deployment and pod events with read permission on the MCP server and the Accept header set to
     text/event-stream
@@ -242,7 +242,7 @@ def sync_detailed(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[DeploymentLogPayloadPodInfo | Schema1062 | Schema1099 | Schema1100 | Schema1102 | Schema1103 | Schema1107 | Schema1108 | Schema1112 | Schema1113 | Schema1114 | Schema1116]
+        Response[DeploymentLogPayloadPodInfo | Schema1079 | Schema1116 | Schema1117 | Schema1119 | Schema1120 | Schema1124 | Schema1125 | Schema1129 | Schema1130 | Schema1131 | Schema1133]
     """
 
     kwargs = _get_kwargs(
@@ -266,17 +266,17 @@ def sync(
     pod_name: str | Unset = UNSET,
 ) -> (
     DeploymentLogPayloadPodInfo
-    | Schema1062
-    | Schema1099
-    | Schema1100
-    | Schema1102
-    | Schema1103
-    | Schema1107
-    | Schema1108
-    | Schema1112
-    | Schema1113
-    | Schema1114
+    | Schema1079
     | Schema1116
+    | Schema1117
+    | Schema1119
+    | Schema1120
+    | Schema1124
+    | Schema1125
+    | Schema1129
+    | Schema1130
+    | Schema1131
+    | Schema1133
     | None
 ):
     """Stream deployment and pod events with read permission on the MCP server and the Accept header set to
@@ -292,7 +292,7 @@ def sync(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        DeploymentLogPayloadPodInfo | Schema1062 | Schema1099 | Schema1100 | Schema1102 | Schema1103 | Schema1107 | Schema1108 | Schema1112 | Schema1113 | Schema1114 | Schema1116
+        DeploymentLogPayloadPodInfo | Schema1079 | Schema1116 | Schema1117 | Schema1119 | Schema1120 | Schema1124 | Schema1125 | Schema1129 | Schema1130 | Schema1131 | Schema1133
     """
 
     return sync_detailed(
@@ -311,17 +311,17 @@ async def asyncio_detailed(
     pod_name: str | Unset = UNSET,
 ) -> Response[
     DeploymentLogPayloadPodInfo
-    | Schema1062
-    | Schema1099
-    | Schema1100
-    | Schema1102
-    | Schema1103
-    | Schema1107
-    | Schema1108
-    | Schema1112
-    | Schema1113
-    | Schema1114
+    | Schema1079
     | Schema1116
+    | Schema1117
+    | Schema1119
+    | Schema1120
+    | Schema1124
+    | Schema1125
+    | Schema1129
+    | Schema1130
+    | Schema1131
+    | Schema1133
 ]:
     """Stream deployment and pod events with read permission on the MCP server and the Accept header set to
     text/event-stream
@@ -336,7 +336,7 @@ async def asyncio_detailed(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[DeploymentLogPayloadPodInfo | Schema1062 | Schema1099 | Schema1100 | Schema1102 | Schema1103 | Schema1107 | Schema1108 | Schema1112 | Schema1113 | Schema1114 | Schema1116]
+        Response[DeploymentLogPayloadPodInfo | Schema1079 | Schema1116 | Schema1117 | Schema1119 | Schema1120 | Schema1124 | Schema1125 | Schema1129 | Schema1130 | Schema1131 | Schema1133]
     """
 
     kwargs = _get_kwargs(
@@ -358,17 +358,17 @@ async def asyncio(
     pod_name: str | Unset = UNSET,
 ) -> (
     DeploymentLogPayloadPodInfo
-    | Schema1062
-    | Schema1099
-    | Schema1100
-    | Schema1102
-    | Schema1103
-    | Schema1107
-    | Schema1108
-    | Schema1112
-    | Schema1113
-    | Schema1114
+    | Schema1079
     | Schema1116
+    | Schema1117
+    | Schema1119
+    | Schema1120
+    | Schema1124
+    | Schema1125
+    | Schema1129
+    | Schema1130
+    | Schema1131
+    | Schema1133
     | None
 ):
     """Stream deployment and pod events with read permission on the MCP server and the Accept header set to
@@ -384,7 +384,7 @@ async def asyncio(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        DeploymentLogPayloadPodInfo | Schema1062 | Schema1099 | Schema1100 | Schema1102 | Schema1103 | Schema1107 | Schema1108 | Schema1112 | Schema1113 | Schema1114 | Schema1116
+        DeploymentLogPayloadPodInfo | Schema1079 | Schema1116 | Schema1117 | Schema1119 | Schema1120 | Schema1124 | Schema1125 | Schema1129 | Schema1130 | Schema1131 | Schema1133
     """
 
     return (

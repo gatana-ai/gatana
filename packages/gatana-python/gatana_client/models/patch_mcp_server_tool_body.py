@@ -9,7 +9,7 @@ from attrs import field as _attrs_field
 from ..types import UNSET, Unset
 
 if TYPE_CHECKING:
-    from ..models.schema_224 import Schema224
+    from ..models.schema_232 import Schema232
 
 
 T = TypeVar("T", bound="PatchMcpServerToolBody")
@@ -20,7 +20,7 @@ class PatchMcpServerToolBody:
     """
     Attributes:
         description_override (str | Unset): Replacement description, applied when overrideDescription is true
-        input_schema_override (None | Schema224 | Unset): Use this schema when overrideInputSchema is true. Null means
+        input_schema_override (None | Schema232 | Unset): Use this schema when overrideInputSchema is true. Null means
             there is no replacement.
         override_description (bool | Unset): Whether descriptionOverride replaces the original description
         override_input_schema (bool | None | Unset): Whether inputSchemaOverride replaces the original input schema
@@ -31,7 +31,7 @@ class PatchMcpServerToolBody:
     """
 
     description_override: str | Unset = UNSET
-    input_schema_override: None | Schema224 | Unset = UNSET
+    input_schema_override: None | Schema232 | Unset = UNSET
     override_description: bool | Unset = UNSET
     override_input_schema: bool | None | Unset = UNSET
     override_app_only: bool | Unset = UNSET
@@ -41,14 +41,14 @@ class PatchMcpServerToolBody:
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
-        from ..models.schema_224 import Schema224
+        from ..models.schema_232 import Schema232
 
         description_override = self.description_override
 
         input_schema_override: dict[str, Any] | None | Unset
         if isinstance(self.input_schema_override, Unset):
             input_schema_override = UNSET
-        elif isinstance(self.input_schema_override, Schema224):
+        elif isinstance(self.input_schema_override, Schema232):
             input_schema_override = self.input_schema_override.to_dict()
         else:
             input_schema_override = self.input_schema_override
@@ -93,12 +93,12 @@ class PatchMcpServerToolBody:
 
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
-        from ..models.schema_224 import Schema224
+        from ..models.schema_232 import Schema232
 
         d = dict(src_dict)
         description_override = d.pop("descriptionOverride", UNSET)
 
-        def _parse_input_schema_override(data: object) -> None | Schema224 | Unset:
+        def _parse_input_schema_override(data: object) -> None | Schema232 | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
@@ -106,12 +106,12 @@ class PatchMcpServerToolBody:
             try:
                 if not isinstance(data, dict):
                     raise TypeError()
-                input_schema_override_type_0 = Schema224.from_dict(data)
+                input_schema_override_type_0 = Schema232.from_dict(data)
 
                 return input_schema_override_type_0
             except (TypeError, ValueError, AttributeError, KeyError):
                 pass
-            return cast(None | Schema224 | Unset, data)
+            return cast(None | Schema232 | Unset, data)
 
         input_schema_override = _parse_input_schema_override(d.pop("inputSchemaOverride", UNSET))
 

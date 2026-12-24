@@ -8,7 +8,7 @@ from attrs import define as _attrs_define
 from ..types import UNSET, Unset
 
 if TYPE_CHECKING:
-    from ..models.schema_579 import Schema579
+    from ..models.schema_587 import Schema587
 
 
 T = TypeVar("T", bound="CreateUserResponse")
@@ -18,11 +18,11 @@ T = TypeVar("T", bound="CreateUserResponse")
 class CreateUserResponse:
     """
     Attributes:
-        user (Schema579):
+        user (Schema587):
         set_password_url (str | Unset):
     """
 
-    user: Schema579
+    user: Schema587
     set_password_url: str | Unset = UNSET
 
     def to_dict(self) -> dict[str, Any]:
@@ -44,10 +44,10 @@ class CreateUserResponse:
 
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
-        from ..models.schema_579 import Schema579
+        from ..models.schema_587 import Schema587
 
         d = dict(src_dict)
-        user = Schema579.from_dict(d.pop("user"))
+        user = Schema587.from_dict(d.pop("user"))
 
         set_password_url = d.pop("setPasswordUrl", UNSET)
 

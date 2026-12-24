@@ -64,9 +64,8 @@ def sync_detailed(
     client: AuthenticatedClient | Client,
     credentials_id: str | Unset = UNSET,
 ) -> Response[GetCredentialTokenResponse]:
-    """Get API keys or an OAuth access token; refresh the access token if needed and possible; require
-    server authorization again if the token has expired and has no refresh token; use the current user’s
-    credentials when credentialsId is omitted
+    """Get API keys or an OAuth access token for the specified credential or for the current user when you
+    omit `credentialsId`
 
     Args:
         server_slug (str):
@@ -98,9 +97,8 @@ def sync(
     client: AuthenticatedClient | Client,
     credentials_id: str | Unset = UNSET,
 ) -> GetCredentialTokenResponse | None:
-    """Get API keys or an OAuth access token; refresh the access token if needed and possible; require
-    server authorization again if the token has expired and has no refresh token; use the current user’s
-    credentials when credentialsId is omitted
+    """Get API keys or an OAuth access token for the specified credential or for the current user when you
+    omit `credentialsId`
 
     Args:
         server_slug (str):
@@ -127,9 +125,8 @@ async def asyncio_detailed(
     client: AuthenticatedClient | Client,
     credentials_id: str | Unset = UNSET,
 ) -> Response[GetCredentialTokenResponse]:
-    """Get API keys or an OAuth access token; refresh the access token if needed and possible; require
-    server authorization again if the token has expired and has no refresh token; use the current user’s
-    credentials when credentialsId is omitted
+    """Get API keys or an OAuth access token for the specified credential or for the current user when you
+    omit `credentialsId`
 
     Args:
         server_slug (str):
@@ -159,9 +156,8 @@ async def asyncio(
     client: AuthenticatedClient | Client,
     credentials_id: str | Unset = UNSET,
 ) -> GetCredentialTokenResponse | None:
-    """Get API keys or an OAuth access token; refresh the access token if needed and possible; require
-    server authorization again if the token has expired and has no refresh token; use the current user’s
-    credentials when credentialsId is omitted
+    """Get API keys or an OAuth access token for the specified credential or for the current user when you
+    omit `credentialsId`
 
     Args:
         server_slug (str):

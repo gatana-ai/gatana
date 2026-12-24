@@ -2,8 +2,9 @@ from enum import Enum
 
 
 class Schema259(str, Enum):
-    FALSE = "false"
-    TRUE = "true"
+    PROFILE = "profile"
+    SERVER = "server"
+    USER = "user"
 
     def __str__(self) -> str:
         return str(self.value)

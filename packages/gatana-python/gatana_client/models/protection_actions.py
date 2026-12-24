@@ -5,8 +5,8 @@ from typing import Any, TypeVar
 
 from attrs import define as _attrs_define
 
-from ..models.schema_205 import Schema205
-from ..models.schema_206 import Schema206
+from ..models.schema_213 import Schema213
+from ..models.schema_214 import Schema214
 from ..types import UNSET, Unset
 
 T = TypeVar("T", bound="ProtectionActions")
@@ -17,12 +17,12 @@ class ProtectionActions:
     """Actions for On mode. Missing targets use organization defaults or built-in values
 
     Attributes:
-        arguments (Schema205 | Unset):
-        result (Schema206 | Unset):
+        arguments (Schema213 | Unset):
+        result (Schema214 | Unset):
     """
 
-    arguments: Schema205 | Unset = UNSET
-    result: Schema206 | Unset = UNSET
+    arguments: Schema213 | Unset = UNSET
+    result: Schema214 | Unset = UNSET
 
     def to_dict(self) -> dict[str, Any]:
         arguments: str | Unset = UNSET
@@ -47,18 +47,18 @@ class ProtectionActions:
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
         d = dict(src_dict)
         _arguments = d.pop("arguments", UNSET)
-        arguments: Schema205 | Unset
+        arguments: Schema213 | Unset
         if isinstance(_arguments, Unset):
             arguments = UNSET
         else:
-            arguments = Schema205(_arguments)
+            arguments = Schema213(_arguments)
 
         _result = d.pop("result", UNSET)
-        result: Schema206 | Unset
+        result: Schema214 | Unset
         if isinstance(_result, Unset):
             result = UNSET
         else:
-            result = Schema206(_result)
+            result = Schema214(_result)
 
         protection_actions = cls(
             arguments=arguments,

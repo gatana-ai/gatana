@@ -7,7 +7,7 @@ from attrs import define as _attrs_define
 from attrs import field as _attrs_field
 
 if TYPE_CHECKING:
-    from ..models.schema_444 import Schema444
+    from ..models.schema_452 import Schema452
 
 
 T = TypeVar("T", bound="ReplaceSkillFilesBody")
@@ -17,18 +17,18 @@ T = TypeVar("T", bound="ReplaceSkillFilesBody")
 class ReplaceSkillFilesBody:
     """
     Attributes:
-        files (list[Schema444]): Replace all files: maximum 512 files and 4 MiB, including SKILL.md. Delete stored files
+        files (list[Schema452]): Replace all files: maximum 512 files and 4 MiB, including SKILL.md. Delete stored files
             omitted from the set. Keep the stored SKILL.md if omitted
     """
 
-    files: list[Schema444]
+    files: list[Schema452]
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
         files = []
-        for componentsschemas_schema443_item_data in self.files:
-            componentsschemas_schema443_item = componentsschemas_schema443_item_data.to_dict()
-            files.append(componentsschemas_schema443_item)
+        for componentsschemas_schema451_item_data in self.files:
+            componentsschemas_schema451_item = componentsschemas_schema451_item_data.to_dict()
+            files.append(componentsschemas_schema451_item)
 
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
@@ -42,15 +42,15 @@ class ReplaceSkillFilesBody:
 
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
-        from ..models.schema_444 import Schema444
+        from ..models.schema_452 import Schema452
 
         d = dict(src_dict)
         files = []
         _files = d.pop("files")
-        for componentsschemas_schema443_item_data in _files:
-            componentsschemas_schema443_item = Schema444.from_dict(componentsschemas_schema443_item_data)
+        for componentsschemas_schema451_item_data in _files:
+            componentsschemas_schema451_item = Schema452.from_dict(componentsschemas_schema451_item_data)
 
-            files.append(componentsschemas_schema443_item)
+            files.append(componentsschemas_schema451_item)
 
         replace_skill_files_body = cls(
             files=files,

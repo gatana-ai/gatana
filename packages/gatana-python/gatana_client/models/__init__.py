@@ -141,6 +141,7 @@ from .hosted_transport_config import HostedTransportConfig
 from .hosted_transport_config_output import HostedTransportConfigOutput
 from .http_streaming_transport_config import HttpStreamingTransportConfig
 from .http_streaming_transport_config_output import HttpStreamingTransportConfigOutput
+from .identity_provider_type import IdentityProviderType
 from .infisical_configuration import InfisicalConfiguration
 from .infisical_configuration_output import InfisicalConfigurationOutput
 from .install_predefined_built_in_server_id import InstallPredefinedBuiltInServerId
@@ -228,275 +229,283 @@ from .schema_48 import Schema48
 from .schema_55 import Schema55
 from .schema_56 import Schema56
 from .schema_62 import Schema62
-from .schema_74 import Schema74
-from .schema_79 import Schema79
-from .schema_80 import Schema80
-from .schema_86 import Schema86
-from .schema_90 import Schema90
-from .schema_93 import Schema93
+from .schema_63 import Schema63
+from .schema_64 import Schema64
+from .schema_65 import Schema65
+from .schema_66 import Schema66
+from .schema_82 import Schema82
+from .schema_87 import Schema87
+from .schema_88 import Schema88
 from .schema_94 import Schema94
-from .schema_100 import Schema100
+from .schema_98 import Schema98
+from .schema_101 import Schema101
 from .schema_102 import Schema102
-from .schema_106 import Schema106
 from .schema_108 import Schema108
-from .schema_109 import Schema109
 from .schema_110 import Schema110
-from .schema_113 import Schema113
-from .schema_124 import Schema124
-from .schema_131 import Schema131
+from .schema_114 import Schema114
+from .schema_116 import Schema116
+from .schema_117 import Schema117
+from .schema_118 import Schema118
+from .schema_121 import Schema121
 from .schema_132 import Schema132
-from .schema_142 import Schema142
-from .schema_143 import Schema143
-from .schema_154 import Schema154
-from .schema_154_as_type_0 import Schema154AsType0
-from .schema_154_resource_type_0 import Schema154ResourceType0
-from .schema_174 import Schema174
-from .schema_195 import Schema195
-from .schema_197 import Schema197
-from .schema_197_action import Schema197Action
-from .schema_200 import Schema200
-from .schema_201 import Schema201
-from .schema_202 import Schema202
+from .schema_139 import Schema139
+from .schema_140 import Schema140
+from .schema_150 import Schema150
+from .schema_151 import Schema151
+from .schema_162 import Schema162
+from .schema_162_as_type_0 import Schema162AsType0
+from .schema_162_resource_type_0 import Schema162ResourceType0
+from .schema_182 import Schema182
 from .schema_203 import Schema203
-from .schema_204 import Schema204
 from .schema_205 import Schema205
-from .schema_206 import Schema206
-from .schema_207 import Schema207
+from .schema_205_action import Schema205Action
 from .schema_208 import Schema208
 from .schema_209 import Schema209
 from .schema_210 import Schema210
 from .schema_211 import Schema211
+from .schema_212 import Schema212
+from .schema_213 import Schema213
 from .schema_214 import Schema214
 from .schema_215 import Schema215
 from .schema_216 import Schema216
+from .schema_217 import Schema217
+from .schema_218 import Schema218
+from .schema_219 import Schema219
+from .schema_222 import Schema222
+from .schema_223 import Schema223
 from .schema_224 import Schema224
-from .schema_226 import Schema226
-from .schema_231 import Schema231
-from .schema_237 import Schema237
+from .schema_232 import Schema232
+from .schema_234 import Schema234
+from .schema_239 import Schema239
 from .schema_245 import Schema245
-from .schema_249 import Schema249
-from .schema_250 import Schema250
-from .schema_251 import Schema251
+from .schema_253 import Schema253
+from .schema_257 import Schema257
+from .schema_258 import Schema258
 from .schema_259 import Schema259
-from .schema_262 import Schema262
-from .schema_269 import Schema269
-from .schema_318 import Schema318
-from .schema_319 import Schema319
-from .schema_351 import Schema351
+from .schema_267 import Schema267
+from .schema_270 import Schema270
+from .schema_277 import Schema277
+from .schema_326 import Schema326
+from .schema_327 import Schema327
 from .schema_359 import Schema359
-from .schema_387 import Schema387
-from .schema_388 import Schema388
-from .schema_391 import Schema391
-from .schema_400 import Schema400
-from .schema_401 import Schema401
-from .schema_402 import Schema402
-from .schema_403 import Schema403
-from .schema_404 import Schema404
-from .schema_405 import Schema405
-from .schema_406 import Schema406
+from .schema_367 import Schema367
+from .schema_395 import Schema395
+from .schema_396 import Schema396
+from .schema_399 import Schema399
+from .schema_408 import Schema408
+from .schema_409 import Schema409
+from .schema_410 import Schema410
+from .schema_411 import Schema411
+from .schema_412 import Schema412
+from .schema_413 import Schema413
 from .schema_414 import Schema414
-from .schema_415 import Schema415
-from .schema_416 import Schema416
-from .schema_429 import Schema429
-from .schema_430 import Schema430
-from .schema_431 import Schema431
-from .schema_441 import Schema441
-from .schema_444 import Schema444
-from .schema_444_encoding import Schema444Encoding
-from .schema_446 import Schema446
-from .schema_448 import Schema448
+from .schema_422 import Schema422
+from .schema_423 import Schema423
+from .schema_424 import Schema424
+from .schema_437 import Schema437
+from .schema_438 import Schema438
+from .schema_439 import Schema439
+from .schema_449 import Schema449
 from .schema_452 import Schema452
-from .schema_453 import Schema453
-from .schema_457 import Schema457
-from .schema_459 import Schema459
+from .schema_452_encoding import Schema452Encoding
+from .schema_454 import Schema454
+from .schema_456 import Schema456
+from .schema_460 import Schema460
+from .schema_461 import Schema461
+from .schema_465 import Schema465
 from .schema_467 import Schema467
-from .schema_476 import Schema476
-from .schema_477 import Schema477
-from .schema_478 import Schema478
-from .schema_479 import Schema479
-from .schema_480 import Schema480
-from .schema_481 import Schema481
-from .schema_482 import Schema482
-from .schema_483 import Schema483
+from .schema_475 import Schema475
 from .schema_484 import Schema484
 from .schema_485 import Schema485
 from .schema_486 import Schema486
 from .schema_487 import Schema487
 from .schema_488 import Schema488
 from .schema_489 import Schema489
-from .schema_509 import Schema509
-from .schema_509_enabled_servers import Schema509EnabledServers
-from .schema_543 import Schema543
+from .schema_490 import Schema490
+from .schema_491 import Schema491
+from .schema_492 import Schema492
+from .schema_493 import Schema493
+from .schema_494 import Schema494
+from .schema_495 import Schema495
+from .schema_496 import Schema496
+from .schema_497 import Schema497
+from .schema_517 import Schema517
+from .schema_517_enabled_servers import Schema517EnabledServers
 from .schema_551 import Schema551
-from .schema_556 import Schema556
-from .schema_575 import Schema575
-from .schema_579 import Schema579
-from .schema_582 import Schema582
-from .schema_584 import Schema584
-from .schema_591 import Schema591
-from .schema_602 import Schema602
-from .schema_607 import Schema607
-from .schema_608 import Schema608
-from .schema_614 import Schema614
-from .schema_626 import Schema626
-from .schema_631 import Schema631
-from .schema_632 import Schema632
-from .schema_638 import Schema638
-from .schema_640 import Schema640
+from .schema_559 import Schema559
+from .schema_564 import Schema564
+from .schema_583 import Schema583
+from .schema_587 import Schema587
+from .schema_590 import Schema590
+from .schema_592 import Schema592
+from .schema_599 import Schema599
+from .schema_610 import Schema610
+from .schema_615 import Schema615
+from .schema_616 import Schema616
+from .schema_622 import Schema622
+from .schema_623 import Schema623
+from .schema_624 import Schema624
+from .schema_625 import Schema625
 from .schema_641 import Schema641
-from .schema_642 import Schema642
-from .schema_648 import Schema648
-from .schema_650 import Schema650
-from .schema_654 import Schema654
+from .schema_646 import Schema646
+from .schema_647 import Schema647
+from .schema_653 import Schema653
+from .schema_655 import Schema655
 from .schema_656 import Schema656
 from .schema_657 import Schema657
-from .schema_658 import Schema658
-from .schema_661 import Schema661
+from .schema_663 import Schema663
+from .schema_665 import Schema665
+from .schema_669 import Schema669
+from .schema_671 import Schema671
 from .schema_672 import Schema672
-from .schema_679 import Schema679
-from .schema_680 import Schema680
-from .schema_690 import Schema690
-from .schema_691 import Schema691
-from .schema_707 import Schema707
-from .schema_719 import Schema719
-from .schema_720 import Schema720
-from .schema_724 import Schema724
-from .schema_725 import Schema725
-from .schema_741 import Schema741
-from .schema_749 import Schema749
-from .schema_758 import Schema758
-from .schema_760 import Schema760
-from .schema_760_action import Schema760Action
-from .schema_763 import Schema763
+from .schema_673 import Schema673
+from .schema_676 import Schema676
+from .schema_687 import Schema687
+from .schema_694 import Schema694
+from .schema_695 import Schema695
+from .schema_705 import Schema705
+from .schema_706 import Schema706
+from .schema_722 import Schema722
+from .schema_734 import Schema734
+from .schema_735 import Schema735
+from .schema_739 import Schema739
+from .schema_740 import Schema740
+from .schema_756 import Schema756
 from .schema_764 import Schema764
-from .schema_765 import Schema765
-from .schema_766 import Schema766
-from .schema_767 import Schema767
-from .schema_768 import Schema768
-from .schema_769 import Schema769
-from .schema_770 import Schema770
-from .schema_771 import Schema771
-from .schema_772 import Schema772
 from .schema_773 import Schema773
-from .schema_776 import Schema776
-from .schema_777 import Schema777
+from .schema_775 import Schema775
+from .schema_775_action import Schema775Action
 from .schema_778 import Schema778
 from .schema_779 import Schema779
 from .schema_780 import Schema780
 from .schema_781 import Schema781
+from .schema_782 import Schema782
 from .schema_783 import Schema783
+from .schema_784 import Schema784
+from .schema_785 import Schema785
+from .schema_786 import Schema786
+from .schema_787 import Schema787
+from .schema_788 import Schema788
+from .schema_791 import Schema791
+from .schema_792 import Schema792
+from .schema_793 import Schema793
 from .schema_794 import Schema794
 from .schema_795 import Schema795
+from .schema_796 import Schema796
 from .schema_798 import Schema798
-from .schema_801 import Schema801
-from .schema_830 import Schema830
-from .schema_830_endpoints_item import Schema830EndpointsItem
-from .schema_831 import Schema831
-from .schema_832 import Schema832
-from .schema_836 import Schema836
-from .schema_838 import Schema838
-from .schema_840 import Schema840
-from .schema_842 import Schema842
+from .schema_809 import Schema809
+from .schema_810 import Schema810
+from .schema_813 import Schema813
+from .schema_816 import Schema816
+from .schema_845 import Schema845
+from .schema_845_endpoints_item import Schema845EndpointsItem
+from .schema_846 import Schema846
 from .schema_847 import Schema847
+from .schema_851 import Schema851
+from .schema_853 import Schema853
 from .schema_855 import Schema855
-from .schema_856 import Schema856
 from .schema_857 import Schema857
-from .schema_858_item import Schema858Item
-from .schema_859_item import Schema859Item
 from .schema_862 import Schema862
-from .schema_863 import Schema863
-from .schema_873 import Schema873
-from .schema_893 import Schema893
-from .schema_918 import Schema918
-from .schema_945 import Schema945
-from .schema_949 import Schema949
-from .schema_951 import Schema951
-from .schema_952 import Schema952
-from .schema_953 import Schema953
-from .schema_969 import Schema969
-from .schema_970 import Schema970
-from .schema_971 import Schema971
-from .schema_972 import Schema972
-from .schema_973 import Schema973
-from .schema_974 import Schema974
-from .schema_975 import Schema975
-from .schema_976 import Schema976
-from .schema_977 import Schema977
-from .schema_979 import Schema979
-from .schema_995 import Schema995
-from .schema_999 import Schema999
-from .schema_1003 import Schema1003
-from .schema_1023 import Schema1023
-from .schema_1029 import Schema1029
-from .schema_1030 import Schema1030
-from .schema_1048 import Schema1048
-from .schema_1053 import Schema1053
-from .schema_1054 import Schema1054
-from .schema_1060 import Schema1060
-from .schema_1062 import Schema1062
-from .schema_1064 import Schema1064
-from .schema_1075 import Schema1075
+from .schema_870 import Schema870
+from .schema_871 import Schema871
+from .schema_872 import Schema872
+from .schema_873_item import Schema873Item
+from .schema_874_item import Schema874Item
+from .schema_877 import Schema877
+from .schema_878 import Schema878
+from .schema_888 import Schema888
+from .schema_908 import Schema908
+from .schema_933 import Schema933
+from .schema_960 import Schema960
+from .schema_964 import Schema964
+from .schema_966 import Schema966
+from .schema_967 import Schema967
+from .schema_968 import Schema968
+from .schema_984 import Schema984
+from .schema_985 import Schema985
+from .schema_986 import Schema986
+from .schema_987 import Schema987
+from .schema_988 import Schema988
+from .schema_989 import Schema989
+from .schema_990 import Schema990
+from .schema_991 import Schema991
+from .schema_992 import Schema992
+from .schema_994 import Schema994
+from .schema_1007 import Schema1007
+from .schema_1012 import Schema1012
+from .schema_1016 import Schema1016
+from .schema_1020 import Schema1020
+from .schema_1040 import Schema1040
+from .schema_1046 import Schema1046
+from .schema_1047 import Schema1047
+from .schema_1065 import Schema1065
+from .schema_1070 import Schema1070
+from .schema_1071 import Schema1071
+from .schema_1077 import Schema1077
+from .schema_1079 import Schema1079
+from .schema_1081 import Schema1081
 from .schema_1092 import Schema1092
-from .schema_1094 import Schema1094
-from .schema_1099 import Schema1099
-from .schema_1100 import Schema1100
-from .schema_1102 import Schema1102
-from .schema_1103 import Schema1103
-from .schema_1107 import Schema1107
-from .schema_1108 import Schema1108
-from .schema_1112 import Schema1112
-from .schema_1113 import Schema1113
-from .schema_1114 import Schema1114
+from .schema_1109 import Schema1109
+from .schema_1111 import Schema1111
 from .schema_1116 import Schema1116
-from .schema_1127 import Schema1127
-from .schema_1128 import Schema1128
+from .schema_1117 import Schema1117
+from .schema_1119 import Schema1119
+from .schema_1120 import Schema1120
+from .schema_1124 import Schema1124
+from .schema_1125 import Schema1125
+from .schema_1129 import Schema1129
+from .schema_1130 import Schema1130
 from .schema_1131 import Schema1131
-from .schema_1132 import Schema1132
-from .schema_1141 import Schema1141
+from .schema_1133 import Schema1133
+from .schema_1144 import Schema1144
+from .schema_1145 import Schema1145
 from .schema_1148 import Schema1148
 from .schema_1149 import Schema1149
-from .schema_1152 import Schema1152
-from .schema_1155 import Schema1155
-from .schema_1162 import Schema1162
+from .schema_1158 import Schema1158
+from .schema_1165 import Schema1165
 from .schema_1166 import Schema1166
-from .schema_1205 import Schema1205
-from .schema_1217 import Schema1217
-from .schema_1218 import Schema1218
-from .schema_1224 import Schema1224
-from .schema_1230 import Schema1230
-from .schema_1246 import Schema1246
-from .schema_1277 import Schema1277
-from .schema_1286 import Schema1286
-from .schema_1291 import Schema1291
-from .schema_1293 import Schema1293
-from .schema_1318 import Schema1318
-from .schema_1333 import Schema1333
-from .schema_1342 import Schema1342
-from .schema_1355 import Schema1355
-from .schema_1361 import Schema1361
-from .schema_1376 import Schema1376
-from .schema_1382 import Schema1382
-from .schema_1388 import Schema1388
-from .schema_1390 import Schema1390
-from .schema_1395 import Schema1395
-from .schema_1396 import Schema1396
-from .schema_1410 import Schema1410
-from .schema_1469 import Schema1469
-from .schema_1470 import Schema1470
-from .schema_1473 import Schema1473
-from .schema_1474 import Schema1474
-from .schema_1476 import Schema1476
-from .schema_1478 import Schema1478
-from .schema_1480 import Schema1480
+from .schema_1169 import Schema1169
+from .schema_1172 import Schema1172
+from .schema_1179 import Schema1179
+from .schema_1183 import Schema1183
+from .schema_1222 import Schema1222
+from .schema_1234 import Schema1234
+from .schema_1235 import Schema1235
+from .schema_1241 import Schema1241
+from .schema_1247 import Schema1247
+from .schema_1263 import Schema1263
+from .schema_1294 import Schema1294
+from .schema_1303 import Schema1303
+from .schema_1308 import Schema1308
+from .schema_1310 import Schema1310
+from .schema_1335 import Schema1335
+from .schema_1350 import Schema1350
+from .schema_1359 import Schema1359
+from .schema_1372 import Schema1372
+from .schema_1378 import Schema1378
+from .schema_1393 import Schema1393
+from .schema_1399 import Schema1399
+from .schema_1405 import Schema1405
+from .schema_1407 import Schema1407
+from .schema_1412 import Schema1412
+from .schema_1413 import Schema1413
+from .schema_1427 import Schema1427
+from .schema_1486 import Schema1486
+from .schema_1487 import Schema1487
 from .schema_1490 import Schema1490
-from .schema_1494 import Schema1494
-from .schema_1498 import Schema1498
-from .schema_1500 import Schema1500
-from .schema_1503 import Schema1503
-from .schema_1504 import Schema1504
-from .schema_1506 import Schema1506
-from .schema_1513 import Schema1513
+from .schema_1491 import Schema1491
+from .schema_1493 import Schema1493
+from .schema_1495 import Schema1495
+from .schema_1497 import Schema1497
+from .schema_1507 import Schema1507
+from .schema_1511 import Schema1511
 from .schema_1515 import Schema1515
+from .schema_1517 import Schema1517
+from .schema_1520 import Schema1520
+from .schema_1521 import Schema1521
+from .schema_1523 import Schema1523
+from .schema_1530 import Schema1530
+from .schema_1532 import Schema1532
 from .scim_token import ScimToken
 from .secret_mapping_list_response import SecretMappingListResponse
 from .secret_mapping_response import SecretMappingResponse
@@ -506,7 +515,7 @@ from .secret_store_response import SecretStoreResponse
 from .send_verification_code_request import SendVerificationCodeRequest
 from .send_verification_code_response import SendVerificationCodeResponse
 from .server_authorization import ServerAuthorization
-from .server_authorization_output import ServerAuthorizationOutput
+from .server_authorization_input import ServerAuthorizationInput
 from .server_credentials_api_keys import ServerCredentialsApiKeys
 from .server_credentials_dto import ServerCredentialsDto
 from .server_credentials_oauth_client_credentials import ServerCredentialsOauthClientCredentials
@@ -528,6 +537,8 @@ from .server_resource_requests import ServerResourceRequests
 from .server_running_status_response import ServerRunningStatusResponse
 from .server_skill_dto import ServerSkillDto
 from .server_storage_status import ServerStorageStatus
+from .server_token_exchange_settings import ServerTokenExchangeSettings
+from .server_token_exchange_settings_output import ServerTokenExchangeSettingsOutput
 from .server_tool_dto import ServerToolDto
 from .server_usage import ServerUsage
 from .server_visibility import ServerVisibility
@@ -568,7 +579,6 @@ from .test_open_api_spec_request import TestOpenApiSpecRequest
 from .test_secret_request import TestSecretRequest
 from .test_secret_response import TestSecretResponse
 from .tool_refresh_credential_policy import ToolRefreshCredentialPolicy
-from .tool_refresh_credential_policy_output import ToolRefreshCredentialPolicyOutput
 from .transport_config_type import TransportConfigType
 from .update_artifact_body import UpdateArtifactBody
 from .update_connected_client_request import UpdateConnectedClientRequest
@@ -743,6 +753,7 @@ __all__ = (
     "HostedTransportConfigOutput",
     "HttpStreamingTransportConfig",
     "HttpStreamingTransportConfigOutput",
+    "IdentityProviderType",
     "InfisicalConfiguration",
     "InfisicalConfigurationOutput",
     "InstallPredefinedBuiltInServerId",
@@ -820,285 +831,293 @@ __all__ = (
     "ResourceLimits",
     "SandboxAuditLog",
     "SandboxDto",
-    "Schema100",
-    "Schema1003",
+    "Schema1007",
+    "Schema101",
+    "Schema1012",
+    "Schema1016",
     "Schema102",
-    "Schema1023",
-    "Schema1029",
-    "Schema1030",
-    "Schema1048",
-    "Schema1053",
-    "Schema1054",
-    "Schema106",
-    "Schema1060",
-    "Schema1062",
-    "Schema1064",
-    "Schema1075",
+    "Schema1020",
+    "Schema1040",
+    "Schema1046",
+    "Schema1047",
+    "Schema1065",
+    "Schema1070",
+    "Schema1071",
+    "Schema1077",
+    "Schema1079",
     "Schema108",
-    "Schema109",
+    "Schema1081",
     "Schema1092",
-    "Schema1094",
-    "Schema1099",
     "Schema110",
-    "Schema1100",
-    "Schema1102",
-    "Schema1103",
-    "Schema1107",
-    "Schema1108",
-    "Schema1112",
-    "Schema1113",
-    "Schema1114",
+    "Schema1109",
+    "Schema1111",
     "Schema1116",
-    "Schema1127",
-    "Schema1128",
-    "Schema113",
+    "Schema1117",
+    "Schema1119",
+    "Schema1120",
+    "Schema1124",
+    "Schema1125",
+    "Schema1129",
+    "Schema1130",
     "Schema1131",
-    "Schema1132",
-    "Schema1141",
+    "Schema1133",
+    "Schema114",
+    "Schema1144",
+    "Schema1145",
     "Schema1148",
     "Schema1149",
-    "Schema1152",
-    "Schema1155",
-    "Schema1162",
+    "Schema1158",
+    "Schema116",
+    "Schema1165",
     "Schema1166",
+    "Schema1169",
+    "Schema117",
+    "Schema1172",
+    "Schema1179",
+    "Schema118",
+    "Schema1183",
     "Schema12",
-    "Schema1205",
-    "Schema1217",
-    "Schema1218",
-    "Schema1224",
-    "Schema1230",
-    "Schema124",
-    "Schema1246",
-    "Schema1277",
-    "Schema1286",
-    "Schema1291",
-    "Schema1293",
-    "Schema131",
-    "Schema1318",
+    "Schema121",
+    "Schema1222",
+    "Schema1234",
+    "Schema1235",
+    "Schema1241",
+    "Schema1247",
+    "Schema1263",
+    "Schema1294",
+    "Schema1303",
+    "Schema1308",
+    "Schema1310",
     "Schema132",
-    "Schema1333",
-    "Schema1342",
-    "Schema1355",
-    "Schema1361",
-    "Schema1376",
-    "Schema1382",
-    "Schema1388",
-    "Schema1390",
-    "Schema1395",
-    "Schema1396",
-    "Schema1410",
-    "Schema142",
-    "Schema143",
-    "Schema1469",
-    "Schema1470",
-    "Schema1473",
-    "Schema1474",
-    "Schema1476",
-    "Schema1478",
-    "Schema1480",
+    "Schema1335",
+    "Schema1350",
+    "Schema1359",
+    "Schema1372",
+    "Schema1378",
+    "Schema139",
+    "Schema1393",
+    "Schema1399",
+    "Schema140",
+    "Schema1405",
+    "Schema1407",
+    "Schema1412",
+    "Schema1413",
+    "Schema1427",
+    "Schema1486",
+    "Schema1487",
     "Schema1490",
-    "Schema1494",
-    "Schema1498",
+    "Schema1491",
+    "Schema1493",
+    "Schema1495",
+    "Schema1497",
     "Schema15",
-    "Schema1500",
-    "Schema1503",
-    "Schema1504",
-    "Schema1506",
-    "Schema1513",
+    "Schema150",
+    "Schema1507",
+    "Schema151",
+    "Schema1511",
     "Schema1515",
-    "Schema154",
-    "Schema154AsType0",
-    "Schema154ResourceType0",
+    "Schema1517",
+    "Schema1520",
+    "Schema1521",
+    "Schema1523",
+    "Schema1530",
+    "Schema1532",
     "Schema16",
-    "Schema174",
-    "Schema195",
-    "Schema197",
-    "Schema197Action",
-    "Schema200",
-    "Schema201",
-    "Schema202",
+    "Schema162",
+    "Schema162AsType0",
+    "Schema162ResourceType0",
+    "Schema182",
     "Schema203",
-    "Schema204",
     "Schema205",
-    "Schema206",
-    "Schema207",
+    "Schema205Action",
     "Schema208",
     "Schema209",
     "Schema210",
     "Schema211",
+    "Schema212",
+    "Schema213",
     "Schema214",
     "Schema215",
     "Schema216",
+    "Schema217",
+    "Schema218",
+    "Schema219",
+    "Schema222",
+    "Schema223",
     "Schema224",
-    "Schema226",
     "Schema23",
-    "Schema231",
-    "Schema237",
+    "Schema232",
+    "Schema234",
+    "Schema239",
     "Schema245",
-    "Schema249",
-    "Schema250",
-    "Schema251",
+    "Schema253",
+    "Schema257",
+    "Schema258",
     "Schema259",
-    "Schema262",
-    "Schema269",
-    "Schema318",
-    "Schema319",
-    "Schema351",
+    "Schema267",
+    "Schema270",
+    "Schema277",
+    "Schema326",
+    "Schema327",
     "Schema359",
-    "Schema387",
-    "Schema388",
-    "Schema391",
-    "Schema400",
-    "Schema401",
-    "Schema402",
-    "Schema403",
-    "Schema404",
-    "Schema405",
-    "Schema406",
+    "Schema367",
+    "Schema395",
+    "Schema396",
+    "Schema399",
+    "Schema408",
+    "Schema409",
+    "Schema410",
+    "Schema411",
+    "Schema412",
+    "Schema413",
     "Schema414",
-    "Schema415",
-    "Schema416",
-    "Schema429",
+    "Schema422",
+    "Schema423",
+    "Schema424",
     "Schema43",
-    "Schema430",
-    "Schema431",
+    "Schema437",
+    "Schema438",
+    "Schema439",
     "Schema44",
-    "Schema441",
-    "Schema444",
-    "Schema444Encoding",
-    "Schema446",
-    "Schema448",
+    "Schema449",
     "Schema452",
-    "Schema453",
-    "Schema457",
-    "Schema459",
+    "Schema452Encoding",
+    "Schema454",
+    "Schema456",
+    "Schema460",
+    "Schema461",
+    "Schema465",
     "Schema467",
-    "Schema476",
-    "Schema477",
-    "Schema478",
-    "Schema479",
+    "Schema475",
     "Schema48",
-    "Schema480",
-    "Schema481",
-    "Schema482",
-    "Schema483",
     "Schema484",
     "Schema485",
     "Schema486",
     "Schema487",
     "Schema488",
     "Schema489",
-    "Schema509",
-    "Schema509EnabledServers",
-    "Schema543",
+    "Schema490",
+    "Schema491",
+    "Schema492",
+    "Schema493",
+    "Schema494",
+    "Schema495",
+    "Schema496",
+    "Schema497",
+    "Schema517",
+    "Schema517EnabledServers",
     "Schema55",
     "Schema551",
-    "Schema556",
+    "Schema559",
     "Schema56",
-    "Schema575",
-    "Schema579",
-    "Schema582",
-    "Schema584",
-    "Schema591",
-    "Schema602",
-    "Schema607",
-    "Schema608",
-    "Schema614",
+    "Schema564",
+    "Schema583",
+    "Schema587",
+    "Schema590",
+    "Schema592",
+    "Schema599",
+    "Schema610",
+    "Schema615",
+    "Schema616",
     "Schema62",
-    "Schema626",
-    "Schema631",
-    "Schema632",
-    "Schema638",
-    "Schema640",
+    "Schema622",
+    "Schema623",
+    "Schema624",
+    "Schema625",
+    "Schema63",
+    "Schema64",
     "Schema641",
-    "Schema642",
-    "Schema648",
-    "Schema650",
-    "Schema654",
+    "Schema646",
+    "Schema647",
+    "Schema65",
+    "Schema653",
+    "Schema655",
     "Schema656",
     "Schema657",
-    "Schema658",
-    "Schema661",
+    "Schema66",
+    "Schema663",
+    "Schema665",
+    "Schema669",
+    "Schema671",
     "Schema672",
-    "Schema679",
-    "Schema680",
-    "Schema690",
-    "Schema691",
-    "Schema707",
-    "Schema719",
-    "Schema720",
-    "Schema724",
-    "Schema725",
-    "Schema74",
-    "Schema741",
-    "Schema749",
-    "Schema758",
-    "Schema760",
-    "Schema760Action",
-    "Schema763",
+    "Schema673",
+    "Schema676",
+    "Schema687",
+    "Schema694",
+    "Schema695",
+    "Schema705",
+    "Schema706",
+    "Schema722",
+    "Schema734",
+    "Schema735",
+    "Schema739",
+    "Schema740",
+    "Schema756",
     "Schema764",
-    "Schema765",
-    "Schema766",
-    "Schema767",
-    "Schema768",
-    "Schema769",
-    "Schema770",
-    "Schema771",
-    "Schema772",
     "Schema773",
-    "Schema776",
-    "Schema777",
+    "Schema775",
+    "Schema775Action",
     "Schema778",
     "Schema779",
     "Schema780",
     "Schema781",
+    "Schema782",
     "Schema783",
-    "Schema79",
+    "Schema784",
+    "Schema785",
+    "Schema786",
+    "Schema787",
+    "Schema788",
+    "Schema791",
+    "Schema792",
+    "Schema793",
     "Schema794",
     "Schema795",
+    "Schema796",
     "Schema798",
-    "Schema80",
-    "Schema801",
-    "Schema830",
-    "Schema830EndpointsItem",
-    "Schema831",
-    "Schema832",
-    "Schema836",
-    "Schema838",
-    "Schema840",
-    "Schema842",
+    "Schema809",
+    "Schema810",
+    "Schema813",
+    "Schema816",
+    "Schema82",
+    "Schema845",
+    "Schema845EndpointsItem",
+    "Schema846",
     "Schema847",
+    "Schema851",
+    "Schema853",
     "Schema855",
-    "Schema856",
     "Schema857",
-    "Schema858Item",
-    "Schema859Item",
-    "Schema86",
     "Schema862",
-    "Schema863",
-    "Schema873",
-    "Schema893",
-    "Schema90",
-    "Schema918",
-    "Schema93",
+    "Schema87",
+    "Schema870",
+    "Schema871",
+    "Schema872",
+    "Schema873Item",
+    "Schema874Item",
+    "Schema877",
+    "Schema878",
+    "Schema88",
+    "Schema888",
+    "Schema908",
+    "Schema933",
     "Schema94",
-    "Schema945",
-    "Schema949",
-    "Schema951",
-    "Schema952",
-    "Schema953",
-    "Schema969",
-    "Schema970",
-    "Schema971",
-    "Schema972",
-    "Schema973",
-    "Schema974",
-    "Schema975",
-    "Schema976",
-    "Schema977",
-    "Schema979",
-    "Schema995",
-    "Schema999",
+    "Schema960",
+    "Schema964",
+    "Schema966",
+    "Schema967",
+    "Schema968",
+    "Schema98",
+    "Schema984",
+    "Schema985",
+    "Schema986",
+    "Schema987",
+    "Schema988",
+    "Schema989",
+    "Schema990",
+    "Schema991",
+    "Schema992",
+    "Schema994",
     "ScimToken",
     "SecretMappingListResponse",
     "SecretMappingResponse",
@@ -1108,7 +1127,7 @@ __all__ = (
     "SendVerificationCodeRequest",
     "SendVerificationCodeResponse",
     "ServerAuthorization",
-    "ServerAuthorizationOutput",
+    "ServerAuthorizationInput",
     "ServerCredentialsApiKeys",
     "ServerCredentialsDto",
     "ServerCredentialsOauthClientCredentials",
@@ -1130,6 +1149,8 @@ __all__ = (
     "ServerRunningStatusResponse",
     "ServerSkillDto",
     "ServerStorageStatus",
+    "ServerTokenExchangeSettings",
+    "ServerTokenExchangeSettingsOutput",
     "ServerToolDto",
     "ServerUsage",
     "ServerVisibility",
@@ -1170,7 +1191,6 @@ __all__ = (
     "TestSecretRequest",
     "TestSecretResponse",
     "ToolRefreshCredentialPolicy",
-    "ToolRefreshCredentialPolicyOutput",
     "TransportConfigType",
     "UpdateArtifactBody",
     "UpdateConnectedClientRequest",

@@ -5,9 +5,8 @@ from typing import Any, TypeVar
 
 from attrs import define as _attrs_define
 
-from ..models.protection_on_action import ProtectionOnAction
-from ..models.protection_value_source import ProtectionValueSource
-from ..models.schema_779 import Schema779
+from ..models.protection_check_target import ProtectionCheckTarget
+from ..models.protection_check_type import ProtectionCheckType
 
 T = TypeVar("T", bound="Schema778")
 
@@ -16,29 +15,24 @@ T = TypeVar("T", bound="Schema778")
 class Schema778:
     """
     Attributes:
-        action (ProtectionOnAction):
-        source (ProtectionValueSource):
-        inherited (Schema779):
+        type_ (ProtectionCheckType):
+        target (ProtectionCheckTarget):
     """
 
-    action: ProtectionOnAction
-    source: ProtectionValueSource
-    inherited: Schema779
+    type_: ProtectionCheckType
+    target: ProtectionCheckTarget
 
     def to_dict(self) -> dict[str, Any]:
-        action = self.action.value
+        type_ = self.type_.value
 
-        source = self.source.value
-
-        inherited = self.inherited.value
+        target = self.target.value
 
         field_dict: dict[str, Any] = {}
 
         field_dict.update(
             {
-                "action": action,
-                "source": source,
-                "inherited": inherited,
+                "type": type_,
+                "target": target,
             }
         )
 
@@ -47,16 +41,13 @@ class Schema778:
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
         d = dict(src_dict)
-        action = ProtectionOnAction(d.pop("action"))
+        type_ = ProtectionCheckType(d.pop("type"))
 
-        source = ProtectionValueSource(d.pop("source"))
-
-        inherited = Schema779(d.pop("inherited"))
+        target = ProtectionCheckTarget(d.pop("target"))
 
         schema_778 = cls(
-            action=action,
-            source=source,
-            inherited=inherited,
+            type_=type_,
+            target=target,
         )
 
         return schema_778

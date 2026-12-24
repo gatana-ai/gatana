@@ -688,7 +688,7 @@ export const deleteMcpServerCredential = <ThrowOnError extends boolean = true>(o
 });
 
 /**
- * Get API keys or an OAuth access token; refresh the access token if needed and possible; require server authorization again if the token has expired and has no refresh token; use the current user’s credentials when credentialsId is omitted
+ * Get API keys or an OAuth access token for the specified credential or for the current user when you omit `credentialsId`
  */
 export const getMcpServerCredentialsToken = <ThrowOnError extends boolean = true>(options: Options<GetMcpServerCredentialsTokenData, ThrowOnError>) => (options.client ?? client).get<GetMcpServerCredentialsTokenResponses, unknown, ThrowOnError>({
     security: [{ scheme: 'bearer', type: 'http' }, { scheme: 'bearer', type: 'http' }],

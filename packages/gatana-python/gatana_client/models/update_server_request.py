@@ -6,8 +6,8 @@ from typing import TYPE_CHECKING, Any, TypeVar, cast
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
 
-from ..models.schema_195 import Schema195
-from ..models.schema_211 import Schema211
+from ..models.schema_203 import Schema203
+from ..models.schema_219 import Schema219
 from ..types import UNSET, Unset
 
 if TYPE_CHECKING:
@@ -16,11 +16,11 @@ if TYPE_CHECKING:
     from ..models.http_streaming_transport_config import HttpStreamingTransportConfig
     from ..models.open_api_transport_config import OpenApiTransportConfig
     from ..models.schema_55 import Schema55
-    from ..models.schema_100 import Schema100
-    from ..models.schema_154 import Schema154
-    from ..models.schema_174 import Schema174
-    from ..models.schema_197 import Schema197
-    from ..models.schema_201 import Schema201
+    from ..models.schema_108 import Schema108
+    from ..models.schema_162 import Schema162
+    from ..models.schema_182 import Schema182
+    from ..models.schema_205 import Schema205
+    from ..models.schema_209 import Schema209
     from ..models.sse_transport_config import SseTransportConfig
     from ..models.stdio_transport_config import StdioTransportConfig
 
@@ -37,10 +37,10 @@ class UpdateServerRequest:
         url (str | Unset):
         authorization (Schema55 | Unset):
         transport_config (EmailTransportConfig | HostedTransportConfig | HttpStreamingTransportConfig |
-            OpenApiTransportConfig | Schema100 | SseTransportConfig | StdioTransportConfig | Unset): Transport configuration
+            OpenApiTransportConfig | Schema108 | SseTransportConfig | StdioTransportConfig | Unset): Transport configuration
             used to connect to the server
-        oauth_metadata (None | Schema154 | Unset): Partial OAuth metadata to apply, or null to clear it
-        oauth_client_configuration (None | Schema174 | Unset): Partial OAuth client configuration to apply, or null to
+        oauth_metadata (None | Schema162 | Unset): Partial OAuth metadata to apply, or null to clear it
+        oauth_client_configuration (None | Schema182 | Unset): Partial OAuth client configuration to apply, or null to
             clear it
         timeout_protocol (int | Unset): Timeout in seconds for a single protocol request to the server
         timeout_total (int | Unset): Total timeout in seconds for a tool call, including progress notifications
@@ -54,14 +54,14 @@ class UpdateServerRequest:
         is_skill_serving_enabled (bool | Unset): Whether to serve this server's MCP skills to agents with access to the
             server
         is_app_serving_enabled (bool | Unset): Whether clients can open MCP Apps from this server
-        code_mode_listed_tools (Schema195 | Unset): Tools of this server that a Code Mode session lists for a client
+        code_mode_listed_tools (Schema203 | Unset): Tools of this server that a Code Mode session lists for a client
             that supports MCP Apps. "app-tools" lists the tools with an app. "all-tools" lists every tool. "no-tools" lists
             none, so the apps of this server do not open in Code Mode. Has an effect only when isAppServingEnabled is true
             and the server has a tool with an app
-        firewall_rules (list[Schema197] | Unset): Rules in order. Rules with a condition run before the call and the
+        firewall_rules (list[Schema205] | Unset): Rules in order. Rules with a condition run before the call and the
             first deny stops it. A rule with a protection replaces the default of that protection for its tools
-        protections (Schema201 | Unset): Built-in protections of the server. A missing protection is off
-        visibility (Schema211 | Unset):
+        protections (Schema209 | Unset): Built-in protections of the server. A missing protection is off
+        visibility (Schema219 | Unset):
     """
 
     slug: str | Unset = UNSET
@@ -73,13 +73,13 @@ class UpdateServerRequest:
         | HostedTransportConfig
         | HttpStreamingTransportConfig
         | OpenApiTransportConfig
-        | Schema100
+        | Schema108
         | SseTransportConfig
         | StdioTransportConfig
         | Unset
     ) = UNSET
-    oauth_metadata: None | Schema154 | Unset = UNSET
-    oauth_client_configuration: None | Schema174 | Unset = UNSET
+    oauth_metadata: None | Schema162 | Unset = UNSET
+    oauth_client_configuration: None | Schema182 | Unset = UNSET
     timeout_protocol: int | Unset = UNSET
     timeout_total: int | Unset = UNSET
     reset_timeout_on_progress_notification: bool | Unset = UNSET
@@ -88,19 +88,19 @@ class UpdateServerRequest:
     output_compression_threshold_bytes: int | Unset = UNSET
     is_skill_serving_enabled: bool | Unset = UNSET
     is_app_serving_enabled: bool | Unset = UNSET
-    code_mode_listed_tools: Schema195 | Unset = UNSET
-    firewall_rules: list[Schema197] | Unset = UNSET
-    protections: Schema201 | Unset = UNSET
-    visibility: Schema211 | Unset = UNSET
+    code_mode_listed_tools: Schema203 | Unset = UNSET
+    firewall_rules: list[Schema205] | Unset = UNSET
+    protections: Schema209 | Unset = UNSET
+    visibility: Schema219 | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
         from ..models.hosted_transport_config import HostedTransportConfig
         from ..models.http_streaming_transport_config import HttpStreamingTransportConfig
         from ..models.open_api_transport_config import OpenApiTransportConfig
-        from ..models.schema_100 import Schema100
-        from ..models.schema_154 import Schema154
-        from ..models.schema_174 import Schema174
+        from ..models.schema_108 import Schema108
+        from ..models.schema_162 import Schema162
+        from ..models.schema_182 import Schema182
         from ..models.sse_transport_config import SseTransportConfig
         from ..models.stdio_transport_config import StdioTransportConfig
 
@@ -123,7 +123,7 @@ class UpdateServerRequest:
             transport_config = self.transport_config.to_dict()
         elif isinstance(self.transport_config, SseTransportConfig):
             transport_config = self.transport_config.to_dict()
-        elif isinstance(self.transport_config, Schema100):
+        elif isinstance(self.transport_config, Schema108):
             transport_config = self.transport_config.to_dict()
         elif isinstance(self.transport_config, HostedTransportConfig):
             transport_config = self.transport_config.to_dict()
@@ -135,7 +135,7 @@ class UpdateServerRequest:
         oauth_metadata: dict[str, Any] | None | Unset
         if isinstance(self.oauth_metadata, Unset):
             oauth_metadata = UNSET
-        elif isinstance(self.oauth_metadata, Schema154):
+        elif isinstance(self.oauth_metadata, Schema162):
             oauth_metadata = self.oauth_metadata.to_dict()
         else:
             oauth_metadata = self.oauth_metadata
@@ -143,7 +143,7 @@ class UpdateServerRequest:
         oauth_client_configuration: dict[str, Any] | None | Unset
         if isinstance(self.oauth_client_configuration, Unset):
             oauth_client_configuration = UNSET
-        elif isinstance(self.oauth_client_configuration, Schema174):
+        elif isinstance(self.oauth_client_configuration, Schema182):
             oauth_client_configuration = self.oauth_client_configuration.to_dict()
         else:
             oauth_client_configuration = self.oauth_client_configuration
@@ -171,9 +171,9 @@ class UpdateServerRequest:
         firewall_rules: list[dict[str, Any]] | Unset = UNSET
         if not isinstance(self.firewall_rules, Unset):
             firewall_rules = []
-            for componentsschemas_schema196_item_data in self.firewall_rules:
-                componentsschemas_schema196_item = componentsschemas_schema196_item_data.to_dict()
-                firewall_rules.append(componentsschemas_schema196_item)
+            for componentsschemas_schema204_item_data in self.firewall_rules:
+                componentsschemas_schema204_item = componentsschemas_schema204_item_data.to_dict()
+                firewall_rules.append(componentsschemas_schema204_item)
 
         protections: dict[str, Any] | Unset = UNSET
         if not isinstance(self.protections, Unset):
@@ -234,11 +234,11 @@ class UpdateServerRequest:
         from ..models.http_streaming_transport_config import HttpStreamingTransportConfig
         from ..models.open_api_transport_config import OpenApiTransportConfig
         from ..models.schema_55 import Schema55
-        from ..models.schema_100 import Schema100
-        from ..models.schema_154 import Schema154
-        from ..models.schema_174 import Schema174
-        from ..models.schema_197 import Schema197
-        from ..models.schema_201 import Schema201
+        from ..models.schema_108 import Schema108
+        from ..models.schema_162 import Schema162
+        from ..models.schema_182 import Schema182
+        from ..models.schema_205 import Schema205
+        from ..models.schema_209 import Schema209
         from ..models.sse_transport_config import SseTransportConfig
         from ..models.stdio_transport_config import StdioTransportConfig
 
@@ -263,7 +263,7 @@ class UpdateServerRequest:
             | HostedTransportConfig
             | HttpStreamingTransportConfig
             | OpenApiTransportConfig
-            | Schema100
+            | Schema108
             | SseTransportConfig
             | StdioTransportConfig
             | Unset
@@ -273,60 +273,60 @@ class UpdateServerRequest:
             try:
                 if not isinstance(data, dict):
                     raise TypeError()
-                componentsschemas_schema63_type_0 = HttpStreamingTransportConfig.from_dict(data)
+                componentsschemas_schema71_type_0 = HttpStreamingTransportConfig.from_dict(data)
 
-                return componentsschemas_schema63_type_0
+                return componentsschemas_schema71_type_0
             except (TypeError, ValueError, AttributeError, KeyError):
                 pass
             try:
                 if not isinstance(data, dict):
                     raise TypeError()
-                componentsschemas_schema63_type_1 = StdioTransportConfig.from_dict(data)
+                componentsschemas_schema71_type_1 = StdioTransportConfig.from_dict(data)
 
-                return componentsschemas_schema63_type_1
+                return componentsschemas_schema71_type_1
             except (TypeError, ValueError, AttributeError, KeyError):
                 pass
             try:
                 if not isinstance(data, dict):
                     raise TypeError()
-                componentsschemas_schema63_type_2 = SseTransportConfig.from_dict(data)
+                componentsschemas_schema71_type_2 = SseTransportConfig.from_dict(data)
 
-                return componentsschemas_schema63_type_2
+                return componentsschemas_schema71_type_2
             except (TypeError, ValueError, AttributeError, KeyError):
                 pass
             try:
                 if not isinstance(data, dict):
                     raise TypeError()
-                componentsschemas_schema63_type_3 = Schema100.from_dict(data)
+                componentsschemas_schema71_type_3 = Schema108.from_dict(data)
 
-                return componentsschemas_schema63_type_3
+                return componentsschemas_schema71_type_3
             except (TypeError, ValueError, AttributeError, KeyError):
                 pass
             try:
                 if not isinstance(data, dict):
                     raise TypeError()
-                componentsschemas_schema63_type_4 = HostedTransportConfig.from_dict(data)
+                componentsschemas_schema71_type_4 = HostedTransportConfig.from_dict(data)
 
-                return componentsschemas_schema63_type_4
+                return componentsschemas_schema71_type_4
             except (TypeError, ValueError, AttributeError, KeyError):
                 pass
             try:
                 if not isinstance(data, dict):
                     raise TypeError()
-                componentsschemas_schema63_type_5 = OpenApiTransportConfig.from_dict(data)
+                componentsschemas_schema71_type_5 = OpenApiTransportConfig.from_dict(data)
 
-                return componentsschemas_schema63_type_5
+                return componentsschemas_schema71_type_5
             except (TypeError, ValueError, AttributeError, KeyError):
                 pass
             if not isinstance(data, dict):
                 raise TypeError()
-            componentsschemas_schema63_type_6 = EmailTransportConfig.from_dict(data)
+            componentsschemas_schema71_type_6 = EmailTransportConfig.from_dict(data)
 
-            return componentsschemas_schema63_type_6
+            return componentsschemas_schema71_type_6
 
         transport_config = _parse_transport_config(d.pop("transportConfig", UNSET))
 
-        def _parse_oauth_metadata(data: object) -> None | Schema154 | Unset:
+        def _parse_oauth_metadata(data: object) -> None | Schema162 | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
@@ -334,16 +334,16 @@ class UpdateServerRequest:
             try:
                 if not isinstance(data, dict):
                     raise TypeError()
-                componentsschemas_schema153_type_0 = Schema154.from_dict(data)
+                componentsschemas_schema161_type_0 = Schema162.from_dict(data)
 
-                return componentsschemas_schema153_type_0
+                return componentsschemas_schema161_type_0
             except (TypeError, ValueError, AttributeError, KeyError):
                 pass
-            return cast(None | Schema154 | Unset, data)
+            return cast(None | Schema162 | Unset, data)
 
         oauth_metadata = _parse_oauth_metadata(d.pop("oauthMetadata", UNSET))
 
-        def _parse_oauth_client_configuration(data: object) -> None | Schema174 | Unset:
+        def _parse_oauth_client_configuration(data: object) -> None | Schema182 | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
@@ -351,12 +351,12 @@ class UpdateServerRequest:
             try:
                 if not isinstance(data, dict):
                     raise TypeError()
-                componentsschemas_schema173_type_0 = Schema174.from_dict(data)
+                componentsschemas_schema181_type_0 = Schema182.from_dict(data)
 
-                return componentsschemas_schema173_type_0
+                return componentsschemas_schema181_type_0
             except (TypeError, ValueError, AttributeError, KeyError):
                 pass
-            return cast(None | Schema174 | Unset, data)
+            return cast(None | Schema182 | Unset, data)
 
         oauth_client_configuration = _parse_oauth_client_configuration(d.pop("oauthClientConfiguration", UNSET))
 
@@ -377,34 +377,34 @@ class UpdateServerRequest:
         is_app_serving_enabled = d.pop("isAppServingEnabled", UNSET)
 
         _code_mode_listed_tools = d.pop("codeModeListedTools", UNSET)
-        code_mode_listed_tools: Schema195 | Unset
+        code_mode_listed_tools: Schema203 | Unset
         if isinstance(_code_mode_listed_tools, Unset):
             code_mode_listed_tools = UNSET
         else:
-            code_mode_listed_tools = Schema195(_code_mode_listed_tools)
+            code_mode_listed_tools = Schema203(_code_mode_listed_tools)
 
         _firewall_rules = d.pop("firewallRules", UNSET)
-        firewall_rules: list[Schema197] | Unset = UNSET
+        firewall_rules: list[Schema205] | Unset = UNSET
         if _firewall_rules is not UNSET:
             firewall_rules = []
-            for componentsschemas_schema196_item_data in _firewall_rules:
-                componentsschemas_schema196_item = Schema197.from_dict(componentsschemas_schema196_item_data)
+            for componentsschemas_schema204_item_data in _firewall_rules:
+                componentsschemas_schema204_item = Schema205.from_dict(componentsschemas_schema204_item_data)
 
-                firewall_rules.append(componentsschemas_schema196_item)
+                firewall_rules.append(componentsschemas_schema204_item)
 
         _protections = d.pop("protections", UNSET)
-        protections: Schema201 | Unset
+        protections: Schema209 | Unset
         if isinstance(_protections, Unset):
             protections = UNSET
         else:
-            protections = Schema201.from_dict(_protections)
+            protections = Schema209.from_dict(_protections)
 
         _visibility = d.pop("visibility", UNSET)
-        visibility: Schema211 | Unset
+        visibility: Schema219 | Unset
         if isinstance(_visibility, Unset):
             visibility = UNSET
         else:
-            visibility = Schema211(_visibility)
+            visibility = Schema219(_visibility)
 
         update_server_request = cls(
             slug=slug,
