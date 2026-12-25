@@ -5,7 +5,7 @@ from typing import Any, TypeVar
 
 from attrs import define as _attrs_define
 
-from ..models.schema_1491 import Schema1491
+from ..models.schema_1494 import Schema1494
 
 T = TypeVar("T", bound="Schema1493")
 
@@ -16,22 +16,22 @@ class Schema1493:
     Attributes:
         id (str):
         name (str):
-        member_count (float):
-        role (Schema1491): 'read' (the default) opens it to the principal; 'maintain' gives them the same rights as the
+        email (str):
+        role (Schema1494): 'read' (the default) opens it to the principal; 'maintain' gives them the same rights as the
             creator and the organization owners
     """
 
     id: str
     name: str
-    member_count: float
-    role: Schema1491
+    email: str
+    role: Schema1494
 
     def to_dict(self) -> dict[str, Any]:
         id = self.id
 
         name = self.name
 
-        member_count = self.member_count
+        email = self.email
 
         role = self.role.value
 
@@ -41,7 +41,7 @@ class Schema1493:
             {
                 "id": id,
                 "name": name,
-                "memberCount": member_count,
+                "email": email,
                 "role": role,
             }
         )
@@ -55,14 +55,14 @@ class Schema1493:
 
         name = d.pop("name")
 
-        member_count = d.pop("memberCount")
+        email = d.pop("email")
 
-        role = Schema1491(d.pop("role"))
+        role = Schema1494(d.pop("role"))
 
         schema_1493 = cls(
             id=id,
             name=name,
-            member_count=member_count,
+            email=email,
             role=role,
         )
 

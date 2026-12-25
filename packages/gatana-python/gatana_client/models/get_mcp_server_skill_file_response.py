@@ -6,8 +6,8 @@ from typing import TYPE_CHECKING, Any, TypeVar, cast
 from attrs import define as _attrs_define
 
 if TYPE_CHECKING:
-    from ..models.schema_1515 import Schema1515
-    from ..models.schema_1517 import Schema1517
+    from ..models.schema_1518 import Schema1518
+    from ..models.schema_1520 import Schema1520
 
 
 T = TypeVar("T", bound="GetMcpServerSkillFileResponse")
@@ -17,26 +17,26 @@ T = TypeVar("T", bound="GetMcpServerSkillFileResponse")
 class GetMcpServerSkillFileResponse:
     """
     Attributes:
-        file (None | Schema1515): The file, verified against the skill entry of the server. null when credentials are
+        file (None | Schema1518): The file, verified against the skill entry of the server. null when credentials are
             missing
-        credential_prompt (None | Schema1517): Set when the server needs credentials before the caller can read the file
+        credential_prompt (None | Schema1520): Set when the server needs credentials before the caller can read the file
     """
 
-    file: None | Schema1515
-    credential_prompt: None | Schema1517
+    file: None | Schema1518
+    credential_prompt: None | Schema1520
 
     def to_dict(self) -> dict[str, Any]:
-        from ..models.schema_1515 import Schema1515
-        from ..models.schema_1517 import Schema1517
+        from ..models.schema_1518 import Schema1518
+        from ..models.schema_1520 import Schema1520
 
         file: dict[str, Any] | None
-        if isinstance(self.file, Schema1515):
+        if isinstance(self.file, Schema1518):
             file = self.file.to_dict()
         else:
             file = self.file
 
         credential_prompt: dict[str, Any] | None
-        if isinstance(self.credential_prompt, Schema1517):
+        if isinstance(self.credential_prompt, Schema1520):
             credential_prompt = self.credential_prompt.to_dict()
         else:
             credential_prompt = self.credential_prompt
@@ -54,38 +54,38 @@ class GetMcpServerSkillFileResponse:
 
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
-        from ..models.schema_1515 import Schema1515
-        from ..models.schema_1517 import Schema1517
+        from ..models.schema_1518 import Schema1518
+        from ..models.schema_1520 import Schema1520
 
         d = dict(src_dict)
 
-        def _parse_file(data: object) -> None | Schema1515:
+        def _parse_file(data: object) -> None | Schema1518:
             if data is None:
                 return data
             try:
                 if not isinstance(data, dict):
                     raise TypeError()
-                componentsschemas_schema1514_type_0 = Schema1515.from_dict(data)
+                componentsschemas_schema1517_type_0 = Schema1518.from_dict(data)
 
-                return componentsschemas_schema1514_type_0
+                return componentsschemas_schema1517_type_0
             except (TypeError, ValueError, AttributeError, KeyError):
                 pass
-            return cast(None | Schema1515, data)
+            return cast(None | Schema1518, data)
 
         file = _parse_file(d.pop("file"))
 
-        def _parse_credential_prompt(data: object) -> None | Schema1517:
+        def _parse_credential_prompt(data: object) -> None | Schema1520:
             if data is None:
                 return data
             try:
                 if not isinstance(data, dict):
                     raise TypeError()
-                componentsschemas_schema1516_type_0 = Schema1517.from_dict(data)
+                componentsschemas_schema1519_type_0 = Schema1520.from_dict(data)
 
-                return componentsschemas_schema1516_type_0
+                return componentsschemas_schema1519_type_0
             except (TypeError, ValueError, AttributeError, KeyError):
                 pass
-            return cast(None | Schema1517, data)
+            return cast(None | Schema1520, data)
 
         credential_prompt = _parse_credential_prompt(d.pop("credentialPrompt"))
 

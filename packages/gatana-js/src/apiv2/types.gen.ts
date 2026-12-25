@@ -707,7 +707,7 @@ export type Schema100 = Schema101;
 export type Schema101 = Array<string>;
 
 /**
- * "server-scoped" uses server credentials. "skip" uses no credentials. "any" can use server, user or profile credentials. For token-forward and token-exchange, use "skip" to omit the identity provider token or "any" to use the token for the caller. The default is "server-scoped". For token-forward and token-exchange, the default is "skip" on OpenAPI and hosted servers and "any" on other servers.
+ * "server-scoped" uses server credentials. "skip" uses no credentials. "any" tries up to five matching server, user, or profile credentials, most recently authorized first. For token-forward and token-exchange, use "skip" to omit the identity provider token or "any" to use the token for the caller. The default is "server-scoped". For token-forward and token-exchange, the default is "skip" on OpenAPI and hosted servers and "any" on other servers.
  */
 export type Schema102 = Schema103;
 
@@ -1335,7 +1335,7 @@ export type V2ServerDto = {
 };
 
 /**
- * "server-scoped" uses server credentials. "skip" uses no credentials. "any" can use server, user or profile credentials. For token-forward and token-exchange, use "skip" to omit the identity provider token or "any" to use the token for the caller. Defaults to "server-scoped".
+ * "server-scoped" uses server credentials. "skip" uses no credentials. "any" tries up to five matching server, user, or profile credentials, most recently authorized first. For token-forward and token-exchange, use "skip" to omit the identity provider token or "any" to use the token for the caller. Defaults to "server-scoped".
  */
 export type ToolRefreshCredentialPolicy = Schema267;
 

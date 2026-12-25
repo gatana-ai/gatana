@@ -12,10 +12,10 @@ T = TypeVar("T", bound="Schema1133")
 class Schema1133:
     """
     Attributes:
-        type_ (Literal['done']): Event type discriminator, always "done"
+        type_ (Literal['mainContainerReady']): Event type discriminator, always "mainContainerReady"
     """
 
-    type_: Literal["done"]
+    type_: Literal["mainContainerReady"]
 
     def to_dict(self) -> dict[str, Any]:
         type_ = self.type_
@@ -33,9 +33,9 @@ class Schema1133:
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
         d = dict(src_dict)
-        type_ = cast(Literal["done"], d.pop("type"))
-        if type_ != "done":
-            raise ValueError(f"type must match const 'done', got '{type_}'")
+        type_ = cast(Literal["mainContainerReady"], d.pop("type"))
+        if type_ != "mainContainerReady":
+            raise ValueError(f"type must match const 'mainContainerReady', got '{type_}'")
 
         schema_1133 = cls(
             type_=type_,

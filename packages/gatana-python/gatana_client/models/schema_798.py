@@ -1,60 +1,60 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import Any, TypeVar
+from typing import TYPE_CHECKING, Any, TypeVar
 
 from attrs import define as _attrs_define
+from attrs import field as _attrs_field
 
-from ..models.protection_value_source import ProtectionValueSource
+if TYPE_CHECKING:
+    from ..models.schema_800 import Schema800
+
 
 T = TypeVar("T", bound="Schema798")
 
 
 @_attrs_define
 class Schema798:
-    """
-    Attributes:
-        value (Any):
-        source (ProtectionValueSource):
-        inherited (Any): The value used when the server has no override
-    """
+    """The value and source of each option"""
 
-    value: Any
-    source: ProtectionValueSource
-    inherited: Any
+    additional_properties: dict[str, Schema800] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
-        value = self.value
-
-        source = self.source.value
-
-        inherited = self.inherited
 
         field_dict: dict[str, Any] = {}
-
-        field_dict.update(
-            {
-                "value": value,
-                "source": source,
-                "inherited": inherited,
-            }
-        )
+        for prop_name, prop in self.additional_properties.items():
+            field_dict[prop_name] = prop.to_dict()
 
         return field_dict
 
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+        from ..models.schema_800 import Schema800
+
         d = dict(src_dict)
-        value = d.pop("value")
+        schema_798 = cls()
 
-        source = ProtectionValueSource(d.pop("source"))
+        additional_properties = {}
+        for prop_name, prop_dict in d.items():
+            additional_property = Schema800.from_dict(prop_dict)
 
-        inherited = d.pop("inherited")
+            additional_properties[prop_name] = additional_property
 
-        schema_798 = cls(
-            value=value,
-            source=source,
-            inherited=inherited,
-        )
-
+        schema_798.additional_properties = additional_properties
         return schema_798
+
+    @property
+    def additional_keys(self) -> list[str]:
+        return list(self.additional_properties.keys())
+
+    def __getitem__(self, key: str) -> Schema800:
+        return self.additional_properties[key]
+
+    def __setitem__(self, key: str, value: Schema800) -> None:
+        self.additional_properties[key] = value
+
+    def __delitem__(self, key: str) -> None:
+        del self.additional_properties[key]
+
+    def __contains__(self, key: str) -> bool:
+        return key in self.additional_properties

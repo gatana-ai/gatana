@@ -6,7 +6,7 @@ from typing import TYPE_CHECKING, Any, TypeVar
 from attrs import define as _attrs_define
 
 if TYPE_CHECKING:
-    from ..models.server_tool_dto import ServerToolDto
+    from ..models.schema_847_endpoints_item import Schema847EndpointsItem
 
 
 T = TypeVar("T", bound="Schema847")
@@ -16,22 +16,52 @@ T = TypeVar("T", bound="Schema847")
 class Schema847:
     """
     Attributes:
-        tools (list[ServerToolDto]):
+        success (bool):
+        title (str): The title of the API as declared in the spec info object.
+        version (str): The API version as declared in the spec info object.
+        spec_version (str): The OpenAPI/Swagger specification version (e.g. "3.0.0", "2.0").
+        base_url (str): The base URL of the API as declared in the spec servers object or basePath.
+        operation_count (int): The number of operations (paths x methods) in the spec.
+        endpoints (list[Schema847EndpointsItem]):
     """
 
-    tools: list[ServerToolDto]
+    success: bool
+    title: str
+    version: str
+    spec_version: str
+    base_url: str
+    operation_count: int
+    endpoints: list[Schema847EndpointsItem]
 
     def to_dict(self) -> dict[str, Any]:
-        tools = []
-        for tools_item_data in self.tools:
-            tools_item = tools_item_data.to_dict()
-            tools.append(tools_item)
+        success = self.success
+
+        title = self.title
+
+        version = self.version
+
+        spec_version = self.spec_version
+
+        base_url = self.base_url
+
+        operation_count = self.operation_count
+
+        endpoints = []
+        for endpoints_item_data in self.endpoints:
+            endpoints_item = endpoints_item_data.to_dict()
+            endpoints.append(endpoints_item)
 
         field_dict: dict[str, Any] = {}
 
         field_dict.update(
             {
-                "tools": tools,
+                "success": success,
+                "title": title,
+                "version": version,
+                "specVersion": spec_version,
+                "baseUrl": base_url,
+                "operationCount": operation_count,
+                "endpoints": endpoints,
             }
         )
 
@@ -39,18 +69,36 @@ class Schema847:
 
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
-        from ..models.server_tool_dto import ServerToolDto
+        from ..models.schema_847_endpoints_item import Schema847EndpointsItem
 
         d = dict(src_dict)
-        tools = []
-        _tools = d.pop("tools")
-        for tools_item_data in _tools:
-            tools_item = ServerToolDto.from_dict(tools_item_data)
+        success = d.pop("success")
 
-            tools.append(tools_item)
+        title = d.pop("title")
+
+        version = d.pop("version")
+
+        spec_version = d.pop("specVersion")
+
+        base_url = d.pop("baseUrl")
+
+        operation_count = d.pop("operationCount")
+
+        endpoints = []
+        _endpoints = d.pop("endpoints")
+        for endpoints_item_data in _endpoints:
+            endpoints_item = Schema847EndpointsItem.from_dict(endpoints_item_data)
+
+            endpoints.append(endpoints_item)
 
         schema_847 = cls(
-            tools=tools,
+            success=success,
+            title=title,
+            version=version,
+            spec_version=spec_version,
+            base_url=base_url,
+            operation_count=operation_count,
+            endpoints=endpoints,
         )
 
         return schema_847

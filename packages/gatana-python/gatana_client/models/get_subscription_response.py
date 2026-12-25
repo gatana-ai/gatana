@@ -6,7 +6,7 @@ from typing import TYPE_CHECKING, Any, TypeVar, cast
 from attrs import define as _attrs_define
 
 if TYPE_CHECKING:
-    from ..models.schema_1012 import Schema1012
+    from ..models.schema_1015 import Schema1015
 
 
 T = TypeVar("T", bound="GetSubscriptionResponse")
@@ -18,22 +18,22 @@ class GetSubscriptionResponse:
     Attributes:
         subscription_plan (str): Name of the subscription plan
         subscription_seats (float): Number of seats in the subscription
-        subscription (None | Schema1012): Details of the Stripe subscription, or null when there is none
+        subscription (None | Schema1015): Details of the Stripe subscription, or null when there is none
     """
 
     subscription_plan: str
     subscription_seats: float
-    subscription: None | Schema1012
+    subscription: None | Schema1015
 
     def to_dict(self) -> dict[str, Any]:
-        from ..models.schema_1012 import Schema1012
+        from ..models.schema_1015 import Schema1015
 
         subscription_plan = self.subscription_plan
 
         subscription_seats = self.subscription_seats
 
         subscription: dict[str, Any] | None
-        if isinstance(self.subscription, Schema1012):
+        if isinstance(self.subscription, Schema1015):
             subscription = self.subscription.to_dict()
         else:
             subscription = self.subscription
@@ -52,25 +52,25 @@ class GetSubscriptionResponse:
 
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
-        from ..models.schema_1012 import Schema1012
+        from ..models.schema_1015 import Schema1015
 
         d = dict(src_dict)
         subscription_plan = d.pop("subscriptionPlan")
 
         subscription_seats = d.pop("subscriptionSeats")
 
-        def _parse_subscription(data: object) -> None | Schema1012:
+        def _parse_subscription(data: object) -> None | Schema1015:
             if data is None:
                 return data
             try:
                 if not isinstance(data, dict):
                     raise TypeError()
-                componentsschemas_schema1011_type_0 = Schema1012.from_dict(data)
+                componentsschemas_schema1014_type_0 = Schema1015.from_dict(data)
 
-                return componentsschemas_schema1011_type_0
+                return componentsschemas_schema1014_type_0
             except (TypeError, ValueError, AttributeError, KeyError):
                 pass
-            return cast(None | Schema1012, data)
+            return cast(None | Schema1015, data)
 
         subscription = _parse_subscription(d.pop("subscription"))
 

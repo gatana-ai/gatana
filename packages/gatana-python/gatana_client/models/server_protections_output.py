@@ -8,9 +8,9 @@ from attrs import define as _attrs_define
 from ..types import UNSET, Unset
 
 if TYPE_CHECKING:
-    from ..models.schema_780 import Schema780
-    from ..models.schema_787 import Schema787
-    from ..models.schema_788 import Schema788
+    from ..models.schema_782 import Schema782
+    from ..models.schema_789 import Schema789
+    from ..models.schema_790 import Schema790
 
 
 T = TypeVar("T", bound="ServerProtectionsOutput")
@@ -21,14 +21,14 @@ class ServerProtectionsOutput:
     """Built-in protections of the server. A missing protection is off
 
     Attributes:
-        secrets (Schema780 | Unset):
-        pii (Schema787 | Unset):
-        injection (Schema788 | Unset):
+        secrets (Schema782 | Unset):
+        pii (Schema789 | Unset):
+        injection (Schema790 | Unset):
     """
 
-    secrets: Schema780 | Unset = UNSET
-    pii: Schema787 | Unset = UNSET
-    injection: Schema788 | Unset = UNSET
+    secrets: Schema782 | Unset = UNSET
+    pii: Schema789 | Unset = UNSET
+    injection: Schema790 | Unset = UNSET
 
     def to_dict(self) -> dict[str, Any]:
         secrets: dict[str, Any] | Unset = UNSET
@@ -57,31 +57,31 @@ class ServerProtectionsOutput:
 
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
-        from ..models.schema_780 import Schema780
-        from ..models.schema_787 import Schema787
-        from ..models.schema_788 import Schema788
+        from ..models.schema_782 import Schema782
+        from ..models.schema_789 import Schema789
+        from ..models.schema_790 import Schema790
 
         d = dict(src_dict)
         _secrets = d.pop("secrets", UNSET)
-        secrets: Schema780 | Unset
+        secrets: Schema782 | Unset
         if isinstance(_secrets, Unset):
             secrets = UNSET
         else:
-            secrets = Schema780.from_dict(_secrets)
+            secrets = Schema782.from_dict(_secrets)
 
         _pii = d.pop("pii", UNSET)
-        pii: Schema787 | Unset
+        pii: Schema789 | Unset
         if isinstance(_pii, Unset):
             pii = UNSET
         else:
-            pii = Schema787.from_dict(_pii)
+            pii = Schema789.from_dict(_pii)
 
         _injection = d.pop("injection", UNSET)
-        injection: Schema788 | Unset
+        injection: Schema790 | Unset
         if isinstance(_injection, Unset):
             injection = UNSET
         else:
-            injection = Schema788.from_dict(_injection)
+            injection = Schema790.from_dict(_injection)
 
         server_protections_output = cls(
             secrets=secrets,

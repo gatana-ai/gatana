@@ -13,6 +13,7 @@ if TYPE_CHECKING:
     from ..models.schema_490 import Schema490
     from ..models.schema_491 import Schema491
     from ..models.schema_492 import Schema492
+    from ..models.schema_493 import Schema493
 
 
 T = TypeVar("T", bound="Features")
@@ -29,6 +30,7 @@ class Features:
         storage (Schema490):
         tailscale (Schema491):
         server_files (Schema492):
+        gatehouse (Schema493):
     """
 
     stdio: Schema484
@@ -38,6 +40,7 @@ class Features:
     storage: Schema490
     tailscale: Schema491
     server_files: Schema492
+    gatehouse: Schema493
 
     def to_dict(self) -> dict[str, Any]:
         stdio = self.stdio.to_dict()
@@ -54,6 +57,8 @@ class Features:
 
         server_files = self.server_files.to_dict()
 
+        gatehouse = self.gatehouse.to_dict()
+
         field_dict: dict[str, Any] = {}
 
         field_dict.update(
@@ -65,6 +70,7 @@ class Features:
                 "storage": storage,
                 "tailscale": tailscale,
                 "serverFiles": server_files,
+                "gatehouse": gatehouse,
             }
         )
 
@@ -79,6 +85,7 @@ class Features:
         from ..models.schema_490 import Schema490
         from ..models.schema_491 import Schema491
         from ..models.schema_492 import Schema492
+        from ..models.schema_493 import Schema493
 
         d = dict(src_dict)
         stdio = Schema484.from_dict(d.pop("stdio"))
@@ -95,6 +102,8 @@ class Features:
 
         server_files = Schema492.from_dict(d.pop("serverFiles"))
 
+        gatehouse = Schema493.from_dict(d.pop("gatehouse"))
+
         features = cls(
             stdio=stdio,
             hosted=hosted,
@@ -103,6 +112,7 @@ class Features:
             storage=storage,
             tailscale=tailscale,
             server_files=server_files,
+            gatehouse=gatehouse,
         )
 
         return features

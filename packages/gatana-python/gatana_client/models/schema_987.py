@@ -2,9 +2,9 @@ from enum import Enum
 
 
 class Schema987(str, Enum):
-    AUDIT = "audit"
-    OFF = "off"
-    ON = "on"
+    DELETE = "delete"
+    DISABLE = "disable"
+    KEEP = "keep"
 
     def __str__(self) -> str:
         return str(self.value)

@@ -12,21 +12,17 @@ T = TypeVar("T", bound="Schema1119")
 class Schema1119:
     """
     Attributes:
-        type_ (Literal['sidecarContainerStarted']): Event type discriminator, always "sidecarContainerStarted"
-        name (str): Name of the sidecar container
-        started_at (str): Time when the container started
+        type_ (Literal['initContainerRunning']): Event type discriminator, always "initContainerRunning"
+        name (str): Name of the init container
     """
 
-    type_: Literal["sidecarContainerStarted"]
+    type_: Literal["initContainerRunning"]
     name: str
-    started_at: str
 
     def to_dict(self) -> dict[str, Any]:
         type_ = self.type_
 
         name = self.name
-
-        started_at = self.started_at
 
         field_dict: dict[str, Any] = {}
 
@@ -34,7 +30,6 @@ class Schema1119:
             {
                 "type": type_,
                 "name": name,
-                "startedAt": started_at,
             }
         )
 
@@ -43,18 +38,15 @@ class Schema1119:
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
         d = dict(src_dict)
-        type_ = cast(Literal["sidecarContainerStarted"], d.pop("type"))
-        if type_ != "sidecarContainerStarted":
-            raise ValueError(f"type must match const 'sidecarContainerStarted', got '{type_}'")
+        type_ = cast(Literal["initContainerRunning"], d.pop("type"))
+        if type_ != "initContainerRunning":
+            raise ValueError(f"type must match const 'initContainerRunning', got '{type_}'")
 
         name = d.pop("name")
-
-        started_at = d.pop("startedAt")
 
         schema_1119 = cls(
             type_=type_,
             name=name,
-            started_at=started_at,
         )
 
         return schema_1119

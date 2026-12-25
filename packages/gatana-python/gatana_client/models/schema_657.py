@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import Any, TypeVar, cast
+from typing import Any, TypeVar
 
 from attrs import define as _attrs_define
 
@@ -14,60 +14,42 @@ T = TypeVar("T", bound="Schema657")
 class Schema657:
     """
     Attributes:
-        enabled (bool): Whether the server joins the tailnet
-        auth_key (str): Tailscale auth key that registers the machine. It is spent at the first registration and the
-            machine identity is kept across restarts, so use a tagged key and do not make it ephemeral
-        hostname (None | str | Unset): Machine name on the tailnet. Defaults to gatana-<server slug>
+        cpu (str | Unset): CPU reserved for the deployment, in Kubernetes quantity format (e.g. "250m" or "1"). This is
+            the minimum the deployment is guaranteed when the hardware is busy; when capacity is free it may use more.
+            Reserved capacity counts against the organization total even while the server idles, so keep it at what the
+            server needs, not what it may burst to
+        memory (str | Unset): Memory reserved for the deployment, in Kubernetes quantity format (e.g. "384Mi" or "1Gi").
+            Unlike CPU this is also the hard ceiling: a process that exceeds it is terminated
     """
 
-    enabled: bool
-    auth_key: str
-    hostname: None | str | Unset = UNSET
+    cpu: str | Unset = UNSET
+    memory: str | Unset = UNSET
 
     def to_dict(self) -> dict[str, Any]:
-        enabled = self.enabled
+        cpu = self.cpu
 
-        auth_key = self.auth_key
-
-        hostname: None | str | Unset
-        if isinstance(self.hostname, Unset):
-            hostname = UNSET
-        else:
-            hostname = self.hostname
+        memory = self.memory
 
         field_dict: dict[str, Any] = {}
 
-        field_dict.update(
-            {
-                "enabled": enabled,
-                "authKey": auth_key,
-            }
-        )
-        if hostname is not UNSET:
-            field_dict["hostname"] = hostname
+        field_dict.update({})
+        if cpu is not UNSET:
+            field_dict["cpu"] = cpu
+        if memory is not UNSET:
+            field_dict["memory"] = memory
 
         return field_dict
 
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
         d = dict(src_dict)
-        enabled = d.pop("enabled")
+        cpu = d.pop("cpu", UNSET)
 
-        auth_key = d.pop("authKey")
-
-        def _parse_hostname(data: object) -> None | str | Unset:
-            if data is None:
-                return data
-            if isinstance(data, Unset):
-                return data
-            return cast(None | str | Unset, data)
-
-        hostname = _parse_hostname(d.pop("hostname", UNSET))
+        memory = d.pop("memory", UNSET)
 
         schema_657 = cls(
-            enabled=enabled,
-            auth_key=auth_key,
-            hostname=hostname,
+            cpu=cpu,
+            memory=memory,
         )
 
         return schema_657

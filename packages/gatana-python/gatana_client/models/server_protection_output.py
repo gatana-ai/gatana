@@ -5,12 +5,12 @@ from typing import TYPE_CHECKING, Any, TypeVar
 
 from attrs import define as _attrs_define
 
-from ..models.schema_781 import Schema781
+from ..models.schema_783 import Schema783
 from ..types import UNSET, Unset
 
 if TYPE_CHECKING:
-    from ..models.schema_782 import Schema782
-    from ..models.schema_785 import Schema785
+    from ..models.schema_784 import Schema784
+    from ..models.schema_787 import Schema787
 
 
 T = TypeVar("T", bound="ServerProtectionOutput")
@@ -20,14 +20,14 @@ T = TypeVar("T", bound="ServerProtectionOutput")
 class ServerProtectionOutput:
     """
     Attributes:
-        mode (Schema781):
-        settings (Schema785):
-        actions (Schema782 | Unset): Actions for On mode. Missing targets use organization defaults or built-in values
+        mode (Schema783):
+        settings (Schema787):
+        actions (Schema784 | Unset): Actions for On mode. Missing targets use organization defaults or built-in values
     """
 
-    mode: Schema781
-    settings: Schema785
-    actions: Schema782 | Unset = UNSET
+    mode: Schema783
+    settings: Schema787
+    actions: Schema784 | Unset = UNSET
 
     def to_dict(self) -> dict[str, Any]:
         mode = self.mode.value
@@ -53,20 +53,20 @@ class ServerProtectionOutput:
 
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
-        from ..models.schema_782 import Schema782
-        from ..models.schema_785 import Schema785
+        from ..models.schema_784 import Schema784
+        from ..models.schema_787 import Schema787
 
         d = dict(src_dict)
-        mode = Schema781(d.pop("mode"))
+        mode = Schema783(d.pop("mode"))
 
-        settings = Schema785.from_dict(d.pop("settings"))
+        settings = Schema787.from_dict(d.pop("settings"))
 
         _actions = d.pop("actions", UNSET)
-        actions: Schema782 | Unset
+        actions: Schema784 | Unset
         if isinstance(_actions, Unset):
             actions = UNSET
         else:
-            actions = Schema782.from_dict(_actions)
+            actions = Schema784.from_dict(_actions)
 
         server_protection_output = cls(
             mode=mode,

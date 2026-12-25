@@ -24,6 +24,7 @@ class TenantAbilities:
         can_use_alerts (bool):
         can_use_deployment_storage (bool):
         can_use_tailscale (bool):
+        can_use_gatehouse (bool):
         has_paid_features (bool):
     """
 
@@ -39,6 +40,7 @@ class TenantAbilities:
     can_use_alerts: bool
     can_use_deployment_storage: bool
     can_use_tailscale: bool
+    can_use_gatehouse: bool
     has_paid_features: bool
 
     def to_dict(self) -> dict[str, Any]:
@@ -66,6 +68,8 @@ class TenantAbilities:
 
         can_use_tailscale = self.can_use_tailscale
 
+        can_use_gatehouse = self.can_use_gatehouse
+
         has_paid_features = self.has_paid_features
 
         field_dict: dict[str, Any] = {}
@@ -84,6 +88,7 @@ class TenantAbilities:
                 "canUseAlerts": can_use_alerts,
                 "canUseDeploymentStorage": can_use_deployment_storage,
                 "canUseTailscale": can_use_tailscale,
+                "canUseGatehouse": can_use_gatehouse,
                 "hasPaidFeatures": has_paid_features,
             }
         )
@@ -117,6 +122,8 @@ class TenantAbilities:
 
         can_use_tailscale = d.pop("canUseTailscale")
 
+        can_use_gatehouse = d.pop("canUseGatehouse")
+
         has_paid_features = d.pop("hasPaidFeatures")
 
         tenant_abilities = cls(
@@ -132,6 +139,7 @@ class TenantAbilities:
             can_use_alerts=can_use_alerts,
             can_use_deployment_storage=can_use_deployment_storage,
             can_use_tailscale=can_use_tailscale,
+            can_use_gatehouse=can_use_gatehouse,
             has_paid_features=has_paid_features,
         )
 

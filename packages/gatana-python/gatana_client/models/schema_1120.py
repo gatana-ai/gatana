@@ -14,37 +14,33 @@ T = TypeVar("T", bound="Schema1120")
 class Schema1120:
     """
     Attributes:
-        type_ (Literal['sidecarContainerFailed']): Event type discriminator, always "sidecarContainerFailed"
-        name (str): Name of the sidecar container
-        restarts (float): Number of times the container has restarted
-        is_backing_off (bool): Whether the kubelet is holding the container off before another attempt
-        exit_code (float | Unset):
+        type_ (Literal['initContainerTerminated']): Event type discriminator, always "initContainerTerminated"
+        name (str): Name of the init container
+        exit_code (float): Exit code of the init container
+        started_at (str): Time when the container started
+        finished_at (str): Time when the container terminated
         reason (str | Unset):
-        message (str | Unset):
     """
 
-    type_: Literal["sidecarContainerFailed"]
+    type_: Literal["initContainerTerminated"]
     name: str
-    restarts: float
-    is_backing_off: bool
-    exit_code: float | Unset = UNSET
+    exit_code: float
+    started_at: str
+    finished_at: str
     reason: str | Unset = UNSET
-    message: str | Unset = UNSET
 
     def to_dict(self) -> dict[str, Any]:
         type_ = self.type_
 
         name = self.name
 
-        restarts = self.restarts
-
-        is_backing_off = self.is_backing_off
-
         exit_code = self.exit_code
 
-        reason = self.reason
+        started_at = self.started_at
 
-        message = self.message
+        finished_at = self.finished_at
+
+        reason = self.reason
 
         field_dict: dict[str, Any] = {}
 
@@ -52,46 +48,40 @@ class Schema1120:
             {
                 "type": type_,
                 "name": name,
-                "restarts": restarts,
-                "isBackingOff": is_backing_off,
+                "exitCode": exit_code,
+                "startedAt": started_at,
+                "finishedAt": finished_at,
             }
         )
-        if exit_code is not UNSET:
-            field_dict["exitCode"] = exit_code
         if reason is not UNSET:
             field_dict["reason"] = reason
-        if message is not UNSET:
-            field_dict["message"] = message
 
         return field_dict
 
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
         d = dict(src_dict)
-        type_ = cast(Literal["sidecarContainerFailed"], d.pop("type"))
-        if type_ != "sidecarContainerFailed":
-            raise ValueError(f"type must match const 'sidecarContainerFailed', got '{type_}'")
+        type_ = cast(Literal["initContainerTerminated"], d.pop("type"))
+        if type_ != "initContainerTerminated":
+            raise ValueError(f"type must match const 'initContainerTerminated', got '{type_}'")
 
         name = d.pop("name")
 
-        restarts = d.pop("restarts")
+        exit_code = d.pop("exitCode")
 
-        is_backing_off = d.pop("isBackingOff")
+        started_at = d.pop("startedAt")
 
-        exit_code = d.pop("exitCode", UNSET)
+        finished_at = d.pop("finishedAt")
 
         reason = d.pop("reason", UNSET)
-
-        message = d.pop("message", UNSET)
 
         schema_1120 = cls(
             type_=type_,
             name=name,
-            restarts=restarts,
-            is_backing_off=is_backing_off,
             exit_code=exit_code,
+            started_at=started_at,
+            finished_at=finished_at,
             reason=reason,
-            message=message,
         )
 
         return schema_1120

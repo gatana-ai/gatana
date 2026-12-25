@@ -23,9 +23,9 @@ class ListBuiltinSkillsResponse:
 
     def to_dict(self) -> dict[str, Any]:
         skills = []
-        for componentsschemas_schema1525_item_data in self.skills:
-            componentsschemas_schema1525_item = componentsschemas_schema1525_item_data.to_dict()
-            skills.append(componentsschemas_schema1525_item)
+        for componentsschemas_schema1528_item_data in self.skills:
+            componentsschemas_schema1528_item = componentsschemas_schema1528_item_data.to_dict()
+            skills.append(componentsschemas_schema1528_item)
 
         field_dict: dict[str, Any] = {}
 
@@ -44,10 +44,10 @@ class ListBuiltinSkillsResponse:
         d = dict(src_dict)
         skills = []
         _skills = d.pop("skills")
-        for componentsschemas_schema1525_item_data in _skills:
-            componentsschemas_schema1525_item = BuiltinSkillDto.from_dict(componentsschemas_schema1525_item_data)
+        for componentsschemas_schema1528_item_data in _skills:
+            componentsschemas_schema1528_item = BuiltinSkillDto.from_dict(componentsschemas_schema1528_item_data)
 
-            skills.append(componentsschemas_schema1525_item)
+            skills.append(componentsschemas_schema1528_item)
 
         list_builtin_skills_response = cls(
             skills=skills,

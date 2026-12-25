@@ -16,9 +16,9 @@ T = TypeVar("T", bound="Schema488")
 class Schema488:
     """
     Attributes:
-        status (Schema485): available: the organization can use it. upgrade: the plan does not include it. unavailable:
-            the installation cannot run it
-        reason (Schema486 | Unset): The service or resource missing from the installation
+        status (Schema485): The organization can use an `available` feature. The plan excludes an `upgrade` feature. An
+            `unavailable` feature has a missing requirement or a switch that is off
+        reason (Schema486 | Unset): The missing installation requirement or the switch that is off
     """
 
     status: Schema485

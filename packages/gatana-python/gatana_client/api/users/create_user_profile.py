@@ -7,7 +7,7 @@ import httpx
 from ... import errors
 from ...client import AuthenticatedClient, Client
 from ...models.create_user_profile_assignment_request import CreateUserProfileAssignmentRequest
-from ...models.schema_592 import Schema592
+from ...models.schema_594 import Schema594
 from ...types import UNSET, Response, Unset
 
 
@@ -34,9 +34,9 @@ def _get_kwargs(
     return _kwargs
 
 
-def _parse_response(*, client: AuthenticatedClient | Client, response: httpx.Response) -> Schema592 | None:
+def _parse_response(*, client: AuthenticatedClient | Client, response: httpx.Response) -> Schema594 | None:
     if response.status_code == 200:
-        response_200 = Schema592.from_dict(response.json())
+        response_200 = Schema594.from_dict(response.json())
 
         return response_200
 
@@ -46,7 +46,7 @@ def _parse_response(*, client: AuthenticatedClient | Client, response: httpx.Res
         return None
 
 
-def _build_response(*, client: AuthenticatedClient | Client, response: httpx.Response) -> Response[Schema592]:
+def _build_response(*, client: AuthenticatedClient | Client, response: httpx.Response) -> Response[Schema594]:
     return Response(
         status_code=HTTPStatus(response.status_code),
         content=response.content,
@@ -60,7 +60,7 @@ def sync_detailed(
     *,
     client: AuthenticatedClient | Client,
     body: CreateUserProfileAssignmentRequest | Unset = UNSET,
-) -> Response[Schema592]:
+) -> Response[Schema594]:
     """Assign a profile to a user; only organization owners can lock the assignment
 
     Args:
@@ -72,7 +72,7 @@ def sync_detailed(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[Schema592]
+        Response[Schema594]
     """
 
     kwargs = _get_kwargs(
@@ -92,7 +92,7 @@ def sync(
     *,
     client: AuthenticatedClient | Client,
     body: CreateUserProfileAssignmentRequest | Unset = UNSET,
-) -> Schema592 | None:
+) -> Schema594 | None:
     """Assign a profile to a user; only organization owners can lock the assignment
 
     Args:
@@ -104,7 +104,7 @@ def sync(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Schema592
+        Schema594
     """
 
     return sync_detailed(
@@ -119,7 +119,7 @@ async def asyncio_detailed(
     *,
     client: AuthenticatedClient | Client,
     body: CreateUserProfileAssignmentRequest | Unset = UNSET,
-) -> Response[Schema592]:
+) -> Response[Schema594]:
     """Assign a profile to a user; only organization owners can lock the assignment
 
     Args:
@@ -131,7 +131,7 @@ async def asyncio_detailed(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[Schema592]
+        Response[Schema594]
     """
 
     kwargs = _get_kwargs(
@@ -149,7 +149,7 @@ async def asyncio(
     *,
     client: AuthenticatedClient | Client,
     body: CreateUserProfileAssignmentRequest | Unset = UNSET,
-) -> Schema592 | None:
+) -> Schema594 | None:
     """Assign a profile to a user; only organization owners can lock the assignment
 
     Args:
@@ -161,7 +161,7 @@ async def asyncio(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Schema592
+        Schema594
     """
 
     return (

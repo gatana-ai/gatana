@@ -1,9 +1,13 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import Any, TypeVar, cast
+from typing import TYPE_CHECKING, Any, TypeVar, cast
 
 from attrs import define as _attrs_define
+
+if TYPE_CHECKING:
+    from ..models.schema_1524 import Schema1524
+
 
 T = TypeVar("T", bound="Schema1523")
 
@@ -12,25 +16,36 @@ T = TypeVar("T", bound="Schema1523")
 class Schema1523:
     """
     Attributes:
-        message (str):
-        authorize_url (None | str): Link to set credentials. Null if the caller lacks permission
+        uri (str): Page URI published by the MCP server
+        html (str): Unscanned HTML from the MCP server
+        meta (None | Schema1524): Page metadata from the MCP server, including network access, permissions and border
+            preferences
     """
 
-    message: str
-    authorize_url: None | str
+    uri: str
+    html: str
+    meta: None | Schema1524
 
     def to_dict(self) -> dict[str, Any]:
-        message = self.message
+        from ..models.schema_1524 import Schema1524
 
-        authorize_url: None | str
-        authorize_url = self.authorize_url
+        uri = self.uri
+
+        html = self.html
+
+        meta: dict[str, Any] | None
+        if isinstance(self.meta, Schema1524):
+            meta = self.meta.to_dict()
+        else:
+            meta = self.meta
 
         field_dict: dict[str, Any] = {}
 
         field_dict.update(
             {
-                "message": message,
-                "authorizeUrl": authorize_url,
+                "uri": uri,
+                "html": html,
+                "meta": meta,
             }
         )
 
@@ -38,19 +53,32 @@ class Schema1523:
 
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
-        d = dict(src_dict)
-        message = d.pop("message")
+        from ..models.schema_1524 import Schema1524
 
-        def _parse_authorize_url(data: object) -> None | str:
+        d = dict(src_dict)
+        uri = d.pop("uri")
+
+        html = d.pop("html")
+
+        def _parse_meta(data: object) -> None | Schema1524:
             if data is None:
                 return data
-            return cast(None | str, data)
+            try:
+                if not isinstance(data, dict):
+                    raise TypeError()
+                meta_type_0 = Schema1524.from_dict(data)
 
-        authorize_url = _parse_authorize_url(d.pop("authorizeUrl"))
+                return meta_type_0
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(None | Schema1524, data)
+
+        meta = _parse_meta(d.pop("meta"))
 
         schema_1523 = cls(
-            message=message,
-            authorize_url=authorize_url,
+            uri=uri,
+            html=html,
+            meta=meta,
         )
 
         return schema_1523
