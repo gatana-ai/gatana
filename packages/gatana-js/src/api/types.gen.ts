@@ -2314,7 +2314,7 @@ export type Features = {
 /**
  * The missing installation requirement or the switch that is off
  */
-export type FeatureUnavailableReason = 'no-kubernetes' | 'no-object-storage' | 'no-shared-object-storage' | 'no-storage-class' | 'no-tailscale-image' | 'no-code-mode-worker' | 'installation-switch-off' | 'organization-switch-off';
+export type FeatureUnavailableReason = 'no-kubernetes' | 'no-object-storage' | 'no-shared-object-storage' | 'no-storage-class' | 'no-tailscale-image' | 'no-code-mode-worker' | 'installation-switch-off' | 'organization-switch-off' | 'no-gatehouse';
 
 export type Feature = {
     status: Schema485;
