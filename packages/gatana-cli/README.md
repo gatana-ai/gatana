@@ -51,10 +51,18 @@ gatana install
 `install` signs you in (it opens the browser when you are not signed in yet), finds the AI agents
 on this machine, and gives each one the Gatana gateway as an MCP server, the skills of your
 organization, and the hook that keeps the skills current. It does not ask which agents: it connects
-every agent whose folder it finds (`~/.claude`, `~/.codex`, `~/.hermes`, `~/.openclaw`). Then sign
-in from the agent: for Claude Code, run `/mcp`, select `gatana` and Authenticate. The agents it
-knows are Claude Code, Codex, Hermes and OpenClaw; name them to connect only those:
+each agent whose folder it finds. To limit the installation, specify agent names. For example,
 `gatana install claude codex`.
+
+Follow the instructions that the command prints for each agent.
+
+| Agent                        | Name               | Folder                   | Next step                                                                                                                                    |
+| ---------------------------- | ------------------ | ------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------- |
+| Claude Code                  | `claude`           | `~/.claude`              | Run `claude mcp login gatana`                                                                                                                |
+| Codex                        | `codex`            | `~/.codex`               | Run `codex mcp login gatana`. Then start `codex` and select **Trust all and continue** at **Hooks need review**, or the skills do not update |
+| Hermes                       | `hermes`           | `~/.hermes`              | Run `hermes mcp login gatana`. Then start `hermes chat` and answer `y` to both hook questions, or the skills do not update                   |
+| OpenClaw                     | `openclaw`         | `~/.openclaw`            | Run `openclaw mcp login gatana`                                                                                                              |
+| Grok Build (formerly Cursor) | `grok` or `cursor` | `~/.grok` or `~/.cursor` | Start `grok`, open `/mcps`, select `gatana` with the arrow keys and press `i`. In the desktop app: **Customize > MCPs > Sign In**            |
 
 No organization yet? Run `gatana signup` first. It asks for the name of the organization, its ID
 and your email address, then for the code that Gatana sends to that address. When the organization
@@ -118,16 +126,19 @@ The table format has uppercase headers, no borders and columns as wide as their 
 
 ### Get started
 
-| Command     | Syntax                                                                                                       | Description                                                                                                                                                                                                                                                                                                                                                                         |
-| ----------- | ------------------------------------------------------------------------------------------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **signup**  | `gatana signup [--org-name name] [--org-id id] [--email address] [--code code] [--browser] [--base-url url]` | Create a new organization and sign in to it. Asks in the terminal for what the flags do not give, then for the code from the email. Without a terminal, it sends the code and prints the command that finishes with `--code`. `--browser` uses the sign-up page instead; `--org-name` and `--email` then fill in its form. The new organization becomes the active organization.    |
-| **install** | `gatana install [agent...] [--no-browser] [--force]`                                                         | Sign in if needed. Connect the named agents (`claude`, `codex`, `hermes`, `openclaw`), or every agent found on this machine when none are named. Add the gateway as an MCP server, your organization's skills, and the session-start hook to each agent. `--force` allows a skill folder to sync from a different organization and overwrites locally edited and non-Gatana skills. |
+| Command     | Syntax                                                                                                       | Description                                                                                                                                                                                                                                                                                                                                                                                 |
+| ----------- | ------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **signup**  | `gatana signup [--org-name name] [--org-id id] [--email address] [--code code] [--browser] [--base-url url]` | Create a new organization and sign in to it. Asks in the terminal for what the flags do not give, then for the code from the email. Without a terminal, it sends the code and prints the command that finishes with `--code`. `--browser` uses the sign-up page instead; `--org-name` and `--email` then fill in its form. The new organization becomes the active organization.            |
+| **install** | `gatana install [agent...] [--no-browser] [--force]`                                                         | Sign in if needed. Connect the named agents (`claude`, `codex`, `hermes`, `openclaw`, `grok`), or every agent found on this machine when none are named. Add the gateway as an MCP server, your organization's skills, and the session-start hook to each agent. `--force` allows a skill folder to sync from a different organization and overwrites locally edited and non-Gatana skills. |
 
 > `install` writes the gateway URL of your organization into the agent's own configuration:
-> `~/.claude.json` (Claude Code), `~/.codex/config.toml`, `~/.hermes/config.yaml` or
-> `~/.openclaw/openclaw.json`. It holds no token: each agent signs in by itself, in the browser, the
-> first time it connects. An entry named `gatana` that is already there is left as it is. The skills
-> and the hook are what `skills install` writes, for the folders of the chosen agents.
+> `~/.claude.json` (Claude Code), `~/.codex/config.toml`, `~/.hermes/config.yaml`,
+> `~/.openclaw/openclaw.json` or `~/.cursor/mcp.json` (Grok Build). It holds no token: each agent
+> signs in by itself, in the browser. An entry named `gatana` that is already there is left as it is.
+> For Grok Build, that includes an entry in `~/.grok/config.toml`. The exception is an OpenClaw entry
+> from CLI 5.4.2 or older. If the URL matches your organization and the entry has no headers,
+> the CLI adds `"auth": "oauth"` so OpenClaw can sign in. The CLI uses `skills install`
+> to add skills and hooks for the selected agents.
 
 ### Basic commands
 
@@ -375,29 +386,36 @@ ID when several have the name.
 Install the skills of your organization into the folders that AI agents read, and push local
 changes back. See the [skills documentation](https://docs.gatana.ai/skills) for the full story.
 
-| Command                 | Syntax                                                                                                         | Description                                                                                                                                                                                                                                                                                        |
-| ----------------------- | -------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Command                 | Syntax                                                                                                         | Description                                                                                                                                                                                                                                                                                                                                          |
+| ----------------------- | -------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | **skills install**      | `gatana skills install [name] [target...] [--dry-run] [--no-prune] [--force] [--reset] [--no-hooks] [--quiet]` | Write each skill you can read into `<dir>/<name>/`: its `SKILL.md` and its supporting files. Without a name: every skill, or what the targets follow. With a name: one collection or skill, or with `--server` every skill of one MCP server, which the targets follow from then on. Also installs the session-start hooks (`--no-hooks` skips them) |
-| **skills sync**         | `gatana skills sync [target...] [--dry-run] [--no-prune] [--force] [--quiet]`                                  | Refresh what each folder follows, as the session-start hooks do: download the files that changed, remove the files that are gone. A folder without an install gets every skill you can read                                                                                                        |
-| **skills remove-hooks** | `gatana skills remove-hooks [agent]`                                                                           | Remove the session-start hooks: from every agent on this machine, or from one                                                                                                                                                                                                                      |
-| **skills push**         | `gatana skills push [path...] [-c collection] [--force] [--dry-run]`                                           | Send local changes back, each skill as its whole folder. Default: every skill in `claude` and `agents` that changed on this machine. Conflicts are printed and left alone                                                                                                                          |
-| **skills ls**           | `gatana skills ls [-q text] [-c collection] [--collections]`                                                   | List the skills you can read, or the collections you can see                                                                                                                                                                                                                                       |
-| **skills hook**         | `gatana skills hook <claude\|codex\|hermes\|openclaw> [--install]`                                             | Print, or install, the configuration that runs `gatana skills sync --quiet` when an agent session starts                                                                                                                                                                                           |
-| **get skill**           | `gatana get skill [name] [-q text]`                                                                            | List skills, or show one with its instructions                                                                                                                                                                                                                                                     |
-| **describe skill**      | `gatana describe skill <name>`                                                                                 | Show a skill with its instructions                                                                                                                                                                                                                                                                 |
+| **skills sync**         | `gatana skills sync [target...] [--dry-run] [--no-prune] [--force] [--quiet]`                                  | Refresh what each folder follows, as the session-start hooks do: download the files that changed, remove the files that are gone. A folder without an install gets every skill you can read                                                                                                                                                          |
+| **skills remove-hooks** | `gatana skills remove-hooks [agent]`                                                                           | Remove the session-start hooks: from every agent on this machine, or from one                                                                                                                                                                                                                                                                        |
+| **skills push**         | `gatana skills push [path...] [-c collection] [--force] [--dry-run]`                                           | Send local changes back, each skill as its whole folder. Default: every skill in `claude` and `agents` that changed on this machine. Conflicts are printed and left alone                                                                                                                                                                            |
+| **skills ls**           | `gatana skills ls [-q text] [-c collection] [--collections]`                                                   | List the skills you can read, or the collections you can see                                                                                                                                                                                                                                                                                         |
+| **skills hook**         | `gatana skills hook <claude\|codex\|hermes\|openclaw\|grok> [--install]`                                       | Print, or install, the configuration that runs `gatana skills sync --quiet` when an agent session starts                                                                                                                                                                                                                                             |
+| **get skill**           | `gatana get skill [name] [-q text]`                                                                            | List skills, or show one with its instructions                                                                                                                                                                                                                                                                                                       |
+| **describe skill**      | `gatana describe skill <name>`                                                                                 | Show a skill with its instructions                                                                                                                                                                                                                                                                                                                   |
 
 > **Targets** for `skills install` and `skills sync`:
 >
 > - `claude` is `~/.claude/skills` (Claude Code).
-> - `agents` is `~/.agents/skills` (Codex, Cursor, Gemini CLI, OpenCode, Copilot, Amp).
+> - `agents` is `~/.agents/skills` (Codex, Grok Build (Cursor), OpenClaw, Gemini CLI, OpenCode,
+>   Copilot CLI, Goose, Amp, Cline).
 > - `hermes` is `~/.hermes/skills`.
 > - Any other value is a path.
 >
-> The default targets are `claude` and `agents`. Without `--force`, the CLI does not change a folder
-> that it did not create. It does not overwrite a locally edited file of a skill until you push the
-> skill. The exception is a folder whose `SKILL.md` was deleted: the sync writes the skill again and
-> names each local edit that it replaced. Each directory stores what it follows in its
-> `.gatana-skills.json`, so the session-start hook keeps following it. `--reset` clears that state.
+> The default targets are `agents` and, if `~/.claude` exists, `claude`. A plain `gatana skills install`
+> also includes `hermes` if `~/.hermes` exists and does not belong to another organization.
+> With a skill name, a target, `--force` or `--reset`, specify `hermes` explicitly to include it.
+> For example, use `gatana skills install hermes --force`.
+> `skills sync` leaves `hermes` out, because Hermes has its own hook. `--dry-run` creates no folder.
+>
+> Without `--force`, the CLI does not change a folder that it did not create. It does not overwrite
+> a locally edited file of a skill until you push the skill. The exception is a folder whose
+> `SKILL.md` was deleted: the sync writes the skill again and names each local edit that it
+> replaced. Each directory stores what it follows in its `.gatana-skills.json`, so the session-start
+> hook keeps following it. `--reset` clears that state.
 >
 > **Skill folders.** A skill is a folder: a `SKILL.md` and supporting files in any subfolders.
 >
@@ -729,7 +747,8 @@ gatana config set-default https://acme.s.gatana.ai
 ### Skills
 
 ```bash
-# Write every skill you can read into ~/.claude/skills and ~/.agents/skills
+# Write every skill you can read into ~/.agents/skills, and into the folders of Claude Code and
+# Hermes if these agents are on this machine
 gatana skills install
 
 # Only Hermes, or any directory
@@ -744,12 +763,13 @@ gatana skills install deploy-checklist
 gatana skills install github --server
 
 # Each install adds the session-start hooks of the agents on this machine
-# (Claude Code, Codex, Hermes, OpenClaw). The hooks run "gatana skills sync --quiet"
+# (Claude Code, Codex, Hermes, OpenClaw, Grok Build). The hooks run "gatana skills sync --quiet"
 gatana skills install --no-hooks   # do not add the hooks
 gatana skills remove-hooks         # remove them again, or: remove-hooks claude
 
 # Refresh the folders by hand, or print a hook to paste
 gatana skills sync
+gatana skills sync hermes
 gatana skills hook claude   # paste the output into .claude/settings.json
 
 # Edit the files of an installed skill, then send all changes on this machine back.
@@ -906,6 +926,6 @@ Releases of the other packages in this repository are not marked as latest on Gi
 - macOS notarization. Binaries that curl, brew or npm download do not get the quarantine flag, so
   Gatekeeper does not check them. A binary downloaded in a browser would be blocked.
 - The hooks run `gatana` without a path. An agent that starts without the user's shell PATH does not
-  find it in `~/.local/bin` or in an nvm folder.
+  find it in an nvm folder. Only the OpenClaw hook also looks in `~/.local/bin`.
 - The device login was tested up to the polling step, not through an approval in the browser. The
   token refresh was not run against a server: it would rotate a real refresh token.

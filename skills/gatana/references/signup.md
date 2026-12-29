@@ -35,7 +35,7 @@ For an on-premise install, add `--base-url https://<address of the install>`.
 ## After the sign-up
 
 - `gatana auth-info` shows the new organization.
-- `gatana install` connects every AI agent it finds on the machine (Claude Code, Codex, Hermes, OpenClaw) to the gateway, without a question. To connect only some agents, name them: `gatana install claude` (or `codex`, `hermes`, `openclaw`).
+- `gatana install` connects every AI agent it finds on the machine (Claude Code, Codex, Hermes, OpenClaw, Grok Build) to the gateway, without a question. To connect only some agents, name them: `gatana install claude` (or `codex`, `hermes`, `openclaw`, `grok`). Show the user the sign-in instructions that the command prints for each agent.
 - In the cloud, a new organization starts with a 14-day trial. Plans: [www.gatana.ai/pricing](https://www.gatana.ai/pricing).
 - An owner who signed up in the terminal has no password for the dashboard yet. On the sign-in page, the owner clicks **Forgot your password?** and sets one from the email.
 

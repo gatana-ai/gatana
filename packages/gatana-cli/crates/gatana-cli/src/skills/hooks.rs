@@ -13,9 +13,13 @@ pub enum HookAgent {
     Codex,
     Hermes,
     Openclaw,
+    // The old name of the product.
+    #[value(alias = "cursor")]
+    Grok,
 }
 
-pub const HOOK_AGENTS: [HookAgent; 4] = [HookAgent::Claude, HookAgent::Codex, HookAgent::Hermes, HookAgent::Openclaw];
+pub const HOOK_AGENTS: [HookAgent; 5] =
+    [HookAgent::Claude, HookAgent::Codex, HookAgent::Hermes, HookAgent::Openclaw, HookAgent::Grok];
 
 impl HookAgent {
     pub fn as_str(self) -> &'static str {
@@ -24,6 +28,7 @@ impl HookAgent {
             HookAgent::Codex => "codex",
             HookAgent::Hermes => "hermes",
             HookAgent::Openclaw => "openclaw",
+            HookAgent::Grok => "grok",
         }
     }
 
@@ -34,21 +39,35 @@ impl HookAgent {
             HookAgent::Codex => "Codex",
             HookAgent::Hermes => "Hermes",
             HookAgent::Openclaw => "OpenClaw",
+            HookAgent::Grok => "Grok Build (formerly Cursor)",
         }
     }
 }
 
-/// What every hook runs. Claude Code, Codex and OpenClaw read the default targets (~/.claude/skills
-/// and ~/.agents/skills), so their hooks sync those; Hermes reads its own folder. Claude Code and
-/// Codex add the stdout of a SessionStart hook to the model's context, hence --quiet everywhere.
+/// What every hook runs. Hermes reads only its own folder, so its hook syncs only that one. The other
+/// hooks sync the default targets (targets.rs). Claude Code and Codex add the stdout of a
+/// SessionStart hook to the model's context, hence --quiet everywhere.
 const SYNC_DEFAULT: &str = "gatana skills sync --quiet";
 const SYNC_HERMES: &str = "gatana skills sync hermes --quiet";
 const SYNC_MARKER: &str = "gatana skills sync";
 const OPENCLAW_HOOK: &str = "gatana-skills";
 
-/// The agent's home directory; its presence is how we tell the agent is installed on this machine.
+/// The agent's home directory.
 pub fn agent_home(agent: HookAgent, home: &Path) -> PathBuf {
     home.join(format!(".{}", agent.as_str()))
+}
+
+/// The CLI detects an agent if any of these directories exist.
+pub fn agent_homes(agent: HookAgent, home: &Path) -> Vec<PathBuf> {
+    let mut homes = vec![agent_home(agent, home)];
+    if agent == HookAgent::Grok {
+        homes.push(home.join(".cursor"));
+    }
+    homes
+}
+
+fn agent_detected(agent: HookAgent, home: &Path) -> bool {
+    agent_homes(agent, home).iter().any(|dir| dir.exists())
 }
 
 fn claude_entry() -> Value {
@@ -60,6 +79,11 @@ fn codex_entry() -> Value {
         "matcher": "startup|resume",
         "hooks": [{ "type": "command", "command": SYNC_DEFAULT, "statusMessage": "Syncing Gatana skills", "timeout": 60 }],
     })
+}
+
+/// Grok Build skips hooks with the Claude Code matcher. Its default timeout is 5 seconds.
+fn grok_entry() -> Value {
+    json!({ "hooks": [{ "type": "command", "command": SYNC_DEFAULT, "timeout": 60 }] })
 }
 
 fn hermes_block() -> String {
@@ -97,12 +121,16 @@ Installed by `gatana skills install`; run `gatana skills remove-hooks openclaw` 
 }
 
 const OPENCLAW_HANDLER: &str = r#"import { execFile } from 'node:child_process';
+import { homedir } from 'node:os';
+import { delimiter, join } from 'node:path';
 
 // Written by "gatana skills install". Syncs the Gatana skills folders; failures are logged, never thrown,
 // so a missing CLI or a network problem cannot break the gateway.
 export default async function handler() {
+  // On macOS, the OpenClaw service omits ~/.local/bin from PATH. install.sh installs gatana there.
+  const PATH = [process.env.PATH, join(homedir(), '.local/bin')].filter(Boolean).join(delimiter);
   await new Promise(resolve => {
-    execFile('gatana', ['skills', 'sync', '--quiet'], { timeout: 60_000 }, error => {
+    execFile('gatana', ['skills', 'sync', '--quiet'], { timeout: 60_000, env: { ...process.env, PATH } }, error => {
       if (error) {
         console.error(`gatana skills sync failed: ${error.message}`);
       }
@@ -138,7 +166,11 @@ pub fn render_hook_snippet(agent: HookAgent) -> (String, &'static str) {
                 pretty(&openclaw_config()),
             ]
             .join("\n"),
-            "Write the two files, merge the config, then restart the gateway.",
+            "Write the two files, then merge the config.",
+        ),
+        HookAgent::Grok => (
+            pretty(&json!({ "hooks": { "SessionStart": [grok_entry()] } })),
+            "Write to ~/.grok/hooks/gatana.json (every project).",
         ),
     }
 }
@@ -150,6 +182,8 @@ pub enum HookStatus {
     Installed,
     /// Was already there.
     Present,
+    /// Updated an existing entry or hook.
+    Updated,
     /// Removed now.
     Removed,
     /// There was no hook of ours to remove.
@@ -228,7 +262,7 @@ fn object_at(map: &Map<String, Value>, key: &str) -> Map<String, Value> {
     map.get(key).and_then(Value::as_object).cloned().unwrap_or_default()
 }
 
-/// Claude Code and Codex share one shape: {hooks: {SessionStart: [entry]}} in a JSON file.
+/// Claude Code, Codex and Grok Build share one shape: {hooks: {SessionStart: [entry]}} in a JSON file.
 fn install_json_hook(agent: HookAgent, file: PathBuf, entry: Value) -> Result<HookResult> {
     let mut settings = match read_json_object(&file)? {
         JsonFile::Unparseable => {
@@ -287,12 +321,15 @@ fn install_hermes_hook(file: PathBuf) -> Result<HookResult> {
 
 /// OpenClaw hooks are code, not commands: a folder with a HOOK.md and a handler, enabled per name
 /// in openclaw.json. The files are always written (they are ours); the config is edited only when
-/// it is plain JSON. The gateway loads hooks at start, so a restart is part of the note either way.
+/// it is plain JSON. The gateway loads new hooks when the config changes. Restart it to
+/// reload an existing handler.
 fn install_openclaw_hook(home: &Path) -> Result<HookResult> {
     let agent = HookAgent::Openclaw;
     let dir = home.join("hooks").join(OPENCLAW_HOOK);
     let config_file = home.join("openclaw.json");
-    let files_were_there = dir.join("HOOK.md").exists();
+    let hook_exists = dir.join("HOOK.md").exists();
+    let handler_needs_update = hook_exists
+        && !std::fs::read_to_string(dir.join("handler.ts")).is_ok_and(|handler| handler == OPENCLAW_HANDLER);
     std::fs::create_dir_all(&dir)?;
     std::fs::write(dir.join("HOOK.md"), openclaw_hook_md())?;
     std::fs::write(dir.join("handler.ts"), OPENCLAW_HANDLER)?;
@@ -300,8 +337,9 @@ fn install_openclaw_hook(home: &Path) -> Result<HookResult> {
     let mut config = match read_json_object(&config_file)? {
         JsonFile::Unparseable => {
             return Ok(HookResult::new(agent, config_file, HookStatus::Manual).with_note(format!(
-                "hook written to {}; the config is not plain JSON, enable it by hand and restart the gateway",
-                dir.display()
+                "hook written to {}. The config is not plain JSON. Enable the hook manually{}",
+                dir.display(),
+                if handler_needs_update { " and restart the gateway" } else { "" }
             )));
         }
         JsonFile::Missing => Map::new(),
@@ -312,7 +350,11 @@ fn install_openclaw_hook(home: &Path) -> Result<HookResult> {
     let mut entries = object_at(&internal, "entries");
     let enabled = internal.get("enabled") == Some(&Value::Bool(true))
         && entries.get(OPENCLAW_HOOK).and_then(|entry| entry.get("enabled")) == Some(&Value::Bool(true));
-    if enabled && files_were_there {
+    if enabled && handler_needs_update {
+        return Ok(HookResult::new(agent, config_file, HookStatus::Updated)
+            .with_note("restart the gateway to load the new version"));
+    }
+    if enabled && hook_exists {
         return Ok(HookResult::new(agent, config_file, HookStatus::Present));
     }
     entries.insert(OPENCLAW_HOOK.into(), json!({ "enabled": true }));
@@ -321,13 +363,18 @@ fn install_openclaw_hook(home: &Path) -> Result<HookResult> {
     hooks.insert("internal".into(), Value::Object(internal));
     config.insert("hooks".into(), Value::Object(hooks));
     write_json(&config_file, &Value::Object(config))?;
-    Ok(HookResult::new(agent, config_file, HookStatus::Installed).with_note("restart the gateway to load it"))
+    Ok(HookResult::new(agent, config_file, HookStatus::Installed))
+}
+
+/// Grok Build reads every file in this folder, so the hook has a file of its own.
+fn grok_hook_file(home: &Path) -> PathBuf {
+    home.join("hooks/gatana.json")
 }
 
 /// Installs the hook of one agent; skipped when the agent is not on this machine.
 pub fn install_hook(agent: HookAgent, home: &Path) -> Result<HookResult> {
     let base = agent_home(agent, home);
-    if !base.exists() {
+    if !agent_detected(agent, home) {
         return Ok(HookResult::new(agent, base, HookStatus::Skipped));
     }
     match agent {
@@ -335,6 +382,7 @@ pub fn install_hook(agent: HookAgent, home: &Path) -> Result<HookResult> {
         HookAgent::Codex => install_json_hook(agent, base.join("hooks.json"), codex_entry()),
         HookAgent::Hermes => install_hermes_hook(base.join("config.yaml")),
         HookAgent::Openclaw => install_openclaw_hook(&base),
+        HookAgent::Grok => install_json_hook(agent, grok_hook_file(&base), grok_entry()),
     }
 }
 
@@ -345,7 +393,7 @@ pub fn install_hooks(home: &Path) -> Result<Vec<HookResult>> {
 
 /// The agents on this machine, by the presence of their home directory.
 pub fn find_hook_agents(home: &Path) -> Vec<HookAgent> {
-    HOOK_AGENTS.into_iter().filter(|agent| agent_home(*agent, home).exists()).collect()
+    HOOK_AGENTS.into_iter().filter(|agent| agent_detected(*agent, home)).collect()
 }
 
 /// Removes our commands from the SessionStart entries; entries and keys that empty out disappear
@@ -395,6 +443,17 @@ fn remove_json_hook(agent: HookAgent, file: PathBuf) -> Result<HookResult> {
     Ok(HookResult::new(agent, file, HookStatus::Removed))
 }
 
+/// Keep the file if the user added other settings.
+fn remove_grok_hook(file: PathBuf) -> Result<HookResult> {
+    let result = remove_json_hook(HookAgent::Grok, file)?;
+    if result.status == HookStatus::Removed
+        && matches!(read_json_object(&result.file)?, JsonFile::Object(map) if map.is_empty())
+    {
+        std::fs::remove_file(&result.file)?;
+    }
+    Ok(result)
+}
+
 /// Only the exact block the installer appended is removed; a hand-edited hooks section stays,
 /// because cutting lines out of someone's YAML risks breaking what they wrote around it.
 fn remove_hermes_hook(file: PathBuf) -> Result<HookResult> {
@@ -438,7 +497,7 @@ fn remove_openclaw_hook(home: &Path) -> Result<HookResult> {
     let mut config = match read_json_object(&config_file)? {
         JsonFile::Unparseable => {
             return Ok(HookResult::new(agent, config_file, HookStatus::Manual).with_note(format!(
-                "hook folder {} removed; the config is not plain JSON, remove the \"{OPENCLAW_HOOK}\" entry by hand and restart the gateway",
+                "hook folder {} removed; the config is not plain JSON, remove the \"{OPENCLAW_HOOK}\" entry by hand",
                 dir.display()
             )));
         }
@@ -457,13 +516,13 @@ fn remove_openclaw_hook(home: &Path) -> Result<HookResult> {
     hooks.insert("internal".into(), Value::Object(internal));
     config.insert("hooks".into(), Value::Object(hooks));
     write_json(&config_file, &Value::Object(config))?;
-    Ok(HookResult::new(agent, config_file, HookStatus::Removed).with_note("restart the gateway to stop using the hook"))
+    Ok(HookResult::new(agent, config_file, HookStatus::Removed))
 }
 
 /// Removes the hook of one agent; skipped when the agent is not on this machine.
 pub fn remove_hook(agent: HookAgent, home: &Path) -> Result<HookResult> {
     let base = agent_home(agent, home);
-    if !base.exists() {
+    if !agent_detected(agent, home) {
         return Ok(HookResult::new(agent, base, HookStatus::Skipped));
     }
     match agent {
@@ -471,6 +530,7 @@ pub fn remove_hook(agent: HookAgent, home: &Path) -> Result<HookResult> {
         HookAgent::Codex => remove_json_hook(agent, base.join("hooks.json")),
         HookAgent::Hermes => remove_hermes_hook(base.join("config.yaml")),
         HookAgent::Openclaw => remove_openclaw_hook(&base),
+        HookAgent::Grok => remove_grok_hook(grok_hook_file(&base)),
     }
 }
 

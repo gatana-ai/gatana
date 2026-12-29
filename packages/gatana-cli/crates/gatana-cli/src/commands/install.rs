@@ -7,7 +7,7 @@ use crate::cli::InstallAgentsArgs;
 use crate::connect;
 use crate::context::Context;
 use crate::output;
-use crate::skills::hooks::{self, HOOK_AGENTS, HookAgent, HookResult, HookStatus, agent_home, find_hook_agents};
+use crate::skills::hooks::{self, HOOK_AGENTS, HookAgent, HookResult, HookStatus, agent_homes, find_hook_agents};
 use crate::skills::sync::{SyncOptions, sync_targets};
 use crate::skills::targets::{home, prepare_targets, resolve_targets};
 use crate::util::get_path;
@@ -38,7 +38,7 @@ pub async fn run(context: Context, args: InstallAgentsArgs) -> Result<()> {
             targets.push(name.to_string());
         }
     }
-    let dirs = prepare_targets(&resolve_targets(&targets, &home))?;
+    let dirs = prepare_targets(&resolve_targets(&targets, &home), false)?;
     let options = SyncOptions { prune: true, force, ..SyncOptions::default() };
     let summaries = sync_targets(&api, &identity, &dirs, &options).await?;
     let synced = skills::report_summaries(&summaries, false, false);
@@ -98,10 +98,11 @@ fn choose_agents(given: Vec<HookAgent>, home: &Path) -> Result<Vec<HookAgent>> {
     }
     let found = find_hook_agents(home);
     if found.is_empty() {
-        let looked: Vec<String> = HOOK_AGENTS.iter().map(|agent| output::tilde(&agent_home(*agent, home))).collect();
+        let homes = HOOK_AGENTS.iter().flat_map(|agent| agent_homes(*agent, home));
+        let searched_dirs: Vec<String> = homes.map(|dir| output::tilde(&dir)).collect();
         bail!(
             "No agents found on this machine. The CLI looked for {}. Name the agents to connect, for example: gatana install claude",
-            looked.join(", ")
+            searched_dirs.join(", ")
         );
     }
     let labels: Vec<&str> = found.iter().map(|agent| agent.label()).collect();
@@ -115,6 +116,9 @@ fn report_connection(result: &HookResult, url: &str) {
     match result.status {
         HookStatus::Installed => {
             output::println(&format!("gateway {} for {agent}: {file}{note}", output::green("added")))
+        }
+        HookStatus::Updated => {
+            output::println(&format!("gateway {} for {agent}: {file}{note}", output::green("updated")))
         }
         HookStatus::Present => {
             output::println(&output::dim(&format!("gateway already configured for {agent}: {file}")))

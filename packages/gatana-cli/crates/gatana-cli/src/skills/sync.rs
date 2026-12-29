@@ -244,6 +244,10 @@ fn rename_skill_md(content: &[u8], from: &str, to: &str) -> Option<Vec<u8>> {
 
 fn read_local_state(dir: &Path, entries: &IndexMap<String, ManifestEntry>) -> Result<LocalState> {
     let mut state = LocalState::default();
+    // Only a dry run gets here without the folder.
+    if !dir.exists() {
+        return Ok(state);
+    }
     for entry in std::fs::read_dir(dir)? {
         let entry = entry?;
         let file_type = entry.file_type()?;
@@ -324,7 +328,9 @@ pub async fn sync_directory(
     dir: &Path,
     options: &SyncOptions,
 ) -> Result<SyncSummary> {
-    std::fs::create_dir_all(dir)?;
+    if !options.dry_run {
+        std::fs::create_dir_all(dir)?;
+    }
     let mut warnings = Vec::new();
 
     let mut manifest = read_manifest(dir)?.unwrap_or_else(|| empty_manifest(&identity.org_id, &identity.base_url));
