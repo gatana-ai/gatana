@@ -1771,8 +1771,9 @@ pub enum SkillsCommand {
 pub struct InstallArgs {
     /// The collection or skill name, or with --server the slug of an MCP server. Omit to install all
     pub name: Option<String>,
-    /// Directories or preset names (claude, agents, hermes). Omit to install into agents, and into claude if
-    /// Claude Code is on this machine. Without a name, also into hermes if Hermes is on this machine
+    /// Directories or presets (claude, agents, hermes). Defaults to agents and, if installed, claude.
+    /// A plain gatana skills install also includes hermes if installed. Specify hermes explicitly
+    /// when you use a skill name, --force or --reset.
     #[arg(value_name = "TARGET")]
     pub targets: Vec<String>,
     /// Show what would change without writing

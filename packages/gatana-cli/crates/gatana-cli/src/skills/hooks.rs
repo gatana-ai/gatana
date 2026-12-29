@@ -81,9 +81,9 @@ fn codex_entry() -> Value {
     })
 }
 
-/// Grok Build skips the hook if it uses the Claude Code matcher.
+/// Grok Build skips hooks with the Claude Code matcher. Its default timeout is 5 seconds.
 fn grok_entry() -> Value {
-    json!({ "hooks": [{ "type": "command", "command": SYNC_DEFAULT }] })
+    json!({ "hooks": [{ "type": "command", "command": SYNC_DEFAULT, "timeout": 60 }] })
 }
 
 fn hermes_block() -> String {
@@ -121,12 +121,16 @@ Installed by `gatana skills install`; run `gatana skills remove-hooks openclaw` 
 }
 
 const OPENCLAW_HANDLER: &str = r#"import { execFile } from 'node:child_process';
+import { homedir } from 'node:os';
+import { delimiter, join } from 'node:path';
 
 // Written by "gatana skills install". Syncs the Gatana skills folders; failures are logged, never thrown,
 // so a missing CLI or a network problem cannot break the gateway.
 export default async function handler() {
+  // On macOS, the OpenClaw service omits ~/.local/bin from PATH. install.sh installs gatana there.
+  const PATH = [process.env.PATH, join(homedir(), '.local/bin')].filter(Boolean).join(delimiter);
   await new Promise(resolve => {
-    execFile('gatana', ['skills', 'sync', '--quiet'], { timeout: 60_000 }, error => {
+    execFile('gatana', ['skills', 'sync', '--quiet'], { timeout: 60_000, env: { ...process.env, PATH } }, error => {
       if (error) {
         console.error(`gatana skills sync failed: ${error.message}`);
       }
@@ -178,7 +182,7 @@ pub enum HookStatus {
     Installed,
     /// Was already there.
     Present,
-    /// Added missing settings to an existing entry.
+    /// Updated an existing entry or hook.
     Updated,
     /// Removed now.
     Removed,
@@ -317,12 +321,15 @@ fn install_hermes_hook(file: PathBuf) -> Result<HookResult> {
 
 /// OpenClaw hooks are code, not commands: a folder with a HOOK.md and a handler, enabled per name
 /// in openclaw.json. The files are always written (they are ours); the config is edited only when
-/// it is plain JSON. A running gateway sees each change of the config, so it needs no restart.
+/// it is plain JSON. The gateway loads new hooks when the config changes. Restart it to
+/// reload an existing handler.
 fn install_openclaw_hook(home: &Path) -> Result<HookResult> {
     let agent = HookAgent::Openclaw;
     let dir = home.join("hooks").join(OPENCLAW_HOOK);
     let config_file = home.join("openclaw.json");
-    let files_were_there = dir.join("HOOK.md").exists();
+    let hook_exists = dir.join("HOOK.md").exists();
+    let handler_needs_update = hook_exists
+        && !std::fs::read_to_string(dir.join("handler.ts")).is_ok_and(|handler| handler == OPENCLAW_HANDLER);
     std::fs::create_dir_all(&dir)?;
     std::fs::write(dir.join("HOOK.md"), openclaw_hook_md())?;
     std::fs::write(dir.join("handler.ts"), OPENCLAW_HANDLER)?;
@@ -330,8 +337,9 @@ fn install_openclaw_hook(home: &Path) -> Result<HookResult> {
     let mut config = match read_json_object(&config_file)? {
         JsonFile::Unparseable => {
             return Ok(HookResult::new(agent, config_file, HookStatus::Manual).with_note(format!(
-                "hook written to {}; the config is not plain JSON, enable it by hand",
-                dir.display()
+                "hook written to {}. The config is not plain JSON. Enable the hook manually{}",
+                dir.display(),
+                if handler_needs_update { " and restart the gateway" } else { "" }
             )));
         }
         JsonFile::Missing => Map::new(),
@@ -342,7 +350,11 @@ fn install_openclaw_hook(home: &Path) -> Result<HookResult> {
     let mut entries = object_at(&internal, "entries");
     let enabled = internal.get("enabled") == Some(&Value::Bool(true))
         && entries.get(OPENCLAW_HOOK).and_then(|entry| entry.get("enabled")) == Some(&Value::Bool(true));
-    if enabled && files_were_there {
+    if enabled && handler_needs_update {
+        return Ok(HookResult::new(agent, config_file, HookStatus::Updated)
+            .with_note("restart the gateway to load the new version"));
+    }
+    if enabled && hook_exists {
         return Ok(HookResult::new(agent, config_file, HookStatus::Present));
     }
     entries.insert(OPENCLAW_HOOK.into(), json!({ "enabled": true }));

@@ -124,6 +124,23 @@ fn openclaw_gets_the_hook_folder_and_an_enabled_entry_and_other_config_is_kept()
 }
 
 #[test]
+fn openclaw_install_adds_local_bin_to_path_and_updates_old_handlers() {
+    let home = tempfile::tempdir().unwrap();
+    std::fs::create_dir(home.path().join(".openclaw")).unwrap();
+    install_hook(HookAgent::Openclaw, home.path()).unwrap();
+    let file = home.path().join(".openclaw/hooks/gatana-skills/handler.ts");
+    let handler = std::fs::read_to_string(&file).unwrap();
+    assert!(handler.contains("'.local/bin'") && handler.contains("gatana skills sync"), "{handler}");
+
+    std::fs::write(&file, "old").unwrap();
+    let result = install_hook(HookAgent::Openclaw, home.path()).unwrap();
+    assert!(result.note.as_deref().unwrap().contains("restart the gateway"));
+    assert_eq!(status(result), "updated");
+    assert_eq!(std::fs::read_to_string(&file).unwrap(), handler);
+    assert_eq!(status(install_hook(HookAgent::Openclaw, home.path()).unwrap()), "present");
+}
+
+#[test]
 fn remove_hooks_takes_our_hook_out_of_every_agent_and_keeps_the_rest() {
     let home = tempfile::tempdir().unwrap();
     std::fs::create_dir(home.path().join(".claude")).unwrap();
@@ -202,7 +219,8 @@ fn grok_omits_matcher_and_removes_only_empty_hook_files() {
 
     let result = install_hook(HookAgent::Grok, home.path()).unwrap();
     assert_eq!((result.file.clone(), status(result)), (file.clone(), "installed".to_string()));
-    let hook = json!({ "hooks": [{ "type": "command", "command": "gatana skills sync --quiet" }] });
+    let command = json!({ "type": "command", "command": "gatana skills sync --quiet", "timeout": 60 });
+    let hook = json!({ "hooks": [command] });
     assert_eq!(read_json(&file), json!({ "hooks": { "SessionStart": [hook] } }));
     assert_eq!(status(install_hook(HookAgent::Grok, home.path()).unwrap()), "present");
 

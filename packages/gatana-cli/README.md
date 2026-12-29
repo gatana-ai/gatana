@@ -136,8 +136,9 @@ The table format has uppercase headers, no borders and columns as wide as their 
 > `~/.openclaw/openclaw.json` or `~/.cursor/mcp.json` (Grok Build). It holds no token: each agent
 > signs in by itself, in the browser. An entry named `gatana` that is already there is left as it is.
 > For Grok Build, that includes an entry in `~/.grok/config.toml`. The exception is an OpenClaw entry
-> from CLI 5.4.2 or older: it gets the missing `"auth": "oauth"`, because OpenClaw cannot sign in
-> without it. The CLI uses `skills install` to add skills and hooks for the selected agents.
+> from CLI 5.4.2 or older. If the URL matches your organization and the entry has no headers,
+> the CLI adds `"auth": "oauth"` so OpenClaw can sign in. The CLI uses `skills install`
+> to add skills and hooks for the selected agents.
 
 ### Basic commands
 
@@ -396,10 +397,12 @@ changes back. See the [skills documentation](https://docs.gatana.ai/skills) for 
 > - `hermes` is `~/.hermes/skills`.
 > - Any other value is a path.
 >
-> The default targets are `agents`, and `claude` if `~/.claude` exists. `skills install` without a
-> name and a target also includes `hermes` if `~/.hermes` exists and does not belong to another
-> organization. `skills sync` leaves `hermes` out, because Hermes has its own hook. `--dry-run`
-> creates no folder.
+> The default targets are `agents` and, if `~/.claude` exists, `claude`. A plain `gatana skills install`
+> also includes `hermes` if `~/.hermes` exists and does not belong to another organization.
+> With a skill name, a target, `--force` or `--reset`, specify `hermes` explicitly to include it.
+> For example, use `gatana skills install hermes --force`.
+> `skills sync` leaves `hermes` out, because Hermes has its own hook. `--dry-run` creates no folder.
+>
 > Without `--force`, the CLI does not change a folder that it did not create. It does not overwrite
 > a locally edited file of a skill until you push the skill. The exception is a folder whose
 > `SKILL.md` was deleted: the sync writes the skill again and names each local edit that it
@@ -917,6 +920,6 @@ Releases of the other packages in this repository are not marked as latest on Gi
 - macOS notarization. Binaries that curl, brew or npm download do not get the quarantine flag, so
   Gatekeeper does not check them. A binary downloaded in a browser would be blocked.
 - The hooks run `gatana` without a path. An agent that starts without the user's shell PATH does not
-  find it in `~/.local/bin` or in an nvm folder.
+  find it in an nvm folder. Only the OpenClaw hook also looks in `~/.local/bin`.
 - The device login was tested up to the polling step, not through an approval in the browser. The
   token refresh was not run against a server: it would rotate a real refresh token.

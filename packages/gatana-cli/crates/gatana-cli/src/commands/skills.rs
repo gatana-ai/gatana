@@ -134,10 +134,10 @@ async fn install(context: &Context, args: InstallArgs) -> Result<()> {
         None => None,
     };
     let mut dirs = resolve_targets(&targets, &home());
-    // Hermes has its own sync hook. A named install could remove other Hermes skills.
-    // An organization mismatch would stop the install before the CLI adds hooks.
+    // Require an explicit Hermes target before replacing edits or changing subscriptions.
+    // A different organization would stop the install before the CLI adds hooks.
     let hermes = hooks::agent_home(HookAgent::Hermes, &home());
-    if targets.is_empty() && subscribe.is_none() && hermes.exists() {
+    if targets.is_empty() && subscribe.is_none() && !force && !reset && hermes.exists() {
         let dir = hermes.join("skills");
         let is_same_org =
             |manifest: SkillsManifest| manifest.org_id == identity.org_id && manifest.base_url == identity.base_url;
@@ -291,6 +291,9 @@ pub(super) fn report_hooks(results: &[HookResult]) {
         match result.status {
             HookStatus::Installed => {
                 output::println(&format!("hook {} for {agent}: {file}{}", output::green("installed"), note(result)))
+            }
+            HookStatus::Updated => {
+                output::println(&format!("hook {} for {agent}: {file}{}", output::green("updated"), note(result)))
             }
             HookStatus::Present => {
                 output::println(&output::dim(&format!("hook already installed for {agent}: {file}")))

@@ -87,6 +87,8 @@ fn only_full_install_includes_hermes() {
     }
     skills(&url, home.path(), &["sync", "--quiet"]);
     skills(&url, home.path(), &["install", "release"]);
+    skills(&url, home.path(), &["install", "--force"]);
+    skills(&url, home.path(), &["install", "--reset"]);
     assert_eq!([".claude", ".agents", ".hermes"].map(is_synced), [true, true, false]);
     skills(&url, home.path(), &["install"]);
     assert!(is_synced(".hermes"));
