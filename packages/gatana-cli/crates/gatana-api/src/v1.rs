@@ -312,6 +312,12 @@ pub mod types {
         ClientId,
         #[serde(rename = "patId")]
         PatId,
+        #[serde(rename = "agentName")]
+        AgentName,
+        #[serde(rename = "agentType")]
+        AgentType,
+        #[serde(rename = "clientProtocolVersion")]
+        ClientProtocolVersion,
         #[serde(rename = "serverSlug")]
         ServerSlug,
         #[serde(rename = "toolName")]
@@ -343,6 +349,9 @@ pub mod types {
                 Self::Date => f.write_str("date"),
                 Self::ClientId => f.write_str("clientId"),
                 Self::PatId => f.write_str("patId"),
+                Self::AgentName => f.write_str("agentName"),
+                Self::AgentType => f.write_str("agentType"),
+                Self::ClientProtocolVersion => f.write_str("clientProtocolVersion"),
                 Self::ServerSlug => f.write_str("serverSlug"),
                 Self::ToolName => f.write_str("toolName"),
                 Self::Outcome => f.write_str("outcome"),
@@ -369,6 +378,9 @@ pub mod types {
                 "date" => Ok(Self::Date),
                 "clientId" => Ok(Self::ClientId),
                 "patId" => Ok(Self::PatId),
+                "agentName" => Ok(Self::AgentName),
+                "agentType" => Ok(Self::AgentType),
+                "clientProtocolVersion" => Ok(Self::ClientProtocolVersion),
                 "serverSlug" => Ok(Self::ServerSlug),
                 "toolName" => Ok(Self::ToolName),
                 "outcome" => Ok(Self::Outcome),
@@ -506,6 +518,12 @@ pub mod types {
         ClientId,
         #[serde(rename = "patId")]
         PatId,
+        #[serde(rename = "agentName")]
+        AgentName,
+        #[serde(rename = "agentType")]
+        AgentType,
+        #[serde(rename = "clientProtocolVersion")]
+        ClientProtocolVersion,
         #[serde(rename = "serverSlug")]
         ServerSlug,
         #[serde(rename = "toolName")]
@@ -537,6 +555,9 @@ pub mod types {
                 Self::Date => f.write_str("date"),
                 Self::ClientId => f.write_str("clientId"),
                 Self::PatId => f.write_str("patId"),
+                Self::AgentName => f.write_str("agentName"),
+                Self::AgentType => f.write_str("agentType"),
+                Self::ClientProtocolVersion => f.write_str("clientProtocolVersion"),
                 Self::ServerSlug => f.write_str("serverSlug"),
                 Self::ToolName => f.write_str("toolName"),
                 Self::Outcome => f.write_str("outcome"),
@@ -563,6 +584,9 @@ pub mod types {
                 "date" => Ok(Self::Date),
                 "clientId" => Ok(Self::ClientId),
                 "patId" => Ok(Self::PatId),
+                "agentName" => Ok(Self::AgentName),
+                "agentType" => Ok(Self::AgentType),
+                "clientProtocolVersion" => Ok(Self::ClientProtocolVersion),
                 "serverSlug" => Ok(Self::ServerSlug),
                 "toolName" => Ok(Self::ToolName),
                 "outcome" => Ok(Self::Outcome),
@@ -683,8 +707,6 @@ pub mod types {
         #[serde(rename = "eventTime")]
         pub event_time: ::std::string::String,
         pub id: f64,
-        #[serde(rename = "onlySuperadminVisibility")]
-        pub only_superadmin_visibility: bool,
         #[serde(
             rename = "profileName",
             deserialize_with = "::std::option::Option::deserialize"
@@ -712,8 +734,11 @@ pub mod types {
             deserialize_with = "::std::option::Option::deserialize"
         )]
         pub user_email: ::std::option::Option<::std::string::String>,
-        #[serde(rename = "userFullName")]
-        pub user_full_name: ::std::string::String,
+        #[serde(
+            rename = "userFullName",
+            deserialize_with = "::std::option::Option::deserialize"
+        )]
+        pub user_full_name: ::std::option::Option<::std::string::String>,
         #[serde(
             rename = "userId",
             deserialize_with = "::std::option::Option::deserialize"
@@ -766,8 +791,6 @@ pub mod types {
         pub display_name: ::std::string::String,
         #[serde(rename = "freeCredits")]
         pub free_credits: f64,
-        #[serde(rename = "grantUsersInstallServersPolicy")]
-        pub grant_users_install_servers_policy: bool,
         pub id: ::std::string::String,
         #[serde(rename = "isMcpAuthorizationApiKeyEnabled")]
         pub is_mcp_authorization_api_key_enabled: bool,
@@ -881,8 +904,6 @@ pub mod types {
     ///`AuthMetadataUser`
     #[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug)]
     pub struct AuthMetadataUser {
-        #[serde(rename = "apiKey")]
-        pub api_key: ::std::string::String,
         #[serde(rename = "createdAt")]
         pub created_at: ::std::string::String,
         pub email: ::std::string::String,
@@ -960,6 +981,9 @@ pub mod types {
     #[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug)]
     pub struct CallMcpServerToolBody {
         pub args: ::serde_json::Map<::std::string::String, ::serde_json::Value>,
+        ///MCP extension IDs that the caller supports, as an MCP client declares them. A caller that shows MCP Apps sends "io.modelcontextprotocol/ui". Gatana ignores other IDs
+        #[serde(default, skip_serializing_if = "::std::vec::Vec::is_empty")]
+        pub extensions: ::std::vec::Vec<::std::string::String>,
     }
     ///`CallMcpServerToolResponse`
     #[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug, Default)]
@@ -989,6 +1013,13 @@ pub mod types {
             skip_serializing_if = "::std::option::Option::is_none"
         )]
         pub is_error: ::std::option::Option<bool>,
+        ///Tool result metadata from the MCP server. MCP Apps can read it
+        #[serde(
+            rename = "_meta",
+            default,
+            skip_serializing_if = "::serde_json::Map::is_empty"
+        )]
+        pub meta: ::serde_json::Map<::std::string::String, ::serde_json::Value>,
         #[serde(
             rename = "structuredContent",
             default,
@@ -1011,6 +1042,12 @@ pub mod types {
         pub credential_scope: ClientCredentialsJwtPayloadCredentialScope,
         #[serde(rename = "defaultScopes")]
         pub default_scopes: ::std::string::String,
+        #[serde(
+            rename = "requestProfileIds",
+            default,
+            skip_serializing_if = "::std::vec::Vec::is_empty"
+        )]
+        pub request_profile_ids: ::std::vec::Vec<::std::string::String>,
         #[serde(
             rename = "requestedByUserId",
             skip_serializing_if = "::std::option::Option::is_none"
@@ -2308,6 +2345,12 @@ pub mod types {
         #[serde(skip_serializing_if = "::std::option::Option::is_none")]
         pub interval: ::std::option::Option<f64>,
         #[serde(
+            rename = "requestProfileIds",
+            default,
+            skip_serializing_if = "::std::vec::Vec::is_empty"
+        )]
+        pub request_profile_ids: ::std::vec::Vec<::std::string::String>,
+        #[serde(
             rename = "requestedByUserId",
             skip_serializing_if = "::std::option::Option::is_none"
         )]
@@ -2866,10 +2909,10 @@ pub mod types {
     pub struct Feature {
         #[serde(skip_serializing_if = "::std::option::Option::is_none")]
         pub reason: ::std::option::Option<FeatureUnavailableReason>,
-        ///available: the organization can use it. upgrade: the plan does not include it. unavailable: the installation cannot run it
+        ///The organization can use an `available` feature. The plan excludes an `upgrade` feature. An `unavailable` feature has a missing requirement or a switch that is off
         pub status: FeatureStatus,
     }
-    ///available: the organization can use it. upgrade: the plan does not include it. unavailable: the installation cannot run it
+    ///The organization can use an `available` feature. The plan excludes an `upgrade` feature. An `unavailable` feature has a missing requirement or a switch that is off
     #[derive(
         ::serde::Deserialize,
         ::serde::Serialize,
@@ -2928,7 +2971,7 @@ pub mod types {
             value.parse()
         }
     }
-    ///The service or resource missing from the installation
+    ///The missing installation requirement or the switch that is off
     #[derive(
         ::serde::Deserialize,
         ::serde::Serialize,
@@ -2954,6 +2997,12 @@ pub mod types {
         NoTailscaleImage,
         #[serde(rename = "no-code-mode-worker")]
         NoCodeModeWorker,
+        #[serde(rename = "installation-switch-off")]
+        InstallationSwitchOff,
+        #[serde(rename = "organization-switch-off")]
+        OrganizationSwitchOff,
+        #[serde(rename = "no-gatehouse")]
+        NoGatehouse,
     }
     impl ::std::fmt::Display for FeatureUnavailableReason {
         fn fmt(&self, f: &mut ::std::fmt::Formatter<'_>) -> ::std::fmt::Result {
@@ -2964,6 +3013,9 @@ pub mod types {
                 Self::NoStorageClass => f.write_str("no-storage-class"),
                 Self::NoTailscaleImage => f.write_str("no-tailscale-image"),
                 Self::NoCodeModeWorker => f.write_str("no-code-mode-worker"),
+                Self::InstallationSwitchOff => f.write_str("installation-switch-off"),
+                Self::OrganizationSwitchOff => f.write_str("organization-switch-off"),
+                Self::NoGatehouse => f.write_str("no-gatehouse"),
             }
         }
     }
@@ -2979,6 +3031,9 @@ pub mod types {
                 "no-storage-class" => Ok(Self::NoStorageClass),
                 "no-tailscale-image" => Ok(Self::NoTailscaleImage),
                 "no-code-mode-worker" => Ok(Self::NoCodeModeWorker),
+                "installation-switch-off" => Ok(Self::InstallationSwitchOff),
+                "organization-switch-off" => Ok(Self::OrganizationSwitchOff),
+                "no-gatehouse" => Ok(Self::NoGatehouse),
                 _ => Err("invalid value".into()),
             }
         }
@@ -3004,6 +3059,7 @@ pub mod types {
     pub struct Features {
         #[serde(rename = "codeMode")]
         pub code_mode: Feature,
+        pub gatehouse: Feature,
         pub hosted: Feature,
         pub sandbox: Feature,
         #[serde(rename = "serverFiles")]
@@ -3015,7 +3071,7 @@ pub mod types {
     ///`GetCredentialTokenResponse`
     #[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug)]
     pub struct GetCredentialTokenResponse {
-        ///The OAuth access token (refreshed if necessary and possible).
+        ///If you omit `credentialsId`, Gatana returns the caller's identity provider access token for token forwarding or the token endpoint's access token for token exchange. Gatana refreshes stored OAuth access tokens if needed and possible. If an access token from the authorization code flow expires and there is no refresh token, authorize the server again.
         #[serde(
             rename = "accessToken",
             skip_serializing_if = "::std::option::Option::is_none"
@@ -3118,6 +3174,10 @@ pub mod types {
         OauthClientCredentials,
         #[serde(rename = "apikey")]
         Apikey,
+        #[serde(rename = "token-forward")]
+        TokenForward,
+        #[serde(rename = "token-exchange")]
+        TokenExchange,
     }
     impl ::std::fmt::Display for GetMcpServerCredentialsAuthorizeUrlResponseMethod {
         fn fmt(&self, f: &mut ::std::fmt::Formatter<'_>) -> ::std::fmt::Result {
@@ -3126,6 +3186,8 @@ pub mod types {
                 Self::Oauth => f.write_str("oauth"),
                 Self::OauthClientCredentials => f.write_str("oauth-client-credentials"),
                 Self::Apikey => f.write_str("apikey"),
+                Self::TokenForward => f.write_str("token-forward"),
+                Self::TokenExchange => f.write_str("token-exchange"),
             }
         }
     }
@@ -3139,6 +3201,8 @@ pub mod types {
                 "oauth" => Ok(Self::Oauth),
                 "oauth-client-credentials" => Ok(Self::OauthClientCredentials),
                 "apikey" => Ok(Self::Apikey),
+                "token-forward" => Ok(Self::TokenForward),
+                "token-exchange" => Ok(Self::TokenExchange),
                 _ => Err("invalid value".into()),
             }
         }
@@ -3444,6 +3508,13 @@ pub mod types {
         pub quota: f64,
         ///Number remaining before the quota is reached
         pub remaining: f64,
+    }
+    ///`GetServiceAccountPersonalAccessTokenSecretResponse`
+    #[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug)]
+    pub struct GetServiceAccountPersonalAccessTokenSecretResponse {
+        ///API key of the token
+        #[serde(rename = "apiKey")]
+        pub api_key: ::std::string::String,
     }
     ///`GetSkillFileResponse`
     #[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug)]
@@ -3908,7 +3979,7 @@ pub mod types {
     ///`ListServiceAccountPersonalAccessTokensResponse`
     #[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug)]
     pub struct ListServiceAccountPersonalAccessTokensResponse {
-        ///Personal access tokens of the user
+        ///Personal access tokens of the user, without API keys
         pub tokens: ::std::vec::Vec<PersonalAccessToken>,
     }
     ///`ListSkillCollectionsResponse`
@@ -4746,7 +4817,7 @@ pub mod types {
     ///`PersonalAccessToken`
     #[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug)]
     pub struct PersonalAccessToken {
-        ///API key of the token
+        ///API key of the token. Token lists return an empty string. Use the /secret endpoint of the token to get the key
         #[serde(rename = "apiKey")]
         pub api_key: ::std::string::String,
         ///Time when the token was created
@@ -4895,7 +4966,7 @@ pub mod types {
     ///`ProfileDetailsDtoServersItem`
     #[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug)]
     pub struct ProfileDetailsDtoServersItem {
-        pub authorization: ServerAuthorizationOutput,
+        pub authorization: ServerAuthorization,
         ///Scope of the credentials used for the server
         #[serde(rename = "credentialScope")]
         pub credential_scope: ProfileDetailsDtoServersItemCredentialScope,
@@ -5636,19 +5707,24 @@ pub mod types {
         pub updated_at: ::std::string::String,
         pub user: UserSmallDto,
     }
-    ///`ServerAuthorizationOutput`
+    ///`ServerAuthorization`
     #[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug)]
-    pub struct ServerAuthorizationOutput {
+    pub struct ServerAuthorization {
         ///Names of the API keys that the server expects
         #[serde(default, skip_serializing_if = "::std::vec::Vec::is_empty")]
         pub apikeys: ::std::vec::Vec<::std::string::String>,
         ///Whether credentials are shared for the whole server or stored per user
         #[serde(rename = "credentialsScope")]
-        pub credentials_scope: ServerAuthorizationOutputCredentialsScope,
+        pub credentials_scope: ServerAuthorizationCredentialsScope,
         ///Authorization method that the server uses
-        pub method: ServerAuthorizationOutputMethod,
+        pub method: ServerAuthorizationMethod,
+        #[serde(
+            rename = "tokenExchange",
+            skip_serializing_if = "::std::option::Option::is_none"
+        )]
+        pub token_exchange: ::std::option::Option<ServerTokenExchangeSettingsOutput>,
         #[serde(rename = "toolRefreshCredentialPolicy")]
-        pub tool_refresh_credential_policy: ToolRefreshCredentialPolicyOutput,
+        pub tool_refresh_credential_policy: ToolRefreshCredentialPolicy,
     }
     ///Whether credentials are shared for the whole server or stored per user
     #[derive(
@@ -5663,13 +5739,13 @@ pub mod types {
         PartialEq,
         PartialOrd
     )]
-    pub enum ServerAuthorizationOutputCredentialsScope {
+    pub enum ServerAuthorizationCredentialsScope {
         #[serde(rename = "server")]
         Server,
         #[serde(rename = "user")]
         User,
     }
-    impl ::std::fmt::Display for ServerAuthorizationOutputCredentialsScope {
+    impl ::std::fmt::Display for ServerAuthorizationCredentialsScope {
         fn fmt(&self, f: &mut ::std::fmt::Formatter<'_>) -> ::std::fmt::Result {
             match *self {
                 Self::Server => f.write_str("server"),
@@ -5677,7 +5753,7 @@ pub mod types {
             }
         }
     }
-    impl ::std::str::FromStr for ServerAuthorizationOutputCredentialsScope {
+    impl ::std::str::FromStr for ServerAuthorizationCredentialsScope {
         type Err = self::error::ConversionError;
         fn from_str(
             value: &str,
@@ -5689,7 +5765,7 @@ pub mod types {
             }
         }
     }
-    impl ::std::convert::TryFrom<&str> for ServerAuthorizationOutputCredentialsScope {
+    impl ::std::convert::TryFrom<&str> for ServerAuthorizationCredentialsScope {
         type Error = self::error::ConversionError;
         fn try_from(
             value: &str,
@@ -5698,7 +5774,7 @@ pub mod types {
         }
     }
     impl ::std::convert::TryFrom<::std::string::String>
-    for ServerAuthorizationOutputCredentialsScope {
+    for ServerAuthorizationCredentialsScope {
         type Error = self::error::ConversionError;
         fn try_from(
             value: ::std::string::String,
@@ -5719,7 +5795,7 @@ pub mod types {
         PartialEq,
         PartialOrd
     )]
-    pub enum ServerAuthorizationOutputMethod {
+    pub enum ServerAuthorizationMethod {
         #[serde(rename = "none")]
         None,
         #[serde(rename = "oauth")]
@@ -5728,18 +5804,24 @@ pub mod types {
         OauthClientCredentials,
         #[serde(rename = "apikey")]
         Apikey,
+        #[serde(rename = "token-forward")]
+        TokenForward,
+        #[serde(rename = "token-exchange")]
+        TokenExchange,
     }
-    impl ::std::fmt::Display for ServerAuthorizationOutputMethod {
+    impl ::std::fmt::Display for ServerAuthorizationMethod {
         fn fmt(&self, f: &mut ::std::fmt::Formatter<'_>) -> ::std::fmt::Result {
             match *self {
                 Self::None => f.write_str("none"),
                 Self::Oauth => f.write_str("oauth"),
                 Self::OauthClientCredentials => f.write_str("oauth-client-credentials"),
                 Self::Apikey => f.write_str("apikey"),
+                Self::TokenForward => f.write_str("token-forward"),
+                Self::TokenExchange => f.write_str("token-exchange"),
             }
         }
     }
-    impl ::std::str::FromStr for ServerAuthorizationOutputMethod {
+    impl ::std::str::FromStr for ServerAuthorizationMethod {
         type Err = self::error::ConversionError;
         fn from_str(
             value: &str,
@@ -5749,11 +5831,13 @@ pub mod types {
                 "oauth" => Ok(Self::Oauth),
                 "oauth-client-credentials" => Ok(Self::OauthClientCredentials),
                 "apikey" => Ok(Self::Apikey),
+                "token-forward" => Ok(Self::TokenForward),
+                "token-exchange" => Ok(Self::TokenExchange),
                 _ => Err("invalid value".into()),
             }
         }
     }
-    impl ::std::convert::TryFrom<&str> for ServerAuthorizationOutputMethod {
+    impl ::std::convert::TryFrom<&str> for ServerAuthorizationMethod {
         type Error = self::error::ConversionError;
         fn try_from(
             value: &str,
@@ -5761,8 +5845,7 @@ pub mod types {
             value.parse()
         }
     }
-    impl ::std::convert::TryFrom<::std::string::String>
-    for ServerAuthorizationOutputMethod {
+    impl ::std::convert::TryFrom<::std::string::String> for ServerAuthorizationMethod {
         type Error = self::error::ConversionError;
         fn try_from(
             value: ::std::string::String,
@@ -6043,7 +6126,10 @@ pub mod types {
     ///`ServerDto`
     #[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug)]
     pub struct ServerDto {
-        pub authorization: ServerAuthorizationOutput,
+        pub authorization: ServerAuthorization,
+        ///Tools of this server that a Code Mode session lists for a client that supports MCP Apps. "app-tools" lists the tools with an app. "all-tools" lists every tool. "no-tools" lists none, so the apps of this server do not open in Code Mode. Has an effect only when isAppServingEnabled is true and the server has a tool with an app
+        #[serde(rename = "codeModeListedTools")]
+        pub code_mode_listed_tools: ServerDtoCodeModeListedTools,
         ///Time when the server was created
         #[serde(rename = "createdAt")]
         pub created_at: ::std::string::String,
@@ -6052,8 +6138,17 @@ pub mod types {
         ///Rules in order. Rules with a condition run before the call and the first deny stops it. A rule with a protection replaces the default of that protection for its tools
         #[serde(rename = "firewallRules")]
         pub firewall_rules: ::std::vec::Vec<ServerDtoFirewallRulesItem>,
+        ///Read-only. True if an enabled tool visible to models opens an MCP App
+        #[serde(rename = "hasApps")]
+        pub has_apps: bool,
+        ///Read-only. True if the server has an attached skill or published one at the last tool refresh
+        #[serde(rename = "hasSkills")]
+        pub has_skills: bool,
         ///Unique ID of the server
         pub id: ::std::string::String,
+        ///Whether clients can open MCP Apps from this server
+        #[serde(rename = "isAppServingEnabled")]
+        pub is_app_serving_enabled: bool,
         ///Whether the server is enabled
         #[serde(rename = "isEnabled")]
         pub is_enabled: bool,
@@ -6072,6 +6167,14 @@ pub mod types {
             deserialize_with = "::std::option::Option::deserialize"
         )]
         pub last_tool_refresh_at: ::std::option::Option<::std::string::String>,
+        ///MCP capabilities from the last tool refresh. Extensions appear under "extensions". Null if no capabilities were recorded
+        #[serde(
+            rename = "mcpCapabilities",
+            deserialize_with = "::std::option::Option::deserialize"
+        )]
+        pub mcp_capabilities: ::std::option::Option<
+            ::serde_json::Map<::std::string::String, ::serde_json::Value>,
+        >,
         ///Time of the last MCP protocol detection, or null if unknown
         #[serde(
             rename = "mcpProtocolDetectedAt",
@@ -6128,6 +6231,66 @@ pub mod types {
         #[serde(rename = "updatedAt")]
         pub updated_at: ::std::string::String,
         pub visibility: ServerVisibility,
+    }
+    ///Tools of this server that a Code Mode session lists for a client that supports MCP Apps. "app-tools" lists the tools with an app. "all-tools" lists every tool. "no-tools" lists none, so the apps of this server do not open in Code Mode. Has an effect only when isAppServingEnabled is true and the server has a tool with an app
+    #[derive(
+        ::serde::Deserialize,
+        ::serde::Serialize,
+        Clone,
+        Copy,
+        Debug,
+        Eq,
+        Hash,
+        Ord,
+        PartialEq,
+        PartialOrd
+    )]
+    pub enum ServerDtoCodeModeListedTools {
+        #[serde(rename = "app-tools")]
+        AppTools,
+        #[serde(rename = "all-tools")]
+        AllTools,
+        #[serde(rename = "no-tools")]
+        NoTools,
+    }
+    impl ::std::fmt::Display for ServerDtoCodeModeListedTools {
+        fn fmt(&self, f: &mut ::std::fmt::Formatter<'_>) -> ::std::fmt::Result {
+            match *self {
+                Self::AppTools => f.write_str("app-tools"),
+                Self::AllTools => f.write_str("all-tools"),
+                Self::NoTools => f.write_str("no-tools"),
+            }
+        }
+    }
+    impl ::std::str::FromStr for ServerDtoCodeModeListedTools {
+        type Err = self::error::ConversionError;
+        fn from_str(
+            value: &str,
+        ) -> ::std::result::Result<Self, self::error::ConversionError> {
+            match value {
+                "app-tools" => Ok(Self::AppTools),
+                "all-tools" => Ok(Self::AllTools),
+                "no-tools" => Ok(Self::NoTools),
+                _ => Err("invalid value".into()),
+            }
+        }
+    }
+    impl ::std::convert::TryFrom<&str> for ServerDtoCodeModeListedTools {
+        type Error = self::error::ConversionError;
+        fn try_from(
+            value: &str,
+        ) -> ::std::result::Result<Self, self::error::ConversionError> {
+            value.parse()
+        }
+    }
+    impl ::std::convert::TryFrom<::std::string::String>
+    for ServerDtoCodeModeListedTools {
+        type Error = self::error::ConversionError;
+        fn try_from(
+            value: ::std::string::String,
+        ) -> ::std::result::Result<Self, self::error::ConversionError> {
+            value.parse()
+        }
     }
     ///`ServerDtoFirewallRulesItem`
     #[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug)]
@@ -7239,6 +7402,70 @@ pub mod types {
         )]
         pub used_bytes: ::std::option::Option<f64>,
     }
+    ///`ServerTokenExchangeSettingsOutput`
+    #[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug)]
+    pub struct ServerTokenExchangeSettingsOutput {
+        ///Optional audience for the token exchange
+        pub audience: ::std::string::String,
+        ///Exchange the caller's identity provider token with the configured OAuth client (RFC 8693)
+        #[serde(rename = "exchangeType")]
+        pub exchange_type: ServerTokenExchangeSettingsOutputExchangeType,
+        ///Optional resource for the token exchange (RFC 8707)
+        pub resource: ::std::string::String,
+    }
+    ///Exchange the caller's identity provider token with the configured OAuth client (RFC 8693)
+    #[derive(
+        ::serde::Deserialize,
+        ::serde::Serialize,
+        Clone,
+        Copy,
+        Debug,
+        Eq,
+        Hash,
+        Ord,
+        PartialEq,
+        PartialOrd
+    )]
+    pub enum ServerTokenExchangeSettingsOutputExchangeType {
+        #[serde(rename = "rfc8693")]
+        Rfc8693,
+    }
+    impl ::std::fmt::Display for ServerTokenExchangeSettingsOutputExchangeType {
+        fn fmt(&self, f: &mut ::std::fmt::Formatter<'_>) -> ::std::fmt::Result {
+            match *self {
+                Self::Rfc8693 => f.write_str("rfc8693"),
+            }
+        }
+    }
+    impl ::std::str::FromStr for ServerTokenExchangeSettingsOutputExchangeType {
+        type Err = self::error::ConversionError;
+        fn from_str(
+            value: &str,
+        ) -> ::std::result::Result<Self, self::error::ConversionError> {
+            match value {
+                "rfc8693" => Ok(Self::Rfc8693),
+                _ => Err("invalid value".into()),
+            }
+        }
+    }
+    impl ::std::convert::TryFrom<&str>
+    for ServerTokenExchangeSettingsOutputExchangeType {
+        type Error = self::error::ConversionError;
+        fn try_from(
+            value: &str,
+        ) -> ::std::result::Result<Self, self::error::ConversionError> {
+            value.parse()
+        }
+    }
+    impl ::std::convert::TryFrom<::std::string::String>
+    for ServerTokenExchangeSettingsOutputExchangeType {
+        type Error = self::error::ConversionError;
+        fn try_from(
+            value: ::std::string::String,
+        ) -> ::std::result::Result<Self, self::error::ConversionError> {
+            value.parse()
+        }
+    }
     ///`ServerToolDto`
     #[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug)]
     pub struct ServerToolDto {
@@ -7252,7 +7479,7 @@ pub mod types {
         ///Replacement description, applied when overrideDescription is true
         #[serde(rename = "descriptionOverride")]
         pub description_override: ::std::string::String,
-        ///Replacement input schema, applied when overrideInputSchema is true, or null if never set
+        ///Use this schema when overrideInputSchema is true. Null means there is no replacement.
         #[serde(
             rename = "inputSchemaOverride",
             deserialize_with = "::std::option::Option::deserialize"
@@ -7263,6 +7490,11 @@ pub mod types {
         ///Whether the tool is enabled and exposed to clients
         #[serde(rename = "isEnabled")]
         pub is_enabled: bool,
+        ///Tool metadata (_meta) from the MCP server, excluding Gatana keys. Null if absent
+        #[serde(deserialize_with = "::std::option::Option::deserialize")]
+        pub meta: ::std::option::Option<
+            ::serde_json::Map<::std::string::String, ::serde_json::Value>,
+        >,
         ///JSON schema for the tool output, or null if the server does not provide one
         #[serde(
             rename = "outputSchema",
@@ -7271,6 +7503,9 @@ pub mod types {
         pub output_schema: ::std::option::Option<
             ::serde_json::Map<::std::string::String, ::serde_json::Value>,
         >,
+        ///Whether to list an app-only tool for models
+        #[serde(rename = "overrideAppOnly")]
+        pub override_app_only: bool,
         ///Whether descriptionOverride replaces the original description
         #[serde(rename = "overrideDescription")]
         pub override_description: bool,
@@ -7916,6 +8151,8 @@ pub mod types {
         pub can_use_code_mode: bool,
         #[serde(rename = "canUseDeploymentStorage")]
         pub can_use_deployment_storage: bool,
+        #[serde(rename = "canUseGatehouse")]
+        pub can_use_gatehouse: bool,
         #[serde(rename = "canUseHostedServers")]
         pub can_use_hosted_servers: bool,
         #[serde(rename = "canUseLocalServers")]
@@ -8014,6 +8251,8 @@ pub mod types {
         pub grant_permissions_new_tool_policy: bool,
         ///Unique ID of the tenant
         pub id: ::std::string::String,
+        #[serde(rename = "identityProviderLogos")]
+        pub identity_provider_logos: TenantDtoIdentityProviderLogos,
         ///Whether the assistant uses the organization's own model endpoint instead of the platform's
         #[serde(rename = "isAssistantByokEnabled")]
         pub is_assistant_byok_enabled: bool,
@@ -8029,6 +8268,9 @@ pub mod types {
         ///Whether code mode is enabled automatically when the tool count exceeds the threshold
         #[serde(rename = "isCodeModeAutoTriggerEnabled")]
         pub is_code_mode_auto_trigger_enabled: bool,
+        ///Whether the Gatehouse is on for the organization. The installation switch must also be on
+        #[serde(rename = "isGatehouseEnabled")]
+        pub is_gatehouse_enabled: bool,
         ///Whether Google OAuth refresh tokens are saved for the tenant
         #[serde(rename = "isGoogleRefreshTokenSavingEnabled")]
         pub is_google_refresh_token_saving_enabled: bool,
@@ -8106,6 +8348,17 @@ pub mod types {
         pub cpu: ::std::string::String,
         ///Memory limit in Kubernetes quantity format (e.g. "512Mi" or "1Gi")
         pub memory: ::std::string::String,
+    }
+    ///Sign-in button logos by provider type. Each value is a base64 data URL or an empty string
+    #[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug)]
+    pub struct TenantDtoIdentityProviderLogos {
+        pub oidc: ::serde_json::Value,
+        pub saml: ::serde_json::Value,
+        #[serde(flatten)]
+        pub extra: ::std::collections::HashMap<
+            ::std::string::String,
+            ::std::string::String,
+        >,
     }
     ///Default server role for members, or "none" for no default access
     #[derive(
@@ -8605,7 +8858,7 @@ pub mod types {
             Self::Array(value)
         }
     }
-    ///Controls how tool refresh is authorized. "server-scoped" means only server-scoped credentials are required, "skip" means refresh is done without authorization, and "any" means any available credentials (server, user, profile) can be used. Defaults to "server-scoped".
+    ///"server-scoped" uses server credentials. "skip" uses no credentials. "any" tries up to five matching server, user, or profile credentials, most recently authorized first. For token-forward and token-exchange, use "skip" to omit the identity provider token or "any" to use the token for the caller. Defaults to "server-scoped".
     #[derive(
         ::serde::Deserialize,
         ::serde::Serialize,
@@ -8618,7 +8871,7 @@ pub mod types {
         PartialEq,
         PartialOrd
     )]
-    pub enum ToolRefreshCredentialPolicyOutput {
+    pub enum ToolRefreshCredentialPolicy {
         #[serde(rename = "server-scoped")]
         ServerScoped,
         #[serde(rename = "skip")]
@@ -8626,7 +8879,7 @@ pub mod types {
         #[serde(rename = "any")]
         Any,
     }
-    impl ::std::fmt::Display for ToolRefreshCredentialPolicyOutput {
+    impl ::std::fmt::Display for ToolRefreshCredentialPolicy {
         fn fmt(&self, f: &mut ::std::fmt::Formatter<'_>) -> ::std::fmt::Result {
             match *self {
                 Self::ServerScoped => f.write_str("server-scoped"),
@@ -8635,7 +8888,7 @@ pub mod types {
             }
         }
     }
-    impl ::std::str::FromStr for ToolRefreshCredentialPolicyOutput {
+    impl ::std::str::FromStr for ToolRefreshCredentialPolicy {
         type Err = self::error::ConversionError;
         fn from_str(
             value: &str,
@@ -8648,7 +8901,7 @@ pub mod types {
             }
         }
     }
-    impl ::std::convert::TryFrom<&str> for ToolRefreshCredentialPolicyOutput {
+    impl ::std::convert::TryFrom<&str> for ToolRefreshCredentialPolicy {
         type Error = self::error::ConversionError;
         fn try_from(
             value: &str,
@@ -8656,8 +8909,7 @@ pub mod types {
             value.parse()
         }
     }
-    impl ::std::convert::TryFrom<::std::string::String>
-    for ToolRefreshCredentialPolicyOutput {
+    impl ::std::convert::TryFrom<::std::string::String> for ToolRefreshCredentialPolicy {
         type Error = self::error::ConversionError;
         fn try_from(
             value: ::std::string::String,
@@ -9124,6 +9376,16 @@ pub mod types {
             skip_serializing_if = "::std::option::Option::is_none"
         )]
         pub grant_permissions_new_tool_policy: ::std::option::Option<bool>,
+        ///Sign-in button logos by provider type. Use the same format as logo. Send an empty string to remove a logo. Omit a type to keep its logo
+        #[serde(
+            rename = "identityProviderLogos",
+            default,
+            skip_serializing_if = ":: std :: collections :: HashMap::is_empty"
+        )]
+        pub identity_provider_logos: ::std::collections::HashMap<
+            ::std::string::String,
+            ::std::string::String,
+        >,
         ///Whether the assistant uses the organization's own model endpoint instead of the platform's
         #[serde(
             rename = "isAssistantByokEnabled",
@@ -9160,6 +9422,12 @@ pub mod types {
             skip_serializing_if = "::std::option::Option::is_none"
         )]
         pub is_code_mode_auto_trigger_enabled: ::std::option::Option<bool>,
+        ///Set the organization switch. A change from off to on requires the installation switch to be on
+        #[serde(
+            rename = "isGatehouseEnabled",
+            skip_serializing_if = "::std::option::Option::is_none"
+        )]
+        pub is_gatehouse_enabled: ::std::option::Option<bool>,
         ///Whether Google OAuth refresh tokens are saved for the tenant
         #[serde(
             rename = "isGoogleRefreshTokenSavingEnabled",
@@ -10434,7 +10702,7 @@ impl<'a> Api<'a> {
     }
     /** `GET /deployments/logs`
 
- Get the logs of a container of a pod, or stream them when the Accept header is text/event-stream. Defaults to the server container; set previous=true for the logs of the previous container instance*/
+ Get pod container logs with update permission on the server or read permission on the sandbox, with streaming available when the Accept header is text/event-stream*/
     pub fn list_deployments_logs(
         &self,
         pod_name: &str,
@@ -10448,7 +10716,7 @@ impl<'a> Api<'a> {
     }
     /** `GET /mcp-servers/{serverSlug}/credentials/token`
 
- Get API keys or an OAuth access token; refresh the access token if needed and possible; require server authorization again if the token has expired and has no refresh token; use the current user’s credentials when credentialsId is omitted*/
+ Get API keys or an OAuth access token for the specified credential or for the current user when you omit `credentialsId`*/
     pub fn get_mcp_server_credentials_token(
         &self,
         server_slug: &str,
@@ -10901,6 +11169,23 @@ impl<'a> Api<'a> {
         let user_id = crate::encode_path_segment(user_id);
         let path = format!(
             "{}/service-accounts/{}/personal-access-tokens", BASE_PATH, user_id
+        );
+        let call = crate::Call::new(self.client, ::reqwest::Method::GET, path);
+        call
+    }
+    /** `GET /service-accounts/{userId}/personal-access-tokens/{patId}/secret`
+
+ Reveal the API key of a personal access token of a service account you may update, from a browser session or a token*/
+    pub fn get_service_account_personal_access_token_secret(
+        &self,
+        user_id: &str,
+        pat_id: &str,
+    ) -> crate::Call<'a, GetServiceAccountPersonalAccessTokenSecretResponse> {
+        let user_id = crate::encode_path_segment(user_id);
+        let pat_id = crate::encode_path_segment(pat_id);
+        let path = format!(
+            "{}/service-accounts/{}/personal-access-tokens/{}/secret", BASE_PATH,
+            user_id, pat_id
         );
         let call = crate::Call::new(self.client, ::reqwest::Method::GET, path);
         call

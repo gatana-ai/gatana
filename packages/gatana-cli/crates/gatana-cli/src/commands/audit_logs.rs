@@ -2,19 +2,19 @@
 //! summaries of the events. One event, read by its ID, holds all its details. An account without
 //! full access reads only its own events. The backend applies that limit, so the commands do not.
 //!
-//! Read raw: the list leaves out `onlySuperadminVisibility`, which the schema requires.
-//!
 //! A credential has an audit log of its own: the changes to it, with the credential before and
 //! after, and its token refreshes and rejections. Only an account that may read the secret of the
-//! credential reads it, and the backend sends the secret decrypted in the snapshots.
+//! credential can read this log. Gatana logs access to decrypted secrets in individual events.
+//! Older servers also include secrets in event lists.
 
-use super::{MASK, array_at, resolve, text_at};
+use super::{MASK, array_at, report_errors, resolve, text_at};
 use crate::cli::GetAuditLogArgs;
 use crate::context::Context;
 use crate::output::{self, Column, Options};
 use crate::util::{format_age, from_age, get_path, parse_date};
 use anyhow::{Result, bail};
 use chrono::{DateTime, NaiveDate, SecondsFormat, TimeDelta, Utc};
+use futures_util::{StreamExt, stream};
 use gatana_api::v1::query;
 use gatana_api::v1::types::AuditLogFilterConditionField as Field;
 use serde_json::{Map, Value, json};
@@ -22,6 +22,8 @@ use serde_json::{Map, Value, json};
 /// The window of a list without --since, as on the Audit Logs page. Without it, the backend counts
 /// every event that the organization ever had.
 const DEFAULT_SINCE: &str = "7d";
+
+const FETCH_CONCURRENCY: usize = 4;
 
 const AUDIT_LOG_COLUMNS: [Column; 7] = [
     Column::path("ID", "id"),
@@ -86,7 +88,7 @@ fn detail(row: &Value) -> Value {
 /// The fields that an update changed, or the error of a refresh that failed or of a token that the
 /// service rejected.
 fn credential_detail(row: &Value) -> Value {
-    // A diff is empty when the secret was saved again unchanged: the stored ciphertext differs
+    // An older backend sends an empty diff when the secret was saved again unchanged
     if let Some(diff) = row.pointer("/details/diff").and_then(Value::as_object).filter(|diff| !diff.is_empty()) {
         return json!(diff.keys().map(String::as_str).collect::<Vec<_>>().join(", "));
     }
@@ -94,8 +96,8 @@ fn credential_detail(row: &Value) -> Value {
     first_text(row, &paths).map_or(Value::Null, |text| json!(text))
 }
 
-/// Replaces the texts of the decrypted secret in the snapshots of a credential event with the mask.
-/// The keys, numbers and nulls stay, so the event still shows which parts changed.
+/// Keep keys, numbers and nulls so readers can see what changed.
+/// Mask text in refresh results too, because they can contain tokens.
 fn mask_credentials(event: &mut Value) {
     fn mask_texts(value: &mut Value) {
         match value {
@@ -105,11 +107,44 @@ fn mask_credentials(event: &mut Value) {
             _ => {}
         }
     }
-    for part in ["old", "new", "diff"] {
-        if let Some(secret) = event.pointer_mut(&format!("/details/{part}/credentials")) {
+    for part in ["old/credentials", "new/credentials", "diff/credentials", "result"] {
+        if let Some(secret) = event.pointer_mut(&format!("/details/{part}")) {
             mask_texts(secret);
         }
     }
+}
+
+/// Older servers include secrets in the event list.
+fn needs_secret_request(event: &Value) -> bool {
+    let snapshots = ["/details/old", "/details/new"].map(|part| event.pointer(part).and_then(Value::as_object));
+    let has = |key: &str| snapshots.iter().flatten().any(|snapshot| snapshot.contains_key(key));
+    has("id") && !has("credentials")
+}
+
+/// Keep the original event if the request fails.
+async fn load_event_secrets(
+    api: &gatana_api::Client,
+    credential: &str,
+    events: Vec<Value>,
+) -> (Vec<Value>, Vec<String>) {
+    let loaded: Vec<(Value, Option<String>)> = stream::iter(events)
+        .map(|event| async move {
+            if !needs_secret_request(&event) {
+                return (event, None);
+            }
+            match api.v2().get_credential_audit_log_v2(credential, resolve::id(&event)).value().await {
+                Ok(full) => (full, None),
+                Err(error) => {
+                    let message = format!("Could not read the secret in event {}: {error}", resolve::id(&event));
+                    (event, Some(message))
+                }
+            }
+        })
+        .buffered(FETCH_CONCURRENCY)
+        .collect()
+        .await;
+    let (events, errors): (Vec<Value>, Vec<Option<String>>) = loaded.into_iter().unzip();
+    (events, errors.into_iter().flatten().collect())
 }
 
 /// The line under a table that has more than one page.
@@ -138,8 +173,12 @@ fn check_condition(text: &str) -> Result<()> {
     };
     let operators: &[&str] = match field {
         Field::Date => &["after", "before"],
-        // A protection field compares whole elements of an array
+        // Protection filters match entire array elements.
         Field::ProtectionCheck | Field::ProtectionAction => &["eq", "neq"],
+        // Older servers ignore these filters and return all events.
+        Field::AgentName | Field::AgentType | Field::ClientProtocolVersion => {
+            bail!("The CLI does not support audit log filters on {field_name}")
+        }
         Field::EventName
         | Field::EntityType
         | Field::EntityId
@@ -244,8 +283,12 @@ pub async fn list_credential(
     let call = api.v2().list_credential_audit_logs_v2(credential);
     let list = call.query("page", page.to_string()).query("limit", limit.to_string()).value().await?;
     let mut events = array_at(&list, "data");
+    let mut errors = Vec::new();
     if !show_secrets {
         events.iter_mut().for_each(mask_credentials);
+    } else if output::machine_readable() {
+        // Table output never needs the secret.
+        (events, errors) = load_event_secrets(api, credential, events).await;
     }
     // The events name the account by ID only. Someone who may read the secret of their own
     // credential may not read the account list, so the IDs then stay.
@@ -270,7 +313,7 @@ pub async fn list_credential(
     if !output::machine_readable() {
         print_page(&pagination, page);
     }
-    Ok(())
+    report_errors(&errors)
 }
 
 pub async fn describe_credential(context: &Context, credential: &str, id: &str, show_secrets: bool) -> Result<()> {
@@ -284,6 +327,7 @@ pub async fn describe_credential(context: &Context, credential: &str, id: &str, 
 
 #[cfg(test)]
 mod tests {
+    use super::super::fake_api::FakeApi;
     use super::*;
 
     #[test]
@@ -294,6 +338,9 @@ mod tests {
         assert!(check_condition("outcom:eq:denied").unwrap_err().to_string().contains("Unknown field \"outcom\""));
         assert!(check_condition("date:eq:2026-11-01").unwrap_err().to_string().contains("after, before"));
         assert!(check_condition("protectionCheck:contains:pii").is_err());
+        for text in ["agentName:eq:cursor", "agentType:eq:client", "clientProtocolVersion:contains:2026"] {
+            assert!(check_condition(text).unwrap_err().to_string().contains("does not support"), "{text}");
+        }
         assert!(check_condition("outcome:eq:").is_err());
     }
 
@@ -311,9 +358,60 @@ mod tests {
         assert_eq!(event.pointer("/details/diff/lastUsedAt/to"), Some(&json!("t")));
         assert_eq!(event.pointer("/details/new/id"), Some(&json!("cred_1")));
         assert_eq!(credential_detail(&event), json!("credentials, lastUsedAt"));
+        let mut refresh = json!({ "details": { "result": { "access_token": "a1", "expires_in": 3600 } } });
+        mask_credentials(&mut refresh);
+        assert_eq!(refresh["details"]["result"], json!({ "access_token": MASK, "expires_in": 3600 }));
         let failed =
             json!({ "details": { "error": { "error": "invalid_grant", "error_description": "Token expired" } } });
         assert_eq!(credential_detail(&failed), json!("Token expired"));
+    }
+
+    fn change_without_secret(id: &str) -> Value {
+        json!({ "id": id, "eventName": "update", "details": {
+            "old": { "id": "cred_1" }, "new": { "id": "cred_1" }, "diff": { "credentials": { "changed": true } },
+        } })
+    }
+
+    fn change_with_secret(id: &str) -> Value {
+        json!({ "id": id, "eventName": "create", "details": {
+            "old": {}, "new": { "id": "cred_1", "credentials": { "apikeys": [["KEY", "a1"]] } },
+        } })
+    }
+
+    #[test]
+    fn masking_preserves_snapshots_without_secrets() {
+        let mut event = change_without_secret("log_1");
+        mask_credentials(&mut event);
+        assert_eq!(event, change_without_secret("log_1"));
+        assert_eq!(credential_detail(&event), json!("credentials"));
+    }
+
+    #[tokio::test]
+    async fn fetch_only_events_with_missing_secrets() {
+        let refresh = json!({ "id": "log_2", "eventName": "refresh", "details": { "message": "ok" } });
+        // An older backend sends the secrets with the list
+        let api = FakeApi::start([]).await;
+        let events = vec![change_with_secret("log_1"), refresh.clone()];
+        assert_eq!(load_event_secrets(&api.client, "cred_1", events.clone()).await, (events, vec![]));
+        assert!(api.requests().is_empty());
+
+        let path = |id: &str| format!("/api/v2/credentials/cred_1/audit-logs/{id}");
+        let api = FakeApi::start([(path("log_1").as_str(), change_with_secret("log_1"))]).await;
+        let events = vec![change_without_secret("log_1"), refresh.clone(), change_without_secret("log_3")];
+        let (events, errors) = load_event_secrets(&api.client, "cred_1", events).await;
+        assert_eq!(events, [change_with_secret("log_1"), refresh, change_without_secret("log_3")]);
+        assert_eq!(errors, ["Could not read the secret in event log_3: No permission"]);
+        assert_eq!(api.requests(), [path("log_1"), path("log_3")]);
+    }
+
+    #[tokio::test]
+    async fn loads_secret_from_deletion_event() {
+        let deleted =
+            |old: Value| json!({ "id": "log_1", "eventName": "delete", "details": { "old": old, "new": {} } });
+        let full = deleted(json!({ "id": "cred_1", "credentials": { "apikeys": [["KEY", "a1"]] } }));
+        let api = FakeApi::start([("/api/v2/credentials/cred_1/audit-logs/log_1", full.clone())]).await;
+        let events = vec![deleted(json!({ "id": "cred_1" }))];
+        assert_eq!(load_event_secrets(&api.client, "cred_1", events).await, (vec![full], vec![]));
     }
 
     #[test]

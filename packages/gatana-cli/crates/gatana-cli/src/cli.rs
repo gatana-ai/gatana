@@ -132,6 +132,7 @@ pub enum Command {
         command: DeploymentCommand,
     },
     /// Get the effective credentials for a server
+    #[command(after_help = SECRET_AUDIT_HELP)]
     Creds(CredsArgs),
     /// Manage FaaS servers (hosted source code)
     Faas {
@@ -235,7 +236,7 @@ pub enum GetCommand {
         enabled: bool,
     },
     /// Get credentials for a server
-    #[command(visible_aliases = ["credential", "credentials"])]
+    #[command(visible_aliases = ["credential", "credentials"], after_help = SECRET_AUDIT_HELP)]
     Creds {
         /// Credential ID (omit to list all)
         id: Option<String>,
@@ -297,7 +298,8 @@ pub enum GetCommand {
         /// The service account: email address or ID
         #[arg(short = 'a', long, value_name = "ACCOUNT")]
         account: String,
-        /// Show the API keys instead of hiding them
+        /// Show the API keys. Gatana logs each key you view in the organization audit log.
+        /// The log omits the key value
         #[arg(long = "show-secrets")]
         show_secrets: bool,
     },
@@ -342,7 +344,8 @@ pub enum GetCommand {
     CredentialAuditLog {
         /// Credential ID, as "gatana get creds" shows it
         credential: String,
-        /// Show the secret in the snapshots of the credential instead of hiding it
+        /// Show old and new secrets in JSON or YAML output. Gatana records each access in the
+        /// organization's audit log
         #[arg(long = "show-secrets")]
         show_secrets: bool,
         /// Events to show, at most 100
@@ -353,6 +356,9 @@ pub enum GetCommand {
         page: u32,
     },
 }
+
+const SECRET_AUDIT_HELP: &str =
+    "Gatana writes a record in the audit log of the organization for each key or secret that is shown.";
 
 const GET_AUDIT_LOG_EXAMPLES: &str = r#"A condition is field:operator:value, as in the address of the Audit Logs page. The operators are
 eq, neq and contains, and after and before for the field date. The fields are in
@@ -470,7 +476,8 @@ pub enum DescribeCommand {
         credential: String,
         /// Event ID, as "gatana get credential-audit-log" shows it
         id: String,
-        /// Show the secret in the snapshots of the credential instead of hiding it
+        /// Show old and new secrets. Gatana records each secret read in the organization's audit
+        /// log even if you omit this flag
         #[arg(long = "show-secrets")]
         show_secrets: bool,
     },
@@ -511,6 +518,7 @@ pub enum CreateCommand {
     #[command(visible_alias = "user")]
     Account(CreateAccountArgs),
     /// Create a service account, for a script or an agent, and print its API key
+    #[command(after_help = SECRET_AUDIT_HELP)]
     ServiceAccount(CreateServiceAccountArgs),
     /// Create a team. Add members with --account, or later with "gatana team add-member"
     Team(CreateTeamArgs),

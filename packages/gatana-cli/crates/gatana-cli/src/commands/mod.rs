@@ -5,6 +5,8 @@ mod alerts;
 mod audit_logs;
 mod config;
 mod create_server;
+#[cfg(test)]
+mod fake_api;
 mod install;
 mod org;
 mod profiles;
@@ -63,6 +65,14 @@ pub async fn run(cli: Cli) -> Result<()> {
         Command::Install(args) => return install::run(context, args).await,
     };
     result.map_err(|error| context.explain_unauthorized(error))
+}
+
+/// Print partial results before calling this function.
+pub(crate) fn report_errors(errors: &[String]) -> Result<()> {
+    for error in errors {
+        crate::output::error(error);
+    }
+    if errors.is_empty() { Ok(()) } else { Err(Silent.into()) }
 }
 
 /// A string at a JSON pointer, for the few fields read from responses kept raw.

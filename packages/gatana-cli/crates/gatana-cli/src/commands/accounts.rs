@@ -4,12 +4,12 @@
 //! that a token cannot mint its holder a key outside its own limits; the CLI points to the
 //! dashboard for them instead.
 
-use super::{MASK, array_at, resolve, text_at};
+use super::{MASK, array_at, report_errors, resolve, text_at};
 use crate::cli::{AccountKind, CreateAccountArgs, CreatePatArgs, CreateServiceAccountArgs, Role};
 use crate::context::Context;
 use crate::output::{self, Column, Options};
 use crate::util::format_age;
-use anyhow::{Result, bail};
+use anyhow::{Result, bail, ensure};
 use gatana_api::v1::{self, query};
 use serde_json::{Value, json};
 
@@ -23,12 +23,14 @@ const ACCOUNT_COLUMNS: [Column; 7] = [
     Column::computed("Age", |row| json!(format_age(row.get("createdAt")))),
 ];
 
-const TOKEN_COLUMNS: [Column; 5] = [
+/// The last column shows only with `--show-secrets`.
+const TOKEN_COLUMNS: [Column; 6] = [
     Column::path("ID", "id"),
     Column::path("Name", "name"),
     Column::computed("Profiles", |row| json!(row.get("profileIds").and_then(Value::as_array).map_or(0, Vec::len))),
     Column::computed("Last Used", |row| json!(last_used(row))),
     Column::computed("Age", |row| json!(format_age(row.get("createdAt")))),
+    Column::computed("API Key", |row| json!(text_at(row, "/apiKey").unwrap_or("<unknown>"))),
 ];
 
 fn is_service_account(account: &Value) -> bool {
@@ -158,24 +160,41 @@ pub async fn create_service_account(context: &Context, args: CreateServiceAccoun
     let account = created.get("user").cloned().unwrap_or(created);
     let id = resolve::id(&account).to_string();
 
-    // Gatana gives every new account a first token, so the key is there already
-    let token = match api.v1().list_service_account_personal_access_tokens(&id).value().await {
-        Ok(list) => array_at(&list, "tokens").into_iter().next(),
-        Err(error) => {
-            gatana_api::debug!("gatana", "could not read the tokens of the new service account: {error}");
-            None
-        }
-    };
+    let (token, error) = load_initial_token(api, &id, &email).await;
     if output::machine_readable() {
         output::print(&json!({ "account": account, "token": token }));
-        return Ok(());
+    } else {
+        output::success(&format!("Created service account '{}' ({email}).", args.name));
+        if let Some(key) = token.as_ref().and_then(|token| text_at(token, "/apiKey")) {
+            output::println(&format!("API key: {key}"));
+        }
     }
-    output::success(&format!("Created service account '{}' ({email}).", args.name));
-    match token.as_ref().and_then(|token| text_at(token, "/apiKey")) {
-        Some(key) => output::println(&format!("API key: {key}")),
-        None => output::println(&format!("Create its API key with: gatana create pat --account {email} --name <name>")),
-    }
-    Ok(())
+    report_errors(error.as_slice())
+}
+
+/// If the key is unavailable, return recovery instructions with any token we found.
+async fn load_initial_token(
+    api: &gatana_api::Client,
+    account_id: &str,
+    email: &str,
+) -> (Option<Value>, Option<String>) {
+    let key_error = |error: anyhow::Error| {
+        Some(format!(
+            "The service account {email} exists, but Gatana could not read its API key: {error}\nDo not create the account again. To show the key, run: gatana get pats --account {email} --show-secrets"
+        ))
+    };
+    let list = match api.v1().list_service_account_personal_access_tokens(account_id).value().await {
+        Ok(list) => list,
+        Err(error) => return (None, key_error(error.into())),
+    };
+    let Some(mut token) = array_at(&list, "tokens").into_iter().next() else {
+        let message = format!(
+            "The service account {email} exists, but it has no API key.\nDo not create the account again. To create a key, run: gatana create pat --account {email} --name <name>"
+        );
+        return (None, Some(message));
+    };
+    let error = load_api_key(api, account_id, &mut token).await.err().and_then(key_error);
+    (Some(token), error)
 }
 
 /// The address the dashboard gives a new service account (NewAccountPage): the name in lowercase,
@@ -231,21 +250,51 @@ async fn service_account(context: &Context, api: &gatana_api::Client, name: &str
     bail!("'{}' is a user, not a service account. A user manages their own tokens on {page}", email(&account));
 }
 
-/// A token without its key, unless the key is asked for.
-fn hide_key(mut token: Value, show_secrets: bool) -> Value {
-    if !show_secrets && let Some(key) = token.get_mut("apiKey") {
-        *key = json!(MASK);
+/// Older servers include keys in the list. Newer servers log each separate key request.
+async fn load_api_key(api: &gatana_api::Client, account_id: &str, token: &mut Value) -> Result<()> {
+    if text_at(token, "/apiKey").is_some_and(|key| !key.is_empty()) {
+        return Ok(());
     }
-    token
+    // Use null to distinguish a failed request from an empty string.
+    token["apiKey"] = Value::Null;
+    let call = api.v1().get_service_account_personal_access_token_secret(account_id, resolve::id(token));
+    let key = call.typed().await?.api_key;
+    ensure!(!key.is_empty(), "Gatana returned an empty API key");
+    token["apiKey"] = json!(key);
+    Ok(())
+}
+
+/// The tokens, and an error for each key that could not be read.
+async fn list_tokens(
+    api: &gatana_api::Client,
+    account_id: &str,
+    show_secrets: bool,
+) -> Result<(Vec<Value>, Vec<String>)> {
+    let list = api.v1().list_service_account_personal_access_tokens(account_id).value().await?;
+    let mut tokens = array_at(&list, "tokens");
+    let mut errors = Vec::new();
+    for token in &mut tokens {
+        if !show_secrets {
+            token["apiKey"] = json!(MASK);
+        } else if let Err(error) = load_api_key(api, account_id, token).await {
+            let name = text_at(token, "/name").unwrap_or_default();
+            errors.push(format!("Could not read the API key for token '{name}' ({}): {error}", resolve::id(token)));
+        }
+    }
+    Ok((tokens, errors))
+}
+
+fn token_columns(show_secrets: bool) -> &'static [Column] {
+    let columns: &'static [Column] = &TOKEN_COLUMNS;
+    if show_secrets { columns } else { &columns[..columns.len() - 1] }
 }
 
 pub async fn get_tokens(context: &Context, account: &str, show_secrets: bool) -> Result<()> {
     let api = context.api().await?;
     let account = service_account(context, api, account).await?;
-    let list = api.v1().list_service_account_personal_access_tokens(resolve::id(&account)).value().await?;
-    let tokens: Vec<Value> = array_at(&list, "tokens").into_iter().map(|token| hide_key(token, show_secrets)).collect();
-    output::output(&json!({ "tokens": tokens }), Options::columns(&TOKEN_COLUMNS));
-    Ok(())
+    let (tokens, errors) = list_tokens(api, resolve::id(&account), show_secrets).await?;
+    output::output(&json!({ "tokens": tokens }), Options::columns(token_columns(show_secrets)));
+    report_errors(&errors)
 }
 
 pub async fn create_token(context: &Context, args: CreatePatArgs) -> Result<()> {
@@ -285,7 +334,19 @@ pub async fn delete_token(context: &Context, account: &str, token: &str) -> Resu
 
 #[cfg(test)]
 mod tests {
+    use super::super::fake_api::FakeApi;
     use super::*;
+
+    const LIST: &str = "/api/v1/service-accounts/usr_1/personal-access-tokens";
+    const SECRET_1: &str = "/api/v1/service-accounts/usr_1/personal-access-tokens/pat_1/secret";
+    const SECRET_2: &str = "/api/v1/service-accounts/usr_1/personal-access-tokens/pat_2/secret";
+
+    fn token_list(keys: [&str; 2]) -> Value {
+        json!({ "tokens": [
+            { "id": "pat_1", "name": "CI", "apiKey": keys[0] },
+            { "id": "pat_2", "name": "Deploy", "apiKey": keys[1] },
+        ] })
+    }
 
     #[test]
     fn service_account_addresses_match_the_dashboard() {
@@ -297,11 +358,90 @@ mod tests {
         assert!(service_account_email("Ö!", "acme").is_err());
     }
 
+    #[tokio::test]
+    async fn default_output_masks_keys_without_requesting_them() {
+        for keys in [["gk_1_a", "gk_1_b"], ["", ""]] {
+            let api = FakeApi::start([(LIST, token_list(keys))]).await;
+            let (tokens, errors) = list_tokens(&api.client, "usr_1", false).await.unwrap();
+            assert_eq!([&tokens[0]["apiKey"], &tokens[1]["apiKey"]], [MASK, MASK]);
+            assert!(errors.is_empty());
+            assert_eq!(api.requests(), [LIST]);
+        }
+    }
+
+    #[tokio::test]
+    async fn reuse_keys_from_older_servers() {
+        let api = FakeApi::start([(LIST, token_list(["gk_1_a", "gk_1_b"]))]).await;
+        let (tokens, errors) = list_tokens(&api.client, "usr_1", true).await.unwrap();
+        assert_eq!([&tokens[0]["apiKey"], &tokens[1]["apiKey"]], ["gk_1_a", "gk_1_b"]);
+        assert!(errors.is_empty());
+        let (token, error) = load_initial_token(&api.client, "usr_1", "ci@example.com").await;
+        assert_eq!((&token.unwrap()["apiKey"], error), (&json!("gk_1_a"), None));
+        assert_eq!(api.requests(), [LIST, LIST]);
+    }
+
+    #[tokio::test]
+    async fn fetch_each_missing_key() {
+        let api = FakeApi::start([
+            (LIST, token_list(["", ""])),
+            (SECRET_1, json!({ "apiKey": "gk_1_a" })),
+            (SECRET_2, json!({ "apiKey": "gk_1_b" })),
+        ])
+        .await;
+        let (tokens, errors) = list_tokens(&api.client, "usr_1", true).await.unwrap();
+        assert_eq!([&tokens[0]["apiKey"], &tokens[1]["apiKey"]], ["gk_1_a", "gk_1_b"]);
+        assert!(errors.is_empty());
+        assert_eq!(api.requests(), [LIST, SECRET_1, SECRET_2]);
+
+        let (token, error) = load_initial_token(&api.client, "usr_1", "ci@example.com").await;
+        assert_eq!((&token.unwrap()["apiKey"], error), (&json!("gk_1_a"), None));
+        assert_eq!(api.requests(), [LIST, LIST, SECRET_1, SECRET_1, SECRET_2]);
+    }
+
+    #[tokio::test]
+    async fn keep_all_tokens_and_set_unreadable_keys_to_null() {
+        // Test both a denied request and an empty key.
+        let secrets = [(SECRET_2, json!({ "apiKey": "gk_1_b" })), (SECRET_1, json!({ "apiKey": "" }))];
+        for responses in [&secrets[..1], &secrets[..]] {
+            let mut answers = vec![(LIST, token_list(["", ""]))];
+            answers.extend_from_slice(responses);
+            let api = FakeApi::start(answers).await;
+            let (tokens, errors) = list_tokens(&api.client, "usr_1", true).await.unwrap();
+            assert_eq!([&tokens[0]["apiKey"], &tokens[1]["apiKey"]], [&Value::Null, &json!("gk_1_b")]);
+            assert_eq!(errors.len(), 1);
+            assert!(errors[0].starts_with("Could not read the API key for token 'CI' (pat_1): "), "{}", errors[0]);
+
+            let (token, error) = load_initial_token(&api.client, "usr_1", "ci@example.com").await;
+            assert_eq!(token.unwrap()["apiKey"], Value::Null);
+            let error = error.unwrap();
+            assert!(error.starts_with("The service account ci@example.com exists"), "{error}");
+            assert!(error.contains("gatana get pats --account ci@example.com --show-secrets"), "{error}");
+            assert!(report_errors(&[error]).unwrap_err().is::<super::super::Silent>());
+        }
+    }
+
+    #[tokio::test]
+    async fn suggest_token_creation_only_for_an_empty_list() {
+        let api = FakeApi::start([(LIST, json!({ "tokens": [] }))]).await;
+        let (token, error) = load_initial_token(&api.client, "usr_1", "ci@example.com").await;
+        assert_eq!(token, None);
+        let error = error.unwrap();
+        assert!(error.starts_with("The service account ci@example.com exists"), "{error}");
+        assert!(error.contains("gatana create pat --account ci@example.com"), "{error}");
+        let api = FakeApi::start([]).await;
+        let (token, error) = load_initial_token(&api.client, "usr_1", "ci@example.com").await;
+        assert_eq!(token, None);
+        assert!(error.unwrap().contains("gatana get pats --account ci@example.com --show-secrets"));
+    }
+
     #[test]
-    fn keys_are_hidden_unless_asked_for() {
-        let token = json!({ "id": "pat_1", "apiKey": "gk_1_secret" });
-        assert_eq!(hide_key(token.clone(), false)["apiKey"], json!(MASK));
-        assert_eq!(hide_key(token, true)["apiKey"], json!("gk_1_secret"));
+    fn token_table_requires_show_secrets_for_api_keys() {
+        console::set_colors_enabled(false);
+        let rows = [json!({ "id": "pat_1", "apiKey": "gk_1_a" }), json!({ "id": "pat_2", "apiKey": null })];
+        let shown = output::render_table(&rows, Some(token_columns(true)), false);
+        assert!(shown[0].ends_with("API KEY") && shown[1].ends_with("gk_1_a") && shown[2].ends_with("<unknown>"));
+        let hidden = output::render_table(&rows, Some(token_columns(false)), false).join("\n");
+        assert!(!hidden.contains("API KEY") && !hidden.contains("gk_1_a"), "{hidden}");
     }
 
     #[test]

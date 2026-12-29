@@ -227,6 +227,9 @@ its email address or its ID.
 > `Deploy bot` becomes `deploy-bot@service-account.<org>.gatana`. The token commands work only for
 > a service account. Your own tokens need a browser session, so manage them in the dashboard. A
 > token that Gatana made for the assistant or for Code Mode cannot manage tokens at all.
+>
+> When `create service-account` or `get pat --show-secrets` shows an API key, Gatana records
+> the event in the organization audit log, without the key. Older backends do not write this record.
 
 ### Server access
 
@@ -307,10 +310,15 @@ account without full access sees only its own events.
 | **get credential-audit-log**      | `gatana get credential-audit-log <credential> [--show-secrets] [--limit n] [--page n]`                                         | List the changes, token refreshes and rejections of one credential                  |
 | **describe credential-audit-log** | `gatana describe credential-audit-log <credential> <id> [--show-secrets]`                                                      | Show one event of a credential, with the credential before and after the change     |
 
-> **Credential audit log**: a credential has an audit log of its own. Only an account that may read
-> the secret of the credential can read it. The backend sends the secret decrypted in the snapshots
-> of each change, so the CLI replaces every text in it with `********`, unless you pass
+> **Credential audit log**: You can read this log only if you can read the credential secret.
+> By default, the list shows which fields changed and hides the secret. To see the old and new
+> secrets, use `--show-secrets` with `-o json` or `-o yaml`.
+> `describe credential-audit-log` masks each text value with `********` unless you pass
 > `--show-secrets`. The keys stay, so you still see which parts of the secret changed.
+>
+> `describe credential-audit-log` reads the secret even when you omit `--show-secrets`.
+> Gatana records each read of a credential secret in the organization audit log. Older backends
+> do not write these records.
 >
 > **Conditions**: the same `field:operator:value` form as for alert rules. The list also takes
 > `after` and `before` on the field `date`. The CLI refuses a field or an operator that it does not
@@ -814,8 +822,6 @@ in the server's order. It reads typed fields where it makes a decision on them.
 
 Read raw, not typed, when the response contains a server object. Its transport configuration is a
 union that the backend extends, and a command that only needs a slug must not break on a new transport.
-The audit log list is also read raw, because the backend omits `onlySuperadminVisibility`, which its
-schema marks as required.
 
 ---
 

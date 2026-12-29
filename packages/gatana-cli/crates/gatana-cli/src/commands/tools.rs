@@ -467,7 +467,7 @@ async fn call_tool(context: &Context, args: ToolArgs) -> Result<()> {
     let (server, tool) = split_tool_name(name)?;
     let arguments = tool_arguments(&args)?;
     let api = context.api().await?;
-    let body = v1::types::CallMcpServerToolBody { args: arguments };
+    let body = v1::types::CallMcpServerToolBody { args: arguments, extensions: Vec::new() };
     let response = match api.v1().call_mcp_server_tool(server, tool, &body).value().await {
         Ok(response) => response,
         // Gatana checks the arguments against the schema before it calls the server.

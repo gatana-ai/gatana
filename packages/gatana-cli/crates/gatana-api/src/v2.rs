@@ -39,6 +39,12 @@ pub mod types {
     ///`CredentialDtoV2`
     #[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug)]
     pub struct CredentialDtoV2 {
+        ///Access token expiry in milliseconds since the Unix epoch, or null if unknown
+        #[serde(
+            rename = "accessTokenExpiresAt",
+            deserialize_with = "::std::option::Option::deserialize"
+        )]
+        pub access_token_expires_at: ::std::option::Option<f64>,
         ///Time when the credential was authorized
         #[serde(rename = "authorizedAt")]
         pub authorized_at: ::std::string::String,
@@ -63,6 +69,15 @@ pub mod types {
         ///Time when the credential record was created
         #[serde(rename = "createdAt")]
         pub created_at: ::std::string::String,
+        ///Email claim from the OAuth ID token. Returns null if you lack read-secret permission for this credential
+        #[serde(deserialize_with = "::std::option::Option::deserialize")]
+        pub email: ::std::option::Option<::std::string::String>,
+        ///Whether the credential has a refresh token, or null if it has no OAuth tokens
+        #[serde(
+            rename = "hasRefreshToken",
+            deserialize_with = "::std::option::Option::deserialize"
+        )]
+        pub has_refresh_token: ::std::option::Option<bool>,
         ///Unique ID of the credential record
         pub id: ::std::string::String,
         ///Time when the credential was last used, or null if never used
@@ -88,6 +103,9 @@ pub mod types {
         ///Slug of the server that the credential authorizes access to
         #[serde(rename = "serverSlug")]
         pub server_slug: ::std::string::String,
+        ///Subject claim from the OAuth ID token. Returns null if you lack read-secret permission for this credential
+        #[serde(deserialize_with = "::std::option::Option::deserialize")]
+        pub subject: ::std::option::Option<::std::string::String>,
         ///ID of the tenant that owns the credential
         #[serde(rename = "tenantId")]
         pub tenant_id: ::std::string::String,
@@ -1390,12 +1408,12 @@ pub mod types {
         ///Authorization method that the server uses
         pub method: ServerAuthorizationMethod,
         #[serde(
-            rename = "toolRefreshCredentialPolicy",
+            rename = "tokenExchange",
             skip_serializing_if = "::std::option::Option::is_none"
         )]
-        pub tool_refresh_credential_policy: ::std::option::Option<
-            ToolRefreshCredentialPolicy,
-        >,
+        pub token_exchange: ::std::option::Option<ServerTokenExchangeSettingsOutput>,
+        #[serde(rename = "toolRefreshCredentialPolicy")]
+        pub tool_refresh_credential_policy: ToolRefreshCredentialPolicy,
     }
     ///Whether credentials are shared for the whole server or stored per user
     #[derive(
@@ -1453,6 +1471,220 @@ pub mod types {
             value.parse()
         }
     }
+    ///`ServerAuthorizationInput`
+    #[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug)]
+    pub struct ServerAuthorizationInput {
+        ///Names of the API keys that the server expects
+        #[serde(default, skip_serializing_if = "::std::vec::Vec::is_empty")]
+        pub apikeys: ::std::vec::Vec<::std::string::String>,
+        ///Whether credentials are shared for the whole server or stored per user
+        #[serde(rename = "credentialsScope")]
+        pub credentials_scope: ServerAuthorizationInputCredentialsScope,
+        ///Authorization method that the server uses
+        pub method: ServerAuthorizationInputMethod,
+        #[serde(
+            rename = "tokenExchange",
+            skip_serializing_if = "::std::option::Option::is_none"
+        )]
+        pub token_exchange: ::std::option::Option<ServerTokenExchangeSettings>,
+        ///"server-scoped" uses server credentials. "skip" uses no credentials. "any" tries up to five matching server, user, or profile credentials, most recently authorized first. For token-forward and token-exchange, use "skip" to omit the identity provider token or "any" to use the token for the caller. The default is "server-scoped". For token-forward and token-exchange, the default is "skip" on OpenAPI and hosted servers and "any" on other servers.
+        #[serde(
+            rename = "toolRefreshCredentialPolicy",
+            skip_serializing_if = "::std::option::Option::is_none"
+        )]
+        pub tool_refresh_credential_policy: ::std::option::Option<
+            ServerAuthorizationInputToolRefreshCredentialPolicy,
+        >,
+    }
+    ///Whether credentials are shared for the whole server or stored per user
+    #[derive(
+        ::serde::Deserialize,
+        ::serde::Serialize,
+        Clone,
+        Copy,
+        Debug,
+        Eq,
+        Hash,
+        Ord,
+        PartialEq,
+        PartialOrd
+    )]
+    pub enum ServerAuthorizationInputCredentialsScope {
+        #[serde(rename = "server")]
+        Server,
+        #[serde(rename = "user")]
+        User,
+    }
+    impl ::std::fmt::Display for ServerAuthorizationInputCredentialsScope {
+        fn fmt(&self, f: &mut ::std::fmt::Formatter<'_>) -> ::std::fmt::Result {
+            match *self {
+                Self::Server => f.write_str("server"),
+                Self::User => f.write_str("user"),
+            }
+        }
+    }
+    impl ::std::str::FromStr for ServerAuthorizationInputCredentialsScope {
+        type Err = self::error::ConversionError;
+        fn from_str(
+            value: &str,
+        ) -> ::std::result::Result<Self, self::error::ConversionError> {
+            match value {
+                "server" => Ok(Self::Server),
+                "user" => Ok(Self::User),
+                _ => Err("invalid value".into()),
+            }
+        }
+    }
+    impl ::std::convert::TryFrom<&str> for ServerAuthorizationInputCredentialsScope {
+        type Error = self::error::ConversionError;
+        fn try_from(
+            value: &str,
+        ) -> ::std::result::Result<Self, self::error::ConversionError> {
+            value.parse()
+        }
+    }
+    impl ::std::convert::TryFrom<::std::string::String>
+    for ServerAuthorizationInputCredentialsScope {
+        type Error = self::error::ConversionError;
+        fn try_from(
+            value: ::std::string::String,
+        ) -> ::std::result::Result<Self, self::error::ConversionError> {
+            value.parse()
+        }
+    }
+    ///Authorization method that the server uses
+    #[derive(
+        ::serde::Deserialize,
+        ::serde::Serialize,
+        Clone,
+        Copy,
+        Debug,
+        Eq,
+        Hash,
+        Ord,
+        PartialEq,
+        PartialOrd
+    )]
+    pub enum ServerAuthorizationInputMethod {
+        #[serde(rename = "none")]
+        None,
+        #[serde(rename = "oauth")]
+        Oauth,
+        #[serde(rename = "oauth-client-credentials")]
+        OauthClientCredentials,
+        #[serde(rename = "apikey")]
+        Apikey,
+        #[serde(rename = "token-forward")]
+        TokenForward,
+        #[serde(rename = "token-exchange")]
+        TokenExchange,
+    }
+    impl ::std::fmt::Display for ServerAuthorizationInputMethod {
+        fn fmt(&self, f: &mut ::std::fmt::Formatter<'_>) -> ::std::fmt::Result {
+            match *self {
+                Self::None => f.write_str("none"),
+                Self::Oauth => f.write_str("oauth"),
+                Self::OauthClientCredentials => f.write_str("oauth-client-credentials"),
+                Self::Apikey => f.write_str("apikey"),
+                Self::TokenForward => f.write_str("token-forward"),
+                Self::TokenExchange => f.write_str("token-exchange"),
+            }
+        }
+    }
+    impl ::std::str::FromStr for ServerAuthorizationInputMethod {
+        type Err = self::error::ConversionError;
+        fn from_str(
+            value: &str,
+        ) -> ::std::result::Result<Self, self::error::ConversionError> {
+            match value {
+                "none" => Ok(Self::None),
+                "oauth" => Ok(Self::Oauth),
+                "oauth-client-credentials" => Ok(Self::OauthClientCredentials),
+                "apikey" => Ok(Self::Apikey),
+                "token-forward" => Ok(Self::TokenForward),
+                "token-exchange" => Ok(Self::TokenExchange),
+                _ => Err("invalid value".into()),
+            }
+        }
+    }
+    impl ::std::convert::TryFrom<&str> for ServerAuthorizationInputMethod {
+        type Error = self::error::ConversionError;
+        fn try_from(
+            value: &str,
+        ) -> ::std::result::Result<Self, self::error::ConversionError> {
+            value.parse()
+        }
+    }
+    impl ::std::convert::TryFrom<::std::string::String>
+    for ServerAuthorizationInputMethod {
+        type Error = self::error::ConversionError;
+        fn try_from(
+            value: ::std::string::String,
+        ) -> ::std::result::Result<Self, self::error::ConversionError> {
+            value.parse()
+        }
+    }
+    ///"server-scoped" uses server credentials. "skip" uses no credentials. "any" tries up to five matching server, user, or profile credentials, most recently authorized first. For token-forward and token-exchange, use "skip" to omit the identity provider token or "any" to use the token for the caller. The default is "server-scoped". For token-forward and token-exchange, the default is "skip" on OpenAPI and hosted servers and "any" on other servers.
+    #[derive(
+        ::serde::Deserialize,
+        ::serde::Serialize,
+        Clone,
+        Copy,
+        Debug,
+        Eq,
+        Hash,
+        Ord,
+        PartialEq,
+        PartialOrd
+    )]
+    pub enum ServerAuthorizationInputToolRefreshCredentialPolicy {
+        #[serde(rename = "server-scoped")]
+        ServerScoped,
+        #[serde(rename = "skip")]
+        Skip,
+        #[serde(rename = "any")]
+        Any,
+    }
+    impl ::std::fmt::Display for ServerAuthorizationInputToolRefreshCredentialPolicy {
+        fn fmt(&self, f: &mut ::std::fmt::Formatter<'_>) -> ::std::fmt::Result {
+            match *self {
+                Self::ServerScoped => f.write_str("server-scoped"),
+                Self::Skip => f.write_str("skip"),
+                Self::Any => f.write_str("any"),
+            }
+        }
+    }
+    impl ::std::str::FromStr for ServerAuthorizationInputToolRefreshCredentialPolicy {
+        type Err = self::error::ConversionError;
+        fn from_str(
+            value: &str,
+        ) -> ::std::result::Result<Self, self::error::ConversionError> {
+            match value {
+                "server-scoped" => Ok(Self::ServerScoped),
+                "skip" => Ok(Self::Skip),
+                "any" => Ok(Self::Any),
+                _ => Err("invalid value".into()),
+            }
+        }
+    }
+    impl ::std::convert::TryFrom<&str>
+    for ServerAuthorizationInputToolRefreshCredentialPolicy {
+        type Error = self::error::ConversionError;
+        fn try_from(
+            value: &str,
+        ) -> ::std::result::Result<Self, self::error::ConversionError> {
+            value.parse()
+        }
+    }
+    impl ::std::convert::TryFrom<::std::string::String>
+    for ServerAuthorizationInputToolRefreshCredentialPolicy {
+        type Error = self::error::ConversionError;
+        fn try_from(
+            value: ::std::string::String,
+        ) -> ::std::result::Result<Self, self::error::ConversionError> {
+            value.parse()
+        }
+    }
     ///Authorization method that the server uses
     #[derive(
         ::serde::Deserialize,
@@ -1475,6 +1707,10 @@ pub mod types {
         OauthClientCredentials,
         #[serde(rename = "apikey")]
         Apikey,
+        #[serde(rename = "token-forward")]
+        TokenForward,
+        #[serde(rename = "token-exchange")]
+        TokenExchange,
     }
     impl ::std::fmt::Display for ServerAuthorizationMethod {
         fn fmt(&self, f: &mut ::std::fmt::Formatter<'_>) -> ::std::fmt::Result {
@@ -1483,6 +1719,8 @@ pub mod types {
                 Self::Oauth => f.write_str("oauth"),
                 Self::OauthClientCredentials => f.write_str("oauth-client-credentials"),
                 Self::Apikey => f.write_str("apikey"),
+                Self::TokenForward => f.write_str("token-forward"),
+                Self::TokenExchange => f.write_str("token-exchange"),
             }
         }
     }
@@ -1496,6 +1734,8 @@ pub mod types {
                 "oauth" => Ok(Self::Oauth),
                 "oauth-client-credentials" => Ok(Self::OauthClientCredentials),
                 "apikey" => Ok(Self::Apikey),
+                "token-forward" => Ok(Self::TokenForward),
+                "token-exchange" => Ok(Self::TokenExchange),
                 _ => Err("invalid value".into()),
             }
         }
@@ -1509,140 +1749,6 @@ pub mod types {
         }
     }
     impl ::std::convert::TryFrom<::std::string::String> for ServerAuthorizationMethod {
-        type Error = self::error::ConversionError;
-        fn try_from(
-            value: ::std::string::String,
-        ) -> ::std::result::Result<Self, self::error::ConversionError> {
-            value.parse()
-        }
-    }
-    ///`ServerAuthorizationOutput`
-    #[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug)]
-    pub struct ServerAuthorizationOutput {
-        ///Names of the API keys that the server expects
-        #[serde(default, skip_serializing_if = "::std::vec::Vec::is_empty")]
-        pub apikeys: ::std::vec::Vec<::std::string::String>,
-        ///Whether credentials are shared for the whole server or stored per user
-        #[serde(rename = "credentialsScope")]
-        pub credentials_scope: ServerAuthorizationOutputCredentialsScope,
-        ///Authorization method that the server uses
-        pub method: ServerAuthorizationOutputMethod,
-        #[serde(rename = "toolRefreshCredentialPolicy")]
-        pub tool_refresh_credential_policy: ToolRefreshCredentialPolicyOutput,
-    }
-    ///Whether credentials are shared for the whole server or stored per user
-    #[derive(
-        ::serde::Deserialize,
-        ::serde::Serialize,
-        Clone,
-        Copy,
-        Debug,
-        Eq,
-        Hash,
-        Ord,
-        PartialEq,
-        PartialOrd
-    )]
-    pub enum ServerAuthorizationOutputCredentialsScope {
-        #[serde(rename = "server")]
-        Server,
-        #[serde(rename = "user")]
-        User,
-    }
-    impl ::std::fmt::Display for ServerAuthorizationOutputCredentialsScope {
-        fn fmt(&self, f: &mut ::std::fmt::Formatter<'_>) -> ::std::fmt::Result {
-            match *self {
-                Self::Server => f.write_str("server"),
-                Self::User => f.write_str("user"),
-            }
-        }
-    }
-    impl ::std::str::FromStr for ServerAuthorizationOutputCredentialsScope {
-        type Err = self::error::ConversionError;
-        fn from_str(
-            value: &str,
-        ) -> ::std::result::Result<Self, self::error::ConversionError> {
-            match value {
-                "server" => Ok(Self::Server),
-                "user" => Ok(Self::User),
-                _ => Err("invalid value".into()),
-            }
-        }
-    }
-    impl ::std::convert::TryFrom<&str> for ServerAuthorizationOutputCredentialsScope {
-        type Error = self::error::ConversionError;
-        fn try_from(
-            value: &str,
-        ) -> ::std::result::Result<Self, self::error::ConversionError> {
-            value.parse()
-        }
-    }
-    impl ::std::convert::TryFrom<::std::string::String>
-    for ServerAuthorizationOutputCredentialsScope {
-        type Error = self::error::ConversionError;
-        fn try_from(
-            value: ::std::string::String,
-        ) -> ::std::result::Result<Self, self::error::ConversionError> {
-            value.parse()
-        }
-    }
-    ///Authorization method that the server uses
-    #[derive(
-        ::serde::Deserialize,
-        ::serde::Serialize,
-        Clone,
-        Copy,
-        Debug,
-        Eq,
-        Hash,
-        Ord,
-        PartialEq,
-        PartialOrd
-    )]
-    pub enum ServerAuthorizationOutputMethod {
-        #[serde(rename = "none")]
-        None,
-        #[serde(rename = "oauth")]
-        Oauth,
-        #[serde(rename = "oauth-client-credentials")]
-        OauthClientCredentials,
-        #[serde(rename = "apikey")]
-        Apikey,
-    }
-    impl ::std::fmt::Display for ServerAuthorizationOutputMethod {
-        fn fmt(&self, f: &mut ::std::fmt::Formatter<'_>) -> ::std::fmt::Result {
-            match *self {
-                Self::None => f.write_str("none"),
-                Self::Oauth => f.write_str("oauth"),
-                Self::OauthClientCredentials => f.write_str("oauth-client-credentials"),
-                Self::Apikey => f.write_str("apikey"),
-            }
-        }
-    }
-    impl ::std::str::FromStr for ServerAuthorizationOutputMethod {
-        type Err = self::error::ConversionError;
-        fn from_str(
-            value: &str,
-        ) -> ::std::result::Result<Self, self::error::ConversionError> {
-            match value {
-                "none" => Ok(Self::None),
-                "oauth" => Ok(Self::Oauth),
-                "oauth-client-credentials" => Ok(Self::OauthClientCredentials),
-                "apikey" => Ok(Self::Apikey),
-                _ => Err("invalid value".into()),
-            }
-        }
-    }
-    impl ::std::convert::TryFrom<&str> for ServerAuthorizationOutputMethod {
-        type Error = self::error::ConversionError;
-        fn try_from(
-            value: &str,
-        ) -> ::std::result::Result<Self, self::error::ConversionError> {
-            value.parse()
-        }
-    }
-    impl ::std::convert::TryFrom<::std::string::String>
-    for ServerAuthorizationOutputMethod {
         type Error = self::error::ConversionError;
         fn try_from(
             value: ::std::string::String,
@@ -2097,6 +2203,140 @@ pub mod types {
         #[serde(skip_serializing_if = "::std::option::Option::is_none")]
         pub secrets: ::std::option::Option<ServerProtectionOutput>,
     }
+    ///`ServerTokenExchangeSettings`
+    #[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug, Default)]
+    pub struct ServerTokenExchangeSettings {
+        ///Optional audience for the token exchange
+        #[serde(skip_serializing_if = "::std::option::Option::is_none")]
+        pub audience: ::std::option::Option<::std::string::String>,
+        ///Exchange the caller's identity provider token with the configured OAuth client (RFC 8693)
+        #[serde(
+            rename = "exchangeType",
+            skip_serializing_if = "::std::option::Option::is_none"
+        )]
+        pub exchange_type: ::std::option::Option<
+            ServerTokenExchangeSettingsExchangeType,
+        >,
+        ///Optional resource for the token exchange (RFC 8707)
+        #[serde(skip_serializing_if = "::std::option::Option::is_none")]
+        pub resource: ::std::option::Option<::std::string::String>,
+    }
+    ///Exchange the caller's identity provider token with the configured OAuth client (RFC 8693)
+    #[derive(
+        ::serde::Deserialize,
+        ::serde::Serialize,
+        Clone,
+        Copy,
+        Debug,
+        Eq,
+        Hash,
+        Ord,
+        PartialEq,
+        PartialOrd
+    )]
+    pub enum ServerTokenExchangeSettingsExchangeType {
+        #[serde(rename = "rfc8693")]
+        Rfc8693,
+    }
+    impl ::std::fmt::Display for ServerTokenExchangeSettingsExchangeType {
+        fn fmt(&self, f: &mut ::std::fmt::Formatter<'_>) -> ::std::fmt::Result {
+            match *self {
+                Self::Rfc8693 => f.write_str("rfc8693"),
+            }
+        }
+    }
+    impl ::std::str::FromStr for ServerTokenExchangeSettingsExchangeType {
+        type Err = self::error::ConversionError;
+        fn from_str(
+            value: &str,
+        ) -> ::std::result::Result<Self, self::error::ConversionError> {
+            match value {
+                "rfc8693" => Ok(Self::Rfc8693),
+                _ => Err("invalid value".into()),
+            }
+        }
+    }
+    impl ::std::convert::TryFrom<&str> for ServerTokenExchangeSettingsExchangeType {
+        type Error = self::error::ConversionError;
+        fn try_from(
+            value: &str,
+        ) -> ::std::result::Result<Self, self::error::ConversionError> {
+            value.parse()
+        }
+    }
+    impl ::std::convert::TryFrom<::std::string::String>
+    for ServerTokenExchangeSettingsExchangeType {
+        type Error = self::error::ConversionError;
+        fn try_from(
+            value: ::std::string::String,
+        ) -> ::std::result::Result<Self, self::error::ConversionError> {
+            value.parse()
+        }
+    }
+    ///`ServerTokenExchangeSettingsOutput`
+    #[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug)]
+    pub struct ServerTokenExchangeSettingsOutput {
+        ///Optional audience for the token exchange
+        pub audience: ::std::string::String,
+        ///Exchange the caller's identity provider token with the configured OAuth client (RFC 8693)
+        #[serde(rename = "exchangeType")]
+        pub exchange_type: ServerTokenExchangeSettingsOutputExchangeType,
+        ///Optional resource for the token exchange (RFC 8707)
+        pub resource: ::std::string::String,
+    }
+    ///Exchange the caller's identity provider token with the configured OAuth client (RFC 8693)
+    #[derive(
+        ::serde::Deserialize,
+        ::serde::Serialize,
+        Clone,
+        Copy,
+        Debug,
+        Eq,
+        Hash,
+        Ord,
+        PartialEq,
+        PartialOrd
+    )]
+    pub enum ServerTokenExchangeSettingsOutputExchangeType {
+        #[serde(rename = "rfc8693")]
+        Rfc8693,
+    }
+    impl ::std::fmt::Display for ServerTokenExchangeSettingsOutputExchangeType {
+        fn fmt(&self, f: &mut ::std::fmt::Formatter<'_>) -> ::std::fmt::Result {
+            match *self {
+                Self::Rfc8693 => f.write_str("rfc8693"),
+            }
+        }
+    }
+    impl ::std::str::FromStr for ServerTokenExchangeSettingsOutputExchangeType {
+        type Err = self::error::ConversionError;
+        fn from_str(
+            value: &str,
+        ) -> ::std::result::Result<Self, self::error::ConversionError> {
+            match value {
+                "rfc8693" => Ok(Self::Rfc8693),
+                _ => Err("invalid value".into()),
+            }
+        }
+    }
+    impl ::std::convert::TryFrom<&str>
+    for ServerTokenExchangeSettingsOutputExchangeType {
+        type Error = self::error::ConversionError;
+        fn try_from(
+            value: &str,
+        ) -> ::std::result::Result<Self, self::error::ConversionError> {
+            value.parse()
+        }
+    }
+    impl ::std::convert::TryFrom<::std::string::String>
+    for ServerTokenExchangeSettingsOutputExchangeType {
+        type Error = self::error::ConversionError;
+        fn try_from(
+            value: ::std::string::String,
+        ) -> ::std::result::Result<Self, self::error::ConversionError> {
+            value.parse()
+        }
+    }
     ///`ServerVisibility`
     #[derive(
         ::serde::Deserialize,
@@ -2188,7 +2428,7 @@ pub mod types {
         #[serde(skip_serializing_if = "::std::option::Option::is_none")]
         pub hostname: ::std::option::Option<::std::string::String>,
     }
-    ///Controls how tool refresh is authorized. "server-scoped" means only server-scoped credentials are required, "skip" means refresh is done without authorization, and "any" means any available credentials (server, user, profile) can be used. Defaults to "server-scoped".
+    ///"server-scoped" uses server credentials. "skip" uses no credentials. "any" tries up to five matching server, user, or profile credentials, most recently authorized first. For token-forward and token-exchange, use "skip" to omit the identity provider token or "any" to use the token for the caller. Defaults to "server-scoped".
     #[derive(
         ::serde::Deserialize,
         ::serde::Serialize,
@@ -2247,71 +2487,19 @@ pub mod types {
             value.parse()
         }
     }
-    ///Controls how tool refresh is authorized. "server-scoped" means only server-scoped credentials are required, "skip" means refresh is done without authorization, and "any" means any available credentials (server, user, profile) can be used. Defaults to "server-scoped".
-    #[derive(
-        ::serde::Deserialize,
-        ::serde::Serialize,
-        Clone,
-        Copy,
-        Debug,
-        Eq,
-        Hash,
-        Ord,
-        PartialEq,
-        PartialOrd
-    )]
-    pub enum ToolRefreshCredentialPolicyOutput {
-        #[serde(rename = "server-scoped")]
-        ServerScoped,
-        #[serde(rename = "skip")]
-        Skip,
-        #[serde(rename = "any")]
-        Any,
-    }
-    impl ::std::fmt::Display for ToolRefreshCredentialPolicyOutput {
-        fn fmt(&self, f: &mut ::std::fmt::Formatter<'_>) -> ::std::fmt::Result {
-            match *self {
-                Self::ServerScoped => f.write_str("server-scoped"),
-                Self::Skip => f.write_str("skip"),
-                Self::Any => f.write_str("any"),
-            }
-        }
-    }
-    impl ::std::str::FromStr for ToolRefreshCredentialPolicyOutput {
-        type Err = self::error::ConversionError;
-        fn from_str(
-            value: &str,
-        ) -> ::std::result::Result<Self, self::error::ConversionError> {
-            match value {
-                "server-scoped" => Ok(Self::ServerScoped),
-                "skip" => Ok(Self::Skip),
-                "any" => Ok(Self::Any),
-                _ => Err("invalid value".into()),
-            }
-        }
-    }
-    impl ::std::convert::TryFrom<&str> for ToolRefreshCredentialPolicyOutput {
-        type Error = self::error::ConversionError;
-        fn try_from(
-            value: &str,
-        ) -> ::std::result::Result<Self, self::error::ConversionError> {
-            value.parse()
-        }
-    }
-    impl ::std::convert::TryFrom<::std::string::String>
-    for ToolRefreshCredentialPolicyOutput {
-        type Error = self::error::ConversionError;
-        fn try_from(
-            value: ::std::string::String,
-        ) -> ::std::result::Result<Self, self::error::ConversionError> {
-            value.parse()
-        }
-    }
     ///`V2CreateServerRequest`
     #[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug)]
     pub struct V2CreateServerRequest {
         #[serde(skip_serializing_if = "::std::option::Option::is_none")]
-        pub authorization: ::std::option::Option<ServerAuthorization>,
+        pub authorization: ::std::option::Option<ServerAuthorizationInput>,
+        ///Tools of this server that a Code Mode session lists for a client that supports MCP Apps. "app-tools" lists the tools with an app. "all-tools" lists every tool. "no-tools" lists none, so the apps of this server do not open in Code Mode. Has an effect only when isAppServingEnabled is true and the server has a tool with an app
+        #[serde(
+            rename = "codeModeListedTools",
+            skip_serializing_if = "::std::option::Option::is_none"
+        )]
+        pub code_mode_listed_tools: ::std::option::Option<
+            V2CreateServerRequestCodeModeListedTools,
+        >,
         ///Read-only; input is ignored
         #[serde(
             rename = "createdAt",
@@ -2331,6 +2519,12 @@ pub mod types {
         ///Read-only; input is ignored
         #[serde(skip_serializing_if = "::std::option::Option::is_none")]
         pub id: ::std::option::Option<::std::string::String>,
+        ///Whether clients can open MCP Apps from this server
+        #[serde(
+            rename = "isAppServingEnabled",
+            skip_serializing_if = "::std::option::Option::is_none"
+        )]
+        pub is_app_serving_enabled: ::std::option::Option<bool>,
         ///Whether the server is enabled
         #[serde(
             rename = "isEnabled",
@@ -2445,6 +2639,66 @@ pub mod types {
         pub updated_at: ::std::option::Option<::std::string::String>,
         #[serde(skip_serializing_if = "::std::option::Option::is_none")]
         pub visibility: ::std::option::Option<ServerVisibility>,
+    }
+    ///Tools of this server that a Code Mode session lists for a client that supports MCP Apps. "app-tools" lists the tools with an app. "all-tools" lists every tool. "no-tools" lists none, so the apps of this server do not open in Code Mode. Has an effect only when isAppServingEnabled is true and the server has a tool with an app
+    #[derive(
+        ::serde::Deserialize,
+        ::serde::Serialize,
+        Clone,
+        Copy,
+        Debug,
+        Eq,
+        Hash,
+        Ord,
+        PartialEq,
+        PartialOrd
+    )]
+    pub enum V2CreateServerRequestCodeModeListedTools {
+        #[serde(rename = "app-tools")]
+        AppTools,
+        #[serde(rename = "all-tools")]
+        AllTools,
+        #[serde(rename = "no-tools")]
+        NoTools,
+    }
+    impl ::std::fmt::Display for V2CreateServerRequestCodeModeListedTools {
+        fn fmt(&self, f: &mut ::std::fmt::Formatter<'_>) -> ::std::fmt::Result {
+            match *self {
+                Self::AppTools => f.write_str("app-tools"),
+                Self::AllTools => f.write_str("all-tools"),
+                Self::NoTools => f.write_str("no-tools"),
+            }
+        }
+    }
+    impl ::std::str::FromStr for V2CreateServerRequestCodeModeListedTools {
+        type Err = self::error::ConversionError;
+        fn from_str(
+            value: &str,
+        ) -> ::std::result::Result<Self, self::error::ConversionError> {
+            match value {
+                "app-tools" => Ok(Self::AppTools),
+                "all-tools" => Ok(Self::AllTools),
+                "no-tools" => Ok(Self::NoTools),
+                _ => Err("invalid value".into()),
+            }
+        }
+    }
+    impl ::std::convert::TryFrom<&str> for V2CreateServerRequestCodeModeListedTools {
+        type Error = self::error::ConversionError;
+        fn try_from(
+            value: &str,
+        ) -> ::std::result::Result<Self, self::error::ConversionError> {
+            value.parse()
+        }
+    }
+    impl ::std::convert::TryFrom<::std::string::String>
+    for V2CreateServerRequestCodeModeListedTools {
+        type Error = self::error::ConversionError;
+        fn try_from(
+            value: ::std::string::String,
+        ) -> ::std::result::Result<Self, self::error::ConversionError> {
+            value.parse()
+        }
     }
     ///`V2CreateServerRequestFirewallRulesItem`
     #[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug)]
@@ -3002,7 +3256,10 @@ pub mod types {
     ///`V2ServerDto`
     #[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug)]
     pub struct V2ServerDto {
-        pub authorization: ServerAuthorizationOutput,
+        pub authorization: ServerAuthorization,
+        ///Tools of this server that a Code Mode session lists for a client that supports MCP Apps. "app-tools" lists the tools with an app. "all-tools" lists every tool. "no-tools" lists none, so the apps of this server do not open in Code Mode. Has an effect only when isAppServingEnabled is true and the server has a tool with an app
+        #[serde(rename = "codeModeListedTools")]
+        pub code_mode_listed_tools: V2ServerDtoCodeModeListedTools,
         ///Time when the server was created
         #[serde(rename = "createdAt")]
         pub created_at: ::std::string::String,
@@ -3011,8 +3268,17 @@ pub mod types {
         ///Rules in order. Rules with a condition run before the call and the first deny stops it. A rule with a protection replaces the default of that protection for its tools
         #[serde(rename = "firewallRules")]
         pub firewall_rules: ::std::vec::Vec<V2ServerDtoFirewallRulesItem>,
+        ///Read-only. True if an enabled tool visible to models opens an MCP App
+        #[serde(rename = "hasApps")]
+        pub has_apps: bool,
+        ///Read-only. True if the server has an attached skill or published one at the last tool refresh
+        #[serde(rename = "hasSkills")]
+        pub has_skills: bool,
         ///Unique ID of the server
         pub id: ::std::string::String,
+        ///Whether clients can open MCP Apps from this server
+        #[serde(rename = "isAppServingEnabled")]
+        pub is_app_serving_enabled: bool,
         ///Whether the server is enabled
         #[serde(rename = "isEnabled")]
         pub is_enabled: bool,
@@ -3031,6 +3297,14 @@ pub mod types {
             deserialize_with = "::std::option::Option::deserialize"
         )]
         pub last_tool_refresh_at: ::std::option::Option<::std::string::String>,
+        ///MCP capabilities from the last tool refresh. Extensions appear under "extensions". Null if no capabilities were recorded
+        #[serde(
+            rename = "mcpCapabilities",
+            deserialize_with = "::std::option::Option::deserialize"
+        )]
+        pub mcp_capabilities: ::std::option::Option<
+            ::serde_json::Map<::std::string::String, ::serde_json::Value>,
+        >,
         ///Time of the last MCP protocol detection, or null if unknown
         #[serde(
             rename = "mcpProtocolDetectedAt",
@@ -3087,6 +3361,66 @@ pub mod types {
         #[serde(rename = "updatedAt")]
         pub updated_at: ::std::string::String,
         pub visibility: ServerVisibility,
+    }
+    ///Tools of this server that a Code Mode session lists for a client that supports MCP Apps. "app-tools" lists the tools with an app. "all-tools" lists every tool. "no-tools" lists none, so the apps of this server do not open in Code Mode. Has an effect only when isAppServingEnabled is true and the server has a tool with an app
+    #[derive(
+        ::serde::Deserialize,
+        ::serde::Serialize,
+        Clone,
+        Copy,
+        Debug,
+        Eq,
+        Hash,
+        Ord,
+        PartialEq,
+        PartialOrd
+    )]
+    pub enum V2ServerDtoCodeModeListedTools {
+        #[serde(rename = "app-tools")]
+        AppTools,
+        #[serde(rename = "all-tools")]
+        AllTools,
+        #[serde(rename = "no-tools")]
+        NoTools,
+    }
+    impl ::std::fmt::Display for V2ServerDtoCodeModeListedTools {
+        fn fmt(&self, f: &mut ::std::fmt::Formatter<'_>) -> ::std::fmt::Result {
+            match *self {
+                Self::AppTools => f.write_str("app-tools"),
+                Self::AllTools => f.write_str("all-tools"),
+                Self::NoTools => f.write_str("no-tools"),
+            }
+        }
+    }
+    impl ::std::str::FromStr for V2ServerDtoCodeModeListedTools {
+        type Err = self::error::ConversionError;
+        fn from_str(
+            value: &str,
+        ) -> ::std::result::Result<Self, self::error::ConversionError> {
+            match value {
+                "app-tools" => Ok(Self::AppTools),
+                "all-tools" => Ok(Self::AllTools),
+                "no-tools" => Ok(Self::NoTools),
+                _ => Err("invalid value".into()),
+            }
+        }
+    }
+    impl ::std::convert::TryFrom<&str> for V2ServerDtoCodeModeListedTools {
+        type Error = self::error::ConversionError;
+        fn try_from(
+            value: &str,
+        ) -> ::std::result::Result<Self, self::error::ConversionError> {
+            value.parse()
+        }
+    }
+    impl ::std::convert::TryFrom<::std::string::String>
+    for V2ServerDtoCodeModeListedTools {
+        type Error = self::error::ConversionError;
+        fn try_from(
+            value: ::std::string::String,
+        ) -> ::std::result::Result<Self, self::error::ConversionError> {
+            value.parse()
+        }
     }
     ///`V2ServerDtoFirewallRulesItem`
     #[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug)]
@@ -3674,7 +4008,7 @@ impl<'a> Api<'a> {
     }
     /** `GET /credentials/{credentialId}/audit-logs`
 
- List the audit log entries of a credential, paginated. Requires the read-secret permission on the credential*/
+ List the audit log entries of a credential, paginated and without secret values. Requires the read-secret permission on the credential*/
     pub fn list_credential_audit_logs_v2(
         &self,
         credential_id: &str,
@@ -3686,7 +4020,7 @@ impl<'a> Api<'a> {
     }
     /** `GET /credentials/{credentialId}/audit-logs/{auditLogId}`
 
- Get a single audit log entry of a credential. Requires the read-secret permission on the credential*/
+ Get a single audit log entry of a credential, including the old and new secret values. Requires the read-secret permission on the credential*/
     pub fn get_credential_audit_log_v2(
         &self,
         credential_id: &str,

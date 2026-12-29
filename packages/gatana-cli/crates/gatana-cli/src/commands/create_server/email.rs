@@ -14,9 +14,9 @@ use clap::ValueEnum;
 use gatana_api::v2::types::{
     EmailAccessLevel, EmailImapConnection, EmailImapConnectionProtocol, EmailImapConnectionSecurity,
     EmailJmapConnection, EmailJmapConnectionProtocol, EmailPreset, EmailSmtpServer, EmailSmtpServerSecurity,
-    OAuthGrantType, ServerAuthorization, ServerAuthorizationCredentialsScope, ServerAuthorizationMethod,
-    ServerOAuthClientConfiguration, ServerOAuthMetadata, ServerOAuthMetadataAs, ToolRefreshCredentialPolicy,
-    V2CreateServerRequest, V2CreateServerRequestTransportConfig as TransportConfig,
+    OAuthGrantType, ServerAuthorizationInput, ServerAuthorizationInputCredentialsScope, ServerAuthorizationInputMethod,
+    ServerAuthorizationInputToolRefreshCredentialPolicy, ServerOAuthClientConfiguration, ServerOAuthMetadata,
+    ServerOAuthMetadataAs, V2CreateServerRequest, V2CreateServerRequestTransportConfig as TransportConfig,
     V2CreateServerRequestTransportConfigConnection as Connection,
 };
 use std::io::IsTerminal;
@@ -252,18 +252,19 @@ fn email_request(slug: &str, mailbox: &Mailbox) -> V2CreateServerRequest {
     };
     let mut request = new_server_request(slug, transport);
     // Each user signs in for themselves, and the tool list needs no sign-in to refresh.
-    request.authorization = Some(ServerAuthorization {
+    request.authorization = Some(ServerAuthorizationInput {
         method: match mailbox.login {
-            EmailLogin::Oauth => ServerAuthorizationMethod::Oauth,
-            EmailLogin::Password | EmailLogin::Token => ServerAuthorizationMethod::Apikey,
+            EmailLogin::Oauth => ServerAuthorizationInputMethod::Oauth,
+            EmailLogin::Password | EmailLogin::Token => ServerAuthorizationInputMethod::Apikey,
         },
-        credentials_scope: ServerAuthorizationCredentialsScope::User,
+        credentials_scope: ServerAuthorizationInputCredentialsScope::User,
         apikeys: match mailbox.login {
             EmailLogin::Password => vec!["username".to_string(), "password".to_string()],
             EmailLogin::Token => vec!["token".to_string()],
             EmailLogin::Oauth => Vec::new(),
         },
-        tool_refresh_credential_policy: Some(ToolRefreshCredentialPolicy::Skip),
+        token_exchange: None,
+        tool_refresh_credential_policy: Some(ServerAuthorizationInputToolRefreshCredentialPolicy::Skip),
     });
     if let (EmailLogin::Oauth, Some((metadata, client))) = (mailbox.login, oauth(mailbox.provider)) {
         request.oauth_metadata = Some(metadata);

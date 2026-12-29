@@ -172,7 +172,6 @@ pub async fn describe(context: &Context, resource: DescribeCommand) -> Result<()
                 entity_id: Some(id.clone()),
                 ..Default::default()
             };
-            // Read raw: the list leaves out `onlySuperadminVisibility`, which the schema requires.
             let logs: Vec<Value> = array_at(&api.v1().list_audit_logs(&audit).value().await?, "data")
                 .iter()
                 .map(|log| {

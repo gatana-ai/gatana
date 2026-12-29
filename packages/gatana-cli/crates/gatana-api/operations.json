@@ -54,6 +54,7 @@
         "createUserProfile",
         "deleteUserProfile",
         "listServiceAccountPersonalAccessTokens",
+        "getServiceAccountPersonalAccessTokenSecret",
         "createServiceAccountPersonalAccessToken",
         "deleteServiceAccountPersonalAccessToken",
         "listProfiles",
