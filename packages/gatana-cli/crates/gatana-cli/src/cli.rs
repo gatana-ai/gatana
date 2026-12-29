@@ -1771,7 +1771,8 @@ pub enum SkillsCommand {
 pub struct InstallArgs {
     /// The collection or skill name, or with --server the slug of an MCP server. Omit to install all
     pub name: Option<String>,
-    /// Directories or preset names (claude, agents, hermes). Omit to install into the default agent folders
+    /// Directories or preset names (claude, agents, hermes). Omit to install into agents, and into claude if
+    /// Claude Code is on this machine. Without a name, also into hermes if Hermes is on this machine
     #[arg(value_name = "TARGET")]
     pub targets: Vec<String>,
     /// Show what would change without writing
@@ -1809,7 +1810,8 @@ pub struct InstallArgs {
 
 #[derive(Args, Debug)]
 pub struct SyncArgs {
-    /// Directories or preset names. Omit to refresh the default agent folders
+    /// Directories or preset names (claude, agents, hermes). Omit to refresh agents, and claude if Claude Code
+    /// is on this machine
     #[arg(value_name = "TARGET")]
     pub targets: Vec<String>,
     /// Show what would change without writing
@@ -1877,7 +1879,8 @@ const INSTALL_EXAMPLES: &str = r#"Examples:
 
 #[derive(Args, Debug)]
 pub struct InstallAgentsArgs {
-    /// The agents to connect. Omit to connect every agent found on this machine
+    /// The agents to connect. Omit to connect every agent found on this machine. Use grok for Grok Build
+    /// (formerly Cursor)
     #[arg(value_enum, value_name = "AGENT")]
     pub agents: Vec<HookAgent>,
     /// Print the sign-in link without opening a browser
@@ -1984,6 +1987,9 @@ mod tests {
         assert_eq!(args.targets, vec!["hermes"]);
         assert!(args.no_hooks);
         assert!(Cli::try_parse_from(["gatana", "skills", "install", "x", "--collection", "--skill"]).is_err());
+        let cli = Cli::try_parse_from(["gatana", "install", "cursor", "grok"]).unwrap();
+        let Command::Install(args) = cli.command else { panic!("not install") };
+        assert_eq!(args.agents, vec![HookAgent::Grok, HookAgent::Grok]);
     }
 
     #[test]

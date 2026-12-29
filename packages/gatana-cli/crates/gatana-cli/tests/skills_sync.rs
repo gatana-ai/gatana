@@ -146,6 +146,15 @@ async fn dry_run_touches_nothing() {
         sync_directory(&api, &identity(), dir.path(), &SyncOptions { dry_run: true, ..defaults() }).await.unwrap();
     assert_eq!(summary.written, 1);
     assert_eq!(std::fs::read_dir(dir.path()).unwrap().count(), 0);
+
+    // A dry run counts writes without creating the folder.
+    let missing = dir.path().join(".agents/skills");
+    let dirs = prepare_targets(std::slice::from_ref(&missing), true).unwrap();
+    assert_eq!(dirs, [missing]);
+    let options = SyncOptions { dry_run: true, ..defaults() };
+    let summaries = sync_targets(&api, &identity(), &dirs, &options).await.unwrap();
+    assert_eq!(summaries[0].written, 1);
+    assert_eq!(std::fs::read_dir(dir.path()).unwrap().count(), 0);
 }
 
 #[tokio::test]
@@ -167,7 +176,7 @@ async fn prepare_targets_creates_directories_and_collapses_symlinked_aliases() {
     let alias = base.path().join("alias");
     std::fs::create_dir(&real).unwrap();
     std::os::unix::fs::symlink(&real, &alias).unwrap();
-    let dirs = prepare_targets(&[alias, real, base.path().join("new")]).unwrap();
+    let dirs = prepare_targets(&[alias, real, base.path().join("new")], false).unwrap();
     assert_eq!(dirs.len(), 2);
     assert!(base.path().join("new").exists());
 }
@@ -339,7 +348,8 @@ async fn sync_sets_up_a_folder_that_was_never_installed_into_with_every_readable
     sync_directory(&api, &identity(), installed.path(), &defaults()).await.unwrap();
 
     // The hook path: the same targets as install, nothing special for a first run.
-    let dirs = prepare_targets(&[installed.path().to_path_buf(), fresh.path().to_path_buf(), missing.clone()]).unwrap();
+    let dirs =
+        prepare_targets(&[installed.path().to_path_buf(), fresh.path().to_path_buf(), missing.clone()], false).unwrap();
     assert_eq!(dirs.len(), 3);
     let summaries = sync_targets(&api, &identity(), &dirs, &defaults()).await.unwrap();
     assert_eq!(summaries.len(), 3);

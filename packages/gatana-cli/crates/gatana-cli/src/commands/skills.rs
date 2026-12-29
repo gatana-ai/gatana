@@ -6,7 +6,7 @@ use crate::context::Context;
 use crate::output::{self, Column, Options};
 use crate::skills::api::HttpSkillsApi;
 use crate::skills::hooks::{self, HookAgent, HookResult, HookStatus};
-use crate::skills::manifest::SubscriptionKind;
+use crate::skills::manifest::{SkillsManifest, SubscriptionKind, read_manifest};
 use crate::skills::plan::{OpKind, Reason};
 use crate::skills::push::{PUSH_MEMORY_FILE, PushAction, PushOptions, PushResult, push_skills};
 use crate::skills::subscriptions::{describe_subscription, resolve_subscription};
@@ -133,7 +133,19 @@ async fn install(context: &Context, args: InstallArgs) -> Result<()> {
         Some(name) => Some(resolve_subscription(&api, name, kind).await?),
         None => None,
     };
-    let dirs = prepare_targets(&resolve_targets(&targets, &home()))?;
+    let mut dirs = resolve_targets(&targets, &home());
+    // Hermes has its own sync hook. A named install could remove other Hermes skills.
+    // An organization mismatch would stop the install before the CLI adds hooks.
+    let hermes = hooks::agent_home(HookAgent::Hermes, &home());
+    if targets.is_empty() && subscribe.is_none() && hermes.exists() {
+        let dir = hermes.join("skills");
+        let is_same_org =
+            |manifest: SkillsManifest| manifest.org_id == identity.org_id && manifest.base_url == identity.base_url;
+        if read_manifest(&dir).is_ok_and(|manifest| manifest.is_none_or(is_same_org)) {
+            dirs.push(dir);
+        }
+    }
+    let dirs = prepare_targets(&dirs, dry_run)?;
     let options = SyncOptions { dry_run, prune: !no_prune, force, subscribe, reset };
     let summaries = sync_targets(&api, &identity, &dirs, &options).await?;
     let synced = report_summaries(&summaries, dry_run, quiet);
@@ -153,7 +165,7 @@ async fn sync(context: &Context, args: SyncArgs) -> Result<()> {
     let org_context = org_context(org.as_deref())?;
     let context = org_context.as_ref().unwrap_or(context);
     let (api, identity) = connect(context, org.as_deref()).await?;
-    let dirs = prepare_targets(&resolve_targets(&targets, &home()))?;
+    let dirs = prepare_targets(&resolve_targets(&targets, &home()), dry_run)?;
     let options = SyncOptions { dry_run, prune: !no_prune, force, ..SyncOptions::default() };
     let summaries = sync_targets(&api, &identity, &dirs, &options).await?;
     report_summaries(&summaries, dry_run, quiet)
@@ -319,10 +331,12 @@ fn report_hook_removals(results: &[HookResult]) {
 
 fn finish_hook_command(agent: HookAgent, result: HookResult, report: fn(&[HookResult])) -> Result<()> {
     if result.status == HookStatus::Skipped {
+        let searched_dirs: Vec<String> =
+            hooks::agent_homes(agent, &home()).iter().map(|dir| output::tilde(dir)).collect();
         output::eprintln(&format!(
-            "{} is not installed on this machine: {} does not exist",
+            "{} is not installed on this machine. The CLI looked for {}",
             agent.as_str(),
-            result.file.display()
+            searched_dirs.join(", ")
         ));
         return Err(Silent.into());
     }

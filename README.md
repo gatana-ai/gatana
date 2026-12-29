@@ -59,7 +59,7 @@ The command signs you in if needed. It sets up the Gatana MCP connection and syn
 organization's skills for each supported agent it finds. It also adds a hook to keep the skills
 current. To set up specific agents, run a command such as `gatana install claude codex`.
 
-Sign in from the agent when it first connects. See the
+Then sign in from each agent. The command prints the steps. See also the
 [agent setup steps](packages/gatana-cli/README.md#quick-start).
 
 ## Agent skill

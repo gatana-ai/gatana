@@ -28,7 +28,10 @@ fn agents_that_are_not_on_the_machine_are_skipped_and_the_ones_that_are_get_a_ho
     std::fs::create_dir(home.path().join(".codex")).unwrap();
 
     let first = install_hooks(home.path()).unwrap();
-    assert_eq!(statuses(&first), ["claude:installed", "codex:installed", "hermes:skipped", "openclaw:skipped"]);
+    assert_eq!(
+        statuses(&first),
+        ["claude:installed", "codex:installed", "hermes:skipped", "openclaw:skipped", "grok:skipped"]
+    );
     let claude = read_json(&home.path().join(".claude/settings.json"));
     assert_eq!(claude["hooks"]["SessionStart"][0]["hooks"][0]["command"], "gatana skills sync --quiet");
     let codex = read_json(&home.path().join(".codex/hooks.json"));
@@ -36,7 +39,10 @@ fn agents_that_are_not_on_the_machine_are_skipped_and_the_ones_that_are_get_a_ho
     assert_eq!(codex["hooks"]["SessionStart"][0]["hooks"][0]["timeout"], 60);
 
     let second = install_hooks(home.path()).unwrap();
-    assert_eq!(statuses(&second), ["claude:present", "codex:present", "hermes:skipped", "openclaw:skipped"]);
+    assert_eq!(
+        statuses(&second),
+        ["claude:present", "codex:present", "hermes:skipped", "openclaw:skipped", "grok:skipped"]
+    );
 }
 
 #[test]
@@ -132,7 +138,10 @@ fn remove_hooks_takes_our_hook_out_of_every_agent_and_keeps_the_rest() {
     install_hooks(home.path()).unwrap();
 
     let results = remove_hooks(home.path()).unwrap();
-    assert_eq!(statuses(&results), ["claude:removed", "codex:removed", "hermes:skipped", "openclaw:skipped"]);
+    assert_eq!(
+        statuses(&results),
+        ["claude:removed", "codex:removed", "hermes:skipped", "openclaw:skipped", "grok:skipped"]
+    );
     let claude = read_json(&claude_file);
     assert_eq!(claude["model"], "opus");
     assert_eq!(claude["hooks"]["Stop"], json!([]));
@@ -185,10 +194,39 @@ fn remove_hooks_deletes_the_openclaw_folder_and_entry_and_keeps_other_entries() 
 }
 
 #[test]
+fn grok_omits_matcher_and_removes_only_empty_hook_files() {
+    let home = tempfile::tempdir().unwrap();
+    // The desktop app can create .cursor without creating .grok.
+    std::fs::create_dir(home.path().join(".cursor")).unwrap();
+    let file = home.path().join(".grok/hooks/gatana.json");
+
+    let result = install_hook(HookAgent::Grok, home.path()).unwrap();
+    assert_eq!((result.file.clone(), status(result)), (file.clone(), "installed".to_string()));
+    let hook = json!({ "hooks": [{ "type": "command", "command": "gatana skills sync --quiet" }] });
+    assert_eq!(read_json(&file), json!({ "hooks": { "SessionStart": [hook] } }));
+    assert_eq!(status(install_hook(HookAgent::Grok, home.path()).unwrap()), "present");
+
+    assert_eq!(status(remove_hook(HookAgent::Grok, home.path()).unwrap()), "removed");
+    assert!(!file.exists());
+    assert_eq!(status(remove_hook(HookAgent::Grok, home.path()).unwrap()), "absent");
+
+    // Keep user hooks.
+    let own = json!({ "hooks": [{ "type": "command", "command": "echo hi" }] });
+    std::fs::write(&file, json!({ "hooks": { "SessionStart": [own, hook] } }).to_string()).unwrap();
+    assert_eq!(status(remove_hook(HookAgent::Grok, home.path()).unwrap()), "removed");
+    assert_eq!(read_json(&file), json!({ "hooks": { "SessionStart": [own] } }));
+}
+
+#[test]
 fn the_agents_on_the_machine_are_found_by_their_home_folders() {
     let home = tempfile::tempdir().unwrap();
     assert!(find_hook_agents(home.path()).is_empty());
     std::fs::create_dir(home.path().join(".codex")).unwrap();
     std::fs::create_dir(home.path().join(".openclaw")).unwrap();
     assert_eq!(find_hook_agents(home.path()), vec![HookAgent::Codex, HookAgent::Openclaw]);
+    for folder in [".grok", ".cursor"] {
+        let home = tempfile::tempdir().unwrap();
+        std::fs::create_dir(home.path().join(folder)).unwrap();
+        assert_eq!(find_hook_agents(home.path()), vec![HookAgent::Grok], "{folder}");
+    }
 }

@@ -17,24 +17,24 @@ pub fn mcp_url(base_url: &str) -> String {
 }
 
 /// The file that holds the MCP servers of an agent. Claude Code keeps its user-level servers in
-/// `~/.claude.json`, next to its home directory, not inside it.
+/// `~/.claude.json`, next to its home directory, not inside it. Both the Grok Build CLI and desktop app
+/// read Cursor's MCP configuration.
 pub fn config_file(agent: HookAgent, home: &Path) -> PathBuf {
     match agent {
         HookAgent::Claude => home.join(".claude.json"),
         HookAgent::Codex => agent_home(agent, home).join("config.toml"),
         HookAgent::Hermes => agent_home(agent, home).join("config.yaml"),
         HookAgent::Openclaw => agent_home(agent, home).join("openclaw.json"),
+        HookAgent::Grok => home.join(".cursor/mcp.json"),
     }
 }
 
-/// The skills presets (targets.rs) an agent reads. OpenClaw reads the default folders, as its
-/// session-start hook assumes.
+/// Skill presets for each agent.
 pub fn skill_targets(agent: HookAgent) -> &'static [&'static str] {
     match agent {
         HookAgent::Claude => &["claude"],
-        HookAgent::Codex => &["agents"],
+        HookAgent::Codex | HookAgent::Openclaw | HookAgent::Grok => &["agents"],
         HookAgent::Hermes => &["hermes"],
-        HookAgent::Openclaw => &["claude", "agents"],
     }
 }
 
@@ -42,13 +42,21 @@ pub fn skill_targets(agent: HookAgent) -> &'static [&'static str] {
 pub fn next_step(agent: HookAgent) -> &'static str {
     match agent {
         HookAgent::Claude => "run \"claude mcp login gatana\"",
-        HookAgent::Codex => "run \"codex mcp login gatana\" and sign in",
-        HookAgent::Hermes => "run /reload-mcp in Hermes and sign in when it asks",
-        HookAgent::Openclaw => "restart the OpenClaw gateway so it loads the server and the hook",
+        HookAgent::Codex => {
+            "run \"codex mcp login gatana\". Then start \"codex\" and select \"Trust all and continue\" at \"Hooks need review\", or the skills do not update"
+        }
+        HookAgent::Hermes => {
+            "run \"hermes mcp login gatana\". Then start \"hermes chat\" and answer y to both hook questions, or the skills do not update"
+        }
+        HookAgent::Openclaw => "run \"openclaw mcp login gatana\"",
+        HookAgent::Grok => {
+            "start \"grok\", open /mcps, select gatana with the arrow keys and press i. In the desktop app: Customize > MCPs > Sign In"
+        }
     }
 }
 
-fn claude_entry(url: &str) -> Value {
+/// Claude Code and Grok Build use the same HTTP settings.
+fn http_entry(url: &str) -> Value {
     json!({ "type": "http", "url": url })
 }
 
@@ -68,7 +76,7 @@ fn hermes_block(url: &str) -> String {
 }
 
 fn openclaw_entry(url: &str) -> Value {
-    json!({ "url": url, "transport": "streamable-http" })
+    json!({ "url": url, "transport": "streamable-http", "auth": "oauth" })
 }
 
 fn pretty(value: &Value) -> String {
@@ -79,7 +87,7 @@ fn pretty(value: &Value) -> String {
 pub fn render_snippet(agent: HookAgent, url: &str) -> (String, String) {
     match agent {
         HookAgent::Claude => (
-            pretty(&json!({ "mcpServers": { SERVER_NAME: claude_entry(url) } })),
+            pretty(&json!({ "mcpServers": { SERVER_NAME: http_entry(url) } })),
             format!(
                 "Merge into ~/.claude.json, or run: claude mcp add --transport http --scope user {SERVER_NAME} {url}"
             ),
@@ -93,14 +101,21 @@ pub fn render_snippet(agent: HookAgent, url: &str) -> (String, String) {
         ),
         HookAgent::Openclaw => (
             pretty(&json!({ "mcp": { "servers": { SERVER_NAME: openclaw_entry(url) } } })),
-            "Merge into ~/.openclaw/openclaw.json, then restart the gateway.".to_string(),
+            format!(
+                "Merge into ~/.openclaw/openclaw.json, or run: openclaw mcp add {SERVER_NAME} --url {url} --transport streamable-http --auth oauth"
+            ),
+        ),
+        HookAgent::Grok => (
+            pretty(&json!({ "mcpServers": { SERVER_NAME: http_entry(url) } })),
+            format!("Merge into ~/.cursor/mcp.json, or run: grok mcp add --transport http {SERVER_NAME} {url}"),
         ),
     }
 }
 
-/// Claude Code and OpenClaw keep their servers in a JSON object at a path: `mcpServers` and
-/// `mcp.servers`. An entry named gatana that is already there is kept as it is, whatever its URL:
-/// the agent is connected, and a new URL would make it sign in again.
+/// Claude Code, Grok Build and OpenClaw keep their servers in a JSON object at a path: `mcpServers`
+/// or `mcp.servers`. An entry named gatana that is already there is kept as it is, whatever its URL:
+/// the agent is connected, and a new URL would make it sign in again. The exception is the OpenClaw
+/// entry of CLI 5.4.2 and older. It has no `auth`, and without it OpenClaw refuses to sign in.
 fn install_json_entry(agent: HookAgent, file: PathBuf, path: &[&str], entry: Value) -> Result<HookResult> {
     let root = match read_json_object(&file)? {
         JsonFile::Unparseable => {
@@ -123,8 +138,17 @@ fn install_json_entry(agent: HookAgent, file: PathBuf, path: &[&str], entry: Val
         node = child;
     }
     let servers = node.as_object_mut().expect("checked above");
-    if servers.contains_key(SERVER_NAME) {
-        return Ok(HookResult::new(agent, file, HookStatus::Present));
+    if let Some(existing) = servers.get_mut(SERVER_NAME) {
+        let needs_oauth = agent == HookAgent::Openclaw
+            && existing.get("url") == entry.get("url")
+            && existing.get("auth").is_none()
+            && existing.get("headers").is_none();
+        if !needs_oauth {
+            return Ok(HookResult::new(agent, file, HookStatus::Present));
+        }
+        existing["auth"] = entry["auth"].clone();
+        write_json(&file, &root)?;
+        return Ok(HookResult::new(agent, file, HookStatus::Updated).with_note("added the missing \"auth\": \"oauth\""));
     }
     servers.insert(SERVER_NAME.into(), entry);
     write_json(&file, &root)?;
@@ -150,9 +174,9 @@ fn append_block(file: &Path, text: &str, block: &str) -> Result<()> {
     Ok(())
 }
 
-/// A table header for the server, with or without quotes or a sub-table, or an inline entry under
-/// `[mcp_servers]`.
-fn has_codex_entry(text: &str) -> bool {
+/// Whether the TOML of Codex or Grok Build has the server: a table header, with or without quotes or
+/// a sub-table, or an inline entry under `[mcp_servers]`.
+fn has_toml_entry(text: &str) -> bool {
     regex_lite::Regex::new(r#"(?m)^[ \t]*(\[mcp_servers\."?gatana"?[\].]|gatana[ \t]*=)"#)
         .expect("valid regex")
         .is_match(text)
@@ -164,7 +188,7 @@ fn has_codex_entry(text: &str) -> bool {
 fn install_codex(file: PathBuf, url: &str) -> Result<HookResult> {
     let agent = HookAgent::Codex;
     let text = read_text(&file)?;
-    if has_codex_entry(&text) {
+    if has_toml_entry(&text) {
         return Ok(HookResult::new(agent, file, HookStatus::Present));
     }
     append_block(&file, &text, &codex_block(url))?;
@@ -196,22 +220,26 @@ fn install_hermes(file: PathBuf, url: &str) -> Result<HookResult> {
     }
 }
 
+/// `grok mcp add` writes to the TOML of Grok Build. A server that is there already is enough.
+fn install_grok(home: &Path, url: &str) -> Result<HookResult> {
+    let agent = HookAgent::Grok;
+    let grok_config = agent_home(agent, home).join("config.toml");
+    if has_toml_entry(&read_text(&grok_config)?) {
+        return Ok(HookResult::new(agent, grok_config, HookStatus::Present));
+    }
+    install_json_entry(agent, config_file(agent, home), &["mcpServers"], http_entry(url))
+}
+
 /// Adds the gateway to one agent's configuration. The file is created when it is missing, so an
 /// agent that is not on the machine yet finds the server when it is installed.
 pub fn install(agent: HookAgent, home: &Path, url: &str) -> Result<HookResult> {
     let file = config_file(agent, home);
     match agent {
-        HookAgent::Claude => install_json_entry(agent, file, &["mcpServers"], claude_entry(url)),
+        HookAgent::Claude => install_json_entry(agent, file, &["mcpServers"], http_entry(url)),
         HookAgent::Codex => install_codex(file, url),
         HookAgent::Hermes => install_hermes(file, url),
-        HookAgent::Openclaw => {
-            install_json_entry(agent, file, &["mcp", "servers"], openclaw_entry(url)).map(|result| {
-                match result.status {
-                    HookStatus::Installed => result.with_note("restart the gateway to load it"),
-                    _ => result,
-                }
-            })
-        }
+        HookAgent::Openclaw => install_json_entry(agent, file, &["mcp", "servers"], openclaw_entry(url)),
+        HookAgent::Grok => install_grok(home, url),
     }
 }
 
@@ -226,12 +254,12 @@ mod tests {
     }
 
     #[test]
-    fn codex_entries_are_found_in_every_spelling() {
-        assert!(has_codex_entry("[mcp_servers.gatana]\nurl = \"x\"\n"));
-        assert!(has_codex_entry("[mcp_servers.\"gatana\"]\nurl = \"x\"\n"));
-        assert!(has_codex_entry("[mcp_servers.gatana.env]\nA = \"1\"\n"));
-        assert!(has_codex_entry("[mcp_servers]\ngatana = { url = \"x\" }\n"));
-        assert!(!has_codex_entry("[mcp_servers.gatana-dev]\nurl = \"x\"\n"));
-        assert!(!has_codex_entry("# gatana = nothing\nmodel = \"o3\"\n"));
+    fn toml_entries_are_found_in_every_spelling() {
+        assert!(has_toml_entry("[mcp_servers.gatana]\nurl = \"x\"\n"));
+        assert!(has_toml_entry("[mcp_servers.\"gatana\"]\nurl = \"x\"\n"));
+        assert!(has_toml_entry("[mcp_servers.gatana.env]\nA = \"1\"\n"));
+        assert!(has_toml_entry("[mcp_servers]\ngatana = { url = \"x\" }\n"));
+        assert!(!has_toml_entry("[mcp_servers.gatana-dev]\nurl = \"x\"\n"));
+        assert!(!has_toml_entry("# gatana = nothing\nmodel = \"o3\"\n"));
     }
 }
