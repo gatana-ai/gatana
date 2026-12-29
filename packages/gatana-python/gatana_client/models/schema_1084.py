@@ -1,13 +1,52 @@
-from enum import Enum
+from __future__ import annotations
+
+from collections.abc import Mapping
+from typing import Any, Literal, TypeVar, cast
+
+from attrs import define as _attrs_define
+
+T = TypeVar("T", bound="Schema1084")
 
 
-class Schema1084(str, Enum):
-    FAILED = "Failed"
-    PENDING = "Pending"
-    READY = "Ready"
-    RUNNING = "Running"
-    SUCCEEDED = "Succeeded"
-    UNKNOWN = "Unknown"
+@_attrs_define
+class Schema1084:
+    """
+    Attributes:
+        type_ (Literal['error']): Event type discriminator, always "error"
+        message (str): Error message
+    """
 
-    def __str__(self) -> str:
-        return str(self.value)
+    type_: Literal["error"]
+    message: str
+
+    def to_dict(self) -> dict[str, Any]:
+        type_ = self.type_
+
+        message = self.message
+
+        field_dict: dict[str, Any] = {}
+
+        field_dict.update(
+            {
+                "type": type_,
+                "message": message,
+            }
+        )
+
+        return field_dict
+
+    @classmethod
+    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+        d = dict(src_dict)
+        type_ = cast(Literal["error"], d.pop("type"))
+        if type_ != "error":
+            raise ValueError(f"type must match const 'error', got '{type_}'")
+
+        message = d.pop("message")
+
+        schema_1084 = cls(
+            type_=type_,
+            message=message,
+        )
+
+        return schema_1084

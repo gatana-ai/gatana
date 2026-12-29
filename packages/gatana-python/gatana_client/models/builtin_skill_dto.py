@@ -6,7 +6,7 @@ from typing import TYPE_CHECKING, Any, TypeVar
 from attrs import define as _attrs_define
 
 if TYPE_CHECKING:
-    from ..models.schema_1533 import Schema1533
+    from ..models.schema_1539 import Schema1539
 
 
 T = TypeVar("T", bound="BuiltinSkillDto")
@@ -19,13 +19,13 @@ class BuiltinSkillDto:
         uri (str): SKILL.md URI for agents to use through Gatana
         name (str):
         description (str): One-line description of when to use the skill
-        files (list[Schema1533]): All skill files, including SKILL.md
+        files (list[Schema1539]): All skill files, including SKILL.md
     """
 
     uri: str
     name: str
     description: str
-    files: list[Schema1533]
+    files: list[Schema1539]
 
     def to_dict(self) -> dict[str, Any]:
         uri = self.uri
@@ -35,9 +35,9 @@ class BuiltinSkillDto:
         description = self.description
 
         files = []
-        for componentsschemas_schema1532_item_data in self.files:
-            componentsschemas_schema1532_item = componentsschemas_schema1532_item_data.to_dict()
-            files.append(componentsschemas_schema1532_item)
+        for componentsschemas_schema1538_item_data in self.files:
+            componentsschemas_schema1538_item = componentsschemas_schema1538_item_data.to_dict()
+            files.append(componentsschemas_schema1538_item)
 
         field_dict: dict[str, Any] = {}
 
@@ -54,7 +54,7 @@ class BuiltinSkillDto:
 
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
-        from ..models.schema_1533 import Schema1533
+        from ..models.schema_1539 import Schema1539
 
         d = dict(src_dict)
         uri = d.pop("uri")
@@ -65,10 +65,10 @@ class BuiltinSkillDto:
 
         files = []
         _files = d.pop("files")
-        for componentsschemas_schema1532_item_data in _files:
-            componentsschemas_schema1532_item = Schema1533.from_dict(componentsschemas_schema1532_item_data)
+        for componentsschemas_schema1538_item_data in _files:
+            componentsschemas_schema1538_item = Schema1539.from_dict(componentsschemas_schema1538_item_data)
 
-            files.append(componentsschemas_schema1532_item)
+            files.append(componentsschemas_schema1538_item)
 
         builtin_skill_dto = cls(
             uri=uri,

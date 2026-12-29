@@ -13,7 +13,7 @@ class Schema1526:
     """
     Attributes:
         message (str):
-        authorize_url (None | str): Link to set credentials. Null if the caller lacks permission
+        authorize_url (None | str): Link that stores the credential. null when the caller cannot set it
     """
 
     message: str

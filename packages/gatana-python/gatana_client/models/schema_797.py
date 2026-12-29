@@ -7,7 +7,7 @@ from attrs import define as _attrs_define
 
 from ..models.protection_on_action import ProtectionOnAction
 from ..models.protection_value_source import ProtectionValueSource
-from ..models.schema_796 import Schema796
+from ..models.schema_798 import Schema798
 
 T = TypeVar("T", bound="Schema797")
 
@@ -18,12 +18,12 @@ class Schema797:
     Attributes:
         action (ProtectionOnAction):
         source (ProtectionValueSource):
-        inherited (Schema796):
+        inherited (Schema798):
     """
 
     action: ProtectionOnAction
     source: ProtectionValueSource
-    inherited: Schema796
+    inherited: Schema798
 
     def to_dict(self) -> dict[str, Any]:
         action = self.action.value
@@ -51,7 +51,7 @@ class Schema797:
 
         source = ProtectionValueSource(d.pop("source"))
 
-        inherited = Schema796(d.pop("inherited"))
+        inherited = Schema798(d.pop("inherited"))
 
         schema_797 = cls(
             action=action,

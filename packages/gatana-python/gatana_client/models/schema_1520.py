@@ -12,25 +12,30 @@ T = TypeVar("T", bound="Schema1520")
 class Schema1520:
     """
     Attributes:
-        message (str):
-        authorize_url (None | str): Link that stores the credential. null when the caller cannot set it
+        id (str):
+        slug (str):
+        last_tool_refresh_at (None | str): Time of the last tool refresh, which also reads the skills
     """
 
-    message: str
-    authorize_url: None | str
+    id: str
+    slug: str
+    last_tool_refresh_at: None | str
 
     def to_dict(self) -> dict[str, Any]:
-        message = self.message
+        id = self.id
 
-        authorize_url: None | str
-        authorize_url = self.authorize_url
+        slug = self.slug
+
+        last_tool_refresh_at: None | str
+        last_tool_refresh_at = self.last_tool_refresh_at
 
         field_dict: dict[str, Any] = {}
 
         field_dict.update(
             {
-                "message": message,
-                "authorizeUrl": authorize_url,
+                "id": id,
+                "slug": slug,
+                "lastToolRefreshAt": last_tool_refresh_at,
             }
         )
 
@@ -39,18 +44,21 @@ class Schema1520:
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
         d = dict(src_dict)
-        message = d.pop("message")
+        id = d.pop("id")
 
-        def _parse_authorize_url(data: object) -> None | str:
+        slug = d.pop("slug")
+
+        def _parse_last_tool_refresh_at(data: object) -> None | str:
             if data is None:
                 return data
             return cast(None | str, data)
 
-        authorize_url = _parse_authorize_url(d.pop("authorizeUrl"))
+        last_tool_refresh_at = _parse_last_tool_refresh_at(d.pop("lastToolRefreshAt"))
 
         schema_1520 = cls(
-            message=message,
-            authorize_url=authorize_url,
+            id=id,
+            slug=slug,
+            last_tool_refresh_at=last_tool_refresh_at,
         )
 
         return schema_1520

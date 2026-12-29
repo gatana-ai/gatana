@@ -59,8 +59,9 @@ def sync_detailed(
     query: str | Unset = UNSET,
     collection: str | Unset = UNSET,
 ) -> Response[ListSkillsResponse]:
-    """List the skills the caller can read and the collections they can see, optionally narrowed to one
-    collection or to a text in the name or description
+    """List only the skills that the organization wrote and the caller can read, not the server and built-
+    in skills (use listAllSkills to list all three types), with the collections they can see, optionally
+    narrowed to one collection or to a text in the name or description
 
     Args:
         query (str | Unset):
@@ -92,8 +93,9 @@ def sync(
     query: str | Unset = UNSET,
     collection: str | Unset = UNSET,
 ) -> ListSkillsResponse | None:
-    """List the skills the caller can read and the collections they can see, optionally narrowed to one
-    collection or to a text in the name or description
+    """List only the skills that the organization wrote and the caller can read, not the server and built-
+    in skills (use listAllSkills to list all three types), with the collections they can see, optionally
+    narrowed to one collection or to a text in the name or description
 
     Args:
         query (str | Unset):
@@ -120,8 +122,9 @@ async def asyncio_detailed(
     query: str | Unset = UNSET,
     collection: str | Unset = UNSET,
 ) -> Response[ListSkillsResponse]:
-    """List the skills the caller can read and the collections they can see, optionally narrowed to one
-    collection or to a text in the name or description
+    """List only the skills that the organization wrote and the caller can read, not the server and built-
+    in skills (use listAllSkills to list all three types), with the collections they can see, optionally
+    narrowed to one collection or to a text in the name or description
 
     Args:
         query (str | Unset):
@@ -151,8 +154,9 @@ async def asyncio(
     query: str | Unset = UNSET,
     collection: str | Unset = UNSET,
 ) -> ListSkillsResponse | None:
-    """List the skills the caller can read and the collections they can see, optionally narrowed to one
-    collection or to a text in the name or description
+    """List only the skills that the organization wrote and the caller can read, not the server and built-
+    in skills (use listAllSkills to list all three types), with the collections they can see, optionally
+    narrowed to one collection or to a text in the name or description
 
     Args:
         query (str | Unset):

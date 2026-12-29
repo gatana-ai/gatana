@@ -5,7 +5,7 @@ from typing import Any, TypeVar, cast
 
 from attrs import define as _attrs_define
 
-from ..models.schema_811 import Schema811
+from ..models.schema_813 import Schema813
 from ..types import UNSET, Unset
 
 T = TypeVar("T", bound="ServerInfoIcon")
@@ -17,12 +17,12 @@ class ServerInfoIcon:
     Attributes:
         mime_type (str | Unset):
         sizes (list[str] | Unset):
-        theme (Schema811 | Unset):
+        theme (Schema813 | Unset):
     """
 
     mime_type: str | Unset = UNSET
     sizes: list[str] | Unset = UNSET
-    theme: Schema811 | Unset = UNSET
+    theme: Schema813 | Unset = UNSET
 
     def to_dict(self) -> dict[str, Any]:
         mime_type = self.mime_type
@@ -55,11 +55,11 @@ class ServerInfoIcon:
         sizes = cast(list[str], d.pop("sizes", UNSET))
 
         _theme = d.pop("theme", UNSET)
-        theme: Schema811 | Unset
+        theme: Schema813 | Unset
         if isinstance(_theme, Unset):
             theme = UNSET
         else:
-            theme = Schema811(_theme)
+            theme = Schema813(_theme)
 
         server_info_icon = cls(
             mime_type=mime_type,

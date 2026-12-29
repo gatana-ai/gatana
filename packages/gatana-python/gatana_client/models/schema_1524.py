@@ -4,44 +4,89 @@ from collections.abc import Mapping
 from typing import Any, TypeVar
 
 from attrs import define as _attrs_define
-from attrs import field as _attrs_field
+
+from ..models.schema_1496 import Schema1496
 
 T = TypeVar("T", bound="Schema1524")
 
 
 @_attrs_define
 class Schema1524:
-    """ """
+    """
+    Attributes:
+        path (str): File path in the skill folder, as written in the URI
+        size_bytes (float):
+        digest (str): SHA-256 digest of the file, as "sha256:<hex>"
+        mime_type (str): MIME type from the server, or from the file extension if absent
+        encoding (Schema1496): base64 when the bytes are not valid UTF-8
+        content (str):
+        uri (str): URI of the file as the server publishes it
+    """
 
-    additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
+    path: str
+    size_bytes: float
+    digest: str
+    mime_type: str
+    encoding: Schema1496
+    content: str
+    uri: str
 
     def to_dict(self) -> dict[str, Any]:
+        path = self.path
+
+        size_bytes = self.size_bytes
+
+        digest = self.digest
+
+        mime_type = self.mime_type
+
+        encoding = self.encoding.value
+
+        content = self.content
+
+        uri = self.uri
 
         field_dict: dict[str, Any] = {}
-        field_dict.update(self.additional_properties)
+
+        field_dict.update(
+            {
+                "path": path,
+                "sizeBytes": size_bytes,
+                "digest": digest,
+                "mimeType": mime_type,
+                "encoding": encoding,
+                "content": content,
+                "uri": uri,
+            }
+        )
 
         return field_dict
 
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
         d = dict(src_dict)
-        schema_1524 = cls()
+        path = d.pop("path")
 
-        schema_1524.additional_properties = d
+        size_bytes = d.pop("sizeBytes")
+
+        digest = d.pop("digest")
+
+        mime_type = d.pop("mimeType")
+
+        encoding = Schema1496(d.pop("encoding"))
+
+        content = d.pop("content")
+
+        uri = d.pop("uri")
+
+        schema_1524 = cls(
+            path=path,
+            size_bytes=size_bytes,
+            digest=digest,
+            mime_type=mime_type,
+            encoding=encoding,
+            content=content,
+            uri=uri,
+        )
+
         return schema_1524
-
-    @property
-    def additional_keys(self) -> list[str]:
-        return list(self.additional_properties.keys())
-
-    def __getitem__(self, key: str) -> Any:
-        return self.additional_properties[key]
-
-    def __setitem__(self, key: str, value: Any) -> None:
-        self.additional_properties[key] = value
-
-    def __delitem__(self, key: str) -> None:
-        del self.additional_properties[key]
-
-    def __contains__(self, key: str) -> bool:
-        return key in self.additional_properties

@@ -16,7 +16,8 @@ class PersonalAccessToken:
         user_id (str): ID of the user the token belongs to
         id (str): Unique ID of the token
         name (str): Display name of the token
-        api_key (str): API key of the token
+        api_key (str): API key of the token. Token lists return an empty string. Use the /secret endpoint of the token
+            to get the key
         profile_ids (list[str]): IDs of the profiles the token uses
         created_at (str): Time when the token was created
         last_used_at (None | str): Time when the token was last used, or null if never used

@@ -143,7 +143,7 @@ export const refreshCredentialV2 = <ThrowOnError extends boolean = true>(options
 });
 
 /**
- * List the audit log entries of a credential, paginated. Requires the read-secret permission on the credential
+ * List the audit log entries of a credential, paginated and without secret values. Requires the read-secret permission on the credential
  */
 export const listCredentialAuditLogsV2 = <ThrowOnError extends boolean = true>(options: Options<ListCredentialAuditLogsV2Data, ThrowOnError>) => (options.client ?? client).get<ListCredentialAuditLogsV2Responses, unknown, ThrowOnError>({
     security: [{ scheme: 'bearer', type: 'http' }, { scheme: 'bearer', type: 'http' }],
@@ -152,7 +152,7 @@ export const listCredentialAuditLogsV2 = <ThrowOnError extends boolean = true>(o
 });
 
 /**
- * Get a single audit log entry of a credential. Requires the read-secret permission on the credential
+ * Get a single audit log entry of a credential, including the old and new secret values. Requires the read-secret permission on the credential
  */
 export const getCredentialAuditLogV2 = <ThrowOnError extends boolean = true>(options: Options<GetCredentialAuditLogV2Data, ThrowOnError>) => (options.client ?? client).get<GetCredentialAuditLogV2Responses, unknown, ThrowOnError>({
     security: [{ scheme: 'bearer', type: 'http' }, { scheme: 'bearer', type: 'http' }],

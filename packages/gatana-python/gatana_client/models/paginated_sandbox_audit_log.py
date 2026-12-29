@@ -7,7 +7,7 @@ from attrs import define as _attrs_define
 
 if TYPE_CHECKING:
     from ..models.sandbox_audit_log import SandboxAuditLog
-    from ..models.schema_553 import Schema553
+    from ..models.schema_554 import Schema554
 
 
 T = TypeVar("T", bound="PaginatedSandboxAuditLog")
@@ -17,20 +17,20 @@ T = TypeVar("T", bound="PaginatedSandboxAuditLog")
 class PaginatedSandboxAuditLog:
     """
     Attributes:
-        pagination (Schema553): Pagination metadata
+        pagination (Schema554): Pagination metadata
         data (list[SandboxAuditLog]): Items on the current page
     """
 
-    pagination: Schema553
+    pagination: Schema554
     data: list[SandboxAuditLog]
 
     def to_dict(self) -> dict[str, Any]:
         pagination = self.pagination.to_dict()
 
         data = []
-        for componentsschemas_schema1333_item_data in self.data:
-            componentsschemas_schema1333_item = componentsschemas_schema1333_item_data.to_dict()
-            data.append(componentsschemas_schema1333_item)
+        for componentsschemas_schema1335_item_data in self.data:
+            componentsschemas_schema1335_item = componentsschemas_schema1335_item_data.to_dict()
+            data.append(componentsschemas_schema1335_item)
 
         field_dict: dict[str, Any] = {}
 
@@ -46,17 +46,17 @@ class PaginatedSandboxAuditLog:
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
         from ..models.sandbox_audit_log import SandboxAuditLog
-        from ..models.schema_553 import Schema553
+        from ..models.schema_554 import Schema554
 
         d = dict(src_dict)
-        pagination = Schema553.from_dict(d.pop("pagination"))
+        pagination = Schema554.from_dict(d.pop("pagination"))
 
         data = []
         _data = d.pop("data")
-        for componentsschemas_schema1333_item_data in _data:
-            componentsschemas_schema1333_item = SandboxAuditLog.from_dict(componentsschemas_schema1333_item_data)
+        for componentsschemas_schema1335_item_data in _data:
+            componentsschemas_schema1335_item = SandboxAuditLog.from_dict(componentsschemas_schema1335_item_data)
 
-            data.append(componentsschemas_schema1333_item)
+            data.append(componentsschemas_schema1335_item)
 
         paginated_sandbox_audit_log = cls(
             pagination=pagination,

@@ -6,7 +6,7 @@ import httpx
 
 from ... import errors
 from ...client import AuthenticatedClient, Client
-from ...models.schema_1182 import Schema1182
+from ...models.schema_1184 import Schema1184
 from ...types import Response
 
 
@@ -24,9 +24,9 @@ def _get_kwargs(
     return _kwargs
 
 
-def _parse_response(*, client: AuthenticatedClient | Client, response: httpx.Response) -> Schema1182 | None:
+def _parse_response(*, client: AuthenticatedClient | Client, response: httpx.Response) -> Schema1184 | None:
     if response.status_code == 200:
-        response_200 = Schema1182.from_dict(response.json())
+        response_200 = Schema1184.from_dict(response.json())
 
         return response_200
 
@@ -36,7 +36,7 @@ def _parse_response(*, client: AuthenticatedClient | Client, response: httpx.Res
         return None
 
 
-def _build_response(*, client: AuthenticatedClient | Client, response: httpx.Response) -> Response[Schema1182]:
+def _build_response(*, client: AuthenticatedClient | Client, response: httpx.Response) -> Response[Schema1184]:
     return Response(
         status_code=HTTPStatus(response.status_code),
         content=response.content,
@@ -49,7 +49,7 @@ def sync_detailed(
     team_id: str,
     *,
     client: AuthenticatedClient | Client,
-) -> Response[Schema1182]:
+) -> Response[Schema1184]:
     """List the profiles assigned to a team
 
     Args:
@@ -60,7 +60,7 @@ def sync_detailed(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[Schema1182]
+        Response[Schema1184]
     """
 
     kwargs = _get_kwargs(
@@ -78,7 +78,7 @@ def sync(
     team_id: str,
     *,
     client: AuthenticatedClient | Client,
-) -> Schema1182 | None:
+) -> Schema1184 | None:
     """List the profiles assigned to a team
 
     Args:
@@ -89,7 +89,7 @@ def sync(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Schema1182
+        Schema1184
     """
 
     return sync_detailed(
@@ -102,7 +102,7 @@ async def asyncio_detailed(
     team_id: str,
     *,
     client: AuthenticatedClient | Client,
-) -> Response[Schema1182]:
+) -> Response[Schema1184]:
     """List the profiles assigned to a team
 
     Args:
@@ -113,7 +113,7 @@ async def asyncio_detailed(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[Schema1182]
+        Response[Schema1184]
     """
 
     kwargs = _get_kwargs(
@@ -129,7 +129,7 @@ async def asyncio(
     team_id: str,
     *,
     client: AuthenticatedClient | Client,
-) -> Schema1182 | None:
+) -> Schema1184 | None:
     """List the profiles assigned to a team
 
     Args:
@@ -140,7 +140,7 @@ async def asyncio(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Schema1182
+        Schema1184
     """
 
     return (

@@ -5,7 +5,8 @@ from typing import Any, TypeVar
 
 from attrs import define as _attrs_define
 
-from ..models.schema_495 import Schema495
+from ..models.schema_486 import Schema486
+from ..models.schema_487 import Schema487
 from ..types import UNSET, Unset
 
 T = TypeVar("T", bound="Schema494")
@@ -15,96 +16,48 @@ T = TypeVar("T", bound="Schema494")
 class Schema494:
     """
     Attributes:
-        id (str):
-        tenant_id (str):
-        name (str):
-        email (str):
-        role (Schema495):
-        is_service_account (bool):
-        created_at (str):
-        updated_at (str):
-        is_super_administrator (bool | Unset):
+        status (Schema486): The organization can use an `available` feature. The plan excludes an `upgrade` feature. An
+            `unavailable` feature has a missing requirement or a switch that is off
+        reason (Schema487 | Unset): The missing installation requirement or the switch that is off
     """
 
-    id: str
-    tenant_id: str
-    name: str
-    email: str
-    role: Schema495
-    is_service_account: bool
-    created_at: str
-    updated_at: str
-    is_super_administrator: bool | Unset = UNSET
+    status: Schema486
+    reason: Schema487 | Unset = UNSET
 
     def to_dict(self) -> dict[str, Any]:
-        id = self.id
+        status = self.status.value
 
-        tenant_id = self.tenant_id
-
-        name = self.name
-
-        email = self.email
-
-        role = self.role.value
-
-        is_service_account = self.is_service_account
-
-        created_at = self.created_at
-
-        updated_at = self.updated_at
-
-        is_super_administrator = self.is_super_administrator
+        reason: str | Unset = UNSET
+        if not isinstance(self.reason, Unset):
+            reason = self.reason.value
 
         field_dict: dict[str, Any] = {}
 
         field_dict.update(
             {
-                "id": id,
-                "tenantId": tenant_id,
-                "name": name,
-                "email": email,
-                "role": role,
-                "isServiceAccount": is_service_account,
-                "createdAt": created_at,
-                "updatedAt": updated_at,
+                "status": status,
             }
         )
-        if is_super_administrator is not UNSET:
-            field_dict["isSuperAdministrator"] = is_super_administrator
+        if reason is not UNSET:
+            field_dict["reason"] = reason
 
         return field_dict
 
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
         d = dict(src_dict)
-        id = d.pop("id")
+        status = Schema486(d.pop("status"))
 
-        tenant_id = d.pop("tenantId")
-
-        name = d.pop("name")
-
-        email = d.pop("email")
-
-        role = Schema495(d.pop("role"))
-
-        is_service_account = d.pop("isServiceAccount")
-
-        created_at = d.pop("createdAt")
-
-        updated_at = d.pop("updatedAt")
-
-        is_super_administrator = d.pop("isSuperAdministrator", UNSET)
+        _reason = d.pop("reason", UNSET)
+        reason: Schema487 | Unset
+        if isinstance(_reason, Unset):
+            reason = UNSET
+        else:
+            reason = Schema487(_reason)
 
         schema_494 = cls(
-            id=id,
-            tenant_id=tenant_id,
-            name=name,
-            email=email,
-            role=role,
-            is_service_account=is_service_account,
-            created_at=created_at,
-            updated_at=updated_at,
-            is_super_administrator=is_super_administrator,
+            status=status,
+            reason=reason,
         )
 
         return schema_494

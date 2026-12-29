@@ -5,7 +5,7 @@ from typing import Any, TypeVar
 
 from attrs import define as _attrs_define
 
-from ..models.schema_1396 import Schema1396
+from ..models.schema_1398 import Schema1398
 
 T = TypeVar("T", bound="ArtifactVersionMetaDto")
 
@@ -16,14 +16,14 @@ class ArtifactVersionMetaDto:
     Attributes:
         version (float):
         size_bytes (float):
-        content_type (Schema1396):
+        content_type (Schema1398):
         created_by_user_id (str):
         created_at (str):
     """
 
     version: float
     size_bytes: float
-    content_type: Schema1396
+    content_type: Schema1398
     created_by_user_id: str
     created_at: str
 
@@ -59,7 +59,7 @@ class ArtifactVersionMetaDto:
 
         size_bytes = d.pop("sizeBytes")
 
-        content_type = Schema1396(d.pop("contentType"))
+        content_type = Schema1398(d.pop("contentType"))
 
         created_by_user_id = d.pop("createdByUserId")
 

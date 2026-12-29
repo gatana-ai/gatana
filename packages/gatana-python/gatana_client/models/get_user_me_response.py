@@ -6,7 +6,7 @@ from typing import TYPE_CHECKING, Any, TypeVar
 from attrs import define as _attrs_define
 
 if TYPE_CHECKING:
-    from ..models.schema_561 import Schema561
+    from ..models.schema_562 import Schema562
     from ..models.user_identity import UserIdentity
 
 
@@ -17,20 +17,20 @@ T = TypeVar("T", bound="GetUserMeResponse")
 class GetUserMeResponse:
     """
     Attributes:
-        user (Schema561): The authenticated user
+        user (Schema562): The authenticated user
         identities (list[UserIdentity]): Sign-in identities linked to the user
     """
 
-    user: Schema561
+    user: Schema562
     identities: list[UserIdentity]
 
     def to_dict(self) -> dict[str, Any]:
         user = self.user.to_dict()
 
         identities = []
-        for componentsschemas_schema581_item_data in self.identities:
-            componentsschemas_schema581_item = componentsschemas_schema581_item_data.to_dict()
-            identities.append(componentsschemas_schema581_item)
+        for componentsschemas_schema582_item_data in self.identities:
+            componentsschemas_schema582_item = componentsschemas_schema582_item_data.to_dict()
+            identities.append(componentsschemas_schema582_item)
 
         field_dict: dict[str, Any] = {}
 
@@ -45,18 +45,18 @@ class GetUserMeResponse:
 
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
-        from ..models.schema_561 import Schema561
+        from ..models.schema_562 import Schema562
         from ..models.user_identity import UserIdentity
 
         d = dict(src_dict)
-        user = Schema561.from_dict(d.pop("user"))
+        user = Schema562.from_dict(d.pop("user"))
 
         identities = []
         _identities = d.pop("identities")
-        for componentsschemas_schema581_item_data in _identities:
-            componentsschemas_schema581_item = UserIdentity.from_dict(componentsschemas_schema581_item_data)
+        for componentsschemas_schema582_item_data in _identities:
+            componentsschemas_schema582_item = UserIdentity.from_dict(componentsschemas_schema582_item_data)
 
-            identities.append(componentsschemas_schema581_item)
+            identities.append(componentsschemas_schema582_item)
 
         get_user_me_response = cls(
             user=user,

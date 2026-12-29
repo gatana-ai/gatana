@@ -8,8 +8,8 @@ from attrs import define as _attrs_define
 from ..types import UNSET, Unset
 
 if TYPE_CHECKING:
-    from ..models.schema_736 import Schema736
-    from ..models.schema_741 import Schema741
+    from ..models.schema_738 import Schema738
+    from ..models.schema_743 import Schema743
 
 
 T = TypeVar("T", bound="ServerOAuthMetadata")
@@ -19,12 +19,12 @@ T = TypeVar("T", bound="ServerOAuthMetadata")
 class ServerOAuthMetadata:
     """
     Attributes:
-        resource (Schema736 | Unset):
-        as_ (Schema741 | Unset):
+        resource (Schema738 | Unset):
+        as_ (Schema743 | Unset):
     """
 
-    resource: Schema736 | Unset = UNSET
-    as_: Schema741 | Unset = UNSET
+    resource: Schema738 | Unset = UNSET
+    as_: Schema743 | Unset = UNSET
 
     def to_dict(self) -> dict[str, Any]:
         resource: dict[str, Any] | Unset = UNSET
@@ -47,23 +47,23 @@ class ServerOAuthMetadata:
 
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
-        from ..models.schema_736 import Schema736
-        from ..models.schema_741 import Schema741
+        from ..models.schema_738 import Schema738
+        from ..models.schema_743 import Schema743
 
         d = dict(src_dict)
         _resource = d.pop("resource", UNSET)
-        resource: Schema736 | Unset
+        resource: Schema738 | Unset
         if isinstance(_resource, Unset):
             resource = UNSET
         else:
-            resource = Schema736.from_dict(_resource)
+            resource = Schema738.from_dict(_resource)
 
         _as_ = d.pop("as", UNSET)
-        as_: Schema741 | Unset
+        as_: Schema743 | Unset
         if isinstance(_as_, Unset):
             as_ = UNSET
         else:
-            as_ = Schema741.from_dict(_as_)
+            as_ = Schema743.from_dict(_as_)
 
         server_o_auth_metadata = cls(
             resource=resource,
