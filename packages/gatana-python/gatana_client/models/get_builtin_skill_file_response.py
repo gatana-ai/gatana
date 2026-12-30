@@ -6,7 +6,7 @@ from typing import TYPE_CHECKING, Any, TypeVar
 from attrs import define as _attrs_define
 
 if TYPE_CHECKING:
-    from ..models.schema_1541 import Schema1541
+    from ..models.schema_1546 import Schema1546
 
 
 T = TypeVar("T", bound="GetBuiltinSkillFileResponse")
@@ -16,10 +16,10 @@ T = TypeVar("T", bound="GetBuiltinSkillFileResponse")
 class GetBuiltinSkillFileResponse:
     """
     Attributes:
-        file (Schema1541):
+        file (Schema1546):
     """
 
-    file: Schema1541
+    file: Schema1546
 
     def to_dict(self) -> dict[str, Any]:
         file = self.file.to_dict()
@@ -36,10 +36,10 @@ class GetBuiltinSkillFileResponse:
 
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
-        from ..models.schema_1541 import Schema1541
+        from ..models.schema_1546 import Schema1546
 
         d = dict(src_dict)
-        file = Schema1541.from_dict(d.pop("file"))
+        file = Schema1546.from_dict(d.pop("file"))
 
         get_builtin_skill_file_response = cls(
             file=file,

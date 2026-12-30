@@ -6,8 +6,8 @@ from typing import TYPE_CHECKING, Any, TypeVar
 from attrs import define as _attrs_define
 
 if TYPE_CHECKING:
-    from ..models.schema_554 import Schema554
-    from ..models.schema_876 import Schema876
+    from ..models.schema_556 import Schema556
+    from ..models.schema_878 import Schema878
 
 
 T = TypeVar("T", bound="GetToolsSearchResponse200")
@@ -17,12 +17,12 @@ T = TypeVar("T", bound="GetToolsSearchResponse200")
 class GetToolsSearchResponse200:
     """
     Attributes:
-        pagination (Schema554): Pagination metadata
-        data (list[Schema876]): Items on the current page
+        pagination (Schema556): Pagination metadata
+        data (list[Schema878]): Items on the current page
     """
 
-    pagination: Schema554
-    data: list[Schema876]
+    pagination: Schema556
+    data: list[Schema878]
 
     def to_dict(self) -> dict[str, Any]:
         pagination = self.pagination.to_dict()
@@ -45,16 +45,16 @@ class GetToolsSearchResponse200:
 
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
-        from ..models.schema_554 import Schema554
-        from ..models.schema_876 import Schema876
+        from ..models.schema_556 import Schema556
+        from ..models.schema_878 import Schema878
 
         d = dict(src_dict)
-        pagination = Schema554.from_dict(d.pop("pagination"))
+        pagination = Schema556.from_dict(d.pop("pagination"))
 
         data = []
         _data = d.pop("data")
         for data_item_data in _data:
-            data_item = Schema876.from_dict(data_item_data)
+            data_item = Schema878.from_dict(data_item_data)
 
             data.append(data_item)
 

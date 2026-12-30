@@ -23,9 +23,9 @@ class ListSkillCollectionsResponse:
 
     def to_dict(self) -> dict[str, Any]:
         collections = []
-        for componentsschemas_schema1507_item_data in self.collections:
-            componentsschemas_schema1507_item = componentsschemas_schema1507_item_data.to_dict()
-            collections.append(componentsschemas_schema1507_item)
+        for componentsschemas_schema1512_item_data in self.collections:
+            componentsschemas_schema1512_item = componentsschemas_schema1512_item_data.to_dict()
+            collections.append(componentsschemas_schema1512_item)
 
         field_dict: dict[str, Any] = {}
 
@@ -44,10 +44,10 @@ class ListSkillCollectionsResponse:
         d = dict(src_dict)
         collections = []
         _collections = d.pop("collections")
-        for componentsschemas_schema1507_item_data in _collections:
-            componentsschemas_schema1507_item = SkillCollectionDto.from_dict(componentsschemas_schema1507_item_data)
+        for componentsschemas_schema1512_item_data in _collections:
+            componentsschemas_schema1512_item = SkillCollectionDto.from_dict(componentsschemas_schema1512_item_data)
 
-            collections.append(componentsschemas_schema1507_item)
+            collections.append(componentsschemas_schema1512_item)
 
         list_skill_collections_response = cls(
             collections=collections,

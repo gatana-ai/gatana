@@ -5,8 +5,8 @@ from typing import Any, TypeVar
 
 from attrs import define as _attrs_define
 
-from ..models.schema_787 import Schema787
-from ..models.schema_788 import Schema788
+from ..models.schema_789 import Schema789
+from ..models.schema_790 import Schema790
 from ..types import UNSET, Unset
 
 T = TypeVar("T", bound="ProtectionActionsOutput")
@@ -17,12 +17,12 @@ class ProtectionActionsOutput:
     """Actions for On mode. Missing targets use organization defaults or built-in values
 
     Attributes:
-        arguments (Schema787 | Unset):
-        result (Schema788 | Unset):
+        arguments (Schema789 | Unset):
+        result (Schema790 | Unset):
     """
 
-    arguments: Schema787 | Unset = UNSET
-    result: Schema788 | Unset = UNSET
+    arguments: Schema789 | Unset = UNSET
+    result: Schema790 | Unset = UNSET
 
     def to_dict(self) -> dict[str, Any]:
         arguments: str | Unset = UNSET
@@ -47,18 +47,18 @@ class ProtectionActionsOutput:
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
         d = dict(src_dict)
         _arguments = d.pop("arguments", UNSET)
-        arguments: Schema787 | Unset
+        arguments: Schema789 | Unset
         if isinstance(_arguments, Unset):
             arguments = UNSET
         else:
-            arguments = Schema787(_arguments)
+            arguments = Schema789(_arguments)
 
         _result = d.pop("result", UNSET)
-        result: Schema788 | Unset
+        result: Schema790 | Unset
         if isinstance(_result, Unset):
             result = UNSET
         else:
-            result = Schema788(_result)
+            result = Schema790(_result)
 
         protection_actions_output = cls(
             arguments=arguments,

@@ -1,0 +1,77 @@
+from __future__ import annotations
+
+from collections.abc import Mapping
+from typing import TYPE_CHECKING, Any, TypeVar
+
+from attrs import define as _attrs_define
+
+from ..models.schema_787 import Schema787
+from ..types import UNSET, Unset
+
+if TYPE_CHECKING:
+    from ..models.schema_788 import Schema788
+    from ..models.schema_791 import Schema791
+
+
+T = TypeVar("T", bound="Schema793")
+
+
+@_attrs_define
+class Schema793:
+    """
+    Attributes:
+        mode (Schema787):
+        settings (Schema791):
+        actions (Schema788 | Unset): Actions for On mode. Missing targets use organization defaults or built-in values
+    """
+
+    mode: Schema787
+    settings: Schema791
+    actions: Schema788 | Unset = UNSET
+
+    def to_dict(self) -> dict[str, Any]:
+        mode = self.mode.value
+
+        settings = self.settings.to_dict()
+
+        actions: dict[str, Any] | Unset = UNSET
+        if not isinstance(self.actions, Unset):
+            actions = self.actions.to_dict()
+
+        field_dict: dict[str, Any] = {}
+
+        field_dict.update(
+            {
+                "mode": mode,
+                "settings": settings,
+            }
+        )
+        if actions is not UNSET:
+            field_dict["actions"] = actions
+
+        return field_dict
+
+    @classmethod
+    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+        from ..models.schema_788 import Schema788
+        from ..models.schema_791 import Schema791
+
+        d = dict(src_dict)
+        mode = Schema787(d.pop("mode"))
+
+        settings = Schema791.from_dict(d.pop("settings"))
+
+        _actions = d.pop("actions", UNSET)
+        actions: Schema788 | Unset
+        if isinstance(_actions, Unset):
+            actions = UNSET
+        else:
+            actions = Schema788.from_dict(_actions)
+
+        schema_793 = cls(
+            mode=mode,
+            settings=settings,
+            actions=actions,
+        )
+
+        return schema_793

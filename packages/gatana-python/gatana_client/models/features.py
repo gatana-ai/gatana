@@ -6,14 +6,14 @@ from typing import TYPE_CHECKING, Any, TypeVar
 from attrs import define as _attrs_define
 
 if TYPE_CHECKING:
-    from ..models.schema_485 import Schema485
-    from ..models.schema_488 import Schema488
-    from ..models.schema_489 import Schema489
+    from ..models.schema_487 import Schema487
     from ..models.schema_490 import Schema490
     from ..models.schema_491 import Schema491
     from ..models.schema_492 import Schema492
     from ..models.schema_493 import Schema493
     from ..models.schema_494 import Schema494
+    from ..models.schema_495 import Schema495
+    from ..models.schema_496 import Schema496
 
 
 T = TypeVar("T", bound="Features")
@@ -23,24 +23,24 @@ T = TypeVar("T", bound="Features")
 class Features:
     """
     Attributes:
-        stdio (Schema485):
-        hosted (Schema488):
-        code_mode (Schema489):
-        sandbox (Schema490):
-        storage (Schema491):
-        tailscale (Schema492):
-        server_files (Schema493):
-        gatehouse (Schema494):
+        stdio (Schema487):
+        hosted (Schema490):
+        code_mode (Schema491):
+        sandbox (Schema492):
+        storage (Schema493):
+        tailscale (Schema494):
+        server_files (Schema495):
+        gatehouse (Schema496):
     """
 
-    stdio: Schema485
-    hosted: Schema488
-    code_mode: Schema489
-    sandbox: Schema490
-    storage: Schema491
-    tailscale: Schema492
-    server_files: Schema493
-    gatehouse: Schema494
+    stdio: Schema487
+    hosted: Schema490
+    code_mode: Schema491
+    sandbox: Schema492
+    storage: Schema493
+    tailscale: Schema494
+    server_files: Schema495
+    gatehouse: Schema496
 
     def to_dict(self) -> dict[str, Any]:
         stdio = self.stdio.to_dict()
@@ -78,31 +78,31 @@ class Features:
 
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
-        from ..models.schema_485 import Schema485
-        from ..models.schema_488 import Schema488
-        from ..models.schema_489 import Schema489
+        from ..models.schema_487 import Schema487
         from ..models.schema_490 import Schema490
         from ..models.schema_491 import Schema491
         from ..models.schema_492 import Schema492
         from ..models.schema_493 import Schema493
         from ..models.schema_494 import Schema494
+        from ..models.schema_495 import Schema495
+        from ..models.schema_496 import Schema496
 
         d = dict(src_dict)
-        stdio = Schema485.from_dict(d.pop("stdio"))
+        stdio = Schema487.from_dict(d.pop("stdio"))
 
-        hosted = Schema488.from_dict(d.pop("hosted"))
+        hosted = Schema490.from_dict(d.pop("hosted"))
 
-        code_mode = Schema489.from_dict(d.pop("codeMode"))
+        code_mode = Schema491.from_dict(d.pop("codeMode"))
 
-        sandbox = Schema490.from_dict(d.pop("sandbox"))
+        sandbox = Schema492.from_dict(d.pop("sandbox"))
 
-        storage = Schema491.from_dict(d.pop("storage"))
+        storage = Schema493.from_dict(d.pop("storage"))
 
-        tailscale = Schema492.from_dict(d.pop("tailscale"))
+        tailscale = Schema494.from_dict(d.pop("tailscale"))
 
-        server_files = Schema493.from_dict(d.pop("serverFiles"))
+        server_files = Schema495.from_dict(d.pop("serverFiles"))
 
-        gatehouse = Schema494.from_dict(d.pop("gatehouse"))
+        gatehouse = Schema496.from_dict(d.pop("gatehouse"))
 
         features = cls(
             stdio=stdio,

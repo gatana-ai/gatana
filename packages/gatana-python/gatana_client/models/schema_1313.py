@@ -12,19 +12,23 @@ T = TypeVar("T", bound="Schema1313")
 class Schema1313:
     """
     Attributes:
-        id (str): ID of the assigned team
-        name (str): Name of the assigned team
+        id (str): Unique ID of the user
+        email (str): Email address of the user
+        name (str): Display name of the user
         assigned_at (str): Time when the profile was assigned
         is_locked_by_org_owner (bool): Whether an organization owner locked the assignment
     """
 
     id: str
+    email: str
     name: str
     assigned_at: str
     is_locked_by_org_owner: bool
 
     def to_dict(self) -> dict[str, Any]:
         id = self.id
+
+        email = self.email
 
         name = self.name
 
@@ -37,6 +41,7 @@ class Schema1313:
         field_dict.update(
             {
                 "id": id,
+                "email": email,
                 "name": name,
                 "assignedAt": assigned_at,
                 "isLockedByOrgOwner": is_locked_by_org_owner,
@@ -50,6 +55,8 @@ class Schema1313:
         d = dict(src_dict)
         id = d.pop("id")
 
+        email = d.pop("email")
+
         name = d.pop("name")
 
         assigned_at = d.pop("assignedAt")
@@ -58,6 +65,7 @@ class Schema1313:
 
         schema_1313 = cls(
             id=id,
+            email=email,
             name=name,
             assigned_at=assigned_at,
             is_locked_by_org_owner=is_locked_by_org_owner,

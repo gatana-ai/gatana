@@ -1,68 +1,90 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import Any, TypeVar
+from typing import TYPE_CHECKING, Any, TypeVar
 
 from attrs import define as _attrs_define
 
-from ..models.schema_787 import Schema787
-from ..models.schema_788 import Schema788
+from ..models.schema_993 import Schema993
 from ..types import UNSET, Unset
+
+if TYPE_CHECKING:
+    from ..models.schema_994 import Schema994
+    from ..models.schema_995 import Schema995
+
 
 T = TypeVar("T", bound="Schema992")
 
 
 @_attrs_define
 class Schema992:
-    """Actions for On mode. Missing targets use organization defaults or built-in values
-
+    """
     Attributes:
-        arguments (Schema787 | Unset):
-        result (Schema788 | Unset):
+        mode (Schema993 | Unset):
+        actions (Schema994 | Unset): Actions for On mode. Missing targets use organization defaults or built-in values
+        settings (Schema995 | Unset):
     """
 
-    arguments: Schema787 | Unset = UNSET
-    result: Schema788 | Unset = UNSET
+    mode: Schema993 | Unset = UNSET
+    actions: Schema994 | Unset = UNSET
+    settings: Schema995 | Unset = UNSET
 
     def to_dict(self) -> dict[str, Any]:
-        arguments: str | Unset = UNSET
-        if not isinstance(self.arguments, Unset):
-            arguments = self.arguments.value
+        mode: str | Unset = UNSET
+        if not isinstance(self.mode, Unset):
+            mode = self.mode.value
 
-        result: str | Unset = UNSET
-        if not isinstance(self.result, Unset):
-            result = self.result.value
+        actions: dict[str, Any] | Unset = UNSET
+        if not isinstance(self.actions, Unset):
+            actions = self.actions.to_dict()
+
+        settings: dict[str, Any] | Unset = UNSET
+        if not isinstance(self.settings, Unset):
+            settings = self.settings.to_dict()
 
         field_dict: dict[str, Any] = {}
 
         field_dict.update({})
-        if arguments is not UNSET:
-            field_dict["arguments"] = arguments
-        if result is not UNSET:
-            field_dict["result"] = result
+        if mode is not UNSET:
+            field_dict["mode"] = mode
+        if actions is not UNSET:
+            field_dict["actions"] = actions
+        if settings is not UNSET:
+            field_dict["settings"] = settings
 
         return field_dict
 
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
-        d = dict(src_dict)
-        _arguments = d.pop("arguments", UNSET)
-        arguments: Schema787 | Unset
-        if isinstance(_arguments, Unset):
-            arguments = UNSET
-        else:
-            arguments = Schema787(_arguments)
+        from ..models.schema_994 import Schema994
+        from ..models.schema_995 import Schema995
 
-        _result = d.pop("result", UNSET)
-        result: Schema788 | Unset
-        if isinstance(_result, Unset):
-            result = UNSET
+        d = dict(src_dict)
+        _mode = d.pop("mode", UNSET)
+        mode: Schema993 | Unset
+        if isinstance(_mode, Unset):
+            mode = UNSET
         else:
-            result = Schema788(_result)
+            mode = Schema993(_mode)
+
+        _actions = d.pop("actions", UNSET)
+        actions: Schema994 | Unset
+        if isinstance(_actions, Unset):
+            actions = UNSET
+        else:
+            actions = Schema994.from_dict(_actions)
+
+        _settings = d.pop("settings", UNSET)
+        settings: Schema995 | Unset
+        if isinstance(_settings, Unset):
+            settings = UNSET
+        else:
+            settings = Schema995.from_dict(_settings)
 
         schema_992 = cls(
-            arguments=arguments,
-            result=result,
+            mode=mode,
+            actions=actions,
+            settings=settings,
         )
 
         return schema_992

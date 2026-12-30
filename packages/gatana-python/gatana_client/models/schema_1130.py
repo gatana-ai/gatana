@@ -14,71 +14,84 @@ T = TypeVar("T", bound="Schema1130")
 class Schema1130:
     """
     Attributes:
-        type_ (Literal['mainContainerCrashBackOff'] | Literal['mainContainerImagePullBackOff']): Event type
-            discriminator: "mainContainerCrashBackOff" or "mainContainerImagePullBackOff"
-        reason (str): Reason for the back-off
-        restarts (float): Number of restarts
-        detail (str | Unset):
+        type_ (Literal['sidecarContainerFailed']): Event type discriminator, always "sidecarContainerFailed"
+        name (str): Name of the sidecar container
+        restarts (float): Number of times the container has restarted
+        is_backing_off (bool): Whether the kubelet is holding the container off before another attempt
+        exit_code (float | Unset):
+        reason (str | Unset):
+        message (str | Unset):
     """
 
-    type_: Literal["mainContainerCrashBackOff"] | Literal["mainContainerImagePullBackOff"]
-    reason: str
+    type_: Literal["sidecarContainerFailed"]
+    name: str
     restarts: float
-    detail: str | Unset = UNSET
+    is_backing_off: bool
+    exit_code: float | Unset = UNSET
+    reason: str | Unset = UNSET
+    message: str | Unset = UNSET
 
     def to_dict(self) -> dict[str, Any]:
-        type_: Literal["mainContainerCrashBackOff"] | Literal["mainContainerImagePullBackOff"]
         type_ = self.type_
 
-        reason = self.reason
+        name = self.name
 
         restarts = self.restarts
 
-        detail = self.detail
+        is_backing_off = self.is_backing_off
+
+        exit_code = self.exit_code
+
+        reason = self.reason
+
+        message = self.message
 
         field_dict: dict[str, Any] = {}
 
         field_dict.update(
             {
                 "type": type_,
-                "reason": reason,
+                "name": name,
                 "restarts": restarts,
+                "isBackingOff": is_backing_off,
             }
         )
-        if detail is not UNSET:
-            field_dict["detail"] = detail
+        if exit_code is not UNSET:
+            field_dict["exitCode"] = exit_code
+        if reason is not UNSET:
+            field_dict["reason"] = reason
+        if message is not UNSET:
+            field_dict["message"] = message
 
         return field_dict
 
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
         d = dict(src_dict)
+        type_ = cast(Literal["sidecarContainerFailed"], d.pop("type"))
+        if type_ != "sidecarContainerFailed":
+            raise ValueError(f"type must match const 'sidecarContainerFailed', got '{type_}'")
 
-        def _parse_type_(
-            data: object,
-        ) -> Literal["mainContainerCrashBackOff"] | Literal["mainContainerImagePullBackOff"]:
-            type_type_0 = cast(Literal["mainContainerCrashBackOff"], data)
-            if type_type_0 != "mainContainerCrashBackOff":
-                raise ValueError(f"type_type_0 must match const 'mainContainerCrashBackOff', got '{type_type_0}'")
-            return type_type_0
-            type_type_1 = cast(Literal["mainContainerImagePullBackOff"], data)
-            if type_type_1 != "mainContainerImagePullBackOff":
-                raise ValueError(f"type_type_1 must match const 'mainContainerImagePullBackOff', got '{type_type_1}'")
-            return type_type_1
-
-        type_ = _parse_type_(d.pop("type"))
-
-        reason = d.pop("reason")
+        name = d.pop("name")
 
         restarts = d.pop("restarts")
 
-        detail = d.pop("detail", UNSET)
+        is_backing_off = d.pop("isBackingOff")
+
+        exit_code = d.pop("exitCode", UNSET)
+
+        reason = d.pop("reason", UNSET)
+
+        message = d.pop("message", UNSET)
 
         schema_1130 = cls(
             type_=type_,
-            reason=reason,
+            name=name,
             restarts=restarts,
-            detail=detail,
+            is_backing_off=is_backing_off,
+            exit_code=exit_code,
+            reason=reason,
+            message=message,
         )
 
         return schema_1130

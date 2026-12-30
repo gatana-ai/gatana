@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import Any, Literal, TypeVar, cast
+from typing import Any, TypeVar, cast
 
 from attrs import define as _attrs_define
 
@@ -10,26 +10,29 @@ T = TypeVar("T", bound="Schema1121")
 
 @_attrs_define
 class Schema1121:
-    """
+    """Resources reserved for the pod
+
     Attributes:
-        type_ (Literal['initContainerRunning']): Event type discriminator, always "initContainerRunning"
-        name (str): Name of the init container
+        cpu_cores (float | None): CPU reserved for the pod in cores (its guaranteed minimum under load), or null
+        memory_bytes (float | None): Memory reserved for the pod in bytes (also its hard ceiling), or null
     """
 
-    type_: Literal["initContainerRunning"]
-    name: str
+    cpu_cores: float | None
+    memory_bytes: float | None
 
     def to_dict(self) -> dict[str, Any]:
-        type_ = self.type_
+        cpu_cores: float | None
+        cpu_cores = self.cpu_cores
 
-        name = self.name
+        memory_bytes: float | None
+        memory_bytes = self.memory_bytes
 
         field_dict: dict[str, Any] = {}
 
         field_dict.update(
             {
-                "type": type_,
-                "name": name,
+                "cpuCores": cpu_cores,
+                "memoryBytes": memory_bytes,
             }
         )
 
@@ -38,15 +41,24 @@ class Schema1121:
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
         d = dict(src_dict)
-        type_ = cast(Literal["initContainerRunning"], d.pop("type"))
-        if type_ != "initContainerRunning":
-            raise ValueError(f"type must match const 'initContainerRunning', got '{type_}'")
 
-        name = d.pop("name")
+        def _parse_cpu_cores(data: object) -> float | None:
+            if data is None:
+                return data
+            return cast(float | None, data)
+
+        cpu_cores = _parse_cpu_cores(d.pop("cpuCores"))
+
+        def _parse_memory_bytes(data: object) -> float | None:
+            if data is None:
+                return data
+            return cast(float | None, data)
+
+        memory_bytes = _parse_memory_bytes(d.pop("memoryBytes"))
 
         schema_1121 = cls(
-            type_=type_,
-            name=name,
+            cpu_cores=cpu_cores,
+            memory_bytes=memory_bytes,
         )
 
         return schema_1121

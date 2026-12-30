@@ -1,13 +1,11 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar, cast
+from typing import Any, TypeVar
 
 from attrs import define as _attrs_define
 
-if TYPE_CHECKING:
-    from ..models.schema_1530 import Schema1530
-
+from ..models.schema_1501 import Schema1501
 
 T = TypeVar("T", bound="Schema1529")
 
@@ -16,36 +14,49 @@ T = TypeVar("T", bound="Schema1529")
 class Schema1529:
     """
     Attributes:
-        uri (str): Page URI published by the MCP server
-        html (str): Unscanned HTML from the MCP server
-        meta (None | Schema1530): Page metadata from the MCP server, including network access, permissions and border
-            preferences
+        path (str): File path in the skill folder, as written in the URI
+        size_bytes (float):
+        digest (str): SHA-256 digest of the file, as "sha256:<hex>"
+        mime_type (str): MIME type from the server, or from the file extension if absent
+        encoding (Schema1501): base64 when the bytes are not valid UTF-8
+        content (str):
+        uri (str): URI of the file as the server publishes it
     """
 
+    path: str
+    size_bytes: float
+    digest: str
+    mime_type: str
+    encoding: Schema1501
+    content: str
     uri: str
-    html: str
-    meta: None | Schema1530
 
     def to_dict(self) -> dict[str, Any]:
-        from ..models.schema_1530 import Schema1530
+        path = self.path
+
+        size_bytes = self.size_bytes
+
+        digest = self.digest
+
+        mime_type = self.mime_type
+
+        encoding = self.encoding.value
+
+        content = self.content
 
         uri = self.uri
-
-        html = self.html
-
-        meta: dict[str, Any] | None
-        if isinstance(self.meta, Schema1530):
-            meta = self.meta.to_dict()
-        else:
-            meta = self.meta
 
         field_dict: dict[str, Any] = {}
 
         field_dict.update(
             {
+                "path": path,
+                "sizeBytes": size_bytes,
+                "digest": digest,
+                "mimeType": mime_type,
+                "encoding": encoding,
+                "content": content,
                 "uri": uri,
-                "html": html,
-                "meta": meta,
             }
         )
 
@@ -53,32 +64,29 @@ class Schema1529:
 
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
-        from ..models.schema_1530 import Schema1530
-
         d = dict(src_dict)
+        path = d.pop("path")
+
+        size_bytes = d.pop("sizeBytes")
+
+        digest = d.pop("digest")
+
+        mime_type = d.pop("mimeType")
+
+        encoding = Schema1501(d.pop("encoding"))
+
+        content = d.pop("content")
+
         uri = d.pop("uri")
 
-        html = d.pop("html")
-
-        def _parse_meta(data: object) -> None | Schema1530:
-            if data is None:
-                return data
-            try:
-                if not isinstance(data, dict):
-                    raise TypeError()
-                meta_type_0 = Schema1530.from_dict(data)
-
-                return meta_type_0
-            except (TypeError, ValueError, AttributeError, KeyError):
-                pass
-            return cast(None | Schema1530, data)
-
-        meta = _parse_meta(d.pop("meta"))
-
         schema_1529 = cls(
+            path=path,
+            size_bytes=size_bytes,
+            digest=digest,
+            mime_type=mime_type,
+            encoding=encoding,
+            content=content,
             uri=uri,
-            html=html,
-            meta=meta,
         )
 
         return schema_1529

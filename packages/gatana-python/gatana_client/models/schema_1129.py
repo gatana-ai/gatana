@@ -12,24 +12,29 @@ T = TypeVar("T", bound="Schema1129")
 class Schema1129:
     """
     Attributes:
-        type_ (Literal['mainContainerWaiting']): Event type discriminator, always "mainContainerWaiting"
-        reason (str): Reason the main container is waiting
+        type_ (Literal['sidecarContainerStarted']): Event type discriminator, always "sidecarContainerStarted"
+        name (str): Name of the sidecar container
+        started_at (str): Time when the container started
     """
 
-    type_: Literal["mainContainerWaiting"]
-    reason: str
+    type_: Literal["sidecarContainerStarted"]
+    name: str
+    started_at: str
 
     def to_dict(self) -> dict[str, Any]:
         type_ = self.type_
 
-        reason = self.reason
+        name = self.name
+
+        started_at = self.started_at
 
         field_dict: dict[str, Any] = {}
 
         field_dict.update(
             {
                 "type": type_,
-                "reason": reason,
+                "name": name,
+                "startedAt": started_at,
             }
         )
 
@@ -38,15 +43,18 @@ class Schema1129:
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
         d = dict(src_dict)
-        type_ = cast(Literal["mainContainerWaiting"], d.pop("type"))
-        if type_ != "mainContainerWaiting":
-            raise ValueError(f"type must match const 'mainContainerWaiting', got '{type_}'")
+        type_ = cast(Literal["sidecarContainerStarted"], d.pop("type"))
+        if type_ != "sidecarContainerStarted":
+            raise ValueError(f"type must match const 'sidecarContainerStarted', got '{type_}'")
 
-        reason = d.pop("reason")
+        name = d.pop("name")
+
+        started_at = d.pop("startedAt")
 
         schema_1129 = cls(
             type_=type_,
-            reason=reason,
+            name=name,
+            started_at=started_at,
         )
 
         return schema_1129

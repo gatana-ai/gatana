@@ -1,17 +1,12 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar
+from typing import Any, TypeVar
 
 from attrs import define as _attrs_define
 
-from ..models.schema_785 import Schema785
-from ..types import UNSET, Unset
-
-if TYPE_CHECKING:
-    from ..models.schema_786 import Schema786
-    from ..models.schema_789 import Schema789
-
+from ..models.protection_check_target import ProtectionCheckTarget
+from ..models.protection_check_type import ProtectionCheckType
 
 T = TypeVar("T", bound="Schema784")
 
@@ -20,58 +15,39 @@ T = TypeVar("T", bound="Schema784")
 class Schema784:
     """
     Attributes:
-        mode (Schema785):
-        settings (Schema789):
-        actions (Schema786 | Unset): Actions for On mode. Missing targets use organization defaults or built-in values
+        type_ (ProtectionCheckType):
+        target (ProtectionCheckTarget):
     """
 
-    mode: Schema785
-    settings: Schema789
-    actions: Schema786 | Unset = UNSET
+    type_: ProtectionCheckType
+    target: ProtectionCheckTarget
 
     def to_dict(self) -> dict[str, Any]:
-        mode = self.mode.value
+        type_ = self.type_.value
 
-        settings = self.settings.to_dict()
-
-        actions: dict[str, Any] | Unset = UNSET
-        if not isinstance(self.actions, Unset):
-            actions = self.actions.to_dict()
+        target = self.target.value
 
         field_dict: dict[str, Any] = {}
 
         field_dict.update(
             {
-                "mode": mode,
-                "settings": settings,
+                "type": type_,
+                "target": target,
             }
         )
-        if actions is not UNSET:
-            field_dict["actions"] = actions
 
         return field_dict
 
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
-        from ..models.schema_786 import Schema786
-        from ..models.schema_789 import Schema789
-
         d = dict(src_dict)
-        mode = Schema785(d.pop("mode"))
+        type_ = ProtectionCheckType(d.pop("type"))
 
-        settings = Schema789.from_dict(d.pop("settings"))
-
-        _actions = d.pop("actions", UNSET)
-        actions: Schema786 | Unset
-        if isinstance(_actions, Unset):
-            actions = UNSET
-        else:
-            actions = Schema786.from_dict(_actions)
+        target = ProtectionCheckTarget(d.pop("target"))
 
         schema_784 = cls(
-            mode=mode,
-            settings=settings,
-            actions=actions,
+            type_=type_,
+            target=target,
         )
 
         return schema_784

@@ -5,12 +5,12 @@ from typing import TYPE_CHECKING, Any, Literal, TypeVar, cast
 
 from attrs import define as _attrs_define
 
-from ..models.schema_620 import Schema620
+from ..models.schema_622 import Schema622
 from ..models.tool_refresh_credential_policy import ToolRefreshCredentialPolicy
 from ..types import UNSET, Unset
 
 if TYPE_CHECKING:
-    from ..models.schema_627 import Schema627
+    from ..models.schema_629 import Schema629
 
 
 T = TypeVar("T", bound="ServerAuthorization")
@@ -20,19 +20,19 @@ T = TypeVar("T", bound="ServerAuthorization")
 class ServerAuthorization:
     """
     Attributes:
-        method (Schema620): Authorization method that the server uses
+        method (Schema622): Authorization method that the server uses
         credentials_scope (Literal['server'] | Literal['user']): Whether credentials are shared for the whole server or
             stored per user
         tool_refresh_credential_policy (ToolRefreshCredentialPolicy):
         apikeys (list[str] | Unset):
-        token_exchange (Schema627 | Unset):
+        token_exchange (Schema629 | Unset):
     """
 
-    method: Schema620
+    method: Schema622
     credentials_scope: Literal["server"] | Literal["user"]
     tool_refresh_credential_policy: ToolRefreshCredentialPolicy
     apikeys: list[str] | Unset = UNSET
-    token_exchange: Schema627 | Unset = UNSET
+    token_exchange: Schema629 | Unset = UNSET
 
     def to_dict(self) -> dict[str, Any]:
         method = self.method.value
@@ -68,24 +68,24 @@ class ServerAuthorization:
 
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
-        from ..models.schema_627 import Schema627
+        from ..models.schema_629 import Schema629
 
         d = dict(src_dict)
-        method = Schema620(d.pop("method"))
+        method = Schema622(d.pop("method"))
 
         def _parse_credentials_scope(data: object) -> Literal["server"] | Literal["user"]:
-            componentsschemas_schema621_type_0 = cast(Literal["server"], data)
-            if componentsschemas_schema621_type_0 != "server":
+            componentsschemas_schema623_type_0 = cast(Literal["server"], data)
+            if componentsschemas_schema623_type_0 != "server":
                 raise ValueError(
-                    f"/components/schemas/__schema621_type_0 must match const 'server', got '{componentsschemas_schema621_type_0}'"
+                    f"/components/schemas/__schema623_type_0 must match const 'server', got '{componentsschemas_schema623_type_0}'"
                 )
-            return componentsschemas_schema621_type_0
-            componentsschemas_schema621_type_1 = cast(Literal["user"], data)
-            if componentsschemas_schema621_type_1 != "user":
+            return componentsschemas_schema623_type_0
+            componentsschemas_schema623_type_1 = cast(Literal["user"], data)
+            if componentsschemas_schema623_type_1 != "user":
                 raise ValueError(
-                    f"/components/schemas/__schema621_type_1 must match const 'user', got '{componentsschemas_schema621_type_1}'"
+                    f"/components/schemas/__schema623_type_1 must match const 'user', got '{componentsschemas_schema623_type_1}'"
                 )
-            return componentsschemas_schema621_type_1
+            return componentsschemas_schema623_type_1
 
         credentials_scope = _parse_credentials_scope(d.pop("credentialsScope"))
 
@@ -94,11 +94,11 @@ class ServerAuthorization:
         apikeys = cast(list[str], d.pop("apikeys", UNSET))
 
         _token_exchange = d.pop("tokenExchange", UNSET)
-        token_exchange: Schema627 | Unset
+        token_exchange: Schema629 | Unset
         if isinstance(_token_exchange, Unset):
             token_exchange = UNSET
         else:
-            token_exchange = Schema627.from_dict(_token_exchange)
+            token_exchange = Schema629.from_dict(_token_exchange)
 
         server_authorization = cls(
             method=method,

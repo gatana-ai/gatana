@@ -5,6 +5,8 @@ from typing import Any, TypeVar
 
 from attrs import define as _attrs_define
 
+from ..models.schema_1505 import Schema1505
+
 T = TypeVar("T", bound="Schema1504")
 
 
@@ -13,23 +15,34 @@ class Schema1504:
     """
     Attributes:
         id (str):
-        slug (str):
+        name (str):
+        email (str):
+        role (Schema1505): 'read' (the default) opens it to the principal; 'maintain' gives them the same rights as the
+            creator and the organization owners
     """
 
     id: str
-    slug: str
+    name: str
+    email: str
+    role: Schema1505
 
     def to_dict(self) -> dict[str, Any]:
         id = self.id
 
-        slug = self.slug
+        name = self.name
+
+        email = self.email
+
+        role = self.role.value
 
         field_dict: dict[str, Any] = {}
 
         field_dict.update(
             {
                 "id": id,
-                "slug": slug,
+                "name": name,
+                "email": email,
+                "role": role,
             }
         )
 
@@ -40,11 +53,17 @@ class Schema1504:
         d = dict(src_dict)
         id = d.pop("id")
 
-        slug = d.pop("slug")
+        name = d.pop("name")
+
+        email = d.pop("email")
+
+        role = Schema1505(d.pop("role"))
 
         schema_1504 = cls(
             id=id,
-            slug=slug,
+            name=name,
+            email=email,
+            role=role,
         )
 
         return schema_1504

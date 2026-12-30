@@ -12,19 +12,24 @@ T = TypeVar("T", bound="Schema1134")
 class Schema1134:
     """
     Attributes:
-        type_ (Literal['mainContainerRunning']): Event type discriminator, always "mainContainerRunning"
+        type_ (Literal['mainContainerWaiting']): Event type discriminator, always "mainContainerWaiting"
+        reason (str): Reason the main container is waiting
     """
 
-    type_: Literal["mainContainerRunning"]
+    type_: Literal["mainContainerWaiting"]
+    reason: str
 
     def to_dict(self) -> dict[str, Any]:
         type_ = self.type_
+
+        reason = self.reason
 
         field_dict: dict[str, Any] = {}
 
         field_dict.update(
             {
                 "type": type_,
+                "reason": reason,
             }
         )
 
@@ -33,12 +38,15 @@ class Schema1134:
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
         d = dict(src_dict)
-        type_ = cast(Literal["mainContainerRunning"], d.pop("type"))
-        if type_ != "mainContainerRunning":
-            raise ValueError(f"type must match const 'mainContainerRunning', got '{type_}'")
+        type_ = cast(Literal["mainContainerWaiting"], d.pop("type"))
+        if type_ != "mainContainerWaiting":
+            raise ValueError(f"type must match const 'mainContainerWaiting', got '{type_}'")
+
+        reason = d.pop("reason")
 
         schema_1134 = cls(
             type_=type_,
+            reason=reason,
         )
 
         return schema_1134
