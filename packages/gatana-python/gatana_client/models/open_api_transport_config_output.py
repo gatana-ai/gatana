@@ -5,7 +5,7 @@ from typing import Any, Literal, TypeVar, cast
 
 from attrs import define as _attrs_define
 
-from ..models.schema_684 import Schema684
+from ..models.schema_685 import Schema685
 from ..types import UNSET, Unset
 
 T = TypeVar("T", bound="OpenApiTransportConfigOutput")
@@ -16,7 +16,7 @@ class OpenApiTransportConfigOutput:
     """
     Attributes:
         type_ (Literal['openapi']): Transport type discriminator, always "openapi"
-        method (Schema684): How the OpenAPI spec is supplied: from a URL or as inline content
+        method (Schema685): How the OpenAPI spec is supplied: from a URL or as inline content
         spec_url (Literal[''] | str):
         spec (str):
         base_url (Literal[''] | str):
@@ -24,7 +24,7 @@ class OpenApiTransportConfigOutput:
     """
 
     type_: Literal["openapi"]
-    method: Schema684
+    method: Schema685
     spec_url: Literal[""] | str
     spec: str
     base_url: Literal[""] | str
@@ -46,14 +46,14 @@ class OpenApiTransportConfigOutput:
         headers: list[list[str]] | Unset = UNSET
         if not isinstance(self.headers, Unset):
             headers = []
-            for componentsschemas_schema691_item_data in self.headers:
-                componentsschemas_schema691_item = []
-                for componentsschemas_schema691_item_item_data in componentsschemas_schema691_item_data:
-                    componentsschemas_schema691_item_item: str
-                    componentsschemas_schema691_item_item = componentsschemas_schema691_item_item_data
-                    componentsschemas_schema691_item.append(componentsschemas_schema691_item_item)
+            for componentsschemas_schema692_item_data in self.headers:
+                componentsschemas_schema692_item = []
+                for componentsschemas_schema692_item_item_data in componentsschemas_schema692_item_data:
+                    componentsschemas_schema692_item_item: str
+                    componentsschemas_schema692_item_item = componentsschemas_schema692_item_item_data
+                    componentsschemas_schema692_item.append(componentsschemas_schema692_item_item)
 
-                headers.append(componentsschemas_schema691_item)
+                headers.append(componentsschemas_schema692_item)
 
         field_dict: dict[str, Any] = {}
 
@@ -78,15 +78,15 @@ class OpenApiTransportConfigOutput:
         if type_ != "openapi":
             raise ValueError(f"type must match const 'openapi', got '{type_}'")
 
-        method = Schema684(d.pop("method"))
+        method = Schema685(d.pop("method"))
 
         def _parse_spec_url(data: object) -> Literal[""] | str:
-            componentsschemas_schema685_type_1 = cast(Literal[""], data)
-            if componentsschemas_schema685_type_1 != "":
+            componentsschemas_schema686_type_1 = cast(Literal[""], data)
+            if componentsschemas_schema686_type_1 != "":
                 raise ValueError(
-                    f"/components/schemas/__schema685_type_1 must match const '', got '{componentsschemas_schema685_type_1}'"
+                    f"/components/schemas/__schema686_type_1 must match const '', got '{componentsschemas_schema686_type_1}'"
                 )
-            return componentsschemas_schema685_type_1
+            return componentsschemas_schema686_type_1
             return cast(Literal[""] | str, data)
 
         spec_url = _parse_spec_url(d.pop("specUrl"))
@@ -94,12 +94,12 @@ class OpenApiTransportConfigOutput:
         spec = d.pop("spec")
 
         def _parse_base_url(data: object) -> Literal[""] | str:
-            componentsschemas_schema689_type_1 = cast(Literal[""], data)
-            if componentsschemas_schema689_type_1 != "":
+            componentsschemas_schema690_type_1 = cast(Literal[""], data)
+            if componentsschemas_schema690_type_1 != "":
                 raise ValueError(
-                    f"/components/schemas/__schema689_type_1 must match const '', got '{componentsschemas_schema689_type_1}'"
+                    f"/components/schemas/__schema690_type_1 must match const '', got '{componentsschemas_schema690_type_1}'"
                 )
-            return componentsschemas_schema689_type_1
+            return componentsschemas_schema690_type_1
             return cast(Literal[""] | str, data)
 
         base_url = _parse_base_url(d.pop("baseUrl"))
@@ -108,21 +108,21 @@ class OpenApiTransportConfigOutput:
         headers: list[list[str]] | Unset = UNSET
         if _headers is not UNSET:
             headers = []
-            for componentsschemas_schema691_item_data in _headers:
-                componentsschemas_schema691_item = []
-                _componentsschemas_schema691_item = componentsschemas_schema691_item_data
-                for componentsschemas_schema691_item_item_data in _componentsschemas_schema691_item:
+            for componentsschemas_schema692_item_data in _headers:
+                componentsschemas_schema692_item = []
+                _componentsschemas_schema692_item = componentsschemas_schema692_item_data
+                for componentsschemas_schema692_item_item_data in _componentsschemas_schema692_item:
 
-                    def _parse_componentsschemas_schema691_item_item(data: object) -> str:
+                    def _parse_componentsschemas_schema692_item_item(data: object) -> str:
                         return cast(str, data)
 
-                    componentsschemas_schema691_item_item = _parse_componentsschemas_schema691_item_item(
-                        componentsschemas_schema691_item_item_data
+                    componentsschemas_schema692_item_item = _parse_componentsschemas_schema692_item_item(
+                        componentsschemas_schema692_item_item_data
                     )
 
-                    componentsschemas_schema691_item.append(componentsschemas_schema691_item_item)
+                    componentsschemas_schema692_item.append(componentsschemas_schema692_item_item)
 
-                headers.append(componentsschemas_schema691_item)
+                headers.append(componentsschemas_schema692_item)
 
         open_api_transport_config_output = cls(
             type_=type_,

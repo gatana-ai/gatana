@@ -17,13 +17,11 @@ class Schema882Item:
         role (Schema502):
         id (str):
         name (str):
-        email (str):
     """
 
     role: Schema502
     id: str
     name: str
-    email: str
 
     def to_dict(self) -> dict[str, Any]:
         role = self.role.value
@@ -32,8 +30,6 @@ class Schema882Item:
 
         name = self.name
 
-        email = self.email
-
         field_dict: dict[str, Any] = {}
 
         field_dict.update(
@@ -41,7 +37,6 @@ class Schema882Item:
                 "role": role,
                 "id": id,
                 "name": name,
-                "email": email,
             }
         )
 
@@ -56,13 +51,10 @@ class Schema882Item:
 
         name = d.pop("name")
 
-        email = d.pop("email")
-
         schema_882_item = cls(
             role=role,
             id=id,
             name=name,
-            email=email,
         )
 
         return schema_882_item

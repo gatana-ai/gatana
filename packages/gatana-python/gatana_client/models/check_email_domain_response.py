@@ -60,9 +60,9 @@ class CheckEmailDomainResponse:
             try:
                 if not isinstance(data, dict):
                     raise TypeError()
-                componentsschemas_schema1559_type_0 = EmailDomainCheckFailure.from_dict(data)
+                componentsschemas_schema1560_type_0 = EmailDomainCheckFailure.from_dict(data)
 
-                return componentsschemas_schema1559_type_0
+                return componentsschemas_schema1560_type_0
             except (TypeError, ValueError, AttributeError, KeyError):
                 pass
             return cast(EmailDomainCheckFailure | None, data)

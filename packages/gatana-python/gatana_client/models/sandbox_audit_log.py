@@ -6,7 +6,7 @@ from typing import TYPE_CHECKING, Any, TypeVar
 from attrs import define as _attrs_define
 
 if TYPE_CHECKING:
-    from ..models.schema_1347 import Schema1347
+    from ..models.schema_1348 import Schema1348
 
 
 T = TypeVar("T", bound="SandboxAuditLog")
@@ -20,7 +20,7 @@ class SandboxAuditLog:
         tenant_id (str):
         sandbox_id (str):
         event_name (str):
-        details (Schema1347):
+        details (Schema1348):
         created_at (str):
     """
 
@@ -28,7 +28,7 @@ class SandboxAuditLog:
     tenant_id: str
     sandbox_id: str
     event_name: str
-    details: Schema1347
+    details: Schema1348
     created_at: str
 
     def to_dict(self) -> dict[str, Any]:
@@ -61,7 +61,7 @@ class SandboxAuditLog:
 
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
-        from ..models.schema_1347 import Schema1347
+        from ..models.schema_1348 import Schema1348
 
         d = dict(src_dict)
         id = d.pop("id")
@@ -72,7 +72,7 @@ class SandboxAuditLog:
 
         event_name = d.pop("eventName")
 
-        details = Schema1347.from_dict(d.pop("details"))
+        details = Schema1348.from_dict(d.pop("details"))
 
         created_at = d.pop("createdAt")
 

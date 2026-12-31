@@ -1,9 +1,13 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import Any, TypeVar
+from typing import TYPE_CHECKING, Any, TypeVar
 
 from attrs import define as _attrs_define
+
+if TYPE_CHECKING:
+    from ..models.personal_access_token import PersonalAccessToken
+
 
 T = TypeVar("T", bound="Schema618")
 
@@ -12,19 +16,19 @@ T = TypeVar("T", bound="Schema618")
 class Schema618:
     """
     Attributes:
-        api_key (str): API key of the token
+        token (PersonalAccessToken):
     """
 
-    api_key: str
+    token: PersonalAccessToken
 
     def to_dict(self) -> dict[str, Any]:
-        api_key = self.api_key
+        token = self.token.to_dict()
 
         field_dict: dict[str, Any] = {}
 
         field_dict.update(
             {
-                "apiKey": api_key,
+                "token": token,
             }
         )
 
@@ -32,11 +36,13 @@ class Schema618:
 
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+        from ..models.personal_access_token import PersonalAccessToken
+
         d = dict(src_dict)
-        api_key = d.pop("apiKey")
+        token = PersonalAccessToken.from_dict(d.pop("token"))
 
         schema_618 = cls(
-            api_key=api_key,
+            token=token,
         )
 
         return schema_618

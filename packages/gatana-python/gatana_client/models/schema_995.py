@@ -1,10 +1,90 @@
-from enum import Enum
+from __future__ import annotations
+
+from collections.abc import Mapping
+from typing import TYPE_CHECKING, Any, TypeVar
+
+from attrs import define as _attrs_define
+
+from ..models.schema_996 import Schema996
+from ..types import UNSET, Unset
+
+if TYPE_CHECKING:
+    from ..models.schema_997 import Schema997
+    from ..models.schema_998 import Schema998
 
 
-class Schema995(str, Enum):
-    AUDIT = "audit"
-    OFF = "off"
-    ON = "on"
+T = TypeVar("T", bound="Schema995")
 
-    def __str__(self) -> str:
-        return str(self.value)
+
+@_attrs_define
+class Schema995:
+    """
+    Attributes:
+        mode (Schema996 | Unset):
+        actions (Schema997 | Unset): Actions for On mode. Missing targets use organization defaults or built-in values
+        settings (Schema998 | Unset):
+    """
+
+    mode: Schema996 | Unset = UNSET
+    actions: Schema997 | Unset = UNSET
+    settings: Schema998 | Unset = UNSET
+
+    def to_dict(self) -> dict[str, Any]:
+        mode: str | Unset = UNSET
+        if not isinstance(self.mode, Unset):
+            mode = self.mode.value
+
+        actions: dict[str, Any] | Unset = UNSET
+        if not isinstance(self.actions, Unset):
+            actions = self.actions.to_dict()
+
+        settings: dict[str, Any] | Unset = UNSET
+        if not isinstance(self.settings, Unset):
+            settings = self.settings.to_dict()
+
+        field_dict: dict[str, Any] = {}
+
+        field_dict.update({})
+        if mode is not UNSET:
+            field_dict["mode"] = mode
+        if actions is not UNSET:
+            field_dict["actions"] = actions
+        if settings is not UNSET:
+            field_dict["settings"] = settings
+
+        return field_dict
+
+    @classmethod
+    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+        from ..models.schema_997 import Schema997
+        from ..models.schema_998 import Schema998
+
+        d = dict(src_dict)
+        _mode = d.pop("mode", UNSET)
+        mode: Schema996 | Unset
+        if isinstance(_mode, Unset):
+            mode = UNSET
+        else:
+            mode = Schema996(_mode)
+
+        _actions = d.pop("actions", UNSET)
+        actions: Schema997 | Unset
+        if isinstance(_actions, Unset):
+            actions = UNSET
+        else:
+            actions = Schema997.from_dict(_actions)
+
+        _settings = d.pop("settings", UNSET)
+        settings: Schema998 | Unset
+        if isinstance(_settings, Unset):
+            settings = UNSET
+        else:
+            settings = Schema998.from_dict(_settings)
+
+        schema_995 = cls(
+            mode=mode,
+            actions=actions,
+            settings=settings,
+        )
+
+        return schema_995

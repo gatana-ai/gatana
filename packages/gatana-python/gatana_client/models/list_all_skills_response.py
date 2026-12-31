@@ -6,7 +6,7 @@ from typing import TYPE_CHECKING, Any, TypeVar
 from attrs import define as _attrs_define
 
 if TYPE_CHECKING:
-    from ..models.schema_1488_item import Schema1488Item
+    from ..models.schema_1489_item import Schema1489Item
 
 
 T = TypeVar("T", bound="ListAllSkillsResponse")
@@ -16,16 +16,16 @@ T = TypeVar("T", bound="ListAllSkillsResponse")
 class ListAllSkillsResponse:
     """
     Attributes:
-        skills (list[Schema1488Item]):
+        skills (list[Schema1489Item]):
     """
 
-    skills: list[Schema1488Item]
+    skills: list[Schema1489Item]
 
     def to_dict(self) -> dict[str, Any]:
         skills = []
-        for componentsschemas_schema1488_item_data in self.skills:
-            componentsschemas_schema1488_item = componentsschemas_schema1488_item_data.to_dict()
-            skills.append(componentsschemas_schema1488_item)
+        for componentsschemas_schema1489_item_data in self.skills:
+            componentsschemas_schema1489_item = componentsschemas_schema1489_item_data.to_dict()
+            skills.append(componentsschemas_schema1489_item)
 
         field_dict: dict[str, Any] = {}
 
@@ -39,15 +39,15 @@ class ListAllSkillsResponse:
 
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
-        from ..models.schema_1488_item import Schema1488Item
+        from ..models.schema_1489_item import Schema1489Item
 
         d = dict(src_dict)
         skills = []
         _skills = d.pop("skills")
-        for componentsschemas_schema1488_item_data in _skills:
-            componentsschemas_schema1488_item = Schema1488Item.from_dict(componentsschemas_schema1488_item_data)
+        for componentsschemas_schema1489_item_data in _skills:
+            componentsschemas_schema1489_item = Schema1489Item.from_dict(componentsschemas_schema1489_item_data)
 
-            skills.append(componentsschemas_schema1488_item)
+            skills.append(componentsschemas_schema1489_item)
 
         list_all_skills_response = cls(
             skills=skills,

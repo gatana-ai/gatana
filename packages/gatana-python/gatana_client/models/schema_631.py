@@ -1,60 +1,10 @@
-from __future__ import annotations
-
-from collections.abc import Mapping
-from typing import Any, TypeVar
-
-from attrs import define as _attrs_define
-
-from ..models.schema_632 import Schema632
-
-T = TypeVar("T", bound="Schema631")
+from enum import Enum
 
 
-@_attrs_define
-class Schema631:
-    """
-    Attributes:
-        exchange_type (Schema632):
-        audience (str):
-        resource (str):
-    """
+class Schema631(str, Enum):
+    ANY = "any"
+    SERVER_SCOPED = "server-scoped"
+    SKIP = "skip"
 
-    exchange_type: Schema632
-    audience: str
-    resource: str
-
-    def to_dict(self) -> dict[str, Any]:
-        exchange_type = self.exchange_type.value
-
-        audience = self.audience
-
-        resource = self.resource
-
-        field_dict: dict[str, Any] = {}
-
-        field_dict.update(
-            {
-                "exchangeType": exchange_type,
-                "audience": audience,
-                "resource": resource,
-            }
-        )
-
-        return field_dict
-
-    @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
-        d = dict(src_dict)
-        exchange_type = Schema632(d.pop("exchangeType"))
-
-        audience = d.pop("audience")
-
-        resource = d.pop("resource")
-
-        schema_631 = cls(
-            exchange_type=exchange_type,
-            audience=audience,
-            resource=resource,
-        )
-
-        return schema_631
+    def __str__(self) -> str:
+        return str(self.value)

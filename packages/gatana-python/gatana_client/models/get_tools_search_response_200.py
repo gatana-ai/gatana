@@ -7,7 +7,7 @@ from attrs import define as _attrs_define
 
 if TYPE_CHECKING:
     from ..models.schema_558 import Schema558
-    from ..models.schema_880 import Schema880
+    from ..models.schema_881 import Schema881
 
 
 T = TypeVar("T", bound="GetToolsSearchResponse200")
@@ -18,11 +18,11 @@ class GetToolsSearchResponse200:
     """
     Attributes:
         pagination (Schema558): Pagination metadata
-        data (list[Schema880]): Items on the current page
+        data (list[Schema881]): Items on the current page
     """
 
     pagination: Schema558
-    data: list[Schema880]
+    data: list[Schema881]
 
     def to_dict(self) -> dict[str, Any]:
         pagination = self.pagination.to_dict()
@@ -46,7 +46,7 @@ class GetToolsSearchResponse200:
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
         from ..models.schema_558 import Schema558
-        from ..models.schema_880 import Schema880
+        from ..models.schema_881 import Schema881
 
         d = dict(src_dict)
         pagination = Schema558.from_dict(d.pop("pagination"))
@@ -54,7 +54,7 @@ class GetToolsSearchResponse200:
         data = []
         _data = d.pop("data")
         for data_item_data in _data:
-            data_item = Schema880.from_dict(data_item_data)
+            data_item = Schema881.from_dict(data_item_data)
 
             data.append(data_item)
 

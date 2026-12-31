@@ -6,7 +6,7 @@ from typing import TYPE_CHECKING, Any, TypeVar
 from attrs import define as _attrs_define
 
 if TYPE_CHECKING:
-    from ..models.schema_1322 import Schema1322
+    from ..models.schema_1323 import Schema1323
 
 
 T = TypeVar("T", bound="ProfileMaintainersResponse")
@@ -16,16 +16,16 @@ T = TypeVar("T", bound="ProfileMaintainersResponse")
 class ProfileMaintainersResponse:
     """
     Attributes:
-        maintainers (list[Schema1322]): Users who maintain the profile
+        maintainers (list[Schema1323]): Users who maintain the profile
     """
 
-    maintainers: list[Schema1322]
+    maintainers: list[Schema1323]
 
     def to_dict(self) -> dict[str, Any]:
         maintainers = []
-        for componentsschemas_schema1321_item_data in self.maintainers:
-            componentsschemas_schema1321_item = componentsschemas_schema1321_item_data.to_dict()
-            maintainers.append(componentsschemas_schema1321_item)
+        for componentsschemas_schema1322_item_data in self.maintainers:
+            componentsschemas_schema1322_item = componentsschemas_schema1322_item_data.to_dict()
+            maintainers.append(componentsschemas_schema1322_item)
 
         field_dict: dict[str, Any] = {}
 
@@ -39,15 +39,15 @@ class ProfileMaintainersResponse:
 
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
-        from ..models.schema_1322 import Schema1322
+        from ..models.schema_1323 import Schema1323
 
         d = dict(src_dict)
         maintainers = []
         _maintainers = d.pop("maintainers")
-        for componentsschemas_schema1321_item_data in _maintainers:
-            componentsschemas_schema1321_item = Schema1322.from_dict(componentsschemas_schema1321_item_data)
+        for componentsschemas_schema1322_item_data in _maintainers:
+            componentsschemas_schema1322_item = Schema1323.from_dict(componentsschemas_schema1322_item_data)
 
-            maintainers.append(componentsschemas_schema1321_item)
+            maintainers.append(componentsschemas_schema1322_item)
 
         profile_maintainers_response = cls(
             maintainers=maintainers,

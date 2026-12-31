@@ -5,15 +5,15 @@ from typing import TYPE_CHECKING, Any, Literal, TypeVar, cast
 
 from attrs import define as _attrs_define
 
-from ..models.schema_649 import Schema649
+from ..models.schema_650 import Schema650
 from ..types import UNSET, Unset
 
 if TYPE_CHECKING:
-    from ..models.schema_654 import Schema654
-    from ..models.schema_661 import Schema661
-    from ..models.schema_663 import Schema663
+    from ..models.schema_655 import Schema655
+    from ..models.schema_662 import Schema662
     from ..models.schema_664 import Schema664
     from ..models.schema_665 import Schema665
+    from ..models.schema_666 import Schema666
 
 
 T = TypeVar("T", bound="StdioTransportConfigOutput")
@@ -25,41 +25,41 @@ class StdioTransportConfigOutput:
     Attributes:
         type_ (Literal['stdio']): Transport type discriminator, always "stdio"
         command (str): Command line that starts the MCP server process
-        transport (Schema649): Protocol that the launched process speaks
+        transport (Schema650): Protocol that the launched process speaks
         docker_image (str | Unset):
         env (list[list[str]] | Unset):
         http_port (float | None | Unset): Port that the process listens on when transport is HTTP-based
         url_path (None | str | Unset): URL path of the MCP endpoint when transport is HTTP-based
-        health_check (Schema654 | Unset):
-        limits (None | Schema661 | Unset): Deprecated: former resource ceiling, no longer applied to deployments. Use
+        health_check (Schema655 | Unset):
+        limits (None | Schema662 | Unset): Deprecated: former resource ceiling, no longer applied to deployments. Use
             requests to reserve capacity instead
-        requests (None | Schema663 | Unset): Resources reserved for the process: the minimum it is guaranteed when the
+        requests (None | Schema664 | Unset): Resources reserved for the process: the minimum it is guaranteed when the
             hardware is busy. Overrides the organization default
-        storage (None | Schema664 | Unset): Persistent storage for the server. When enabled the server keeps one volume,
+        storage (None | Schema665 | Unset): Persistent storage for the server. When enabled the server keeps one volume,
             mounted at the path in GATANA_DATA_DIR, which survives restarts and the idle stop. The size is fixed by the
             deployment and counts against the organization storage quota
-        tailscale (None | Schema665 | Unset): Egress-only Tailscale access. When enabled the server can open connections
+        tailscale (None | Schema666 | Unset): Egress-only Tailscale access. When enabled the server can open connections
             to hosts on your tailnet, and to the subnets its routers advertise. Nothing on the tailnet can reach the server
     """
 
     type_: Literal["stdio"]
     command: str
-    transport: Schema649
+    transport: Schema650
     docker_image: str | Unset = UNSET
     env: list[list[str]] | Unset = UNSET
     http_port: float | None | Unset = UNSET
     url_path: None | str | Unset = UNSET
-    health_check: Schema654 | Unset = UNSET
-    limits: None | Schema661 | Unset = UNSET
-    requests: None | Schema663 | Unset = UNSET
-    storage: None | Schema664 | Unset = UNSET
-    tailscale: None | Schema665 | Unset = UNSET
+    health_check: Schema655 | Unset = UNSET
+    limits: None | Schema662 | Unset = UNSET
+    requests: None | Schema664 | Unset = UNSET
+    storage: None | Schema665 | Unset = UNSET
+    tailscale: None | Schema666 | Unset = UNSET
 
     def to_dict(self) -> dict[str, Any]:
-        from ..models.schema_661 import Schema661
-        from ..models.schema_663 import Schema663
+        from ..models.schema_662 import Schema662
         from ..models.schema_664 import Schema664
         from ..models.schema_665 import Schema665
+        from ..models.schema_666 import Schema666
 
         type_ = self.type_
 
@@ -72,14 +72,14 @@ class StdioTransportConfigOutput:
         env: list[list[str]] | Unset = UNSET
         if not isinstance(self.env, Unset):
             env = []
-            for componentsschemas_schema647_item_data in self.env:
-                componentsschemas_schema647_item = []
-                for componentsschemas_schema647_item_item_data in componentsschemas_schema647_item_data:
-                    componentsschemas_schema647_item_item: str
-                    componentsschemas_schema647_item_item = componentsschemas_schema647_item_item_data
-                    componentsschemas_schema647_item.append(componentsschemas_schema647_item_item)
+            for componentsschemas_schema648_item_data in self.env:
+                componentsschemas_schema648_item = []
+                for componentsschemas_schema648_item_item_data in componentsschemas_schema648_item_data:
+                    componentsschemas_schema648_item_item: str
+                    componentsschemas_schema648_item_item = componentsschemas_schema648_item_item_data
+                    componentsschemas_schema648_item.append(componentsschemas_schema648_item_item)
 
-                env.append(componentsschemas_schema647_item)
+                env.append(componentsschemas_schema648_item)
 
         http_port: float | None | Unset
         if isinstance(self.http_port, Unset):
@@ -100,7 +100,7 @@ class StdioTransportConfigOutput:
         limits: dict[str, Any] | None | Unset
         if isinstance(self.limits, Unset):
             limits = UNSET
-        elif isinstance(self.limits, Schema661):
+        elif isinstance(self.limits, Schema662):
             limits = self.limits.to_dict()
         else:
             limits = self.limits
@@ -108,7 +108,7 @@ class StdioTransportConfigOutput:
         requests: dict[str, Any] | None | Unset
         if isinstance(self.requests, Unset):
             requests = UNSET
-        elif isinstance(self.requests, Schema663):
+        elif isinstance(self.requests, Schema664):
             requests = self.requests.to_dict()
         else:
             requests = self.requests
@@ -116,7 +116,7 @@ class StdioTransportConfigOutput:
         storage: dict[str, Any] | None | Unset
         if isinstance(self.storage, Unset):
             storage = UNSET
-        elif isinstance(self.storage, Schema664):
+        elif isinstance(self.storage, Schema665):
             storage = self.storage.to_dict()
         else:
             storage = self.storage
@@ -124,7 +124,7 @@ class StdioTransportConfigOutput:
         tailscale: dict[str, Any] | None | Unset
         if isinstance(self.tailscale, Unset):
             tailscale = UNSET
-        elif isinstance(self.tailscale, Schema665):
+        elif isinstance(self.tailscale, Schema666):
             tailscale = self.tailscale.to_dict()
         else:
             tailscale = self.tailscale
@@ -161,11 +161,11 @@ class StdioTransportConfigOutput:
 
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
-        from ..models.schema_654 import Schema654
-        from ..models.schema_661 import Schema661
-        from ..models.schema_663 import Schema663
+        from ..models.schema_655 import Schema655
+        from ..models.schema_662 import Schema662
         from ..models.schema_664 import Schema664
         from ..models.schema_665 import Schema665
+        from ..models.schema_666 import Schema666
 
         d = dict(src_dict)
         type_ = cast(Literal["stdio"], d.pop("type"))
@@ -174,7 +174,7 @@ class StdioTransportConfigOutput:
 
         command = d.pop("command")
 
-        transport = Schema649(d.pop("transport"))
+        transport = Schema650(d.pop("transport"))
 
         docker_image = d.pop("dockerImage", UNSET)
 
@@ -182,21 +182,21 @@ class StdioTransportConfigOutput:
         env: list[list[str]] | Unset = UNSET
         if _env is not UNSET:
             env = []
-            for componentsschemas_schema647_item_data in _env:
-                componentsschemas_schema647_item = []
-                _componentsschemas_schema647_item = componentsschemas_schema647_item_data
-                for componentsschemas_schema647_item_item_data in _componentsschemas_schema647_item:
+            for componentsschemas_schema648_item_data in _env:
+                componentsschemas_schema648_item = []
+                _componentsschemas_schema648_item = componentsschemas_schema648_item_data
+                for componentsschemas_schema648_item_item_data in _componentsschemas_schema648_item:
 
-                    def _parse_componentsschemas_schema647_item_item(data: object) -> str:
+                    def _parse_componentsschemas_schema648_item_item(data: object) -> str:
                         return cast(str, data)
 
-                    componentsschemas_schema647_item_item = _parse_componentsschemas_schema647_item_item(
-                        componentsschemas_schema647_item_item_data
+                    componentsschemas_schema648_item_item = _parse_componentsschemas_schema648_item_item(
+                        componentsschemas_schema648_item_item_data
                     )
 
-                    componentsschemas_schema647_item.append(componentsschemas_schema647_item_item)
+                    componentsschemas_schema648_item.append(componentsschemas_schema648_item_item)
 
-                env.append(componentsschemas_schema647_item)
+                env.append(componentsschemas_schema648_item)
 
         def _parse_http_port(data: object) -> float | None | Unset:
             if data is None:
@@ -217,13 +217,13 @@ class StdioTransportConfigOutput:
         url_path = _parse_url_path(d.pop("urlPath", UNSET))
 
         _health_check = d.pop("healthCheck", UNSET)
-        health_check: Schema654 | Unset
+        health_check: Schema655 | Unset
         if isinstance(_health_check, Unset):
             health_check = UNSET
         else:
-            health_check = Schema654.from_dict(_health_check)
+            health_check = Schema655.from_dict(_health_check)
 
-        def _parse_limits(data: object) -> None | Schema661 | Unset:
+        def _parse_limits(data: object) -> None | Schema662 | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
@@ -231,16 +231,16 @@ class StdioTransportConfigOutput:
             try:
                 if not isinstance(data, dict):
                     raise TypeError()
-                componentsschemas_schema660_type_0 = Schema661.from_dict(data)
+                componentsschemas_schema661_type_0 = Schema662.from_dict(data)
 
-                return componentsschemas_schema660_type_0
+                return componentsschemas_schema661_type_0
             except (TypeError, ValueError, AttributeError, KeyError):
                 pass
-            return cast(None | Schema661 | Unset, data)
+            return cast(None | Schema662 | Unset, data)
 
         limits = _parse_limits(d.pop("limits", UNSET))
 
-        def _parse_requests(data: object) -> None | Schema663 | Unset:
+        def _parse_requests(data: object) -> None | Schema664 | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
@@ -248,33 +248,16 @@ class StdioTransportConfigOutput:
             try:
                 if not isinstance(data, dict):
                     raise TypeError()
-                componentsschemas_schema662_type_0 = Schema663.from_dict(data)
+                componentsschemas_schema663_type_0 = Schema664.from_dict(data)
 
-                return componentsschemas_schema662_type_0
-            except (TypeError, ValueError, AttributeError, KeyError):
-                pass
-            return cast(None | Schema663 | Unset, data)
-
-        requests = _parse_requests(d.pop("requests", UNSET))
-
-        def _parse_storage(data: object) -> None | Schema664 | Unset:
-            if data is None:
-                return data
-            if isinstance(data, Unset):
-                return data
-            try:
-                if not isinstance(data, dict):
-                    raise TypeError()
-                componentsschemas_stdio_transport_storage_output_type_0 = Schema664.from_dict(data)
-
-                return componentsschemas_stdio_transport_storage_output_type_0
+                return componentsschemas_schema663_type_0
             except (TypeError, ValueError, AttributeError, KeyError):
                 pass
             return cast(None | Schema664 | Unset, data)
 
-        storage = _parse_storage(d.pop("storage", UNSET))
+        requests = _parse_requests(d.pop("requests", UNSET))
 
-        def _parse_tailscale(data: object) -> None | Schema665 | Unset:
+        def _parse_storage(data: object) -> None | Schema665 | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
@@ -282,12 +265,29 @@ class StdioTransportConfigOutput:
             try:
                 if not isinstance(data, dict):
                     raise TypeError()
-                componentsschemas_stdio_transport_tailscale_output_type_0 = Schema665.from_dict(data)
+                componentsschemas_stdio_transport_storage_output_type_0 = Schema665.from_dict(data)
+
+                return componentsschemas_stdio_transport_storage_output_type_0
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(None | Schema665 | Unset, data)
+
+        storage = _parse_storage(d.pop("storage", UNSET))
+
+        def _parse_tailscale(data: object) -> None | Schema666 | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            try:
+                if not isinstance(data, dict):
+                    raise TypeError()
+                componentsschemas_stdio_transport_tailscale_output_type_0 = Schema666.from_dict(data)
 
                 return componentsschemas_stdio_transport_tailscale_output_type_0
             except (TypeError, ValueError, AttributeError, KeyError):
                 pass
-            return cast(None | Schema665 | Unset, data)
+            return cast(None | Schema666 | Unset, data)
 
         tailscale = _parse_tailscale(d.pop("tailscale", UNSET))
 

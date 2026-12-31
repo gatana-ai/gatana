@@ -12,26 +12,24 @@ T = TypeVar("T", bound="Schema1083")
 class Schema1083:
     """
     Attributes:
-        cpu_cores (float | None): CPU reserved for the deployment in cores (its guaranteed minimum under load), or null
-        memory_bytes (float | None): Memory reserved for the deployment in bytes (also its hard ceiling), or null
+        timestamps (list[float]): Sample times as Unix epoch timestamps in seconds
+        values (list[float]): Sampled values, aligned with timestamps
     """
 
-    cpu_cores: float | None
-    memory_bytes: float | None
+    timestamps: list[float]
+    values: list[float]
 
     def to_dict(self) -> dict[str, Any]:
-        cpu_cores: float | None
-        cpu_cores = self.cpu_cores
+        timestamps = self.timestamps
 
-        memory_bytes: float | None
-        memory_bytes = self.memory_bytes
+        values = self.values
 
         field_dict: dict[str, Any] = {}
 
         field_dict.update(
             {
-                "cpuCores": cpu_cores,
-                "memoryBytes": memory_bytes,
+                "timestamps": timestamps,
+                "values": values,
             }
         )
 
@@ -40,24 +38,13 @@ class Schema1083:
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
         d = dict(src_dict)
+        timestamps = cast(list[float], d.pop("timestamps"))
 
-        def _parse_cpu_cores(data: object) -> float | None:
-            if data is None:
-                return data
-            return cast(float | None, data)
-
-        cpu_cores = _parse_cpu_cores(d.pop("cpuCores"))
-
-        def _parse_memory_bytes(data: object) -> float | None:
-            if data is None:
-                return data
-            return cast(float | None, data)
-
-        memory_bytes = _parse_memory_bytes(d.pop("memoryBytes"))
+        values = cast(list[float], d.pop("values"))
 
         schema_1083 = cls(
-            cpu_cores=cpu_cores,
-            memory_bytes=memory_bytes,
+            timestamps=timestamps,
+            values=values,
         )
 
         return schema_1083

@@ -5,8 +5,8 @@ from typing import Any, TypeVar
 
 from attrs import define as _attrs_define
 
-from ..models.schema_1424 import Schema1424
 from ..models.schema_1425 import Schema1425
+from ..models.schema_1426 import Schema1426
 
 T = TypeVar("T", bound="ArtifactThemeDto")
 
@@ -20,9 +20,9 @@ class ArtifactThemeDto:
         background_color (str): Lowercase hex color, #rrggbb
         text_color (str): Lowercase hex color, #rrggbb
         accent_color (str): Lowercase hex color, #rrggbb
-        heading_font (Schema1424):
-        body_font (Schema1424):
-        code_font (Schema1425):
+        heading_font (Schema1425):
+        body_font (Schema1425):
+        code_font (Schema1426):
         logo (str): The logo as a base64 data: URL, or empty when the theme has none
         extra_css (str):
         created_at (str):
@@ -34,9 +34,9 @@ class ArtifactThemeDto:
     background_color: str
     text_color: str
     accent_color: str
-    heading_font: Schema1424
-    body_font: Schema1424
-    code_font: Schema1425
+    heading_font: Schema1425
+    body_font: Schema1425
+    code_font: Schema1426
     logo: str
     extra_css: str
     created_at: str
@@ -101,11 +101,11 @@ class ArtifactThemeDto:
 
         accent_color = d.pop("accentColor")
 
-        heading_font = Schema1424(d.pop("headingFont"))
+        heading_font = Schema1425(d.pop("headingFont"))
 
-        body_font = Schema1424(d.pop("bodyFont"))
+        body_font = Schema1425(d.pop("bodyFont"))
 
-        code_font = Schema1425(d.pop("codeFont"))
+        code_font = Schema1426(d.pop("codeFont"))
 
         logo = d.pop("logo")
 

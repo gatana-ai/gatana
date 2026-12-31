@@ -6,8 +6,8 @@ from typing import TYPE_CHECKING, Any, TypeVar
 from attrs import define as _attrs_define
 
 if TYPE_CHECKING:
-    from ..models.schema_800 import Schema800
-    from ..models.schema_804 import Schema804
+    from ..models.schema_801 import Schema801
+    from ..models.schema_805 import Schema805
 
 
 T = TypeVar("T", bound="ResolvedProtection")
@@ -17,12 +17,12 @@ T = TypeVar("T", bound="ResolvedProtection")
 class ResolvedProtection:
     """
     Attributes:
-        actions (Schema800): Actions for each supported target in On mode, regardless of the current mode
-        settings (Schema804): The value and source of each option
+        actions (Schema801): Actions for each supported target in On mode, regardless of the current mode
+        settings (Schema805): The value and source of each option
     """
 
-    actions: Schema800
-    settings: Schema804
+    actions: Schema801
+    settings: Schema805
 
     def to_dict(self) -> dict[str, Any]:
         actions = self.actions.to_dict()
@@ -42,13 +42,13 @@ class ResolvedProtection:
 
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
-        from ..models.schema_800 import Schema800
-        from ..models.schema_804 import Schema804
+        from ..models.schema_801 import Schema801
+        from ..models.schema_805 import Schema805
 
         d = dict(src_dict)
-        actions = Schema800.from_dict(d.pop("actions"))
+        actions = Schema801.from_dict(d.pop("actions"))
 
-        settings = Schema804.from_dict(d.pop("settings"))
+        settings = Schema805.from_dict(d.pop("settings"))
 
         resolved_protection = cls(
             actions=actions,

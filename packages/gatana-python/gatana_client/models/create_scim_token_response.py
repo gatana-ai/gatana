@@ -6,7 +6,7 @@ from typing import TYPE_CHECKING, Any, TypeVar
 from attrs import define as _attrs_define
 
 if TYPE_CHECKING:
-    from ..models.schema_1362 import Schema1362
+    from ..models.schema_1363 import Schema1363
 
 
 T = TypeVar("T", bound="CreateScimTokenResponse")
@@ -16,11 +16,11 @@ T = TypeVar("T", bound="CreateScimTokenResponse")
 class CreateScimTokenResponse:
     """
     Attributes:
-        token (Schema1362):
+        token (Schema1363):
         raw_token (str): Raw token secret to configure in the identity provider
     """
 
-    token: Schema1362
+    token: Schema1363
     raw_token: str
 
     def to_dict(self) -> dict[str, Any]:
@@ -41,10 +41,10 @@ class CreateScimTokenResponse:
 
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
-        from ..models.schema_1362 import Schema1362
+        from ..models.schema_1363 import Schema1363
 
         d = dict(src_dict)
-        token = Schema1362.from_dict(d.pop("token"))
+        token = Schema1363.from_dict(d.pop("token"))
 
         raw_token = d.pop("rawToken")
 

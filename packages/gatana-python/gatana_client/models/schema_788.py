@@ -5,12 +5,12 @@ from typing import TYPE_CHECKING, Any, TypeVar
 
 from attrs import define as _attrs_define
 
-from ..models.schema_789 import Schema789
 from ..types import UNSET, Unset
 
 if TYPE_CHECKING:
-    from ..models.schema_790 import Schema790
-    from ..models.schema_793 import Schema793
+    from ..models.schema_789 import Schema789
+    from ..models.schema_796 import Schema796
+    from ..models.schema_797 import Schema797
 
 
 T = TypeVar("T", bound="Schema788")
@@ -18,60 +18,75 @@ T = TypeVar("T", bound="Schema788")
 
 @_attrs_define
 class Schema788:
-    """
+    """Built-in protections of the server. A missing protection is off
+
     Attributes:
-        mode (Schema789):
-        settings (Schema793):
-        actions (Schema790 | Unset): Actions for On mode. Missing targets use organization defaults or built-in values
+        secrets (Schema789 | Unset):
+        pii (Schema796 | Unset):
+        injection (Schema797 | Unset):
     """
 
-    mode: Schema789
-    settings: Schema793
-    actions: Schema790 | Unset = UNSET
+    secrets: Schema789 | Unset = UNSET
+    pii: Schema796 | Unset = UNSET
+    injection: Schema797 | Unset = UNSET
 
     def to_dict(self) -> dict[str, Any]:
-        mode = self.mode.value
+        secrets: dict[str, Any] | Unset = UNSET
+        if not isinstance(self.secrets, Unset):
+            secrets = self.secrets.to_dict()
 
-        settings = self.settings.to_dict()
+        pii: dict[str, Any] | Unset = UNSET
+        if not isinstance(self.pii, Unset):
+            pii = self.pii.to_dict()
 
-        actions: dict[str, Any] | Unset = UNSET
-        if not isinstance(self.actions, Unset):
-            actions = self.actions.to_dict()
+        injection: dict[str, Any] | Unset = UNSET
+        if not isinstance(self.injection, Unset):
+            injection = self.injection.to_dict()
 
         field_dict: dict[str, Any] = {}
 
-        field_dict.update(
-            {
-                "mode": mode,
-                "settings": settings,
-            }
-        )
-        if actions is not UNSET:
-            field_dict["actions"] = actions
+        field_dict.update({})
+        if secrets is not UNSET:
+            field_dict["secrets"] = secrets
+        if pii is not UNSET:
+            field_dict["pii"] = pii
+        if injection is not UNSET:
+            field_dict["injection"] = injection
 
         return field_dict
 
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
-        from ..models.schema_790 import Schema790
-        from ..models.schema_793 import Schema793
+        from ..models.schema_789 import Schema789
+        from ..models.schema_796 import Schema796
+        from ..models.schema_797 import Schema797
 
         d = dict(src_dict)
-        mode = Schema789(d.pop("mode"))
-
-        settings = Schema793.from_dict(d.pop("settings"))
-
-        _actions = d.pop("actions", UNSET)
-        actions: Schema790 | Unset
-        if isinstance(_actions, Unset):
-            actions = UNSET
+        _secrets = d.pop("secrets", UNSET)
+        secrets: Schema789 | Unset
+        if isinstance(_secrets, Unset):
+            secrets = UNSET
         else:
-            actions = Schema790.from_dict(_actions)
+            secrets = Schema789.from_dict(_secrets)
+
+        _pii = d.pop("pii", UNSET)
+        pii: Schema796 | Unset
+        if isinstance(_pii, Unset):
+            pii = UNSET
+        else:
+            pii = Schema796.from_dict(_pii)
+
+        _injection = d.pop("injection", UNSET)
+        injection: Schema797 | Unset
+        if isinstance(_injection, Unset):
+            injection = UNSET
+        else:
+            injection = Schema797.from_dict(_injection)
 
         schema_788 = cls(
-            mode=mode,
-            settings=settings,
-            actions=actions,
+            secrets=secrets,
+            pii=pii,
+            injection=injection,
         )
 
         return schema_788

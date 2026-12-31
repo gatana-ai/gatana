@@ -18,7 +18,7 @@ class GetUserMeResponse:
     """
     Attributes:
         user (Schema566): The authenticated user
-        identities (list[UserIdentity]): Sign-in identities linked to the user
+        identities (list[UserIdentity]): Identities linked to the user
     """
 
     user: Schema566

@@ -1,62 +1,74 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import Any, TypeVar
+from typing import TYPE_CHECKING, Any, TypeVar
 
 from attrs import define as _attrs_define
 
-from ..models.protection_on_action import ProtectionOnAction
-from ..models.protection_value_source import ProtectionValueSource
-from ..models.schema_802 import Schema802
+from ..types import UNSET, Unset
+
+if TYPE_CHECKING:
+    from ..models.schema_802 import Schema802
+    from ..models.schema_804 import Schema804
+
 
 T = TypeVar("T", bound="Schema801")
 
 
 @_attrs_define
 class Schema801:
-    """
+    """Actions for each supported target in On mode, regardless of the current mode
+
     Attributes:
-        action (ProtectionOnAction):
-        source (ProtectionValueSource):
-        inherited (Schema802):
+        arguments (Schema802 | Unset):
+        result (Schema804 | Unset):
     """
 
-    action: ProtectionOnAction
-    source: ProtectionValueSource
-    inherited: Schema802
+    arguments: Schema802 | Unset = UNSET
+    result: Schema804 | Unset = UNSET
 
     def to_dict(self) -> dict[str, Any]:
-        action = self.action.value
+        arguments: dict[str, Any] | Unset = UNSET
+        if not isinstance(self.arguments, Unset):
+            arguments = self.arguments.to_dict()
 
-        source = self.source.value
-
-        inherited = self.inherited.value
+        result: dict[str, Any] | Unset = UNSET
+        if not isinstance(self.result, Unset):
+            result = self.result.to_dict()
 
         field_dict: dict[str, Any] = {}
 
-        field_dict.update(
-            {
-                "action": action,
-                "source": source,
-                "inherited": inherited,
-            }
-        )
+        field_dict.update({})
+        if arguments is not UNSET:
+            field_dict["arguments"] = arguments
+        if result is not UNSET:
+            field_dict["result"] = result
 
         return field_dict
 
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+        from ..models.schema_802 import Schema802
+        from ..models.schema_804 import Schema804
+
         d = dict(src_dict)
-        action = ProtectionOnAction(d.pop("action"))
+        _arguments = d.pop("arguments", UNSET)
+        arguments: Schema802 | Unset
+        if isinstance(_arguments, Unset):
+            arguments = UNSET
+        else:
+            arguments = Schema802.from_dict(_arguments)
 
-        source = ProtectionValueSource(d.pop("source"))
-
-        inherited = Schema802(d.pop("inherited"))
+        _result = d.pop("result", UNSET)
+        result: Schema804 | Unset
+        if isinstance(_result, Unset):
+            result = UNSET
+        else:
+            result = Schema804.from_dict(_result)
 
         schema_801 = cls(
-            action=action,
-            source=source,
-            inherited=inherited,
+            arguments=arguments,
+            result=result,
         )
 
         return schema_801

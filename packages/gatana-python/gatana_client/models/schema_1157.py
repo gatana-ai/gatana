@@ -6,8 +6,7 @@ from typing import TYPE_CHECKING, Any, TypeVar
 from attrs import define as _attrs_define
 
 if TYPE_CHECKING:
-    from ..models.team_member import TeamMember
-    from ..models.user import User
+    from ..models.team_with_member_count import TeamWithMemberCount
 
 
 T = TypeVar("T", bound="Schema1157")
@@ -17,24 +16,19 @@ T = TypeVar("T", bound="Schema1157")
 class Schema1157:
     """
     Attributes:
-        member (TeamMember):
-        user (User):
+        team (TeamWithMemberCount):
     """
 
-    member: TeamMember
-    user: User
+    team: TeamWithMemberCount
 
     def to_dict(self) -> dict[str, Any]:
-        member = self.member.to_dict()
-
-        user = self.user.to_dict()
+        team = self.team.to_dict()
 
         field_dict: dict[str, Any] = {}
 
         field_dict.update(
             {
-                "member": member,
-                "user": user,
+                "team": team,
             }
         )
 
@@ -42,17 +36,13 @@ class Schema1157:
 
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
-        from ..models.team_member import TeamMember
-        from ..models.user import User
+        from ..models.team_with_member_count import TeamWithMemberCount
 
         d = dict(src_dict)
-        member = TeamMember.from_dict(d.pop("member"))
-
-        user = User.from_dict(d.pop("user"))
+        team = TeamWithMemberCount.from_dict(d.pop("team"))
 
         schema_1157 = cls(
-            member=member,
-            user=user,
+            team=team,
         )
 
         return schema_1157

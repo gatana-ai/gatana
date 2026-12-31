@@ -5,7 +5,7 @@ from typing import Any, TypeVar
 
 from attrs import define as _attrs_define
 
-from ..models.schema_590 import Schema590
+from ..models.schema_591 import Schema591
 
 T = TypeVar("T", bound="UserIdentity")
 
@@ -16,16 +16,18 @@ class UserIdentity:
     Attributes:
         tenant_id (float): ID of the tenant that owns the identity
         external_id (str): Identifier of the user at the identity provider
+        issuer (str): URL of the issuer that signed the identity assertion, or an empty string for the other types
         user_id (str): ID of the user the identity belongs to
-        type_ (Schema590): Type of the identity: external-oidc, external-saml, or native
+        type_ (Schema591): Type of the identity: external-oidc, external-saml, native, or identity-assertion
         created_at (str): Time when the identity was created
         updated_at (str): Time when the identity was last updated
     """
 
     tenant_id: float
     external_id: str
+    issuer: str
     user_id: str
-    type_: Schema590
+    type_: Schema591
     created_at: str
     updated_at: str
 
@@ -33,6 +35,8 @@ class UserIdentity:
         tenant_id = self.tenant_id
 
         external_id = self.external_id
+
+        issuer = self.issuer
 
         user_id = self.user_id
 
@@ -48,6 +52,7 @@ class UserIdentity:
             {
                 "tenantId": tenant_id,
                 "externalId": external_id,
+                "issuer": issuer,
                 "userId": user_id,
                 "type": type_,
                 "createdAt": created_at,
@@ -64,9 +69,11 @@ class UserIdentity:
 
         external_id = d.pop("externalId")
 
+        issuer = d.pop("issuer")
+
         user_id = d.pop("userId")
 
-        type_ = Schema590(d.pop("type"))
+        type_ = Schema591(d.pop("type"))
 
         created_at = d.pop("createdAt")
 
@@ -75,6 +82,7 @@ class UserIdentity:
         user_identity = cls(
             tenant_id=tenant_id,
             external_id=external_id,
+            issuer=issuer,
             user_id=user_id,
             type_=type_,
             created_at=created_at,

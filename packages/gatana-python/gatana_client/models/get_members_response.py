@@ -6,8 +6,8 @@ from typing import TYPE_CHECKING, Any, TypeVar
 from attrs import define as _attrs_define
 
 if TYPE_CHECKING:
-    from ..models.schema_881_item import Schema881Item
     from ..models.schema_882_item import Schema882Item
+    from ..models.schema_883_item import Schema883Item
 
 
 T = TypeVar("T", bound="GetMembersResponse")
@@ -17,23 +17,23 @@ T = TypeVar("T", bound="GetMembersResponse")
 class GetMembersResponse:
     """
     Attributes:
-        teams (list[Schema881Item]):
-        users (list[Schema882Item]):
+        teams (list[Schema882Item]):
+        users (list[Schema883Item]):
     """
 
-    teams: list[Schema881Item]
-    users: list[Schema882Item]
+    teams: list[Schema882Item]
+    users: list[Schema883Item]
 
     def to_dict(self) -> dict[str, Any]:
         teams = []
-        for componentsschemas_schema881_item_data in self.teams:
-            componentsschemas_schema881_item = componentsschemas_schema881_item_data.to_dict()
-            teams.append(componentsschemas_schema881_item)
+        for componentsschemas_schema882_item_data in self.teams:
+            componentsschemas_schema882_item = componentsschemas_schema882_item_data.to_dict()
+            teams.append(componentsschemas_schema882_item)
 
         users = []
-        for componentsschemas_schema882_item_data in self.users:
-            componentsschemas_schema882_item = componentsschemas_schema882_item_data.to_dict()
-            users.append(componentsschemas_schema882_item)
+        for componentsschemas_schema883_item_data in self.users:
+            componentsschemas_schema883_item = componentsschemas_schema883_item_data.to_dict()
+            users.append(componentsschemas_schema883_item)
 
         field_dict: dict[str, Any] = {}
 
@@ -48,23 +48,23 @@ class GetMembersResponse:
 
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
-        from ..models.schema_881_item import Schema881Item
         from ..models.schema_882_item import Schema882Item
+        from ..models.schema_883_item import Schema883Item
 
         d = dict(src_dict)
         teams = []
         _teams = d.pop("teams")
-        for componentsschemas_schema881_item_data in _teams:
-            componentsschemas_schema881_item = Schema881Item.from_dict(componentsschemas_schema881_item_data)
+        for componentsschemas_schema882_item_data in _teams:
+            componentsschemas_schema882_item = Schema882Item.from_dict(componentsschemas_schema882_item_data)
 
-            teams.append(componentsschemas_schema881_item)
+            teams.append(componentsschemas_schema882_item)
 
         users = []
         _users = d.pop("users")
-        for componentsschemas_schema882_item_data in _users:
-            componentsschemas_schema882_item = Schema882Item.from_dict(componentsschemas_schema882_item_data)
+        for componentsschemas_schema883_item_data in _users:
+            componentsschemas_schema883_item = Schema883Item.from_dict(componentsschemas_schema883_item_data)
 
-            users.append(componentsschemas_schema882_item)
+            users.append(componentsschemas_schema883_item)
 
         get_members_response = cls(
             teams=teams,

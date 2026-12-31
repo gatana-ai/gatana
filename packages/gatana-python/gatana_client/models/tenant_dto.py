@@ -6,18 +6,18 @@ from typing import TYPE_CHECKING, Any, Literal, TypeVar, cast
 from attrs import define as _attrs_define
 
 from ..models.schema_502 import Schema502
-from ..models.schema_968 import Schema968
-from ..models.schema_972 import Schema972
-from ..models.schema_992 import Schema992
+from ..models.schema_969 import Schema969
+from ..models.schema_973 import Schema973
 from ..models.schema_993 import Schema993
+from ..models.schema_994 import Schema994
 
 if TYPE_CHECKING:
     from ..models.assistant_llm_configuration_status import AssistantLlmConfigurationStatus
     from ..models.protection_defaults import ProtectionDefaults
-    from ..models.schema_974 import Schema974
     from ..models.schema_975 import Schema975
     from ..models.schema_976 import Schema976
-    from ..models.schema_1019 import Schema1019
+    from ..models.schema_977 import Schema977
+    from ..models.schema_1020 import Schema1020
     from ..models.tenant_oidc_configuration import TenantOidcConfiguration
     from ..models.tenant_saml_configuration import TenantSamlConfiguration
 
@@ -54,16 +54,16 @@ class TenantDto:
             the threshold
         code_mode_auto_trigger_threshold (int | None): Number of tools above which code mode is enabled automatically,
             or null for the default
-        output_compression_ai_model (Schema968): Model variant used for AI-based output compression
+        output_compression_ai_model (Schema969): Model variant used for AI-based output compression
         member_default_role (Literal['none'] | Schema502): Default server role for members, or "none" for no default
             access
         is_owner_all_tools_over_mcp_enabled (bool): Send all organization tools to owner MCP clients. When disabled,
             include only servers the owner has permission to use
-        mcp_audit_log_level (Schema972):
+        mcp_audit_log_level (Schema973):
         mcp_audit_logging_include_protocol_messages (bool): Whether MCP audit log entries include the protocol messages
-        default_resource_limits (Schema974):
-        default_resource_requests (Schema975):
-        deployment_resource_limits (Schema976):
+        default_resource_limits (Schema975):
+        default_resource_requests (Schema976):
+        deployment_resource_limits (Schema977):
         deployment_storage_quota (str): Total size of persistent volumes the organization may claim across its
             deployments, in Kubernetes quantity format (e.g. "20Gi"). This caps what may be claimed/allocated and not what
             is written/used.
@@ -83,8 +83,8 @@ class TenantDto:
         assistant_daily_token_limit (int | None): Maximum number of AI assistant tokens the tenant may spend per day, or
             null for the default
         is_scim_enabled (bool): Whether SCIM provisioning is enabled
-        scim_group_delete_behavior (Schema992): What happens to a team when its SCIM group is deleted
-        scim_user_delete_behavior (Schema993): What happens to a user when it is deleted through SCIM
+        scim_group_delete_behavior (Schema993): What happens to a team when its SCIM group is deleted
+        scim_user_delete_behavior (Schema994): What happens to a user when it is deleted through SCIM
         protection_defaults (ProtectionDefaults): Organization protection defaults. Actions and settings apply to
             servers without their own values. An update replaces all defaults
         is_gatehouse_enabled (bool): Whether the Gatehouse is on for the organization. The installation switch must also
@@ -95,7 +95,7 @@ class TenantDto:
         assistant_llm_configuration_status (AssistantLlmConfigurationStatus | None): The organization's own model
             endpoint for the assistant without its credentials, or null when none is stored
         logo (str): The logo shown in the sidebar as a base64 data: URL, or empty when there is none
-        identity_provider_logos (Schema1019): Sign-in button logos by provider type. Each value is a base64 data URL or
+        identity_provider_logos (Schema1020): Sign-in button logos by provider type. Each value is a base64 data URL or
             an empty string
     """
 
@@ -117,14 +117,14 @@ class TenantDto:
     is_output_compression_ai_enabled: bool
     is_code_mode_auto_trigger_enabled: bool
     code_mode_auto_trigger_threshold: int | None
-    output_compression_ai_model: Schema968
+    output_compression_ai_model: Schema969
     member_default_role: Literal["none"] | Schema502
     is_owner_all_tools_over_mcp_enabled: bool
-    mcp_audit_log_level: Schema972
+    mcp_audit_log_level: Schema973
     mcp_audit_logging_include_protocol_messages: bool
-    default_resource_limits: Schema974
-    default_resource_requests: Schema975
-    deployment_resource_limits: Schema976
+    default_resource_limits: Schema975
+    default_resource_requests: Schema976
+    deployment_resource_limits: Schema977
     deployment_storage_quota: str
     is_assistant_enabled: bool
     is_assistant_byok_enabled: bool
@@ -135,15 +135,15 @@ class TenantDto:
     assistant_conversation_sharing_accepted_by: None | str
     assistant_daily_token_limit: int | None
     is_scim_enabled: bool
-    scim_group_delete_behavior: Schema992
-    scim_user_delete_behavior: Schema993
+    scim_group_delete_behavior: Schema993
+    scim_user_delete_behavior: Schema994
     protection_defaults: ProtectionDefaults
     is_gatehouse_enabled: bool
     is_enterprise_managed_authorization_enabled: bool
     trusted_issuers: list[str]
     assistant_llm_configuration_status: AssistantLlmConfigurationStatus | None
     logo: str
-    identity_provider_logos: Schema1019
+    identity_provider_logos: Schema1020
 
     def to_dict(self) -> dict[str, Any]:
         from ..models.assistant_llm_configuration_status import AssistantLlmConfigurationStatus
@@ -320,10 +320,10 @@ class TenantDto:
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
         from ..models.assistant_llm_configuration_status import AssistantLlmConfigurationStatus
         from ..models.protection_defaults import ProtectionDefaults
-        from ..models.schema_974 import Schema974
         from ..models.schema_975 import Schema975
         from ..models.schema_976 import Schema976
-        from ..models.schema_1019 import Schema1019
+        from ..models.schema_977 import Schema977
+        from ..models.schema_1020 import Schema1020
         from ..models.tenant_oidc_configuration import TenantOidcConfiguration
         from ..models.tenant_saml_configuration import TenantSamlConfiguration
 
@@ -340,9 +340,9 @@ class TenantDto:
             try:
                 if not isinstance(data, dict):
                     raise TypeError()
-                componentsschemas_schema929_type_0 = TenantOidcConfiguration.from_dict(data)
+                componentsschemas_schema930_type_0 = TenantOidcConfiguration.from_dict(data)
 
-                return componentsschemas_schema929_type_0
+                return componentsschemas_schema930_type_0
             except (TypeError, ValueError, AttributeError, KeyError):
                 pass
             return cast(None | TenantOidcConfiguration, data)
@@ -355,9 +355,9 @@ class TenantDto:
             try:
                 if not isinstance(data, dict):
                     raise TypeError()
-                componentsschemas_schema943_type_0 = TenantSamlConfiguration.from_dict(data)
+                componentsschemas_schema944_type_0 = TenantSamlConfiguration.from_dict(data)
 
-                return componentsschemas_schema943_type_0
+                return componentsschemas_schema944_type_0
             except (TypeError, ValueError, AttributeError, KeyError):
                 pass
             return cast(None | TenantSamlConfiguration, data)
@@ -397,37 +397,37 @@ class TenantDto:
             d.pop("codeModeAutoTriggerThreshold")
         )
 
-        output_compression_ai_model = Schema968(d.pop("outputCompressionAiModel"))
+        output_compression_ai_model = Schema969(d.pop("outputCompressionAiModel"))
 
         def _parse_member_default_role(data: object) -> Literal["none"] | Schema502:
             try:
                 if not isinstance(data, str):
                     raise TypeError()
-                componentsschemas_schema969_type_0 = Schema502(data)
+                componentsschemas_schema970_type_0 = Schema502(data)
 
-                return componentsschemas_schema969_type_0
+                return componentsschemas_schema970_type_0
             except (TypeError, ValueError, AttributeError, KeyError):
                 pass
-            componentsschemas_schema969_type_1 = cast(Literal["none"], data)
-            if componentsschemas_schema969_type_1 != "none":
+            componentsschemas_schema970_type_1 = cast(Literal["none"], data)
+            if componentsschemas_schema970_type_1 != "none":
                 raise ValueError(
-                    f"/components/schemas/__schema969_type_1 must match const 'none', got '{componentsschemas_schema969_type_1}'"
+                    f"/components/schemas/__schema970_type_1 must match const 'none', got '{componentsschemas_schema970_type_1}'"
                 )
-            return componentsschemas_schema969_type_1
+            return componentsschemas_schema970_type_1
 
         member_default_role = _parse_member_default_role(d.pop("memberDefaultRole"))
 
         is_owner_all_tools_over_mcp_enabled = d.pop("isOwnerAllToolsOverMcpEnabled")
 
-        mcp_audit_log_level = Schema972(d.pop("mcpAuditLogLevel"))
+        mcp_audit_log_level = Schema973(d.pop("mcpAuditLogLevel"))
 
         mcp_audit_logging_include_protocol_messages = d.pop("mcpAuditLoggingIncludeProtocolMessages")
 
-        default_resource_limits = Schema974.from_dict(d.pop("defaultResourceLimits"))
+        default_resource_limits = Schema975.from_dict(d.pop("defaultResourceLimits"))
 
-        default_resource_requests = Schema975.from_dict(d.pop("defaultResourceRequests"))
+        default_resource_requests = Schema976.from_dict(d.pop("defaultResourceRequests"))
 
-        deployment_resource_limits = Schema976.from_dict(d.pop("deploymentResourceLimits"))
+        deployment_resource_limits = Schema977.from_dict(d.pop("deploymentResourceLimits"))
 
         deployment_storage_quota = d.pop("deploymentStorageQuota")
 
@@ -482,9 +482,9 @@ class TenantDto:
 
         is_scim_enabled = d.pop("isScimEnabled")
 
-        scim_group_delete_behavior = Schema992(d.pop("scimGroupDeleteBehavior"))
+        scim_group_delete_behavior = Schema993(d.pop("scimGroupDeleteBehavior"))
 
-        scim_user_delete_behavior = Schema993(d.pop("scimUserDeleteBehavior"))
+        scim_user_delete_behavior = Schema994(d.pop("scimUserDeleteBehavior"))
 
         protection_defaults = ProtectionDefaults.from_dict(d.pop("protectionDefaults"))
 
@@ -500,9 +500,9 @@ class TenantDto:
             try:
                 if not isinstance(data, dict):
                     raise TypeError()
-                componentsschemas_schema1005_type_0 = AssistantLlmConfigurationStatus.from_dict(data)
+                componentsschemas_schema1006_type_0 = AssistantLlmConfigurationStatus.from_dict(data)
 
-                return componentsschemas_schema1005_type_0
+                return componentsschemas_schema1006_type_0
             except (TypeError, ValueError, AttributeError, KeyError):
                 pass
             return cast(AssistantLlmConfigurationStatus | None, data)
@@ -513,7 +513,7 @@ class TenantDto:
 
         logo = d.pop("logo")
 
-        identity_provider_logos = Schema1019.from_dict(d.pop("identityProviderLogos"))
+        identity_provider_logos = Schema1020.from_dict(d.pop("identityProviderLogos"))
 
         tenant_dto = cls(
             id=id,

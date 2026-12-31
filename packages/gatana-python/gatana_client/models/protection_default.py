@@ -5,12 +5,12 @@ from typing import TYPE_CHECKING, Any, TypeVar
 
 from attrs import define as _attrs_define
 
-from ..models.schema_995 import Schema995
+from ..models.schema_996 import Schema996
 from ..types import UNSET, Unset
 
 if TYPE_CHECKING:
-    from ..models.schema_996 import Schema996
     from ..models.schema_997 import Schema997
+    from ..models.schema_998 import Schema998
 
 
 T = TypeVar("T", bound="ProtectionDefault")
@@ -20,14 +20,14 @@ T = TypeVar("T", bound="ProtectionDefault")
 class ProtectionDefault:
     """
     Attributes:
-        mode (Schema995 | Unset):
-        actions (Schema996 | Unset): Actions for On mode. Missing targets use organization defaults or built-in values
-        settings (Schema997 | Unset):
+        mode (Schema996 | Unset):
+        actions (Schema997 | Unset): Actions for On mode. Missing targets use organization defaults or built-in values
+        settings (Schema998 | Unset):
     """
 
-    mode: Schema995 | Unset = UNSET
-    actions: Schema996 | Unset = UNSET
-    settings: Schema997 | Unset = UNSET
+    mode: Schema996 | Unset = UNSET
+    actions: Schema997 | Unset = UNSET
+    settings: Schema998 | Unset = UNSET
 
     def to_dict(self) -> dict[str, Any]:
         mode: str | Unset = UNSET
@@ -56,30 +56,30 @@ class ProtectionDefault:
 
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
-        from ..models.schema_996 import Schema996
         from ..models.schema_997 import Schema997
+        from ..models.schema_998 import Schema998
 
         d = dict(src_dict)
         _mode = d.pop("mode", UNSET)
-        mode: Schema995 | Unset
+        mode: Schema996 | Unset
         if isinstance(_mode, Unset):
             mode = UNSET
         else:
-            mode = Schema995(_mode)
+            mode = Schema996(_mode)
 
         _actions = d.pop("actions", UNSET)
-        actions: Schema996 | Unset
+        actions: Schema997 | Unset
         if isinstance(_actions, Unset):
             actions = UNSET
         else:
-            actions = Schema996.from_dict(_actions)
+            actions = Schema997.from_dict(_actions)
 
         _settings = d.pop("settings", UNSET)
-        settings: Schema997 | Unset
+        settings: Schema998 | Unset
         if isinstance(_settings, Unset):
             settings = UNSET
         else:
-            settings = Schema997.from_dict(_settings)
+            settings = Schema998.from_dict(_settings)
 
         protection_default = cls(
             mode=mode,

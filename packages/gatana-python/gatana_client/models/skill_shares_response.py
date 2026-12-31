@@ -6,10 +6,10 @@ from typing import TYPE_CHECKING, Any, TypeVar, cast
 from attrs import define as _attrs_define
 
 if TYPE_CHECKING:
-    from ..models.schema_1506 import Schema1506
-    from ..models.schema_1509 import Schema1509
-    from ..models.schema_1511 import Schema1511
-    from ..models.schema_1513 import Schema1513
+    from ..models.schema_1507 import Schema1507
+    from ..models.schema_1510 import Schema1510
+    from ..models.schema_1512 import Schema1512
+    from ..models.schema_1514 import Schema1514
 
 
 T = TypeVar("T", bound="SkillSharesResponse")
@@ -19,38 +19,38 @@ T = TypeVar("T", bound="SkillSharesResponse")
 class SkillSharesResponse:
     """
     Attributes:
-        users (list[Schema1506]): User accounts with access, oldest share first
-        teams (list[Schema1509]): Teams with access, oldest share first; every member of a team has it
-        servers (list[Schema1511]): Servers in order of attachment, oldest first. Server access grants read access to
+        users (list[Schema1507]): User accounts with access, oldest share first
+        teams (list[Schema1510]): Teams with access, oldest share first; every member of a team has it
+        servers (list[Schema1512]): Servers in order of attachment, oldest first. Server access grants read access to
             the skill
-        inherited (None | Schema1513): The collection's shares, which apply to this skill as well; null at root
+        inherited (None | Schema1514): The collection's shares, which apply to this skill as well; null at root
     """
 
-    users: list[Schema1506]
-    teams: list[Schema1509]
-    servers: list[Schema1511]
-    inherited: None | Schema1513
+    users: list[Schema1507]
+    teams: list[Schema1510]
+    servers: list[Schema1512]
+    inherited: None | Schema1514
 
     def to_dict(self) -> dict[str, Any]:
-        from ..models.schema_1513 import Schema1513
+        from ..models.schema_1514 import Schema1514
 
         users = []
-        for componentsschemas_schema1505_item_data in self.users:
-            componentsschemas_schema1505_item = componentsschemas_schema1505_item_data.to_dict()
-            users.append(componentsschemas_schema1505_item)
+        for componentsschemas_schema1506_item_data in self.users:
+            componentsschemas_schema1506_item = componentsschemas_schema1506_item_data.to_dict()
+            users.append(componentsschemas_schema1506_item)
 
         teams = []
-        for componentsschemas_schema1508_item_data in self.teams:
-            componentsschemas_schema1508_item = componentsschemas_schema1508_item_data.to_dict()
-            teams.append(componentsschemas_schema1508_item)
+        for componentsschemas_schema1509_item_data in self.teams:
+            componentsschemas_schema1509_item = componentsschemas_schema1509_item_data.to_dict()
+            teams.append(componentsschemas_schema1509_item)
 
         servers = []
-        for componentsschemas_schema1510_item_data in self.servers:
-            componentsschemas_schema1510_item = componentsschemas_schema1510_item_data.to_dict()
-            servers.append(componentsschemas_schema1510_item)
+        for componentsschemas_schema1511_item_data in self.servers:
+            componentsschemas_schema1511_item = componentsschemas_schema1511_item_data.to_dict()
+            servers.append(componentsschemas_schema1511_item)
 
         inherited: dict[str, Any] | None
-        if isinstance(self.inherited, Schema1513):
+        if isinstance(self.inherited, Schema1514):
             inherited = self.inherited.to_dict()
         else:
             inherited = self.inherited
@@ -70,45 +70,45 @@ class SkillSharesResponse:
 
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
-        from ..models.schema_1506 import Schema1506
-        from ..models.schema_1509 import Schema1509
-        from ..models.schema_1511 import Schema1511
-        from ..models.schema_1513 import Schema1513
+        from ..models.schema_1507 import Schema1507
+        from ..models.schema_1510 import Schema1510
+        from ..models.schema_1512 import Schema1512
+        from ..models.schema_1514 import Schema1514
 
         d = dict(src_dict)
         users = []
         _users = d.pop("users")
-        for componentsschemas_schema1505_item_data in _users:
-            componentsschemas_schema1505_item = Schema1506.from_dict(componentsschemas_schema1505_item_data)
+        for componentsschemas_schema1506_item_data in _users:
+            componentsschemas_schema1506_item = Schema1507.from_dict(componentsschemas_schema1506_item_data)
 
-            users.append(componentsschemas_schema1505_item)
+            users.append(componentsschemas_schema1506_item)
 
         teams = []
         _teams = d.pop("teams")
-        for componentsschemas_schema1508_item_data in _teams:
-            componentsschemas_schema1508_item = Schema1509.from_dict(componentsschemas_schema1508_item_data)
+        for componentsschemas_schema1509_item_data in _teams:
+            componentsschemas_schema1509_item = Schema1510.from_dict(componentsschemas_schema1509_item_data)
 
-            teams.append(componentsschemas_schema1508_item)
+            teams.append(componentsschemas_schema1509_item)
 
         servers = []
         _servers = d.pop("servers")
-        for componentsschemas_schema1510_item_data in _servers:
-            componentsschemas_schema1510_item = Schema1511.from_dict(componentsschemas_schema1510_item_data)
+        for componentsschemas_schema1511_item_data in _servers:
+            componentsschemas_schema1511_item = Schema1512.from_dict(componentsschemas_schema1511_item_data)
 
-            servers.append(componentsschemas_schema1510_item)
+            servers.append(componentsschemas_schema1511_item)
 
-        def _parse_inherited(data: object) -> None | Schema1513:
+        def _parse_inherited(data: object) -> None | Schema1514:
             if data is None:
                 return data
             try:
                 if not isinstance(data, dict):
                     raise TypeError()
-                componentsschemas_schema1512_type_0 = Schema1513.from_dict(data)
+                componentsschemas_schema1513_type_0 = Schema1514.from_dict(data)
 
-                return componentsschemas_schema1512_type_0
+                return componentsschemas_schema1513_type_0
             except (TypeError, ValueError, AttributeError, KeyError):
                 pass
-            return cast(None | Schema1513, data)
+            return cast(None | Schema1514, data)
 
         inherited = _parse_inherited(d.pop("inherited"))
 

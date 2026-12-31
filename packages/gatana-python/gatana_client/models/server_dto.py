@@ -5,20 +5,20 @@ from typing import TYPE_CHECKING, Any, TypeVar, cast
 
 from attrs import define as _attrs_define
 
-from ..models.schema_764 import Schema764
-from ..models.schema_781 import Schema781
+from ..models.schema_765 import Schema765
+from ..models.schema_782 import Schema782
 
 if TYPE_CHECKING:
     from ..models.email_transport_config_output import EmailTransportConfigOutput
     from ..models.hosted_transport_config_output import HostedTransportConfigOutput
     from ..models.http_streaming_transport_config_output import HttpStreamingTransportConfigOutput
     from ..models.open_api_transport_config_output import OpenApiTransportConfigOutput
-    from ..models.schema_623 import Schema623
-    from ..models.schema_671 import Schema671
-    from ..models.schema_772 import Schema772
-    from ..models.schema_783 import Schema783
-    from ..models.schema_787 import Schema787
-    from ..models.schema_799 import Schema799
+    from ..models.schema_624 import Schema624
+    from ..models.schema_672 import Schema672
+    from ..models.schema_773 import Schema773
+    from ..models.schema_784 import Schema784
+    from ..models.schema_788 import Schema788
+    from ..models.schema_800 import Schema800
     from ..models.server_info import ServerInfo
     from ..models.server_o_auth_client_configuration import ServerOAuthClientConfiguration
     from ..models.server_o_auth_metadata import ServerOAuthMetadata
@@ -37,19 +37,19 @@ class ServerDto:
         slug (str): URL-friendly name of the server, unique within the tenant
         tenant_id (str): ID of the tenant that owns the server
         description (str): Human-readable description of the server
-        authorization (Schema623):
+        authorization (Schema624):
         transport_config (EmailTransportConfigOutput | HostedTransportConfigOutput | HttpStreamingTransportConfigOutput
-            | OpenApiTransportConfigOutput | Schema671 | SseTransportConfigOutput | StdioTransportConfigOutput): Transport
+            | OpenApiTransportConfigOutput | Schema672 | SseTransportConfigOutput | StdioTransportConfigOutput): Transport
             configuration used to connect to the server
         oauth_client_configuration (None | ServerOAuthClientConfiguration): OAuth client configuration, or null when not
             configured
         oauth_metadata (None | ServerOAuthMetadata): Discovered OAuth metadata, or null when not discovered
-        visibility (Schema764):
+        visibility (Schema765):
         is_enabled (bool): Whether the server is enabled
         last_tool_refresh_at (None | str): Time of the last tool refresh, or null if tools were never refreshed
         mcp_protocol_version (str): Last detected MCP protocol version, or an empty string if unknown
         mcp_protocol_detected_at (None | str): Time of the last MCP protocol detection, or null if unknown
-        mcp_capabilities (None | Schema772): MCP capabilities from the last tool refresh. Extensions appear under
+        mcp_capabilities (None | Schema773): MCP capabilities from the last tool refresh. Extensions appear under
             "extensions". Null if no capabilities were recorded
         timeout_protocol (int): Timeout in seconds for a single protocol request to the server
         timeout_total (int): Total timeout in seconds for a tool call, including progress notifications
@@ -61,16 +61,16 @@ class ServerDto:
         output_compression_threshold_bytes (int): Minimum output size in bytes before compression is applied
         is_skill_serving_enabled (bool): Whether to serve this server's MCP skills to agents with access to the server
         is_app_serving_enabled (bool): Whether clients can open MCP Apps from this server
-        code_mode_listed_tools (Schema781): Tools of this server that a Code Mode session lists for a client that
+        code_mode_listed_tools (Schema782): Tools of this server that a Code Mode session lists for a client that
             supports MCP Apps. "app-tools" lists the tools with an app. "all-tools" lists every tool. "no-tools" lists none,
             so the apps of this server do not open in Code Mode. Has an effect only when isAppServingEnabled is true and the
             server has a tool with an app
-        firewall_rules (list[Schema783]): Rules in order. Rules with a condition run before the call and the first deny
+        firewall_rules (list[Schema784]): Rules in order. Rules with a condition run before the call and the first deny
             stops it. A rule with a protection replaces the default of that protection for its tools
-        protections (Schema787): Built-in protections of the server. A missing protection is off
+        protections (Schema788): Built-in protections of the server. A missing protection is off
         created_at (str): Time when the server was created
         updated_at (str): Time when the server was last updated
-        resolved_protections (Schema799):
+        resolved_protections (Schema800):
         server_info (None | ServerInfo): Read-only. Null when the server omits metadata or uses MCP before 2026-07-28
         has_apps (bool): Read-only. True if an enabled tool visible to models opens an MCP App
         has_skills (bool): Read-only. True if the server has an attached skill or published one at the last tool refresh
@@ -80,24 +80,24 @@ class ServerDto:
     slug: str
     tenant_id: str
     description: str
-    authorization: Schema623
+    authorization: Schema624
     transport_config: (
         EmailTransportConfigOutput
         | HostedTransportConfigOutput
         | HttpStreamingTransportConfigOutput
         | OpenApiTransportConfigOutput
-        | Schema671
+        | Schema672
         | SseTransportConfigOutput
         | StdioTransportConfigOutput
     )
     oauth_client_configuration: None | ServerOAuthClientConfiguration
     oauth_metadata: None | ServerOAuthMetadata
-    visibility: Schema764
+    visibility: Schema765
     is_enabled: bool
     last_tool_refresh_at: None | str
     mcp_protocol_version: str
     mcp_protocol_detected_at: None | str
-    mcp_capabilities: None | Schema772
+    mcp_capabilities: None | Schema773
     timeout_protocol: int
     timeout_total: int
     reset_timeout_on_progress_notification: bool
@@ -106,12 +106,12 @@ class ServerDto:
     output_compression_threshold_bytes: int
     is_skill_serving_enabled: bool
     is_app_serving_enabled: bool
-    code_mode_listed_tools: Schema781
-    firewall_rules: list[Schema783]
-    protections: Schema787
+    code_mode_listed_tools: Schema782
+    firewall_rules: list[Schema784]
+    protections: Schema788
     created_at: str
     updated_at: str
-    resolved_protections: Schema799
+    resolved_protections: Schema800
     server_info: None | ServerInfo
     has_apps: bool
     has_skills: bool
@@ -120,8 +120,8 @@ class ServerDto:
         from ..models.hosted_transport_config_output import HostedTransportConfigOutput
         from ..models.http_streaming_transport_config_output import HttpStreamingTransportConfigOutput
         from ..models.open_api_transport_config_output import OpenApiTransportConfigOutput
-        from ..models.schema_671 import Schema671
-        from ..models.schema_772 import Schema772
+        from ..models.schema_672 import Schema672
+        from ..models.schema_773 import Schema773
         from ..models.server_info import ServerInfo
         from ..models.server_o_auth_client_configuration import ServerOAuthClientConfiguration
         from ..models.server_o_auth_metadata import ServerOAuthMetadata
@@ -145,7 +145,7 @@ class ServerDto:
             transport_config = self.transport_config.to_dict()
         elif isinstance(self.transport_config, SseTransportConfigOutput):
             transport_config = self.transport_config.to_dict()
-        elif isinstance(self.transport_config, Schema671):
+        elif isinstance(self.transport_config, Schema672):
             transport_config = self.transport_config.to_dict()
         elif isinstance(self.transport_config, HostedTransportConfigOutput):
             transport_config = self.transport_config.to_dict()
@@ -179,7 +179,7 @@ class ServerDto:
         mcp_protocol_detected_at = self.mcp_protocol_detected_at
 
         mcp_capabilities: dict[str, Any] | None
-        if isinstance(self.mcp_capabilities, Schema772):
+        if isinstance(self.mcp_capabilities, Schema773):
             mcp_capabilities = self.mcp_capabilities.to_dict()
         else:
             mcp_capabilities = self.mcp_capabilities
@@ -203,9 +203,9 @@ class ServerDto:
         code_mode_listed_tools = self.code_mode_listed_tools.value
 
         firewall_rules = []
-        for componentsschemas_schema782_item_data in self.firewall_rules:
-            componentsschemas_schema782_item = componentsschemas_schema782_item_data.to_dict()
-            firewall_rules.append(componentsschemas_schema782_item)
+        for componentsschemas_schema783_item_data in self.firewall_rules:
+            componentsschemas_schema783_item = componentsschemas_schema783_item_data.to_dict()
+            firewall_rules.append(componentsschemas_schema783_item)
 
         protections = self.protections.to_dict()
 
@@ -271,12 +271,12 @@ class ServerDto:
         from ..models.hosted_transport_config_output import HostedTransportConfigOutput
         from ..models.http_streaming_transport_config_output import HttpStreamingTransportConfigOutput
         from ..models.open_api_transport_config_output import OpenApiTransportConfigOutput
-        from ..models.schema_623 import Schema623
-        from ..models.schema_671 import Schema671
-        from ..models.schema_772 import Schema772
-        from ..models.schema_783 import Schema783
-        from ..models.schema_787 import Schema787
-        from ..models.schema_799 import Schema799
+        from ..models.schema_624 import Schema624
+        from ..models.schema_672 import Schema672
+        from ..models.schema_773 import Schema773
+        from ..models.schema_784 import Schema784
+        from ..models.schema_788 import Schema788
+        from ..models.schema_800 import Schema800
         from ..models.server_info import ServerInfo
         from ..models.server_o_auth_client_configuration import ServerOAuthClientConfiguration
         from ..models.server_o_auth_metadata import ServerOAuthMetadata
@@ -292,7 +292,7 @@ class ServerDto:
 
         description = d.pop("description")
 
-        authorization = Schema623.from_dict(d.pop("authorization"))
+        authorization = Schema624.from_dict(d.pop("authorization"))
 
         def _parse_transport_config(
             data: object,
@@ -301,63 +301,63 @@ class ServerDto:
             | HostedTransportConfigOutput
             | HttpStreamingTransportConfigOutput
             | OpenApiTransportConfigOutput
-            | Schema671
+            | Schema672
             | SseTransportConfigOutput
             | StdioTransportConfigOutput
         ):
             try:
                 if not isinstance(data, dict):
                     raise TypeError()
-                componentsschemas_schema638_type_0 = HttpStreamingTransportConfigOutput.from_dict(data)
+                componentsschemas_schema639_type_0 = HttpStreamingTransportConfigOutput.from_dict(data)
 
-                return componentsschemas_schema638_type_0
+                return componentsschemas_schema639_type_0
             except (TypeError, ValueError, AttributeError, KeyError):
                 pass
             try:
                 if not isinstance(data, dict):
                     raise TypeError()
-                componentsschemas_schema638_type_1 = StdioTransportConfigOutput.from_dict(data)
+                componentsschemas_schema639_type_1 = StdioTransportConfigOutput.from_dict(data)
 
-                return componentsschemas_schema638_type_1
+                return componentsschemas_schema639_type_1
             except (TypeError, ValueError, AttributeError, KeyError):
                 pass
             try:
                 if not isinstance(data, dict):
                     raise TypeError()
-                componentsschemas_schema638_type_2 = SseTransportConfigOutput.from_dict(data)
+                componentsschemas_schema639_type_2 = SseTransportConfigOutput.from_dict(data)
 
-                return componentsschemas_schema638_type_2
+                return componentsschemas_schema639_type_2
             except (TypeError, ValueError, AttributeError, KeyError):
                 pass
             try:
                 if not isinstance(data, dict):
                     raise TypeError()
-                componentsschemas_schema638_type_3 = Schema671.from_dict(data)
+                componentsschemas_schema639_type_3 = Schema672.from_dict(data)
 
-                return componentsschemas_schema638_type_3
+                return componentsschemas_schema639_type_3
             except (TypeError, ValueError, AttributeError, KeyError):
                 pass
             try:
                 if not isinstance(data, dict):
                     raise TypeError()
-                componentsschemas_schema638_type_4 = HostedTransportConfigOutput.from_dict(data)
+                componentsschemas_schema639_type_4 = HostedTransportConfigOutput.from_dict(data)
 
-                return componentsschemas_schema638_type_4
+                return componentsschemas_schema639_type_4
             except (TypeError, ValueError, AttributeError, KeyError):
                 pass
             try:
                 if not isinstance(data, dict):
                     raise TypeError()
-                componentsschemas_schema638_type_5 = OpenApiTransportConfigOutput.from_dict(data)
+                componentsschemas_schema639_type_5 = OpenApiTransportConfigOutput.from_dict(data)
 
-                return componentsschemas_schema638_type_5
+                return componentsschemas_schema639_type_5
             except (TypeError, ValueError, AttributeError, KeyError):
                 pass
             if not isinstance(data, dict):
                 raise TypeError()
-            componentsschemas_schema638_type_6 = EmailTransportConfigOutput.from_dict(data)
+            componentsschemas_schema639_type_6 = EmailTransportConfigOutput.from_dict(data)
 
-            return componentsschemas_schema638_type_6
+            return componentsschemas_schema639_type_6
 
         transport_config = _parse_transport_config(d.pop("transportConfig"))
 
@@ -367,9 +367,9 @@ class ServerDto:
             try:
                 if not isinstance(data, dict):
                     raise TypeError()
-                componentsschemas_schema724_type_1 = ServerOAuthClientConfiguration.from_dict(data)
+                componentsschemas_schema725_type_1 = ServerOAuthClientConfiguration.from_dict(data)
 
-                return componentsschemas_schema724_type_1
+                return componentsschemas_schema725_type_1
             except (TypeError, ValueError, AttributeError, KeyError):
                 pass
             return cast(None | ServerOAuthClientConfiguration, data)
@@ -382,16 +382,16 @@ class ServerDto:
             try:
                 if not isinstance(data, dict):
                     raise TypeError()
-                componentsschemas_schema740_type_1 = ServerOAuthMetadata.from_dict(data)
+                componentsschemas_schema741_type_1 = ServerOAuthMetadata.from_dict(data)
 
-                return componentsschemas_schema740_type_1
+                return componentsschemas_schema741_type_1
             except (TypeError, ValueError, AttributeError, KeyError):
                 pass
             return cast(None | ServerOAuthMetadata, data)
 
         oauth_metadata = _parse_oauth_metadata(d.pop("oauthMetadata"))
 
-        visibility = Schema764(d.pop("visibility"))
+        visibility = Schema765(d.pop("visibility"))
 
         is_enabled = d.pop("isEnabled")
 
@@ -411,18 +411,18 @@ class ServerDto:
 
         mcp_protocol_detected_at = _parse_mcp_protocol_detected_at(d.pop("mcpProtocolDetectedAt"))
 
-        def _parse_mcp_capabilities(data: object) -> None | Schema772:
+        def _parse_mcp_capabilities(data: object) -> None | Schema773:
             if data is None:
                 return data
             try:
                 if not isinstance(data, dict):
                     raise TypeError()
-                componentsschemas_schema771_type_0 = Schema772.from_dict(data)
+                componentsschemas_schema772_type_0 = Schema773.from_dict(data)
 
-                return componentsschemas_schema771_type_0
+                return componentsschemas_schema772_type_0
             except (TypeError, ValueError, AttributeError, KeyError):
                 pass
-            return cast(None | Schema772, data)
+            return cast(None | Schema773, data)
 
         mcp_capabilities = _parse_mcp_capabilities(d.pop("mcpCapabilities"))
 
@@ -442,22 +442,22 @@ class ServerDto:
 
         is_app_serving_enabled = d.pop("isAppServingEnabled")
 
-        code_mode_listed_tools = Schema781(d.pop("codeModeListedTools"))
+        code_mode_listed_tools = Schema782(d.pop("codeModeListedTools"))
 
         firewall_rules = []
         _firewall_rules = d.pop("firewallRules")
-        for componentsschemas_schema782_item_data in _firewall_rules:
-            componentsschemas_schema782_item = Schema783.from_dict(componentsschemas_schema782_item_data)
+        for componentsschemas_schema783_item_data in _firewall_rules:
+            componentsschemas_schema783_item = Schema784.from_dict(componentsschemas_schema783_item_data)
 
-            firewall_rules.append(componentsschemas_schema782_item)
+            firewall_rules.append(componentsschemas_schema783_item)
 
-        protections = Schema787.from_dict(d.pop("protections"))
+        protections = Schema788.from_dict(d.pop("protections"))
 
         created_at = d.pop("createdAt")
 
         updated_at = d.pop("updatedAt")
 
-        resolved_protections = Schema799.from_dict(d.pop("resolvedProtections"))
+        resolved_protections = Schema800.from_dict(d.pop("resolvedProtections"))
 
         def _parse_server_info(data: object) -> None | ServerInfo:
             if data is None:
@@ -465,9 +465,9 @@ class ServerDto:
             try:
                 if not isinstance(data, dict):
                     raise TypeError()
-                componentsschemas_schema807_type_0 = ServerInfo.from_dict(data)
+                componentsschemas_schema808_type_0 = ServerInfo.from_dict(data)
 
-                return componentsschemas_schema807_type_0
+                return componentsschemas_schema808_type_0
             except (TypeError, ValueError, AttributeError, KeyError):
                 pass
             return cast(None | ServerInfo, data)
