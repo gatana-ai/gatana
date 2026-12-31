@@ -91,7 +91,9 @@ Set the method and the scope in `authorization`:
 | An OAuth login                    | `oauth`                    | Nothing. Gatana sends `Authorization: Bearer <token>` itself.                                                         |
 | A machine-to-machine OAuth client | `oauth-client-credentials` | Nothing. Each credential holds a client ID and secret.                                                                |
 
-Then choose `credentialsScope`:
+`token-forward` and `token-exchange` use the identity provider access token in the request or the token Gatana stored at the user's last OIDC sign-in. Set `credentialsScope` to `user`. Set `toolRefreshCredentialPolicy` to `any` or `skip`, or omit it for the default. See [Methods that use the caller's token](references/credentials.md#methods-that-use-the-callers-token).
+
+For methods that use stored credentials, choose `credentialsScope`:
 
 - `server`: one shared credential for everybody, for example a service account or a team API key.
 - `user`: each person signs in with their own account, for example email, calendar or GitHub as themselves.
@@ -158,13 +160,13 @@ Refresh the tool list after the server is enabled and has the credentials it nee
 
 To read the cached list, call `listMcpServerTools({ serverSlug })`.
 
-If the server has no tools, check that it is enabled. Check the refresh result for a credential or connection error. For `stdio` and `hosted` servers, `gatana deploy logs <slug>` shows the output of the process.
+If the server has no tools, check that it is enabled. Check the refresh result for a credential or connection error. For `stdio` and `hosted` servers, run `gatana deploy logs <slug>` to read the container logs. You need the `maintainer` role or higher.
 
 ### 8. Give access
 
 A new server is private. Its creator is its admin. Organization owners can manage it. Nobody else can use it until one of these is true:
 
-- A user or team is a member: `updateMcpServerMember({ serverSlug, memberType: 'users' | 'teams', memberId, body: { role: 'member' } })`, or `gatana server grant <slug> --account <email> | --team <name>`. `gatana server access <slug>` lists the members and the profiles. Roles: `member` calls tools, `maintainer` changes the configuration, `admin` also manages members and deletes.
+- A user or team is a member: `updateMcpServerMember({ serverSlug, memberType: 'users' | 'teams', memberId, body: { role: 'member' } })`, or `gatana server grant <slug> --account <email> | --team <name>`. `gatana server access <slug>` lists the members and the profiles. With the `member` role, you can call tools and check the deployment status. With the `maintainer` role, you can also change the server configuration and read container logs. With the `admin` role, you can also manage members and delete the server.
 - A profile that the user has includes the server.
 - The server has `visibility: "organization"`. Then every member can use it.
 - The organization base role is not `none`. Then every member has that role on every server.
@@ -244,6 +246,8 @@ Full details, OAuth setup and the per-transport table: [references/credentials.m
 | `Cannot refresh tools: no server-scoped credential exists` | Set a shared credential if the server should use one. For a user-scoped server, set `toolRefreshCredentialPolicy` to `any`, or use `skip` if the tool list needs no login. |
 | Server lists no tools                                   | Check that it is enabled, then check the refresh result. See step 7.                                                                                     |
 | `need-credentials`                                      | A credential is missing or the provider rejected it. Give the user the `authorizeUrl` if the result includes one.                                         |
+| `need-idp-token`                                        | Gatana has no identity provider token for the caller. Give the user the message so they can sign in or supply a token. See [Methods that use the caller's token](references/credentials.md#methods-that-use-the-callers-token). |
+| `oauth-client-rejected`                                 | The provider does not accept the OAuth client of this server. A new sign-in does not fix it. Give the user the message, which says what to do.            |
 | A profile lost all its servers                          | An older Gatana version got IDs in `serverIds`. Send slugs.                                                                                             |
 | A user cannot see a server                              | Check all four access reasons in step 8. An empty member list does not mean that nobody has access.                                                     |
 | The interactive view of a tool (an MCP App) does not show | The client must support MCP Apps, and a session in Code Mode shows an app only for a promoted tool. See **MCP Apps** in [references/servers.md](references/servers.md#mcp-apps). |

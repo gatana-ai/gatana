@@ -10159,6 +10159,10 @@ pub mod query {
     /// Optional query parameters of `listDeploymentsLogs`.
     #[derive(Debug, Clone, Default)]
     pub struct ListDeploymentsLogs {
+        /// `serverSlug`. Slug of the server that the pod belongs to
+        pub server_slug: Option<String>,
+        /// `sandboxId`. ID of the sandbox that the pod belongs to
+        pub sandbox_id: Option<String>,
         /// `containerName`. Name of the container to read. Defaults to the server container
         pub container_name: Option<String>,
         /// `previous`. Set to "true" for the logs of the previous container instance One of: true, false.
@@ -10166,6 +10170,12 @@ pub mod query {
     }
     impl ListDeploymentsLogs {
         pub fn apply<'c, T>(&self, mut call: crate::Call<'c, T>) -> crate::Call<'c, T> {
+            if let Some(value) = &self.server_slug {
+                call = call.query("serverSlug", value);
+            }
+            if let Some(value) = &self.sandbox_id {
+                call = call.query("sandboxId", value);
+            }
             if let Some(value) = &self.container_name {
                 call = call.query("containerName", value);
             }
@@ -10702,7 +10712,7 @@ impl<'a> Api<'a> {
     }
     /** `GET /deployments/logs`
 
- Get pod container logs with update permission on the server or read permission on the sandbox, with streaming available when the Accept header is text/event-stream*/
+ Get the container logs of a pod that belongs to the given server or sandbox. Provide either serverSlug, which requires update permission on the server, or sandboxId, which requires read permission on the sandbox; the response is a stream when the Accept header is text/event-stream*/
     pub fn list_deployments_logs(
         &self,
         pod_name: &str,

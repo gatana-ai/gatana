@@ -31,8 +31,8 @@ async fn deployment_names(api: &gatana_api::Client, slug: &str) -> Result<Vec<St
     Ok(status.deployments.into_iter().map(|deployment| deployment.name).collect())
 }
 
-async fn print_crash_logs(api: &gatana_api::Client, pod: &str) {
-    if let Some((stdout, stderr)) = deployment::fetch_crash_logs(api, pod).await {
+async fn print_crash_logs(api: &gatana_api::Client, server_slug: &str, pod: &str) {
+    if let Some((stdout, stderr)) = deployment::fetch_crash_logs(api, server_slug, pod).await {
         if !stdout.is_empty() {
             output::print(&Value::String(stdout));
         }
@@ -61,10 +61,13 @@ pub async fn deployment(context: &Context, command: DeploymentCommand) -> Result
                 return Ok(());
             };
             if follow {
-                follow_logs(api, &pod, previous).await?;
+                follow_logs(api, &name, &pod, previous).await?;
             } else {
-                let query =
-                    v1::query::ListDeploymentsLogs { previous: Some(previous.to_string()), ..Default::default() };
+                let query = v1::query::ListDeploymentsLogs {
+                    server_slug: Some(name),
+                    previous: Some(previous.to_string()),
+                    ..Default::default()
+                };
                 let logs =
                     api.v1().list_deployments_logs(&pod, &query).header("accept", "application/json").typed().await?;
                 // stderr is included in stdout by the backend.
@@ -95,7 +98,7 @@ pub async fn deployment(context: &Context, command: DeploymentCommand) -> Result
             output::print(&json!({ "deployed": result.deployed, "stabilized": result.stabilized }));
             if !result.stabilized {
                 if let Some(pod) = &result.pod_name {
-                    print_crash_logs(api, pod).await;
+                    print_crash_logs(api, &name, pod).await;
                 }
                 return Err(Silent.into());
             }
@@ -106,9 +109,12 @@ pub async fn deployment(context: &Context, command: DeploymentCommand) -> Result
 }
 
 /// Prints log lines as the server sends them, until it closes the stream.
-async fn follow_logs(api: &gatana_api::Client, pod: &str, previous: bool) -> Result<()> {
+async fn follow_logs(api: &gatana_api::Client, server_slug: &str, pod: &str, previous: bool) -> Result<()> {
     let mut url = api.url("/api/v1/deployments/logs")?;
-    url.query_pairs_mut().append_pair("podName", pod).append_pair("previous", if previous { "true" } else { "false" });
+    url.query_pairs_mut()
+        .append_pair("podName", pod)
+        .append_pair("serverSlug", server_slug)
+        .append_pair("previous", if previous { "true" } else { "false" });
     let response = api
         .request(reqwest::Method::GET, url)
         .header(reqwest::header::ACCEPT, "text/event-stream")
@@ -205,7 +211,7 @@ async fn upload(context: &Context, slug: &str, path: &Path, options: UploadOptio
     let result = deployment::wait_for_deployment_done(api, slug, Duration::from_secs(600)).await?;
     if !result.stabilized {
         if let (false, Some(pod)) = (options.no_logs, &result.pod_name) {
-            print_crash_logs(api, pod).await;
+            print_crash_logs(api, slug, pod).await;
         }
         bail!("Deployment of '{slug}' did not become ready.");
     }

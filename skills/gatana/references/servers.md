@@ -35,6 +35,7 @@ Optional fields:
 | `resetTimeoutOnProgressNotification`        |                        | A progress notification resets the protocol timeout.             |
 | `isOutputCompressionEnabled`                | `true`                 | Large outputs are compressed and indexed.                        |
 | `isAppServingEnabled`                       | `true`                 | Clients get the server's MCP Apps. See [MCP Apps](#mcp-apps).    |
+| `codeModeListedTools`                       | `all-tools`            | Tools in the Code Mode list of a client with MCP Apps support.   |
 | `firewallRules`                             | none                   | `[{ condition: '<CEL>', action: 'deny' \| 'log' \| 'modify' }]`. |
 
 The slug: lowercase letters, digits and hyphens, starts with a letter or digit, 20 characters or fewer, unique in the organization.
@@ -101,7 +102,7 @@ Files: upload service-account files and similar with `createMcpServerFile`, or i
 
 **Credential limit:** `command` and `env` are filled one time, when Gatana starts the process, with the **server-scoped** credential. A user-scoped API key never reaches them. For per-user OAuth, the process must speak HTTP (`transport: 'httpstreaming'` or `'sse'`). Gatana then adds `Authorization: Bearer <token>` to each request. OAuth is not possible for a process with `transport: 'stdio'`.
 
-Gatana deploys the server when you create or change it. Check it with `getMcpServerRunningStatus({ serverSlug })`, or with `gatana deploy get <slug>` and `gatana deploy logs <slug>`.
+Gatana deploys the server when you create or change it. Server members can check the deployment status with `getMcpServerRunningStatus({ serverSlug })` or `gatana deploy get <slug>`. With the `maintainer` role or higher, run `gatana deploy logs <slug>` to read container logs. Do not log request headers. They can contain caller credentials.
 
 ## Hosted code: hosted
 
@@ -242,7 +243,7 @@ await codemode.gatanaApi.createServerV2({
 - `updateMcpServerToolIsEnabled({ serverSlug, toolName, body: { value: false } })`: turn off one tool for everybody. The field is `value`, not `isEnabled`.
 - `updateMcpServerAllToolsIsEnabled({ serverSlug, body: { value: true } })`: all tools.
 - `patchMcpServerTool({ serverSlug, toolName, body })`: change what clients see. Each override has a switch and a value: `overrideToolName` + `toolNameOverride`, `overrideDescription` + `descriptionOverride`, `overrideInputSchema` + `inputSchemaOverride`.
-- Refresh with `gatana tools refresh --server <slug>`, the dashboard **Refresh** button on the server page, or `POST /api/v1/tools/refresh?serverSlug=<slug>` with `Accept: text/event-stream`. Gatana also refreshes enabled servers on a schedule.
+- Refresh with `gatana tools refresh --server <slug>`, the dashboard **Refresh** button on the server page, or `POST /api/v1/tools/refresh?serverSlug=<slug>` with `Accept: text/event-stream`. Scheduled refreshes skip servers that use `token-forward` or `token-exchange` with `toolRefreshCredentialPolicy: 'any'`. See [Tool refresh](credentials.md#tool-refresh).
 
 To limit tools for one group only, use a profile. See [profiles.md](profiles.md#tool-configuration).
 
@@ -255,7 +256,7 @@ An MCP server can attach a web page to a tool (an MCP App). A client that suppor
 If the app does not show in the client, check these causes in order:
 
 1. **The client does not support MCP Apps.** The tool still returns its text result.
-2. **The session runs in Code Mode.** The client then lists only `search_tools`, `execute_code` and the promoted tools. Promote the tool that opens the app, and the tools that its buttons call, with `isPromoted: true` in a profile. See [profiles.md](profiles.md#tool-configuration). Organizations with many tools can be in automatic Code Mode.
+2. **The session runs in Code Mode and the client did not declare the MCP Apps extension.** The client then lists only `search_tools`, `execute_code` and the promoted tools. For a client that declares the extension, Gatana adds the tools of each server with `isAppServingEnabled: true` and a tool with an app. A new server lists all its tools (`all-tools`). To list only the tools that open an app, and the tools that the app calls, set `patchServerV2({ slug, body: { codeModeListedTools: 'app-tools' } })`. With `no-tools`, Gatana lists no tool of the server, so its apps do not open in Code Mode. If the organization ran Gatana v1.55.5, its servers from that time can still have `app-tools`. An app shows only when the model calls the listed tool directly, not when a script in `execute_code` calls it. Organizations with many tools can be in automatic Code Mode.
 3. **`isAppServingEnabled` is `false`** on the server. Set it with `patchServerV2({ slug, body: { isAppServingEnabled: true } })`.
 4. **The tool list is old.** Refresh the tools. Gatana reads the app metadata of a tool at refresh.
 

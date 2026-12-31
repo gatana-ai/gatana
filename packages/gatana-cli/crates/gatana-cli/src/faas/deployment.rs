@@ -200,8 +200,12 @@ fn connection_error(state: &mut State, message: String) -> DeploymentResult {
 
 /// The logs of the container before its last restart, for a deployment that crashed. The previous
 /// container's logs can take a moment to appear, so this asks again for a few seconds.
-pub async fn fetch_crash_logs(api: &gatana_api::Client, pod_name: &str) -> Option<(String, String)> {
-    let query = gatana_api::v1::query::ListDeploymentsLogs { previous: Some("true".into()), ..Default::default() };
+pub async fn fetch_crash_logs(api: &gatana_api::Client, server_slug: &str, pod_name: &str) -> Option<(String, String)> {
+    let query = gatana_api::v1::query::ListDeploymentsLogs {
+        server_slug: Some(server_slug.into()),
+        previous: Some("true".into()),
+        ..Default::default()
+    };
     for attempt in 0..=50 {
         tokio::time::sleep(Duration::from_millis(200)).await;
         match api.v1().list_deployments_logs(pod_name, &query).typed().await {

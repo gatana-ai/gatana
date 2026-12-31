@@ -12,6 +12,7 @@ Docs: [Credentials](https://docs.gatana.ai/credentials/), [Profiles: credentials
 - [What reaches the server, per transport](#what-reaches-the-server-per-transport)
 - [Give a credential](#give-a-credential)
 - [OAuth setup](#oauth-setup)
+- [Methods that use the caller's token](#methods-that-use-the-callers-token)
 - [The need-credentials result](#the-need-credentials-result)
 - [Copy, read and delete credentials](#copy-read-and-delete-credentials)
 - [Secret stores](#secret-stores)
@@ -74,7 +75,7 @@ Inside one level, Gatana sorts by profile name. Only organization owners can loc
 Tool refresh is different. To read the tool list, Gatana uses `toolRefreshCredentialPolicy`:
 
 - `server-scoped`: the server credential. Refresh fails if there is none. This is the default when you give `authorization` without the field.
-- `any`: any stored credential of the right type: server, user or profile.
+- `any`: Use stored server, user, or profile credentials that match the authorization method. Gatana starts with the most recently authorized credential and tries up to five. It tries the next credential if the credential fails, for example if the server rejects it or its token expires and cannot be renewed. A network error or rejection of the server's OAuth client stops the refresh.
 - `skip`: no credential.
 
 ## What reaches the server, per transport
@@ -145,6 +146,93 @@ Notes:
 - `oauth-client-credentials` needs only the metadata on the server. Each credential holds its own client ID and secret.
 
 After setup, follow **Give a credential** to get an authorization link for the correct scope.
+
+## Methods that use the caller's token
+
+`token-forward` and `token-exchange` use an access token from the organization's OIDC identity provider.
+
+- **From the request.** A client connects to Gatana with an identity provider access token. Turn on **OIDC Access Token Trust** in the organization settings to accept it.
+- **From the last OIDC sign-in.** If the request supplies no suitable token, Gatana uses the stored access token. This can happen with a Gatana sign-in, a personal access token, a Gatana OAuth token, or a Code Mode call. See [Stored identity provider tokens](#stored-identity-provider-tokens).
+
+- With `token-forward`, Gatana sends the token to the server unchanged.
+- With `token-exchange`, Gatana exchanges the token at a token endpoint (RFC 8693) and sends the new token to the server.
+
+Set the method in `authorization`. Both methods work with these server types.
+
+- Remote MCP (`httpstreaming` or `sse`).
+- OpenAPI (`openapi`).
+- Runnable Code (`hosted`).
+- Executable App (`stdio`) with `transport` set to `sse` or `httpstreaming`.
+
+```typescript
+authorization: {
+  method: 'token-forward',
+  credentialsScope: 'user',
+  // Optional. 'any' or 'skip'. See "Tool refresh" below.
+  toolRefreshCredentialPolicy: 'any',
+}
+```
+
+Gatana uses the MCP server URL or the OpenAPI base URL for requests that carry the token.
+
+By default, Gatana uses the base URL from the OpenAPI specification. It resolves relative server URLs against the specification URL. If a remote specification has no usable server URL, Gatana uses the file's directory. An update to a remote specification file can change the base URL. Set `baseUrl` (Base URL Override) to keep it fixed.
+
+Gatana sends the token in the `Authorization` header when it calls an Executable App or hosted server. Hosted code reads it from `credentials.headers.authorization`.
+
+For `token-exchange`, set these fields too.
+
+- Set `oauthMetadata.as.tokenEndpoint` to the URL that exchanges the token.
+- In `oauthClientConfiguration`, set `clientId`, `clientSecret` and `clientAuthMethod`. Set `scopes` if needed.
+  Gatana omits `openid` because it only needs the access token.
+  The API requires `grantType: 'authorization_code'`. Token exchange ignores this value.
+- If the token endpoint requires `audience`, `resource`, or both, set those fields in `authorization.tokenExchange`.
+
+For a JWT in the request, `aud` must include Gatana's client ID, and `exp` must give the expiry time. For an opaque token, the provider's introspection response must show `active: true` and include Gatana's client ID in `aud`.
+
+If Gatana has no token for the caller, it returns `need-idp-token` without an `authorizeUrl`. Give the user the message.
+
+| Caller                                                   | Message                                                                      |
+| -------------------------------------------------------- | ---------------------------------------------------------------------------- |
+| A user without a stored token                            | An OIDC sign-in link and the requirements for a token sent with the request. |
+| A user with an expired access token and no refresh token | An OIDC sign-in link.                                                        |
+| A user of an organization without OIDC single sign-on    | Ask an organization owner to set up OIDC single sign-on.                     |
+| A service account                                        | Send an identity provider token in the request.                              |
+
+### Tool refresh
+
+For these methods, set `toolRefreshCredentialPolicy` to `any` or `skip`. The API refuses `server-scoped`. If you omit the policy when you set or change the method, Gatana uses the default below. This includes `PATCH` requests that change the method.
+
+- **`any`** uses the caller's token from the request or the stored OIDC sign-in. Scheduled refreshes skip the server. This is the default for remote MCP servers and Executable Apps.
+- **`skip`** sends no identity provider token. Scheduled refreshes run. This is the default for OpenAPI and hosted servers because they can list tools without an identity provider token.
+
+To refresh tools from the dashboard, through `POST /api/v1/tools/refresh` or with `gatana tools refresh`, the caller needs read access to the server. The `refresh_tool_cache` tool requires permission to update the server. With `any`, the refresh fails if Gatana has no identity provider token for the caller. The error starts with `Cannot refresh tools: no credential found` and explains how to provide a token.
+
+A refresh replaces the shared tool list with the list from the server. Gatana deletes missing tools and their settings. A refresh with your token uses the list for your account. With `skip`, Gatana replaces stored tools, skills and app pages with the results the server returns without an identity provider token. This can remove tools that the server lists only with a token.
+
+If a remote MCP server, an Executable App or a hosted server returns HTTP 401 during a refresh with a token, Gatana tells the caller that the server rejected the token. If token exchange fails, Gatana gives the caller the error from the token endpoint. Only the caller sees these errors. An OpenAPI refresh reads the specification without sending a token to the API.
+
+### Stored identity provider tokens
+
+While an enabled server uses either method, Gatana encrypts and stores the ID token, access token and refresh token from each OIDC sign-in. Gatana keeps one set per user, replaces it at each sign-in and uses the refresh token to renew an expired access token.
+
+Gatana deletes a user's tokens when you disable or delete the user. If the identity provider rejects a refresh token, Gatana deletes the set that contains it. The user can sign in again to store a new set.
+
+Gatana deletes all stored tokens when no enabled server uses either method. It also deletes them when an owner removes the OIDC settings or changes the issuer, client ID or token endpoint. Gatana needs the organization's OIDC settings to use a stored token.
+
+The audit log records when Gatana stores tokens at sign-in or deletes them under `user_idp_tokens`. It omits renewals and token values.
+
+With `token-forward`, the server receives the access token that the identity provider issued to Gatana at sign-in. The server must accept tokens with the audience of that access token.
+
+Without a refresh token, the user must sign in again when the access token expires. Use the organization's OIDC settings to request refresh tokens.
+
+| Identity provider  | Setting                                                                                                |
+| ------------------ | ------------------------------------------------------------------------------------------------------ |
+| Okta               | Add `offline_access` to **Scopes**. In Okta, enable the **Refresh Token** grant for the app.           |
+| Microsoft Entra ID | Add `offline_access` to **Scopes**.                                                                    |
+| Google             | Add `access_type=offline&prompt=consent` to **Authorize Endpoint Extra Parameters**.                   |
+| Keycloak           | Add `offline_access` to **Scopes** to get a token that Gatana can use after the Keycloak session ends. |
+
+With either method, Gatana uses a saved server-scoped API key to fill `{{ credentials.keys.X }}` in the environment variables and command of a hosted server or an Executable App. Save the key before you switch to either method. Gatana ignores other stored credentials and rejects new keys while either method is active.
 
 ## The need-credentials result
 

@@ -87,7 +87,7 @@ The REST API also accepts an OAuth access token from Gatana. On-premise installs
 | `createProfileMaintainer`, `deleteProfileMaintainer`         | `/api/v1/profiles/{profileId}/maintainers`                    | Body `{ userId }`.                                                                |
 | `patchConnectedClient`                                       | `PATCH /api/v1/connected-clients/{clientId}`                  | Body `{ profileIds }` attaches profiles to a connected client.                    |
 
-Your own personal access tokens, and the profiles on them, can only be changed in the dashboard. A service account's tokens can be managed with a token too: `listServiceAccountPersonalAccessTokens`, `createServiceAccountPersonalAccessToken` (body `{ name, profileIds? }`) and `deleteServiceAccountPersonalAccessToken` on `/api/v1/service-accounts/{userId}/personal-access-tokens`, by an organization owner. The tokens that Gatana makes for its own tools, the `gatanaApi` tools among them, are refused there.
+Your own personal access tokens, and the profiles on them, can only be changed in the dashboard. A service account's tokens can be managed with a token too: `listServiceAccountPersonalAccessTokens`, `createServiceAccountPersonalAccessToken` (body `{ name, profileIds? }`) and `deleteServiceAccountPersonalAccessToken` on `/api/v1/service-accounts/{userId}/personal-access-tokens`, by an organization owner. The list has no keys. `getServiceAccountPersonalAccessTokenSecret` (`GET .../{patId}/secret`) returns the key of one token. Call it only when the user asks. The tokens that Gatana makes for its own tools, the `gatanaApi` tools among them, are refused there.
 
 ## The gatana CLI
 
@@ -115,7 +115,7 @@ Pass the values the command needs as arguments or flags so the CLI can run witho
 | `gatana tools call <slug>_<tool> -a key=value` or `-f args.json`            | Call a tool. `x` is short for `call`.                                                                                        |
 | `gatana create creds <slug> --scope server\|user -f keys.json`              | Set API keys: `[["NAME","value"]]`. Without `-f` on an OAuth server: prints the authorize link.                              |
 | `gatana get creds -s <slug>` / `gatana delete creds <id> -s <slug>`         | List or delete credentials.                                                                                                  |
-| `gatana deploy get\|logs\|wait\|start\|stop <slug>`                         | Deployments of `stdio` and `hosted` servers.                                                                                 |
+| `gatana deploy get\|logs\|wait\|start\|stop <slug>`                         | Manage deployments of `stdio` and `hosted` servers. Container logs require the `maintainer` role or higher on the server.   |
 | `gatana faas init\|verify\|run\|upload\|download`                           | Hosted code. `faas upload <slug> <path> --create` creates and deploys.                                                       |
 | `gatana server access <slug>`                                               | The accounts, teams and profiles with a role on a server, and the settings that give access to every member.                 |
 | `gatana server grant\|revoke <slug> --account <email>`                      | Give a role on a server (`--role member\|maintainer\|admin`, default `member`), or take it away. `--team <name>` for a team. |
