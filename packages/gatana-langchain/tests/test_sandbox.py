@@ -3,12 +3,19 @@
 from __future__ import annotations
 
 from http import HTTPStatus
+from typing import Any
 from unittest.mock import MagicMock, patch
 
 import httpx
 import pytest
+from deepagents import create_deep_agent
+from langchain_core.language_models.fake_chat_models import GenericFakeChatModel
+from langchain_core.messages import AIMessage, BaseMessage
+from langchain_core.outputs import ChatResult
+from langsmith import tracing_context
 
 from gatana_client import AuthenticatedClient
+from gatana_client.errors import UnexpectedStatus
 from gatana_client.models.create_sandbox_response import CreateSandboxResponse
 from gatana_client.models.create_sandbox_write_file_response_200 import (
     CreateSandboxWriteFileResponse200,
@@ -243,6 +250,148 @@ class TestExecute:
         result = sb.execute("false")
         assert result.exit_code == 1
         assert "not found" in result.output
+
+    @patch("gatana_langchain.sandbox.exec_sandbox")
+    def test_execute_returns_message_on_http_400(
+        self, mock_exec: MagicMock, mock_client: AuthenticatedClient
+    ) -> None:
+        mock_exec.sync_detailed.return_value = Response(
+            status_code=HTTPStatus.BAD_REQUEST,
+            content=b'{"message":"Sandbox is not ready"}',
+            headers=httpx.Headers(),
+            parsed=None,
+        )
+        sb = GatanaSandbox(client=mock_client, sandbox_id="sb-1")
+        result = sb.execute("echo hello")
+        assert result.output == "Sandbox is not ready"
+        assert result.exit_code is None
+
+    @pytest.mark.parametrize(
+        "content",
+        [
+            pytest.param(b"", id="empty body"),
+            pytest.param(b"Bad Request", id="invalid JSON"),
+            pytest.param(b'["no object"]', id="list"),
+            pytest.param(b'{"error":"no message"}', id="no message"),
+            pytest.param(b'{"message":null}', id="null message"),
+            pytest.param(b'{"message":""}', id="empty message"),
+            pytest.param(b"[" * 100_000, id="deeply nested arrays"),
+        ],
+    )
+    @patch("gatana_langchain.sandbox.exec_sandbox")
+    def test_execute_raises_on_http_400_without_message(
+        self,
+        mock_exec: MagicMock,
+        mock_client: AuthenticatedClient,
+        content: bytes,
+    ) -> None:
+        mock_exec.sync_detailed.return_value = Response(
+            status_code=HTTPStatus.BAD_REQUEST,
+            content=content,
+            headers=httpx.Headers(),
+            parsed=None,
+        )
+        sb = GatanaSandbox(client=mock_client, sandbox_id="sb-1")
+        with pytest.raises(RuntimeError, match="Exec failed: HTTP 400"):
+            sb.execute("echo hello")
+
+    def test_execute_handles_http_400_when_client_raises(self) -> None:
+        responses = iter(
+            [
+                httpx.Response(400, json={"message": "Sandbox is not ready"}),
+                httpx.Response(400, json={"error": "no message"}),
+                httpx.Response(500, json={"message": "something went wrong"}),
+            ]
+        )
+        client = AuthenticatedClient(
+            base_url="https://gatana.test",
+            token="token",
+            raise_on_unexpected_status=True,
+            httpx_args={"transport": httpx.MockTransport(lambda _: next(responses))},
+        )
+        sb = GatanaSandbox(client=client, sandbox_id="sb-1")
+
+        result = sb.execute("echo hello")
+        assert result.output == "Sandbox is not ready"
+        assert result.exit_code is None
+        for status in (400, 500):
+            with pytest.raises(UnexpectedStatus) as raised:
+                sb.execute("echo hello")
+            assert raised.value.status_code == status
+
+    @pytest.mark.parametrize(
+        "status",
+        [
+            HTTPStatus.UNAUTHORIZED,
+            HTTPStatus.FORBIDDEN,
+            HTTPStatus.INTERNAL_SERVER_ERROR,
+        ],
+    )
+    @patch("gatana_langchain.sandbox.exec_sandbox")
+    def test_execute_raises_on_other_http_errors(
+        self,
+        mock_exec: MagicMock,
+        mock_client: AuthenticatedClient,
+        status: HTTPStatus,
+    ) -> None:
+        mock_exec.sync_detailed.return_value = Response(
+            status_code=status,
+            content=b'{"message":"something went wrong"}',
+            headers=httpx.Headers(),
+            parsed=None,
+        )
+        sb = GatanaSandbox(client=mock_client, sandbox_id="sb-1")
+        with pytest.raises(RuntimeError, match=f"HTTP {status.value}"):
+            sb.execute("echo hello")
+
+    @patch("gatana_langchain.sandbox.exec_sandbox")
+    def test_execute_returns_error_message_on_http_200(
+        self, mock_exec: MagicMock, mock_client: AuthenticatedClient
+    ) -> None:
+        mock_exec.sync_detailed.return_value = Response(
+            status_code=HTTPStatus.OK,
+            content=b'{"error":true,"message":"Sandbox is not ready"}\n',
+            headers=httpx.Headers(),
+            parsed=None,
+        )
+        sb = GatanaSandbox(client=mock_client, sandbox_id="sb-1")
+        result = sb.execute("echo hello")
+        assert result.output == "Sandbox is not ready"
+        assert result.exit_code is None
+
+    @patch("gatana_langchain.sandbox.exec_sandbox")
+    def test_agent_continues_when_sandbox_is_not_ready(
+        self, mock_exec: MagicMock, mock_client: AuthenticatedClient
+    ) -> None:
+        model_inputs: list[list[BaseMessage]] = []
+
+        class FakeModel(GenericFakeChatModel):
+            def bind_tools(self, tools: Any, **kwargs: Any) -> FakeModel:
+                return self
+
+            def _generate(
+                self, messages: list[BaseMessage], *args: Any, **kwargs: Any
+            ) -> ChatResult:
+                model_inputs.append(messages)
+                return super()._generate(messages, *args, **kwargs)
+
+        mock_exec.sync_detailed.return_value = Response(
+            status_code=HTTPStatus.BAD_REQUEST,
+            content=b'{"message":"Sandbox is not ready"}',
+            headers=httpx.Headers(),
+            parsed=None,
+        )
+        tool_call = {"name": "execute", "args": {"command": "ls"}, "id": "call-1"}
+        model = FakeModel(
+            messages=iter([AIMessage("", tool_calls=[tool_call]), AIMessage("done")])
+        )
+        sb = GatanaSandbox(client=mock_client, sandbox_id="sb-1")
+        agent = create_deep_agent(model=model, backend=sb)
+        with tracing_context(enabled=False):
+            result = agent.invoke({"messages": [("user", "list the files")]})
+
+        assert model_inputs[1][-1].text == "Sandbox is not ready"
+        assert result["messages"][-1].text == "done"
 
 
 # ---------------------------------------------------------------------------
