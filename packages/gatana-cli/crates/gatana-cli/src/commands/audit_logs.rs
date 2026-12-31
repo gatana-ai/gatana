@@ -279,9 +279,11 @@ pub async fn list_credential(
     show_secrets: bool,
 ) -> Result<()> {
     let api = context.api().await?;
-    // The route reads the page from the query, but its OpenAPI document does not declare it
-    let call = api.v2().list_credential_audit_logs_v2(credential);
-    let list = call.query("page", page.to_string()).query("limit", limit.to_string()).value().await?;
+    let query = gatana_api::v2::query::ListCredentialAuditLogsV2 {
+        page: Some(page.to_string()),
+        limit: Some(limit.to_string()),
+    };
+    let list = api.v2().list_credential_audit_logs_v2(credential, &query).value().await?;
     let mut events = array_at(&list, "data");
     let mut errors = Vec::new();
     if !show_secrets {
