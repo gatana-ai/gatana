@@ -22,6 +22,7 @@ from gatana_client.api.sandboxes import (
     delete_sandbox,
     exec_sandbox,
 )
+from gatana_client.errors import UnexpectedStatus
 from gatana_client.models.exec_command_body import ExecCommandBody
 from gatana_client.types import File
 
@@ -66,6 +67,20 @@ def _parse_ndjson(raw: bytes) -> ExecuteResponse:
         exit_code=exit_code,
         truncated=False,
     )
+
+
+def _parse_http_400(status_code: int, content: bytes) -> ExecuteResponse | None:
+    """Return the message of an HTTP 400 as output, or None if there is no message."""
+    if status_code != 400:
+        return None
+    try:
+        message = json.loads(content)["message"]
+    except (ValueError, KeyError, TypeError, RecursionError):
+        return None
+    if not isinstance(message, str) or not message:
+        return None
+    # Deep Agents reports "not found" if delete gets a nonzero exit code.
+    return ExecuteResponse(output=message, exit_code=None)
 
 
 class GatanaSandbox(BaseSandbox):
@@ -154,17 +169,28 @@ class GatanaSandbox(BaseSandbox):
         Returns
         -------
         ExecuteResponse
-            Combined output, exit code, and truncation flag.
+            Combined output, exit code, and truncation flag. If an HTTP 400 response
+            has a nonempty message string, the output is that string with no exit code.
         """
         body = ExecCommandBody(
             command=command,
             timeout=float(timeout) if timeout is not None else timeout,
         )
-        resp = exec_sandbox.sync_detailed(
-            self._sandbox_id,
-            client=self._client,
-            body=body,
-        )
+        try:
+            resp = exec_sandbox.sync_detailed(
+                self._sandbox_id,
+                client=self._client,
+                body=body,
+            )
+        except UnexpectedStatus as error:
+            # Raised only if the client sets raise_on_unexpected_status.
+            error_response = _parse_http_400(error.status_code, error.content)
+            if error_response is None:
+                raise
+            return error_response
+        error_response = _parse_http_400(resp.status_code.value, resp.content)
+        if error_response is not None:
+            return error_response
         if resp.status_code.value != 200:
             body_text = resp.content.decode(errors="replace")
             raise RuntimeError(
