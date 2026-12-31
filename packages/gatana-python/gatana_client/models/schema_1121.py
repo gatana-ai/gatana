@@ -1,64 +1,80 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import Any, TypeVar, cast
+from typing import Any, TypeVar
 
 from attrs import define as _attrs_define
+
+from ..types import UNSET, Unset
 
 T = TypeVar("T", bound="Schema1121")
 
 
 @_attrs_define
 class Schema1121:
-    """Resources reserved for the pod
-
+    """
     Attributes:
-        cpu_cores (float | None): CPU reserved for the pod in cores (its guaranteed minimum under load), or null
-        memory_bytes (float | None): Memory reserved for the pod in bytes (also its hard ceiling), or null
+        container_name (str): Name of the failed container
+        exit_code (float | Unset):
+        reason (str | Unset):
+        message (str | Unset):
+        finished_at (str | Unset):
     """
 
-    cpu_cores: float | None
-    memory_bytes: float | None
+    container_name: str
+    exit_code: float | Unset = UNSET
+    reason: str | Unset = UNSET
+    message: str | Unset = UNSET
+    finished_at: str | Unset = UNSET
 
     def to_dict(self) -> dict[str, Any]:
-        cpu_cores: float | None
-        cpu_cores = self.cpu_cores
+        container_name = self.container_name
 
-        memory_bytes: float | None
-        memory_bytes = self.memory_bytes
+        exit_code = self.exit_code
+
+        reason = self.reason
+
+        message = self.message
+
+        finished_at = self.finished_at
 
         field_dict: dict[str, Any] = {}
 
         field_dict.update(
             {
-                "cpuCores": cpu_cores,
-                "memoryBytes": memory_bytes,
+                "containerName": container_name,
             }
         )
+        if exit_code is not UNSET:
+            field_dict["exitCode"] = exit_code
+        if reason is not UNSET:
+            field_dict["reason"] = reason
+        if message is not UNSET:
+            field_dict["message"] = message
+        if finished_at is not UNSET:
+            field_dict["finishedAt"] = finished_at
 
         return field_dict
 
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
         d = dict(src_dict)
+        container_name = d.pop("containerName")
 
-        def _parse_cpu_cores(data: object) -> float | None:
-            if data is None:
-                return data
-            return cast(float | None, data)
+        exit_code = d.pop("exitCode", UNSET)
 
-        cpu_cores = _parse_cpu_cores(d.pop("cpuCores"))
+        reason = d.pop("reason", UNSET)
 
-        def _parse_memory_bytes(data: object) -> float | None:
-            if data is None:
-                return data
-            return cast(float | None, data)
+        message = d.pop("message", UNSET)
 
-        memory_bytes = _parse_memory_bytes(d.pop("memoryBytes"))
+        finished_at = d.pop("finishedAt", UNSET)
 
         schema_1121 = cls(
-            cpu_cores=cpu_cores,
-            memory_bytes=memory_bytes,
+            container_name=container_name,
+            exit_code=exit_code,
+            reason=reason,
+            message=message,
+            finished_at=finished_at,
         )
 
         return schema_1121

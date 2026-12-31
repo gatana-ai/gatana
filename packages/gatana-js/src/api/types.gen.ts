@@ -276,60 +276,60 @@ export type ServerCredentialsOauthClientCredentials = {
 export type ServerOAuthClientConfigurationClientCredentials = Schema257;
 
 export type CreateTeamProfileAssignmentRequest = {
-    profileId: Schema280;
-    isLockedByOrgOwner?: Schema281;
+    profileId: Schema282;
+    isLockedByOrgOwner?: Schema283;
 };
 
 export type AwsSecretsManagerConfiguration = {
-    type: Schema284;
-    region: Schema285;
-    accessKeyId: Schema286;
-    secretAccessKey: Schema287;
+    type: Schema286;
+    region: Schema287;
+    accessKeyId: Schema288;
+    secretAccessKey: Schema289;
 };
 
 export type GcpSecretManagerConfiguration = {
-    type: Schema288;
-    projectId: Schema289;
-    serviceAccountKey: Schema290;
+    type: Schema290;
+    projectId: Schema291;
+    serviceAccountKey: Schema292;
 };
 
 export type HashiCorpVaultConfiguration = {
-    type: Schema291;
-    address: Schema292;
-    token: Schema293;
-    namespace?: Schema294;
-    mountPath?: Schema295;
+    type: Schema293;
+    address: Schema294;
+    token: Schema295;
+    namespace?: Schema296;
+    mountPath?: Schema297;
 };
 
 export type InfisicalConfiguration = {
-    type: Schema296;
-    siteUrl: Schema297;
-    accessToken: Schema298;
-    projectId: Schema299;
-    environment: Schema300;
-    secretPath: Schema301;
+    type: Schema298;
+    siteUrl: Schema299;
+    accessToken: Schema300;
+    projectId: Schema301;
+    environment: Schema302;
+    secretPath: Schema303;
 };
 
 export type AzureKeyVaultConfiguration = {
-    type: Schema302;
-    vaultUrl: Schema303;
-    tenantId: Schema304;
-    clientId: Schema305;
-    clientSecret: Schema306;
+    type: Schema304;
+    vaultUrl: Schema305;
+    tenantId: Schema306;
+    clientId: Schema307;
+    clientSecret: Schema308;
 };
 
 export type TestSecretRequest = {
-    secretIdentifier: Schema307;
+    secretIdentifier: Schema309;
 };
 
 export type CreateSiemDestinationInput = {
-    name?: Schema308;
-    url?: Schema310;
-    target?: Schema311;
-    authHeaderName?: Schema332;
-    authHeaderValue?: Schema334;
-    exportAuditLogs?: Schema336;
-    exportCredentialAuditLogs?: Schema338;
+    name?: Schema310;
+    url?: Schema312;
+    target?: Schema313;
+    authHeaderName?: Schema334;
+    authHeaderValue?: Schema336;
+    exportAuditLogs?: Schema338;
+    exportCredentialAuditLogs?: Schema340;
 };
 
 export type SiemTargetInput = ({
@@ -341,163 +341,163 @@ export type SiemTargetInput = ({
 } & SiemGcsTargetInput);
 
 export type SiemHttpsTargetInput = {
-    kind: Schema312;
+    kind: Schema314;
 };
 
 export type SiemS3TargetInput = {
-    kind: Schema313;
-    bucket: Schema314;
-    prefix?: Schema315;
-    region?: Schema317;
-    endpoint?: Schema319;
-    forcePathStyle?: Schema321;
-    accessKeyId: Schema323;
-    secretAccessKey?: Schema324;
-    compression?: Schema326;
+    kind: Schema315;
+    bucket: Schema316;
+    prefix?: Schema317;
+    region?: Schema319;
+    endpoint?: Schema321;
+    forcePathStyle?: Schema323;
+    accessKeyId: Schema325;
+    secretAccessKey?: Schema326;
+    compression?: Schema328;
 };
 
 export type SiemGcsTargetInput = {
-    kind: Schema328;
-    bucket: Schema329;
-    prefix?: Schema315;
-    serviceAccountKey?: Schema330;
-    compression?: Schema326;
+    kind: Schema330;
+    bucket: Schema331;
+    prefix?: Schema317;
+    serviceAccountKey?: Schema332;
+    compression?: Schema328;
 };
 
 export type UpdateSiemDestinationInput = {
-    name?: Schema308;
-    url?: Schema310;
-    target?: Schema311;
-    authHeaderName?: Schema332;
-    authHeaderValue?: Schema334;
-    exportAuditLogs?: Schema336;
-    exportCredentialAuditLogs?: Schema338;
-    isEnabled?: Schema347;
-    removeAuthHeader?: Schema349;
-    reactivate?: Schema351;
+    name?: Schema310;
+    url?: Schema312;
+    target?: Schema313;
+    authHeaderName?: Schema334;
+    authHeaderValue?: Schema336;
+    exportAuditLogs?: Schema338;
+    exportCredentialAuditLogs?: Schema340;
+    isEnabled?: Schema349;
+    removeAuthHeader?: Schema351;
+    reactivate?: Schema353;
 };
 
 export type ExecCommandBody = {
-    command: Schema362;
-    workdir?: Schema363;
-    timeout?: Schema364;
+    command: Schema364;
+    workdir?: Schema365;
+    timeout?: Schema366;
 };
 
 export type SendVerificationCodeRequest = {
-    email: Schema366;
-    purpose: Schema367;
-    turnstileToken?: Schema368;
-    tenantSlug?: Schema369;
+    email: Schema368;
+    purpose: Schema369;
+    turnstileToken?: Schema370;
+    tenantSlug?: Schema371;
 };
 
 export type CreateScimTokenRequest = {
-    name?: Schema371;
+    name?: Schema373;
 };
 
 export type UpdateConnectedClientRequest = {
-    label?: Schema376;
-    profileIds?: Schema378;
+    label?: Schema378;
+    profileIds?: Schema380;
 };
 
 export type CreateArtifactBody = {
-    title?: Schema380;
-    html?: Schema383;
-    markdown?: Schema385;
-    theme?: Schema387;
+    title?: Schema382;
+    html?: Schema385;
+    markdown?: Schema387;
+    theme?: Schema389;
 };
 
 export type UpdateArtifactBody = {
-    title?: Schema390;
-    html?: Schema383;
-    markdown?: Schema385;
-    theme?: Schema387;
+    title?: Schema392;
+    html?: Schema385;
+    markdown?: Schema387;
+    theme?: Schema389;
 };
 
 export type PatchArtifactBody = {
-    title?: Schema394;
-    visibility?: Schema395;
-    theme?: Schema387;
+    title?: Schema396;
+    visibility?: Schema397;
+    theme?: Schema389;
 };
 
 export type CreateArtifactThemeBody = {
-    name: Schema401;
-    backgroundColor?: Schema403;
-    textColor?: Schema405;
-    accentColor?: Schema407;
-    headingFont?: Schema409;
-    bodyFont?: Schema412;
-    codeFont?: Schema414;
-    logo?: Schema416;
-    extraCss?: Schema418;
+    name: Schema403;
+    backgroundColor?: Schema405;
+    textColor?: Schema407;
+    accentColor?: Schema409;
+    headingFont?: Schema411;
+    bodyFont?: Schema414;
+    codeFont?: Schema416;
+    logo?: Schema418;
+    extraCss?: Schema420;
 };
 
 export type PreviewArtifactThemeBody = {
-    backgroundColor?: Schema403;
-    textColor?: Schema405;
-    accentColor?: Schema407;
-    headingFont?: Schema409;
-    bodyFont?: Schema412;
-    codeFont?: Schema414;
-    logo?: Schema416;
-    extraCss?: Schema418;
+    backgroundColor?: Schema405;
+    textColor?: Schema407;
+    accentColor?: Schema409;
+    headingFont?: Schema411;
+    bodyFont?: Schema414;
+    codeFont?: Schema416;
+    logo?: Schema418;
+    extraCss?: Schema420;
 };
 
 export type SetDefaultArtifactThemeBody = {
-    theme: Schema388;
+    theme: Schema390;
 };
 
 export type PatchArtifactThemeBody = {
-    name?: Schema401;
-    backgroundColor?: Schema403;
-    textColor?: Schema405;
-    accentColor?: Schema407;
-    headingFont?: Schema409;
-    bodyFont?: Schema412;
-    codeFont?: Schema414;
-    logo?: Schema416;
-    extraCss?: Schema418;
+    name?: Schema403;
+    backgroundColor?: Schema405;
+    textColor?: Schema407;
+    accentColor?: Schema409;
+    headingFont?: Schema411;
+    bodyFont?: Schema414;
+    codeFont?: Schema416;
+    logo?: Schema418;
+    extraCss?: Schema420;
 };
 
 export type CreateSkillBody = {
-    markdown?: Schema429;
-    name?: Schema431;
-    description?: Schema434;
-    content?: Schema436;
-    visibility?: Schema438;
-    collectionId?: Schema441;
+    markdown?: Schema431;
+    name?: Schema433;
+    description?: Schema436;
+    content?: Schema438;
+    visibility?: Schema440;
+    collectionId?: Schema443;
 };
 
 export type UpdateSkillBody = {
-    markdown?: Schema429;
-    name?: Schema431;
-    description?: Schema434;
-    content?: Schema436;
-    visibility?: Schema438;
-    collectionId?: Schema441;
+    markdown?: Schema431;
+    name?: Schema433;
+    description?: Schema436;
+    content?: Schema438;
+    visibility?: Schema440;
+    collectionId?: Schema443;
 };
 
 export type ReplaceSkillFilesBody = {
-    files: Schema452;
+    files: Schema454;
 };
 
 export type ShareRoleBody = {
-    role?: Schema457;
+    role?: Schema459;
 };
 
 export type CreateSkillCollectionBody = {
-    name: Schema458;
-    description?: Schema460;
-    visibility?: Schema462;
+    name: Schema460;
+    description?: Schema462;
+    visibility?: Schema464;
 };
 
 export type UpdateSkillCollectionBody = {
-    name?: Schema458;
-    description?: Schema460;
-    visibility?: Schema462;
+    name?: Schema460;
+    description?: Schema462;
+    visibility?: Schema464;
 };
 
 export type CreateEmailDomainRequest = {
-    domain: Schema471;
+    domain: Schema473;
 };
 
 export type Schema0 = string;
@@ -1646,87 +1646,87 @@ export type Schema265 = string;
 
 export type Schema266 = string;
 
-export type Schema267 = 'true' | 'false';
+export type Schema267 = string;
 
 export type Schema268 = string;
 
-export type Schema269 = string;
+export type Schema269 = 'true' | 'false';
 
-export type Schema270 = '15m' | '30m' | '1h' | '6h' | '24h' | '7d' | '30d';
+export type Schema270 = string;
 
 export type Schema271 = string;
 
-export type Schema272 = string;
+export type Schema272 = '15m' | '30m' | '1h' | '6h' | '24h' | '7d' | '30d';
 
 export type Schema273 = string;
 
 export type Schema274 = string;
 
+export type Schema275 = string;
+
+export type Schema276 = string;
+
 /**
  * Human-readable description of the team
  */
-export type Schema275 = string;
-
-/**
- * ID of the team
- */
-export type Schema276 = string;
-
-export type Schema277 = 'member' | 'maintainer';
+export type Schema277 = string;
 
 /**
  * ID of the team
  */
 export type Schema278 = string;
 
-/**
- * ID of the team member
- */
-export type Schema279 = string;
+export type Schema279 = 'member' | 'maintainer';
 
 /**
- * ID of the profile to assign
+ * ID of the team
  */
 export type Schema280 = string;
 
 /**
+ * ID of the team member
+ */
+export type Schema281 = string;
+
+/**
+ * ID of the profile to assign
+ */
+export type Schema282 = string;
+
+/**
  * Whether to lock the assignment; only organization owners can lock. Default is false
  */
-export type Schema281 = Schema282;
+export type Schema283 = Schema284;
 
-export type Schema282 = boolean;
+export type Schema284 = boolean;
 
-export type Schema283 = AwsSecretsManagerConfiguration | GcpSecretManagerConfiguration | HashiCorpVaultConfiguration | InfisicalConfiguration | AzureKeyVaultConfiguration;
+export type Schema285 = AwsSecretsManagerConfiguration | GcpSecretManagerConfiguration | HashiCorpVaultConfiguration | InfisicalConfiguration | AzureKeyVaultConfiguration;
 
-export type Schema284 = 'aws_secrets_manager';
-
-export type Schema285 = string;
-
-export type Schema286 = string;
+export type Schema286 = 'aws_secrets_manager';
 
 export type Schema287 = string;
 
-export type Schema288 = 'gcp_secret_manager';
+export type Schema288 = string;
 
 export type Schema289 = string;
 
-export type Schema290 = string;
+export type Schema290 = 'gcp_secret_manager';
 
-export type Schema291 = 'hashicorp_vault';
+export type Schema291 = string;
 
 export type Schema292 = string;
 
-export type Schema293 = string;
+export type Schema293 = 'hashicorp_vault';
 
 export type Schema294 = string;
 
 export type Schema295 = string;
 
-export type Schema296 = 'infisical';
+export type Schema296 = string;
 
 export type Schema297 = string;
 
-export type Schema298 = string;
+export type Schema298 = 'infisical';
 
 export type Schema299 = string;
 
@@ -1734,193 +1734,197 @@ export type Schema300 = string;
 
 export type Schema301 = string;
 
-export type Schema302 = 'azure_key_vault';
+export type Schema302 = string;
 
 export type Schema303 = string;
 
-export type Schema304 = string;
+export type Schema304 = 'azure_key_vault';
 
 export type Schema305 = string;
 
 export type Schema306 = string;
 
+export type Schema307 = string;
+
+export type Schema308 = string;
+
 /**
  * The secret identifier (e.g., AWS ARN, GCP secret path, Vault path, or Infisical secret name)
  */
-export type Schema307 = string;
+export type Schema309 = string;
 
 /**
  * Display name of the destination
  */
-export type Schema308 = Schema309;
+export type Schema310 = Schema311;
 
-export type Schema309 = string;
+export type Schema311 = string;
 
 /**
  * HTTPS delivery URL; required for HTTPS, ignored for buckets. Must resolve to a public address
  */
-export type Schema310 = string;
+export type Schema312 = string;
 
 /**
  * Delivery destination; defaults to HTTPS and requires url. Buckets require credentials
  */
-export type Schema311 = SiemTargetInput;
+export type Schema313 = SiemTargetInput;
 
-export type Schema312 = 'https';
+export type Schema314 = 'https';
 
-export type Schema313 = 's3';
+export type Schema315 = 's3';
 
 /**
  * Bucket name
  */
-export type Schema314 = string;
-
-/**
- * Object key prefix; defaults to gatana/. A trailing slash is added if missing
- */
-export type Schema315 = Schema316;
-
 export type Schema316 = string;
 
 /**
- * Bucket region; defaults to us-east-1. Use the region required by your provider
+ * Object key prefix; defaults to gatana/. A trailing slash is added if missing
  */
 export type Schema317 = Schema318;
 
 export type Schema318 = string;
 
 /**
- * HTTPS endpoint of an S3-compatible store such as MinIO or OVH. Leave out for Amazon S3
+ * Bucket region; defaults to us-east-1. Use the region required by your provider
  */
 export type Schema319 = Schema320;
 
-export type Schema320 = string | null;
+export type Schema320 = string;
+
+/**
+ * HTTPS endpoint of an S3-compatible store such as MinIO or OVH. Leave out for Amazon S3
+ */
+export type Schema321 = Schema322;
+
+export type Schema322 = string | null;
 
 /**
  * Address the bucket in the path (https://host/bucket/key). Most S3-compatible stores need this. Default is false
  */
-export type Schema321 = Schema322;
+export type Schema323 = Schema324;
 
-export type Schema322 = boolean;
+export type Schema324 = boolean;
 
 /**
  * Access key ID with permission to write under the prefix
  */
-export type Schema323 = string;
+export type Schema325 = string;
 
 /**
  * Secret access key; encrypted and never returned. Required on creation; omit on update to keep it
  */
-export type Schema324 = Schema325;
+export type Schema326 = Schema327;
 
-export type Schema325 = string;
+export type Schema327 = string;
 
 /**
  * Object compression; defaults to none
  */
-export type Schema326 = Schema327;
+export type Schema328 = Schema329;
 
-export type Schema327 = 'none' | 'gzip';
+export type Schema329 = 'none' | 'gzip';
 
-export type Schema328 = 'gcs';
+export type Schema330 = 'gcs';
 
 /**
  * Bucket name
  */
-export type Schema329 = string;
-
-/**
- * Service account JSON key with bucket write access; encrypted and never returned. Required on creation; omit on update to keep it
- */
-export type Schema330 = Schema331;
-
 export type Schema331 = string;
 
 /**
- * Custom auth header name, such as Authorization; HTTPS only
+ * Service account JSON key with bucket write access; encrypted and never returned. Required on creation; omit on update to keep it
  */
 export type Schema332 = Schema333;
 
 export type Schema333 = string;
 
 /**
- * Stored encrypted and never returned
+ * Custom auth header name, such as Authorization; HTTPS only
  */
 export type Schema334 = Schema335;
 
 export type Schema335 = string;
 
 /**
- * Whether to stream audit log events. Default is true
+ * Stored encrypted and never returned
  */
 export type Schema336 = Schema337;
 
-export type Schema337 = boolean;
+export type Schema337 = string;
 
 /**
- * Whether to stream credential audit log events. Default is true
+ * Whether to stream audit log events. Default is true
  */
 export type Schema338 = Schema339;
 
 export type Schema339 = boolean;
 
-export type Schema340 = Schema308;
+/**
+ * Whether to stream credential audit log events. Default is true
+ */
+export type Schema340 = Schema341;
 
-export type Schema341 = Schema310;
+export type Schema341 = boolean;
 
-export type Schema342 = Schema311;
+export type Schema342 = Schema310;
 
-export type Schema343 = Schema332;
+export type Schema343 = Schema312;
 
-export type Schema344 = Schema334;
+export type Schema344 = Schema313;
 
-export type Schema345 = Schema336;
+export type Schema345 = Schema334;
 
-export type Schema346 = Schema338;
+export type Schema346 = Schema336;
+
+export type Schema347 = Schema338;
+
+export type Schema348 = Schema340;
 
 /**
  * Whether the destination is enabled
- */
-export type Schema347 = Schema348;
-
-export type Schema348 = boolean;
-
-/**
- * Whether to clear an existing custom auth header
  */
 export type Schema349 = Schema350;
 
 export type Schema350 = boolean;
 
 /**
- * Whether to clear the failure state of a destination that was disabled automatically. Cursors are kept, so delivery resumes where it stopped rather than skipping what was missed
+ * Whether to clear an existing custom auth header
  */
 export type Schema351 = Schema352;
 
 export type Schema352 = boolean;
 
-export type Schema353 = string;
+/**
+ * Whether to clear the failure state of a destination that was disabled automatically. Cursors are kept, so delivery resumes where it stopped rather than skipping what was missed
+ */
+export type Schema353 = Schema354;
+
+export type Schema354 = boolean;
+
+export type Schema355 = string;
 
 /**
  * Whether all users in the tenant can use the profile without an explicit assignment
  */
-export type Schema354 = boolean;
+export type Schema356 = boolean;
 
 /**
  * Whether the profile restricts its users to only the servers in the profile; applies even to tenant owners
  */
-export type Schema355 = boolean;
+export type Schema357 = boolean;
 
 /**
  * Whether MCP sessions that use the profile are forced into code mode
  */
-export type Schema356 = boolean;
+export type Schema358 = boolean;
 
-export type Schema357 = string;
+export type Schema359 = string;
 
-export type Schema358 = Array<string>;
+export type Schema360 = Array<string>;
 
-export type Schema359 = {
+export type Schema361 = {
     /**
      * Name of the tool as the MCP server itself reports it
      */
@@ -1932,289 +1936,289 @@ export type Schema359 = {
     /**
      * Name that the tool is exposed under to MCP clients, without the server-slug prefix; empty when the tool keeps its regular name
      */
-    toolNameOverride: Schema360 | Schema361;
+    toolNameOverride: Schema362 | Schema363;
 };
 
-export type Schema360 = '';
+export type Schema362 = '';
 
-export type Schema361 = string;
+export type Schema363 = string;
 
-export type Schema362 = string;
+export type Schema364 = string;
 
-export type Schema363 = string | null;
+export type Schema365 = string | null;
 
-export type Schema364 = number | null;
+export type Schema366 = number | null;
 
-export type Schema365 = string;
-
-export type Schema366 = string;
-
-export type Schema367 = 'signup' | 'playground-conversion';
+export type Schema367 = string;
 
 export type Schema368 = string;
 
-/**
- * Organization ID to create. Reject unavailable IDs before sending a verification code
- */
-export type Schema369 = Schema370;
+export type Schema369 = 'signup' | 'playground-conversion';
 
 export type Schema370 = string;
 
 /**
- * Display name of the token. Default is "Unnamed Token"
+ * Organization ID to create. Reject unavailable IDs before sending a verification code
  */
 export type Schema371 = Schema372;
 
 export type Schema372 = string;
 
 /**
- * ID of the SCIM token
+ * Display name of the token. Default is "Unnamed Token"
  */
-export type Schema373 = string;
+export type Schema373 = Schema374;
 
 export type Schema374 = string;
 
 /**
- * OAuth client ID of the connection
+ * ID of the SCIM token
  */
 export type Schema375 = string;
+
+export type Schema376 = string;
+
+/**
+ * OAuth client ID of the connection
+ */
+export type Schema377 = string;
 
 /**
  * Name for the connection; pass an empty string to remove it
  */
-export type Schema376 = Schema377;
+export type Schema378 = Schema379;
 
-export type Schema377 = string;
+export type Schema379 = string;
 
 /**
  * Profiles to attach, replacing whatever was attached before; empty detaches all
  */
-export type Schema378 = Schema379;
+export type Schema380 = Schema381;
 
-export type Schema379 = Array<string>;
+export type Schema381 = Array<string>;
 
 /**
  * Title shown in the viewer and the list. When omitted, the first heading of the Markdown or the <title> of the HTML is used
  */
-export type Schema380 = Schema381;
-
-export type Schema381 = string;
-
 export type Schema382 = Schema383;
 
-/**
- * A complete, self-contained HTML document. Give either html or markdown, not both
- */
 export type Schema383 = string;
 
 export type Schema384 = Schema385;
 
 /**
- * A Markdown document (GitHub flavored). Stored as written and rendered to HTML when served. Give either html or markdown, not both
+ * A complete, self-contained HTML document. Give either html or markdown, not both
  */
 export type Schema385 = string;
 
 export type Schema386 = Schema387;
 
 /**
+ * A Markdown document (GitHub flavored). Stored as written and rendered to HTML when served. Give either html or markdown, not both
+ */
+export type Schema387 = string;
+
+export type Schema388 = Schema389;
+
+/**
  * Stylesheet linked into the page when it is served. 'gatana' applies the Gatana fonts, colors and typography to plain HTML; an organization theme (by id or by name) is the Gatana theme in the organization's colors, fonts and logo; 'none' serves the document as published. A new artifact without one gets the organization default
  */
-export type Schema387 = Schema388;
+export type Schema389 = Schema390;
 
 /**
  * 'gatana' (Gatana styling), 'none' (the document as published), or an organization theme by id or by name
  */
-export type Schema388 = string;
-
-export type Schema389 = string;
-
 export type Schema390 = string;
 
-export type Schema391 = Schema383;
+export type Schema391 = string;
 
-export type Schema392 = Schema385;
+export type Schema392 = string;
 
-export type Schema393 = Schema387;
+export type Schema393 = Schema385;
 
-export type Schema394 = string;
+export type Schema394 = Schema387;
+
+export type Schema395 = Schema389;
+
+export type Schema396 = string;
 
 /**
  * 'private': the creator and the users and teams it is shared with; 'tenant': every signed-in member; 'public': anyone with the link
  */
-export type Schema395 = Schema396;
+export type Schema397 = Schema398;
 
-export type Schema396 = 'private' | 'tenant' | 'public';
+export type Schema398 = 'private' | 'tenant' | 'public';
 
-export type Schema397 = Schema387;
+export type Schema399 = Schema389;
 
-export type Schema398 = string;
+export type Schema400 = string;
 
 /**
  * 'users' to share with one user account, 'teams' to share with every member of a team
  */
-export type Schema399 = 'users' | 'teams';
+export type Schema401 = 'users' | 'teams';
 
 /**
  * ID of the user or of the team
  */
-export type Schema400 = string;
+export type Schema402 = string;
 
 /**
  * Name shown in pickers and accepted by agents; unique in the organization, not 'gatana' or 'none'
- */
-export type Schema401 = string;
-
-export type Schema402 = Schema403;
-
-/**
- * Page background, as a hex color (#rgb or #rrggbb)
  */
 export type Schema403 = string;
 
 export type Schema404 = Schema405;
 
 /**
- * Heading text; body text, lines and soft backgrounds are mixed from it and the background, as a hex color (#rgb or #rrggbb)
+ * Page background, as a hex color (#rgb or #rrggbb)
  */
 export type Schema405 = string;
 
 export type Schema406 = Schema407;
 
 /**
- * Buttons, links on hover, the eyebrow line and the gradient, as a hex color (#rgb or #rrggbb)
+ * Heading text; body text, lines and soft backgrounds are mixed from it and the background, as a hex color (#rgb or #rrggbb)
  */
 export type Schema407 = string;
 
 export type Schema408 = Schema409;
 
 /**
- * Font of headings
+ * Buttons, links on hover, the eyebrow line and the gradient, as a hex color (#rgb or #rrggbb)
  */
-export type Schema409 = Schema410;
+export type Schema409 = string;
 
-export type Schema410 = 'inter' | 'fraunces' | 'system-sans' | 'system-serif';
-
-export type Schema411 = Schema412;
+export type Schema410 = Schema411;
 
 /**
- * Font of body text
+ * Font of headings
  */
-export type Schema412 = Schema410;
+export type Schema411 = Schema412;
+
+export type Schema412 = 'inter' | 'fraunces' | 'system-sans' | 'system-serif';
 
 export type Schema413 = Schema414;
 
 /**
- * Font of code
+ * Font of body text
  */
-export type Schema414 = 'jetbrains-mono' | 'system-mono';
+export type Schema414 = Schema412;
 
 export type Schema415 = Schema416;
 
 /**
- * Logo shown at the top of every page, as a base64 data: URL of a PNG, JPEG, WebP or SVG image of at most 256 KB, or an empty string for none
+ * Font of code
  */
-export type Schema416 = string;
+export type Schema416 = 'jetbrains-mono' | 'system-mono';
 
 export type Schema417 = Schema418;
 
 /**
- * CSS added after the theme's own rules; the page's own styles still win over it
+ * Logo shown at the top of every page, as a base64 data: URL of a PNG, JPEG, WebP or SVG image of at most 256 KB, or an empty string for none
  */
 export type Schema418 = string;
 
-export type Schema419 = Schema403;
-
-export type Schema420 = Schema405;
-
-export type Schema421 = Schema407;
-
-export type Schema422 = Schema409;
-
-export type Schema423 = Schema412;
-
-export type Schema424 = Schema414;
-
-export type Schema425 = Schema416;
-
-export type Schema426 = Schema418;
-
-export type Schema427 = Schema401;
-
-export type Schema428 = Schema429;
+export type Schema419 = Schema420;
 
 /**
- * The whole skill as one SKILL.md document: a frontmatter block with name and description, then the instructions. The three fields are taken from it, so name, description and content are not given alongside
+ * CSS added after the theme's own rules; the page's own styles still win over it
  */
-export type Schema429 = string;
+export type Schema420 = string;
+
+export type Schema421 = Schema405;
+
+export type Schema422 = Schema407;
+
+export type Schema423 = Schema409;
+
+export type Schema424 = Schema411;
+
+export type Schema425 = Schema414;
+
+export type Schema426 = Schema416;
+
+export type Schema427 = Schema418;
+
+export type Schema428 = Schema420;
+
+export type Schema429 = Schema403;
 
 export type Schema430 = Schema431;
 
 /**
- * Name of the skill: lowercase letters, digits and single dashes, 1-64 characters, unique in the organization. The same rules as a Claude Code SKILL.md name
+ * The whole skill as one SKILL.md document: a frontmatter block with name and description, then the instructions. The three fields are taken from it, so name, description and content are not given alongside
  */
-export type Schema431 = Schema432;
+export type Schema431 = string;
 
-export type Schema432 = string;
-
-export type Schema433 = Schema434;
+export type Schema432 = Schema433;
 
 /**
- * One line saying when to use the skill, written for an agent deciding whether it applies
+ * Name of the skill: lowercase letters, digits and single dashes, 1-64 characters, unique in the organization. The same rules as a Claude Code SKILL.md name
  */
+export type Schema433 = Schema434;
+
 export type Schema434 = string;
 
 export type Schema435 = Schema436;
 
 /**
- * The instructions as Markdown: the body of a SKILL.md without the frontmatter. Maximum 200 KiB
+ * One line saying when to use the skill, written for an agent deciding whether it applies
  */
 export type Schema436 = string;
 
 export type Schema437 = Schema438;
 
 /**
+ * The instructions as Markdown: the body of a SKILL.md without the frontmatter. Maximum 200 KiB
+ */
+export type Schema438 = string;
+
+export type Schema439 = Schema440;
+
+/**
  * 'organization' (the default): every member of the organization can read the skill; 'private': only the creator and the users and teams it is shared with
  */
-export type Schema438 = Schema439;
-
-export type Schema439 = 'organization' | 'private';
-
 export type Schema440 = Schema441;
+
+export type Schema441 = 'organization' | 'private';
+
+export type Schema442 = Schema443;
 
 /**
  * ID of the collection to put the skill in, or null for a skill at root. You must be able to read the collection
  */
-export type Schema441 = Schema442 | null;
+export type Schema443 = Schema444 | null;
 
-export type Schema442 = string;
+export type Schema444 = string;
 
 /**
  * Case-insensitive text matched against the name and the description of each skill
  */
-export type Schema443 = Schema444;
+export type Schema445 = Schema446;
 
-export type Schema444 = string;
+export type Schema446 = string;
 
-export type Schema445 = string;
+export type Schema447 = string;
 
-export type Schema446 = Schema429;
+export type Schema448 = Schema431;
 
-export type Schema447 = Schema431;
+export type Schema449 = Schema433;
 
-export type Schema448 = Schema434;
+export type Schema450 = Schema436;
 
-export type Schema449 = Schema436;
+export type Schema451 = Schema438;
 
-export type Schema450 = Schema438;
+export type Schema452 = Schema440;
 
-export type Schema451 = Schema441;
+export type Schema453 = Schema443;
 
 /**
  * Replace all files: maximum 512 files and 4 MiB, including SKILL.md. Delete stored files omitted from the set. Keep the stored SKILL.md if omitted
  */
-export type Schema452 = Array<Schema453>;
+export type Schema454 = Array<Schema455>;
 
-export type Schema453 = {
+export type Schema455 = {
     /**
      * Path relative to the skill folder. Use / as the separator, without "." or ".." segments. Maximum 255 bytes. "SKILL.md" is the skill document
      */
@@ -2226,108 +2230,108 @@ export type Schema453 = {
     content: string;
 };
 
-export type Schema454 = string;
+export type Schema456 = string;
 
 /**
  * 'users' for one user, 'teams' for team members, 'servers' for users with server access
  */
-export type Schema455 = 'users' | 'teams' | 'servers';
+export type Schema457 = 'users' | 'teams' | 'servers';
 
 /**
  * User, team or server ID
  */
-export type Schema456 = string;
+export type Schema458 = string;
 
 /**
  * 'read' (the default) opens it to the principal; 'maintain' gives them the same rights as the creator and the organization owners
  */
-export type Schema457 = 'read' | 'maintain';
+export type Schema459 = 'read' | 'maintain';
 
 /**
  * Name of the collection: lowercase letters, digits and single dashes, 1-64 characters, unique in the organization. What the CLI subscribes to
  */
-export type Schema458 = Schema432;
-
-export type Schema459 = Schema460;
-
-/**
- * One line saying what the collection gathers
- */
-export type Schema460 = string;
+export type Schema460 = Schema434;
 
 export type Schema461 = Schema462;
 
 /**
+ * One line saying what the collection gathers
+ */
+export type Schema462 = string;
+
+export type Schema463 = Schema464;
+
+/**
  * 'organization' (the default): every member can read the collection and its skills; 'private': the creator and the users and teams it is shared with
  */
-export type Schema462 = Schema439;
+export type Schema464 = Schema441;
 
-export type Schema463 = string;
+export type Schema465 = string;
 
-export type Schema464 = Schema458;
+export type Schema466 = Schema460;
 
-export type Schema465 = Schema460;
+export type Schema467 = Schema462;
 
-export type Schema466 = Schema462;
+export type Schema468 = Schema464;
 
-export type Schema467 = string;
+export type Schema469 = string;
 
 /**
  * 'users' to share with one user account, 'teams' to share with every member of a team
  */
-export type Schema468 = 'users' | 'teams';
+export type Schema470 = 'users' | 'teams';
 
 /**
  * ID of the user or of the team
  */
-export type Schema469 = string;
+export type Schema471 = string;
 
-export type Schema470 = string;
+export type Schema472 = string;
 
 /**
  * Domain of the email addresses, such as example.com. Subdomains are separate domains
  */
-export type Schema471 = string;
+export type Schema473 = string;
 
 /**
  * ID of the email domain
  */
-export type Schema472 = string;
+export type Schema474 = string;
 
 export type AuthMetadata = {
-    isPlayground: Schema473;
-    hasPaidSubscription: Schema474;
-    hasAssistant: Schema475;
-    hasGlamaRegistry: Schema476;
-    hasSignInMethod: Schema477;
-    capabilities: Schema478;
+    isPlayground: Schema475;
+    hasPaidSubscription: Schema476;
+    hasAssistant: Schema477;
+    hasGlamaRegistry: Schema478;
+    hasSignInMethod: Schema479;
+    capabilities: Schema480;
     features: Features;
-    user: Schema497;
-    tenant: Schema499;
-    rules: Schema521;
-    quota: Schema522;
+    user: Schema499;
+    tenant: Schema501;
+    rules: Schema523;
+    quota: Schema524;
 };
 
 export type DeploymentCapabilities = {
-    kubernetes: Schema479;
-    objectStorage: Schema480;
-    sharedObjectStorage: Schema481;
-    storageClass: Schema482;
-    tailscaleImage: Schema483;
-    email: Schema484;
-    embeddings: Schema485;
-    codeModeWorker: Schema486;
+    kubernetes: Schema481;
+    objectStorage: Schema482;
+    sharedObjectStorage: Schema483;
+    storageClass: Schema484;
+    tailscaleImage: Schema485;
+    email: Schema486;
+    embeddings: Schema487;
+    codeModeWorker: Schema488;
 };
 
 export type Features = {
-    stdio: Schema487;
-    hosted: Schema490;
-    codeMode: Schema491;
-    sandbox: Schema492;
-    storage: Schema493;
-    tailscale: Schema494;
-    serverFiles: Schema495;
-    gatehouse: Schema496;
+    stdio: Schema489;
+    hosted: Schema492;
+    codeMode: Schema493;
+    sandbox: Schema494;
+    storage: Schema495;
+    tailscale: Schema496;
+    serverFiles: Schema497;
+    gatehouse: Schema498;
 };
 
 /**
@@ -2336,13 +2340,13 @@ export type Features = {
 export type FeatureUnavailableReason = 'no-kubernetes' | 'no-object-storage' | 'no-shared-object-storage' | 'no-storage-class' | 'no-tailscale-image' | 'no-code-mode-worker' | 'installation-switch-off' | 'organization-switch-off' | 'no-gatehouse';
 
 export type Feature = {
-    status: Schema488;
+    status: Schema490;
     reason?: FeatureUnavailableReason;
 };
 
 export type ServerResourceRequests = {
-    cpu: Schema504;
-    memory: Schema505;
+    cpu: Schema506;
+    memory: Schema507;
 };
 
 /**
@@ -2355,212 +2359,212 @@ export type NewServerProtectionModes = {
 };
 
 export type TenantAbilities = {
-    canHaveMultipleUsers: Schema506;
-    canUseSandbox: Schema507;
-    canUseHostedServers: Schema508;
-    canUseLocalServers: Schema509;
-    maxEnabledServers: Schema510;
-    canUseAiCompression: Schema511;
-    maxUsers: Schema512;
-    canUseCodeMode: Schema513;
-    canUseSiemStreaming: Schema514;
-    canUseAlerts: Schema515;
-    canUseDeploymentStorage: Schema516;
-    canUseTailscale: Schema517;
-    canUseGatehouse: Schema518;
-    hasPaidFeatures: Schema519;
+    canHaveMultipleUsers: Schema508;
+    canUseSandbox: Schema509;
+    canUseHostedServers: Schema510;
+    canUseLocalServers: Schema511;
+    maxEnabledServers: Schema512;
+    canUseAiCompression: Schema513;
+    maxUsers: Schema514;
+    canUseCodeMode: Schema515;
+    canUseSiemStreaming: Schema516;
+    canUseAlerts: Schema517;
+    canUseDeploymentStorage: Schema518;
+    canUseTailscale: Schema519;
+    canUseGatehouse: Schema520;
+    hasPaidFeatures: Schema521;
 };
 
 export type AuditLogFilterOption = {
-    value: Schema524;
-    label: Schema525;
-    sublabel?: Schema526;
+    value: Schema526;
+    label: Schema527;
+    sublabel?: Schema528;
 };
 
 export type AuditLogFilterOptions = {
-    eventName: Schema523;
-    entityType: Schema528;
-    clientId: Schema529;
-    patId: Schema530;
-    toolName: Schema531;
-    reason: Schema532;
+    eventName: Schema525;
+    entityType: Schema530;
+    clientId: Schema531;
+    patId: Schema532;
+    toolName: Schema533;
+    reason: Schema534;
 };
 
 export type ActivitySummary = {
-    days: Schema533;
-    total: Schema536;
-    servers: Schema537;
+    days: Schema535;
+    total: Schema538;
+    servers: Schema539;
 };
 
 export type ActivityDay = {
-    date: Schema534;
-    count: Schema535;
+    date: Schema536;
+    count: Schema537;
 };
 
 export type ActivityServer = {
-    serverId: Schema538;
-    slug: Schema539;
-    count: Schema540;
+    serverId: Schema540;
+    slug: Schema541;
+    count: Schema542;
 };
 
 export type AuditLogResponse = {
-    id: Schema541;
-    tenantId: Schema542;
-    eventTime: Schema543;
-    entityType: Schema544;
-    entityId: Schema545;
-    eventName: Schema546;
-    userId: Schema547;
-    details: Schema548;
-    createdAt: Schema549;
-    userFullName: Schema550;
-    userEmail: Schema551;
-    teamName: Schema552;
-    serverSlug: Schema553;
-    profileName: Schema554;
-    targetUserName: Schema555;
+    id: Schema543;
+    tenantId: Schema544;
+    eventTime: Schema545;
+    entityType: Schema546;
+    entityId: Schema547;
+    eventName: Schema548;
+    userId: Schema549;
+    details: Schema550;
+    createdAt: Schema551;
+    userFullName: Schema552;
+    userEmail: Schema553;
+    teamName: Schema554;
+    serverSlug: Schema555;
+    profileName: Schema556;
+    targetUserName: Schema557;
 };
 
 export type PaginatedAuditLogResponse = {
-    pagination: Schema556;
-    data: Schema563;
+    pagination: Schema558;
+    data: Schema565;
 };
 
 export type GetUserMeResponse = {
-    user: Schema564;
-    identities: Schema584;
+    user: Schema566;
+    identities: Schema586;
 };
 
 export type ProfileAssignment = {
-    tenantId: Schema574;
-    userId: Schema575;
-    profileId: Schema576;
-    isLockedByOrgOwner: Schema577;
-    createdAt: Schema578;
-    updatedAt: Schema579;
+    tenantId: Schema576;
+    userId: Schema577;
+    profileId: Schema578;
+    isLockedByOrgOwner: Schema579;
+    createdAt: Schema580;
+    updatedAt: Schema581;
 };
 
 export type UserIdentity = {
-    tenantId: Schema585;
-    externalId: Schema586;
-    userId: Schema587;
-    type: Schema588;
-    createdAt: Schema589;
-    updatedAt: Schema590;
+    tenantId: Schema587;
+    externalId: Schema588;
+    userId: Schema589;
+    type: Schema590;
+    createdAt: Schema591;
+    updatedAt: Schema592;
 };
 
 export type User = {
-    id: Schema565;
-    tenantId: Schema566;
-    name: Schema567;
-    email: Schema568;
-    role: Schema569;
-    isSuperAdministrator: Schema591;
-    isDisabled: Schema570;
-    isServiceAccount: Schema571;
-    isInvited: Schema572;
-    profileIds: Schema573;
-    isScimManaged: Schema580;
-    scimExternalId: Schema581;
-    createdAt: Schema582;
-    updatedAt: Schema583;
+    id: Schema567;
+    tenantId: Schema568;
+    name: Schema569;
+    email: Schema570;
+    role: Schema571;
+    isSuperAdministrator: Schema593;
+    isDisabled: Schema572;
+    isServiceAccount: Schema573;
+    isInvited: Schema574;
+    profileIds: Schema575;
+    isScimManaged: Schema582;
+    scimExternalId: Schema583;
+    createdAt: Schema584;
+    updatedAt: Schema585;
 };
 
 export type CreateUserResponse = {
-    user: Schema592;
-    setPasswordUrl?: Schema593;
+    user: Schema594;
+    setPasswordUrl?: Schema595;
 };
 
 export type ProfileTeamAssignment = {
-    tenantId: Schema598;
-    teamId: Schema599;
-    profileId: Schema600;
-    isLockedByOrgOwner: Schema601;
-    createdAt: Schema602;
-    updatedAt: Schema603;
+    tenantId: Schema600;
+    teamId: Schema601;
+    profileId: Schema602;
+    isLockedByOrgOwner: Schema603;
+    createdAt: Schema604;
+    updatedAt: Schema605;
 };
 
 export type PersonalAccessToken = {
-    tenantId: Schema605;
-    userId: Schema606;
-    id: Schema607;
-    name: Schema608;
-    apiKey: Schema609;
-    profileIds: Schema610;
-    createdAt: Schema612;
-    lastUsedAt: Schema613;
+    tenantId: Schema607;
+    userId: Schema608;
+    id: Schema609;
+    name: Schema610;
+    apiKey: Schema611;
+    profileIds: Schema612;
+    createdAt: Schema614;
+    lastUsedAt: Schema615;
 };
 
 export type ServerDto = {
-    id: Schema617;
-    slug: Schema618;
-    tenantId: Schema619;
-    description: Schema620;
-    authorization: Schema621;
-    transportConfig: Schema636;
-    oauthClientConfiguration: Schema722;
-    oauthMetadata: Schema738;
-    visibility: Schema762;
-    isEnabled: Schema763;
-    lastToolRefreshAt: Schema764;
-    mcpProtocolVersion: Schema766;
-    mcpProtocolDetectedAt: Schema767;
-    mcpCapabilities: Schema769;
-    timeoutProtocol: Schema771;
-    timeoutTotal: Schema772;
-    resetTimeoutOnProgressNotification: Schema773;
-    isOutputCompressionEnabled: Schema774;
-    isOutputCompressionTransformEnabled: Schema775;
-    outputCompressionThresholdBytes: Schema776;
-    isSkillServingEnabled: Schema777;
-    isAppServingEnabled: Schema778;
-    codeModeListedTools: Schema779;
-    firewallRules: Schema780;
-    protections: Schema785;
-    createdAt: Schema795;
-    updatedAt: Schema796;
-    resolvedProtections: Schema797;
-    serverInfo: Schema805;
-    hasApps: Schema817;
-    hasSkills: Schema818;
+    id: Schema619;
+    slug: Schema620;
+    tenantId: Schema621;
+    description: Schema622;
+    authorization: Schema623;
+    transportConfig: Schema638;
+    oauthClientConfiguration: Schema724;
+    oauthMetadata: Schema740;
+    visibility: Schema764;
+    isEnabled: Schema765;
+    lastToolRefreshAt: Schema766;
+    mcpProtocolVersion: Schema768;
+    mcpProtocolDetectedAt: Schema769;
+    mcpCapabilities: Schema771;
+    timeoutProtocol: Schema773;
+    timeoutTotal: Schema774;
+    resetTimeoutOnProgressNotification: Schema775;
+    isOutputCompressionEnabled: Schema776;
+    isOutputCompressionTransformEnabled: Schema777;
+    outputCompressionThresholdBytes: Schema778;
+    isSkillServingEnabled: Schema779;
+    isAppServingEnabled: Schema780;
+    codeModeListedTools: Schema781;
+    firewallRules: Schema782;
+    protections: Schema787;
+    createdAt: Schema797;
+    updatedAt: Schema798;
+    resolvedProtections: Schema799;
+    serverInfo: Schema807;
+    hasApps: Schema819;
+    hasSkills: Schema820;
 };
 
 /**
  * "server-scoped" uses server credentials. "skip" uses no credentials. "any" tries up to five matching server, user, or profile credentials, most recently authorized first. For token-forward and token-exchange, use "skip" to omit the identity provider token or "any" to use the token for the caller. Defaults to "server-scoped".
  */
-export type ToolRefreshCredentialPolicy = Schema628;
+export type ToolRefreshCredentialPolicy = Schema630;
 
 export type ServerAuthorization = {
-    method: Schema622;
-    credentialsScope: Schema623;
-    apikeys?: Schema626;
+    method: Schema624;
+    credentialsScope: Schema625;
+    apikeys?: Schema628;
     toolRefreshCredentialPolicy: ToolRefreshCredentialPolicy;
-    tokenExchange?: Schema629;
+    tokenExchange?: Schema631;
 };
 
 export type ServerOAuthClientConfiguration = {
-    clientId: Schema724;
-    clientSecret: Schema726;
-    grantType: Schema728;
-    clientAuthMethod: Schema729;
-    scopes: Schema734;
-    isClientIdMetadataDocument: Schema736;
+    clientId: Schema726;
+    clientSecret: Schema728;
+    grantType: Schema730;
+    clientAuthMethod: Schema731;
+    scopes: Schema736;
+    isClientIdMetadataDocument: Schema738;
 };
 
 export type ServerOAuthMetadata = {
-    resource?: Schema740;
-    as?: Schema745;
+    resource?: Schema742;
+    as?: Schema747;
 };
 
 export type ResolvedProtection = {
-    actions: Schema798;
-    settings: Schema802;
+    actions: Schema800;
+    settings: Schema804;
 };
 
 export type ResolvedProtectionAction = {
     action: ProtectionOnAction;
     source: ProtectionValueSource;
-    inherited: Schema800;
+    inherited: Schema802;
 };
 
 export type ProtectionValueSource = 'server' | 'organization' | 'builtin';
@@ -2575,185 +2579,185 @@ export type ResolvedProtections = {
  * Unverified metadata from the server. Each tool refresh saves the latest server/discover result
  */
 export type ServerInfo = {
-    title: Schema806;
-    version: Schema807;
-    websiteUrl: Schema808;
-    description: Schema809;
-    icons: Schema810;
+    title: Schema808;
+    version: Schema809;
+    websiteUrl: Schema810;
+    description: Schema811;
+    icons: Schema812;
 };
 
 export type ServerInfoIcon = {
-    mimeType?: Schema811;
-    sizes?: Schema813;
-    theme?: Schema815;
+    mimeType?: Schema813;
+    sizes?: Schema815;
+    theme?: Schema817;
 };
 
 /**
  * Server details with limited transport configuration and no OAuth client settings.
  */
 export type ServerListItemDto = {
-    id: Schema617;
-    slug: Schema618;
-    tenantId: Schema619;
-    description: Schema620;
-    authorization: Schema621;
-    oauthMetadata: Schema738;
-    visibility: Schema762;
-    isEnabled: Schema763;
-    lastToolRefreshAt: Schema764;
-    mcpProtocolVersion: Schema766;
-    mcpProtocolDetectedAt: Schema767;
-    mcpCapabilities: Schema769;
-    timeoutProtocol: Schema771;
-    timeoutTotal: Schema772;
-    resetTimeoutOnProgressNotification: Schema773;
-    isOutputCompressionEnabled: Schema774;
-    isOutputCompressionTransformEnabled: Schema775;
-    outputCompressionThresholdBytes: Schema776;
-    isSkillServingEnabled: Schema777;
-    isAppServingEnabled: Schema778;
-    codeModeListedTools: Schema779;
-    firewallRules: Schema780;
-    protections: Schema785;
-    createdAt: Schema795;
-    updatedAt: Schema796;
-    resolvedProtections: Schema797;
-    serverInfo: Schema805;
-    hasApps: Schema817;
-    hasSkills: Schema818;
-    transportConfig: Schema819;
+    id: Schema619;
+    slug: Schema620;
+    tenantId: Schema621;
+    description: Schema622;
+    authorization: Schema623;
+    oauthMetadata: Schema740;
+    visibility: Schema764;
+    isEnabled: Schema765;
+    lastToolRefreshAt: Schema766;
+    mcpProtocolVersion: Schema768;
+    mcpProtocolDetectedAt: Schema769;
+    mcpCapabilities: Schema771;
+    timeoutProtocol: Schema773;
+    timeoutTotal: Schema774;
+    resetTimeoutOnProgressNotification: Schema775;
+    isOutputCompressionEnabled: Schema776;
+    isOutputCompressionTransformEnabled: Schema777;
+    outputCompressionThresholdBytes: Schema778;
+    isSkillServingEnabled: Schema779;
+    isAppServingEnabled: Schema780;
+    codeModeListedTools: Schema781;
+    firewallRules: Schema782;
+    protections: Schema787;
+    createdAt: Schema797;
+    updatedAt: Schema798;
+    resolvedProtections: Schema799;
+    serverInfo: Schema807;
+    hasApps: Schema819;
+    hasSkills: Schema820;
+    transportConfig: Schema821;
 };
 
 export type TransportConfigType = 'self' | 'hosted' | 'stdio' | 'httpstreaming' | 'sse' | 'local' | 'openapi' | 'email';
 
 export type ServerFile = {
-    tenantId: Schema823;
-    serverId: Schema824;
-    id: Schema825;
-    filename: Schema826;
-    sourceType: Schema827;
-    sourceId: Schema832;
-    size: Schema833;
-    credentialId: Schema835;
-    createdAt: Schema837;
-    updatedAt: Schema838;
+    tenantId: Schema825;
+    serverId: Schema826;
+    id: Schema827;
+    filename: Schema828;
+    sourceType: Schema829;
+    sourceId: Schema834;
+    size: Schema835;
+    credentialId: Schema837;
+    createdAt: Schema839;
+    updatedAt: Schema840;
 };
 
 export type ServerUsage = {
-    serverId: Schema839;
-    lastSevenDays: Schema840;
+    serverId: Schema841;
+    lastSevenDays: Schema842;
 };
 
 export type ServerRunningStatusResponse = {
-    isDeployed: Schema841;
-    isAvailable: Schema842;
-    isStabilizing: Schema843;
-    pods: Schema844;
+    isDeployed: Schema843;
+    isAvailable: Schema844;
+    isStabilizing: Schema845;
+    pods: Schema846;
 };
 
 export type ServerPodStatus = {
-    name: Schema845;
-    ready: Schema846;
-    phase?: Schema847;
-    reason?: Schema848;
-    createdAt?: Schema849;
+    name: Schema847;
+    ready: Schema848;
+    phase?: Schema849;
+    reason?: Schema850;
+    createdAt?: Schema851;
 };
 
 export type TestOpenApiSpecResponse = ({
     success: true;
-} & Schema851) | ({
+} & Schema853) | ({
     success: false;
-} & Schema852);
+} & Schema854);
 
 export type ServerToolDto = {
-    tenantId: Schema854;
-    toolName: Schema855;
-    description: Schema856;
-    schema: Schema857;
-    outputSchema: Schema858;
-    annotations: Schema860;
-    meta: Schema862;
-    isEnabled: Schema864;
-    toolNameOverride: Schema865;
-    descriptionOverride: Schema866;
-    inputSchemaOverride: Schema867;
-    overrideToolName: Schema869;
-    overrideDescription: Schema870;
-    overrideInputSchema: Schema871;
-    overrideAppOnly: Schema873;
-    serverSlug: Schema874;
-    universalName: Schema875;
+    tenantId: Schema856;
+    toolName: Schema857;
+    description: Schema858;
+    schema: Schema859;
+    outputSchema: Schema860;
+    annotations: Schema862;
+    meta: Schema864;
+    isEnabled: Schema866;
+    toolNameOverride: Schema867;
+    descriptionOverride: Schema868;
+    inputSchemaOverride: Schema869;
+    overrideToolName: Schema871;
+    overrideDescription: Schema872;
+    overrideInputSchema: Schema873;
+    overrideAppOnly: Schema875;
+    serverSlug: Schema876;
+    universalName: Schema877;
 };
 
 export type GetMembersResponse = {
-    teams: Schema879;
-    users: Schema880;
+    teams: Schema881;
+    users: Schema882;
 };
 
 export type ServerCredentialsDto = {
-    id: Schema881;
-    tenantId: Schema882;
-    scope: Schema883;
-    userId: Schema885;
-    profileId: Schema887;
-    lastUsedAt: Schema889;
-    authorizedAt: Schema891;
-    authorizedByUserId: Schema892;
-    type: Schema894;
-    createdAt: Schema895;
-    updatedAt: Schema896;
-    serverSlug: Schema897;
-    userEmail: Schema898;
-    userName: Schema900;
-    profileName: Schema902;
-    authorizedByName: Schema904;
-    authorizedByEmail: Schema906;
-    apikeysPresent: Schema908;
-    subject: Schema910;
-    email: Schema912;
+    id: Schema883;
+    tenantId: Schema884;
+    scope: Schema885;
+    userId: Schema887;
+    profileId: Schema889;
+    lastUsedAt: Schema891;
+    authorizedAt: Schema893;
+    authorizedByUserId: Schema894;
+    type: Schema896;
+    createdAt: Schema897;
+    updatedAt: Schema898;
+    serverSlug: Schema899;
+    userEmail: Schema900;
+    userName: Schema902;
+    profileName: Schema904;
+    authorizedByName: Schema906;
+    authorizedByEmail: Schema908;
+    apikeysPresent: Schema910;
+    subject: Schema912;
+    email: Schema914;
 };
 
 export type GetCredentialTokenResponse = {
-    type: Schema914;
-    accessToken?: Schema915;
-    expiresAt?: Schema917;
-    apikeys?: Schema919;
+    type: Schema916;
+    accessToken?: Schema917;
+    expiresAt?: Schema919;
+    apikeys?: Schema921;
 };
 
 export type UploadSourceCodeResponse = {
-    success: Schema921;
-    message: Schema922;
-    analysisResult?: Schema923;
+    success: Schema923;
+    message: Schema924;
+    analysisResult?: Schema925;
 };
 
 export type TenantOidcConfiguration = {
-    isEnabled: Schema928;
-    displayName: Schema929;
-    issuer: Schema930;
-    authorizeEndpoint: Schema931;
-    extraParameters: Schema932;
-    tokenEndpoint: Schema933;
-    userInfoEndpoint: Schema934;
-    introspectionEndpoint: Schema935;
-    jwksUri: Schema936;
-    clientId: Schema937;
-    clientSecret: Schema938;
-    clientAuthMethod: Schema939;
-    scopes: Schema940;
+    isEnabled: Schema930;
+    displayName: Schema931;
+    issuer: Schema932;
+    authorizeEndpoint: Schema933;
+    extraParameters: Schema934;
+    tokenEndpoint: Schema935;
+    userInfoEndpoint: Schema936;
+    introspectionEndpoint: Schema937;
+    jwksUri: Schema938;
+    clientId: Schema939;
+    clientSecret: Schema940;
+    clientAuthMethod: Schema941;
+    scopes: Schema942;
 };
 
 export type TenantSamlConfiguration = {
-    isEnabled: Schema942;
-    displayName: Schema943;
-    idpMetadataUrl: Schema944;
-    idpMetadataDocument: Schema945;
-    entryPoint: Schema946;
-    cert: Schema947;
-    identifierFormat: Schema948;
-    signatureAlgorithm: Schema949;
-    emailClaim: Schema950;
-    firstNameClaim: Schema951;
-    lastNameClaim: Schema952;
+    isEnabled: Schema944;
+    displayName: Schema945;
+    idpMetadataUrl: Schema946;
+    idpMetadataDocument: Schema947;
+    entryPoint: Schema948;
+    cert: Schema949;
+    identifierFormat: Schema950;
+    signatureAlgorithm: Schema951;
+    emailClaim: Schema952;
+    firstNameClaim: Schema953;
+    lastNameClaim: Schema954;
 };
 
 /**
@@ -2773,20 +2777,20 @@ export type ProtectionDefaults = {
 };
 
 export type ProtectionDefault = {
-    mode?: Schema993;
+    mode?: Schema995;
     actions?: ProtectionActionsOutput;
-    settings?: Schema995;
+    settings?: Schema997;
 };
 
 export type AssistantLlmConfigurationStatus = {
-    provider: Schema1004;
-    model: Schema1005;
-    baseUrl: Schema1006;
-    region: Schema1008;
-    resourceName: Schema1010;
-    apiVersion: Schema1012;
-    hasApiKey: Schema1014;
-    hasAwsAccessKey: Schema1015;
+    provider: Schema1006;
+    model: Schema1007;
+    baseUrl: Schema1008;
+    region: Schema1010;
+    resourceName: Schema1012;
+    apiVersion: Schema1014;
+    hasApiKey: Schema1016;
+    hasAwsAccessKey: Schema1017;
 };
 
 /**
@@ -2795,274 +2799,274 @@ export type AssistantLlmConfigurationStatus = {
 export type IdentityProviderType = 'oidc' | 'saml';
 
 export type TenantDto = {
-    id: Schema924;
-    isPlayground: Schema925;
-    displayName: Schema926;
-    upstreamOidcConfiguration: Schema927;
-    upstreamSamlConfiguration: Schema941;
-    isUpstreamOidcTokensTrusted: Schema953;
-    isAutomaticSeatIncreaseEnabled: Schema954;
-    isMcpAuthorizationApiKeyEnabled: Schema955;
-    grantPermissionsNewToolPolicy: Schema956;
-    allowMemberAddRemoteServers: Schema957;
-    allowMemberAddLocalServers: Schema958;
-    allowMemberAddHostedServers: Schema959;
-    isGoogleRefreshTokenSavingEnabled: Schema960;
+    id: Schema926;
+    isPlayground: Schema927;
+    displayName: Schema928;
+    upstreamOidcConfiguration: Schema929;
+    upstreamSamlConfiguration: Schema943;
+    isUpstreamOidcTokensTrusted: Schema955;
+    isAutomaticSeatIncreaseEnabled: Schema956;
+    isMcpAuthorizationApiKeyEnabled: Schema957;
+    grantPermissionsNewToolPolicy: Schema958;
+    allowMemberAddRemoteServers: Schema959;
+    allowMemberAddLocalServers: Schema960;
+    allowMemberAddHostedServers: Schema961;
+    isGoogleRefreshTokenSavingEnabled: Schema962;
     isMcpOauthIssuerPathToleranceEnabled: McpOauthIssuerPathToleranceEnabled;
-    isOutputCompressionAllowed: Schema961;
-    isOutputCompressionAiEnabled: Schema962;
-    isCodeModeAutoTriggerEnabled: Schema963;
-    codeModeAutoTriggerThreshold: Schema964;
-    outputCompressionAiModel: Schema966;
-    memberDefaultRole: Schema967;
-    isOwnerAllToolsOverMcpEnabled: Schema969;
-    mcpAuditLogLevel: Schema970;
-    mcpAuditLoggingIncludeProtocolMessages: Schema971;
-    defaultResourceLimits: Schema972;
-    defaultResourceRequests: Schema973;
-    deploymentResourceLimits: Schema974;
-    deploymentStorageQuota: Schema975;
-    isAssistantEnabled: Schema976;
-    isAssistantByokEnabled: Schema977;
-    assistantPlatformProcessingAcceptedAt: Schema978;
-    assistantPlatformProcessingAcceptedBy: Schema980;
-    isAssistantConversationSharingEnabled: Schema982;
-    assistantConversationSharingAcceptedAt: Schema983;
-    assistantConversationSharingAcceptedBy: Schema985;
-    assistantDailyTokenLimit: Schema987;
-    isScimEnabled: Schema989;
-    scimGroupDeleteBehavior: Schema990;
-    scimUserDeleteBehavior: Schema991;
+    isOutputCompressionAllowed: Schema963;
+    isOutputCompressionAiEnabled: Schema964;
+    isCodeModeAutoTriggerEnabled: Schema965;
+    codeModeAutoTriggerThreshold: Schema966;
+    outputCompressionAiModel: Schema968;
+    memberDefaultRole: Schema969;
+    isOwnerAllToolsOverMcpEnabled: Schema971;
+    mcpAuditLogLevel: Schema972;
+    mcpAuditLoggingIncludeProtocolMessages: Schema973;
+    defaultResourceLimits: Schema974;
+    defaultResourceRequests: Schema975;
+    deploymentResourceLimits: Schema976;
+    deploymentStorageQuota: Schema977;
+    isAssistantEnabled: Schema978;
+    isAssistantByokEnabled: Schema979;
+    assistantPlatformProcessingAcceptedAt: Schema980;
+    assistantPlatformProcessingAcceptedBy: Schema982;
+    isAssistantConversationSharingEnabled: Schema984;
+    assistantConversationSharingAcceptedAt: Schema985;
+    assistantConversationSharingAcceptedBy: Schema987;
+    assistantDailyTokenLimit: Schema989;
+    isScimEnabled: Schema991;
+    scimGroupDeleteBehavior: Schema992;
+    scimUserDeleteBehavior: Schema993;
     protectionDefaults: ProtectionDefaults;
-    isGatehouseEnabled: Schema999;
-    isEnterpriseManagedAuthorizationEnabled: Schema1000;
-    trustedIssuers: Schema1001;
-    assistantLlmConfigurationStatus: Schema1003;
-    logo: Schema1016;
-    identityProviderLogos: Schema1017;
+    isGatehouseEnabled: Schema1001;
+    isEnterpriseManagedAuthorizationEnabled: Schema1002;
+    trustedIssuers: Schema1003;
+    assistantLlmConfigurationStatus: Schema1005;
+    logo: Schema1018;
+    identityProviderLogos: Schema1019;
 };
 
 export type GetSubscriptionResponse = {
-    subscriptionPlan: Schema1019;
-    subscriptionSeats: Schema1020;
-    subscription: Schema1021;
+    subscriptionPlan: Schema1021;
+    subscriptionSeats: Schema1022;
+    subscription: Schema1023;
 };
 
 export type DeploymentStatusResponse = {
-    isDeployed: Schema1031;
-    isAvailable: Schema1032;
-    isStabilizing: Schema1033;
-    hasPodFailures: Schema1034;
-    currentReplicaSet?: Schema1035;
-    deployments: Schema1037;
-    storage?: Schema1064;
+    isDeployed: Schema1033;
+    isAvailable: Schema1034;
+    isStabilizing: Schema1035;
+    hasPodFailures: Schema1036;
+    currentReplicaSet?: Schema1037;
+    deployments: Schema1039;
+    storage?: Schema1066;
 };
 
 export type DeploymentStatus = {
-    name: Schema1038;
-    ready: Schema1039;
-    crash: Schema1040;
-    phase?: Schema1041;
-    reason?: Schema1043;
-    createdAt?: Schema1045;
-    restartCount: Schema1047;
-    hasPreviousFailure: Schema1048;
-    lastFailCondition: Schema1049;
-    lastFailure?: Schema1056;
-    waitingReason?: Schema1062;
+    name: Schema1040;
+    ready: Schema1041;
+    crash: Schema1042;
+    phase?: Schema1043;
+    reason?: Schema1045;
+    createdAt?: Schema1047;
+    restartCount: Schema1049;
+    hasPreviousFailure: Schema1050;
+    lastFailCondition: Schema1051;
+    lastFailure?: Schema1058;
+    waitingReason?: Schema1064;
 };
 
 export type ServerStorageStatus = {
-    claimName: Schema1066;
-    phase: Schema1067;
-    requestedSize: Schema1068;
-    lastAttachedAt: Schema1069;
-    usedBytes: Schema1071;
+    claimName: Schema1068;
+    phase: Schema1069;
+    requestedSize: Schema1070;
+    lastAttachedAt: Schema1071;
+    usedBytes: Schema1073;
 };
 
 export type DeploymentMetricsResponse = {
-    cpu: Schema1075;
-    memory: Schema1080;
-    resourceLimits: Schema1081;
-    storage: Schema1086;
+    cpu: Schema1077;
+    memory: Schema1082;
+    resourceLimits: Schema1083;
+    storage: Schema1088;
 };
 
 export type MetricsTimeSeries = {
-    timestamps: Schema1076;
-    values: Schema1078;
+    timestamps: Schema1078;
+    values: Schema1080;
 };
 
 export type ResourceLimits = {
-    cpuCores: Schema1082;
-    memoryBytes: Schema1084;
+    cpuCores: Schema1084;
+    memoryBytes: Schema1086;
 };
 
-export type DeploymentLogPayload = Schema1089 | DeploymentLogPayloadPodInfo | Schema1126 | Schema1127 | Schema1129 | Schema1130 | Schema1134 | Schema1135 | Schema1139 | Schema1140 | Schema1141 | Schema1143;
+export type DeploymentLogPayload = Schema1091 | DeploymentLogPayloadPodInfo | Schema1128 | Schema1129 | Schema1131 | Schema1132 | Schema1136 | Schema1137 | Schema1141 | Schema1142 | Schema1143 | Schema1145;
 
 export type DeploymentLogPayloadPodInfo = {
-    type: Schema1090;
-    status: Schema1091;
-    createdAt: Schema1092;
-    pod: Schema1093;
-    initContainers: Schema1094;
-    sidecarContainers: Schema1096;
-    readableContainers: Schema1098;
-    containerStatuses: Schema1100;
-    containers: Schema1112;
-    waitingReason: Schema1114;
-    restartCount: Schema1116;
-    hasPreviousFailure: Schema1117;
-    lastFailCondition: Schema1118;
-    lastFailure?: Schema1056;
-    isSandbox: Schema1120;
-    resourceLimits: Schema1121;
+    type: Schema1092;
+    status: Schema1093;
+    createdAt: Schema1094;
+    pod: Schema1095;
+    initContainers: Schema1096;
+    sidecarContainers: Schema1098;
+    readableContainers: Schema1100;
+    containerStatuses: Schema1102;
+    containers: Schema1114;
+    waitingReason: Schema1116;
+    restartCount: Schema1118;
+    hasPreviousFailure: Schema1119;
+    lastFailCondition: Schema1120;
+    lastFailure?: Schema1058;
+    isSandbox: Schema1122;
+    resourceLimits: Schema1123;
 };
 
 export type DeploymentContainerStatus = {
-    name: Schema1101;
-    status: Schema1102;
-    startedAt?: Schema1103;
-    finishedAt?: Schema1105;
-    exitCode?: Schema1107;
-    reason?: Schema1109;
-    restarts: Schema1111;
+    name: Schema1103;
+    status: Schema1104;
+    startedAt?: Schema1105;
+    finishedAt?: Schema1107;
+    exitCode?: Schema1109;
+    reason?: Schema1111;
+    restarts: Schema1113;
 };
 
 export type TeamWithMemberCount = {
-    id: Schema1144;
-    tenantId: Schema1145;
-    name: Schema1146;
-    description: Schema1147;
-    isScimManaged: Schema1148;
-    scimExternalId: Schema1149;
-    createdAt: Schema1150;
-    updatedAt: Schema1151;
-    memberCount: Schema1152;
-    hasProfileAttached: Schema1153;
+    id: Schema1146;
+    tenantId: Schema1147;
+    name: Schema1148;
+    description: Schema1149;
+    isScimManaged: Schema1150;
+    scimExternalId: Schema1151;
+    createdAt: Schema1152;
+    updatedAt: Schema1153;
+    memberCount: Schema1154;
+    hasProfileAttached: Schema1155;
 };
 
 export type TeamMember = {
-    teamId: Schema1156;
-    userId: Schema1157;
-    role: Schema1158;
-    createdAt: Schema1160;
-    updatedAt: Schema1161;
+    teamId: Schema1158;
+    userId: Schema1159;
+    role: Schema1160;
+    createdAt: Schema1162;
+    updatedAt: Schema1163;
 };
 
 export type TeamInvitation = {
-    id: Schema1162;
-    teamId: Schema1163;
-    tenantId: Schema1164;
-    inviterUserId: Schema1165;
-    email: Schema1167;
-    role: Schema1168;
-    token: Schema1169;
-    expiresAt: Schema1170;
-    acceptedAt: Schema1171;
-    createdAt: Schema1173;
-    updatedAt: Schema1174;
+    id: Schema1164;
+    teamId: Schema1165;
+    tenantId: Schema1166;
+    inviterUserId: Schema1167;
+    email: Schema1169;
+    role: Schema1170;
+    token: Schema1171;
+    expiresAt: Schema1172;
+    acceptedAt: Schema1173;
+    createdAt: Schema1175;
+    updatedAt: Schema1176;
 };
 
-export type ServerMember = Schema1176 | Schema1182;
+export type ServerMember = Schema1178 | Schema1184;
 
 export type TeamClaimMapping = {
-    id: Schema1183;
-    tenantId: Schema1184;
-    teamId: Schema1185;
-    claimKey: Schema1186;
-    claimValue: Schema1187;
-    createdAt: Schema1188;
+    id: Schema1185;
+    tenantId: Schema1186;
+    teamId: Schema1187;
+    claimKey: Schema1188;
+    claimValue: Schema1189;
+    createdAt: Schema1190;
 };
 
 export type SecretStoreListResponse = {
-    stores: Schema1190;
+    stores: Schema1192;
 };
 
 export type SecretStoreResponse = {
-    id: Schema1191;
-    name: Schema1192;
-    type: Schema1193;
-    isEnabled: Schema1194;
-    createdAt: Schema1195;
-    updatedAt: Schema1196;
+    id: Schema1193;
+    name: Schema1194;
+    type: Schema1195;
+    isEnabled: Schema1196;
+    createdAt: Schema1197;
+    updatedAt: Schema1198;
 };
 
 export type SecretStoreDetailResponse = {
-    id: Schema1191;
-    name: Schema1192;
-    type: Schema1193;
-    isEnabled: Schema1194;
-    createdAt: Schema1195;
-    updatedAt: Schema1196;
-    configuration: Schema1197;
+    id: Schema1193;
+    name: Schema1194;
+    type: Schema1195;
+    isEnabled: Schema1196;
+    createdAt: Schema1197;
+    updatedAt: Schema1198;
+    configuration: Schema1199;
 };
 
 export type SecretMappingListResponse = {
-    mappings: Schema1221;
+    mappings: Schema1223;
 };
 
 export type SecretMappingResponse = {
-    name: Schema1222;
-    secretIdentifier: Schema1223;
-    createdAt: Schema1224;
-    updatedAt: Schema1225;
+    name: Schema1224;
+    secretIdentifier: Schema1225;
+    createdAt: Schema1226;
+    updatedAt: Schema1227;
 };
 
 export type TestSecretResponse = {
-    success: Schema1226;
-    message: Schema1227;
-    value?: Schema1228;
+    success: Schema1228;
+    message: Schema1229;
+    value?: Schema1230;
 };
 
 export type SiemDestinationDetailResponse = {
-    destination: Schema1229;
+    destination: Schema1231;
 };
 
 export type SiemDestinationResponse = {
-    id: Schema1230;
-    name: Schema1231;
-    kind: Schema1232;
-    url: Schema1233;
-    target: Schema1234;
-    hasCredentials: Schema1252;
-    authHeaderName: Schema1253;
-    hasAuthHeaderValue: Schema1255;
-    isEnabled: Schema1256;
-    status: Schema1257;
-    exportAuditLogs: Schema1258;
-    exportCredentialAuditLogs: Schema1259;
-    consecutiveFailures: Schema1260;
-    failingSince: Schema1261;
-    nextAttemptAt: Schema1263;
-    lastAttemptAt: Schema1265;
-    lastSuccessAt: Schema1267;
-    lastError: Schema1269;
-    createdAt: Schema1271;
-    updatedAt: Schema1272;
+    id: Schema1232;
+    name: Schema1233;
+    kind: Schema1234;
+    url: Schema1235;
+    target: Schema1236;
+    hasCredentials: Schema1254;
+    authHeaderName: Schema1255;
+    hasAuthHeaderValue: Schema1257;
+    isEnabled: Schema1258;
+    status: Schema1259;
+    exportAuditLogs: Schema1260;
+    exportCredentialAuditLogs: Schema1261;
+    consecutiveFailures: Schema1262;
+    failingSince: Schema1263;
+    nextAttemptAt: Schema1265;
+    lastAttemptAt: Schema1267;
+    lastSuccessAt: Schema1269;
+    lastError: Schema1271;
+    createdAt: Schema1273;
+    updatedAt: Schema1274;
 };
 
 export type SiemHttpsTargetSettings = {
-    kind: Schema1235;
+    kind: Schema1237;
 };
 
 export type SiemS3TargetSettings = {
-    kind: Schema1236;
-    bucket: Schema1237;
-    prefix: Schema1238;
-    region: Schema1239;
-    endpoint: Schema1240;
-    forcePathStyle: Schema1242;
-    accessKeyId: Schema1243;
-    compression: Schema1244;
+    kind: Schema1238;
+    bucket: Schema1239;
+    prefix: Schema1240;
+    region: Schema1241;
+    endpoint: Schema1242;
+    forcePathStyle: Schema1244;
+    accessKeyId: Schema1245;
+    compression: Schema1246;
 };
 
 export type SiemGcsTargetSettings = {
-    kind: Schema1246;
-    bucket: Schema1247;
-    prefix: Schema1248;
-    serviceAccountEmail: Schema1249;
-    projectId: Schema1250;
-    compression: Schema1251;
+    kind: Schema1248;
+    bucket: Schema1249;
+    prefix: Schema1250;
+    serviceAccountEmail: Schema1251;
+    projectId: Schema1252;
+    compression: Schema1253;
 };
 
 export type SiemTargetSettings = ({
@@ -3074,90 +3078,90 @@ export type SiemTargetSettings = ({
 } & SiemGcsTargetSettings);
 
 export type CreateSiemDestinationResponse = {
-    destination: Schema1273;
-    signingSecret: Schema1274;
+    destination: Schema1275;
+    signingSecret: Schema1276;
 };
 
 export type SiemSigningSecretResponse = {
-    signingSecret: Schema1275;
+    signingSecret: Schema1277;
 };
 
 export type SiemTestResponse = {
-    success: Schema1276;
-    status: Schema1277;
-    responseSnippet: Schema1279;
-    error: Schema1281;
-    location: Schema1283;
-    durationMs: Schema1285;
+    success: Schema1278;
+    status: Schema1279;
+    responseSnippet: Schema1281;
+    error: Schema1283;
+    location: Schema1285;
+    durationMs: Schema1287;
 };
 
 export type ProfileListItemDto = {
-    tenantId: Schema1286;
-    id: Schema1287;
-    createdBy: Schema1288;
-    name: Schema1289;
-    description: Schema1290;
-    isOpenToAllUsers: Schema1291;
-    isRestrictive: Schema1292;
-    isCodeModeForced: Schema1293;
-    createdAt: Schema1294;
-    updatedAt: Schema1295;
-    lastUsedAt: Schema1296;
-    numServers: Schema1298;
-    numAssignedUsers: Schema1299;
-    numAssignedTeams: Schema1300;
-    numMappings: Schema1301;
-    numUsersPats: Schema1302;
+    tenantId: Schema1288;
+    id: Schema1289;
+    createdBy: Schema1290;
+    name: Schema1291;
+    description: Schema1292;
+    isOpenToAllUsers: Schema1293;
+    isRestrictive: Schema1294;
+    isCodeModeForced: Schema1295;
+    createdAt: Schema1296;
+    updatedAt: Schema1297;
+    lastUsedAt: Schema1298;
+    numServers: Schema1300;
+    numAssignedUsers: Schema1301;
+    numAssignedTeams: Schema1302;
+    numMappings: Schema1303;
+    numUsersPats: Schema1304;
 };
 
 export type ProfileDetailsDto = {
-    tenantId: Schema1286;
-    id: Schema1287;
-    createdBy: Schema1288;
-    name: Schema1289;
-    description: Schema1290;
-    isOpenToAllUsers: Schema1291;
-    isRestrictive: Schema1292;
-    isCodeModeForced: Schema1293;
-    createdAt: Schema1294;
-    updatedAt: Schema1295;
-    lastUsedAt: Schema1296;
-    servers: Schema1303;
+    tenantId: Schema1288;
+    id: Schema1289;
+    createdBy: Schema1290;
+    name: Schema1291;
+    description: Schema1292;
+    isOpenToAllUsers: Schema1293;
+    isRestrictive: Schema1294;
+    isCodeModeForced: Schema1295;
+    createdAt: Schema1296;
+    updatedAt: Schema1297;
+    lastUsedAt: Schema1298;
+    servers: Schema1305;
 };
 
 export type ProfileClaimMapping = {
-    id: Schema1306;
-    tenantId: Schema1307;
-    profileId: Schema1308;
-    claimKey: Schema1309;
-    claimValue: Schema1310;
-    createdAt: Schema1311;
+    id: Schema1308;
+    tenantId: Schema1309;
+    profileId: Schema1310;
+    claimKey: Schema1311;
+    claimValue: Schema1312;
+    createdAt: Schema1313;
 };
 
 export type ProfileAssignmentsResponse = {
-    accounts: Schema1312;
-    teams: Schema1317;
+    accounts: Schema1314;
+    teams: Schema1319;
 };
 
 export type ProfileMaintainersResponse = {
-    maintainers: Schema1319;
+    maintainers: Schema1321;
 };
 
 export type ProfileServerToolsResponse = {
-    servers: Schema1321;
+    servers: Schema1323;
 };
 
 export type ProfileServerTools = {
-    serverSlug: Schema1322;
-    areAllToolsEnabled: Schema1323;
-    autoEnableNewTools: Schema1324;
-    tools: Schema1325;
+    serverSlug: Schema1324;
+    areAllToolsEnabled: Schema1325;
+    autoEnableNewTools: Schema1326;
+    tools: Schema1327;
 };
 
 export type ProfileToolEntry = {
-    toolName: Schema1326;
-    isPromoted: Schema1327;
-    toolNameOverride: Schema1328;
+    toolName: Schema1328;
+    isPromoted: Schema1329;
+    toolNameOverride: Schema1330;
 };
 
 export type CreateSandboxResponse = {
@@ -3165,510 +3169,510 @@ export type CreateSandboxResponse = {
 };
 
 export type SandboxDto = {
-    id: Schema1329;
-    tenantId: Schema1330;
-    lastActivityAt: Schema1331;
-    isArchived: Schema1332;
-    createdAt: Schema1333;
-    updatedAt: Schema1334;
+    id: Schema1331;
+    tenantId: Schema1332;
+    lastActivityAt: Schema1333;
+    isArchived: Schema1334;
+    createdAt: Schema1335;
+    updatedAt: Schema1336;
     user: UserSmallDto;
 };
 
 export type UserSmallDto = {
-    id: Schema1314;
-    email: Schema1315;
-    name: Schema1316;
+    id: Schema1316;
+    email: Schema1317;
+    name: Schema1318;
 };
 
 export type ListSandboxesResponse = {
-    sandboxes: Schema1335;
+    sandboxes: Schema1337;
 };
 
 /**
  * Short-lived JWT credential for SSH access to a sandbox
  */
 export type SshSessionResponse = {
-    token: Schema1336;
-    expiresIn: Schema1337;
-    host: Schema1338;
-    port: Schema1339;
+    token: Schema1338;
+    expiresIn: Schema1339;
+    host: Schema1340;
+    port: Schema1341;
 };
 
 export type PaginatedSandboxAuditLog = {
-    pagination: Schema556;
-    data: Schema1340;
+    pagination: Schema558;
+    data: Schema1342;
 };
 
 export type SandboxAuditLog = {
-    id: Schema1341;
-    tenantId: Schema1342;
-    sandboxId: Schema1343;
-    eventName: Schema1344;
-    details: Schema1345;
-    createdAt: Schema1346;
+    id: Schema1343;
+    tenantId: Schema1344;
+    sandboxId: Schema1345;
+    eventName: Schema1346;
+    details: Schema1347;
+    createdAt: Schema1348;
 };
 
 export type SendVerificationCodeResponse = {
-    success: Schema1347;
-    verificationRequired: Schema1348;
+    success: Schema1349;
+    verificationRequired: Schema1350;
 };
 
 export type GetScimTokensResponse = {
-    tokens: Schema1349;
+    tokens: Schema1351;
 };
 
 export type ScimToken = {
-    id: Schema1350;
-    tenantId: Schema1351;
-    name: Schema1352;
-    lastUsedAt: Schema1353;
-    tokenHash: Schema1355;
-    token?: Schema1356;
-    createdAt: Schema1358;
-    updatedAt: Schema1359;
+    id: Schema1352;
+    tenantId: Schema1353;
+    name: Schema1354;
+    lastUsedAt: Schema1355;
+    tokenHash: Schema1357;
+    token?: Schema1358;
+    createdAt: Schema1360;
+    updatedAt: Schema1361;
 };
 
 export type CreateScimTokenResponse = {
-    token: Schema1360;
-    rawToken: Schema1361;
+    token: Schema1362;
+    rawToken: Schema1363;
 };
 
 export type GetScimTokenSecretResponse = {
-    rawToken: Schema1362;
+    rawToken: Schema1364;
 };
 
 export type ListConnectedClientsResponse = {
-    clients: Schema1363;
+    clients: Schema1365;
 };
 
 export type ConnectedClient = {
-    clientId: Schema1364;
-    name: Schema1365;
-    label: Schema1366;
-    clientInfoName: Schema1367;
-    clientInfoVersion: Schema1368;
-    kind: Schema1369;
-    isActive: Schema1370;
-    profileIds: Schema1371;
-    firstSeenAt: Schema1373;
-    lastAuthorizedAt: Schema1375;
-    lastUsedAt: Schema1377;
-    lastSkillsListAt: Schema1379;
-    lastSkillsListVersion: Schema1381;
+    clientId: Schema1366;
+    name: Schema1367;
+    label: Schema1368;
+    clientInfoName: Schema1369;
+    clientInfoVersion: Schema1370;
+    kind: Schema1371;
+    isActive: Schema1372;
+    profileIds: Schema1373;
+    firstSeenAt: Schema1375;
+    lastAuthorizedAt: Schema1377;
+    lastUsedAt: Schema1379;
+    lastSkillsListAt: Schema1381;
+    lastSkillsListVersion: Schema1383;
 };
 
 export type UpdateConnectedClientResponse = {
-    client: Schema1382;
+    client: Schema1384;
 };
 
 export type ArtifactDto = {
-    id: Schema1383;
-    title: Schema1384;
-    createdByUserId: Schema1385;
-    createdByUserName: Schema1386;
-    createdByUserEmail: Schema1387;
-    visibility: Schema1388;
-    theme: Schema1389;
-    currentVersion: Schema1390;
-    sharedWithUserIds: Schema1391;
-    sharedWithTeamIds: Schema1393;
-    createdAt: Schema1395;
-    updatedAt: Schema1396;
-    url: Schema1397;
+    id: Schema1385;
+    title: Schema1386;
+    createdByUserId: Schema1387;
+    createdByUserName: Schema1388;
+    createdByUserEmail: Schema1389;
+    visibility: Schema1390;
+    theme: Schema1391;
+    currentVersion: Schema1392;
+    sharedWithUserIds: Schema1393;
+    sharedWithTeamIds: Schema1395;
+    createdAt: Schema1397;
+    updatedAt: Schema1398;
+    url: Schema1399;
 };
 
 export type ListArtifactsResponse = {
-    artifacts: Schema1398;
+    artifacts: Schema1400;
 };
 
 export type GetArtifactResponse = {
-    id: Schema1383;
-    title: Schema1384;
-    createdByUserId: Schema1385;
-    createdByUserName: Schema1386;
-    createdByUserEmail: Schema1387;
-    visibility: Schema1388;
-    theme: Schema1389;
-    currentVersion: Schema1390;
-    sharedWithUserIds: Schema1391;
-    sharedWithTeamIds: Schema1393;
-    createdAt: Schema1395;
-    updatedAt: Schema1396;
-    url: Schema1397;
-    createdByName: Schema1399;
-    versions: Schema1400;
-    frameUrl?: Schema1406;
+    id: Schema1385;
+    title: Schema1386;
+    createdByUserId: Schema1387;
+    createdByUserName: Schema1388;
+    createdByUserEmail: Schema1389;
+    visibility: Schema1390;
+    theme: Schema1391;
+    currentVersion: Schema1392;
+    sharedWithUserIds: Schema1393;
+    sharedWithTeamIds: Schema1395;
+    createdAt: Schema1397;
+    updatedAt: Schema1398;
+    url: Schema1399;
+    createdByName: Schema1401;
+    versions: Schema1402;
+    frameUrl?: Schema1408;
 };
 
 export type ArtifactVersionMetaDto = {
-    version: Schema1401;
-    sizeBytes: Schema1402;
-    contentType: Schema1403;
-    createdByUserId: Schema1404;
-    createdAt: Schema1405;
+    version: Schema1403;
+    sizeBytes: Schema1404;
+    contentType: Schema1405;
+    createdByUserId: Schema1406;
+    createdAt: Schema1407;
 };
 
 export type ArtifactContentResponse = {
-    html: Schema1408;
-    contentType: Schema1409;
-    source?: Schema1410;
-    version: Schema1412;
-    title: Schema1413;
-    visibility: Schema1388;
-    theme: Schema1389;
+    html: Schema1410;
+    contentType: Schema1411;
+    source?: Schema1412;
+    version: Schema1414;
+    title: Schema1415;
+    visibility: Schema1390;
+    theme: Schema1391;
 };
 
 export type ArtifactSharesResponse = {
-    users: Schema1414;
-    teams: Schema1416;
+    users: Schema1416;
+    teams: Schema1418;
 };
 
 export type ListArtifactThemesResponse = {
-    themes: Schema1418;
-    defaultTheme: Schema1427;
+    themes: Schema1420;
+    defaultTheme: Schema1429;
 };
 
 export type ArtifactThemeSummaryDto = {
-    id: Schema1419;
-    name: Schema1420;
-    backgroundColor: Schema1421;
-    textColor: Schema1421;
-    accentColor: Schema1421;
-    headingFont: Schema1422;
-    bodyFont: Schema1422;
-    codeFont: Schema1423;
-    createdAt: Schema1424;
-    updatedAt: Schema1425;
-    hasLogo: Schema1426;
+    id: Schema1421;
+    name: Schema1422;
+    backgroundColor: Schema1423;
+    textColor: Schema1423;
+    accentColor: Schema1423;
+    headingFont: Schema1424;
+    bodyFont: Schema1424;
+    codeFont: Schema1425;
+    createdAt: Schema1426;
+    updatedAt: Schema1427;
+    hasLogo: Schema1428;
 };
 
 export type ArtifactThemeDto = {
-    id: Schema1419;
-    name: Schema1420;
-    backgroundColor: Schema1421;
-    textColor: Schema1421;
-    accentColor: Schema1421;
-    headingFont: Schema1422;
-    bodyFont: Schema1422;
-    codeFont: Schema1423;
-    logo: Schema1428;
-    extraCss: Schema1429;
-    createdAt: Schema1424;
-    updatedAt: Schema1425;
+    id: Schema1421;
+    name: Schema1422;
+    backgroundColor: Schema1423;
+    textColor: Schema1423;
+    accentColor: Schema1423;
+    headingFont: Schema1424;
+    bodyFont: Schema1424;
+    codeFont: Schema1425;
+    logo: Schema1430;
+    extraCss: Schema1431;
+    createdAt: Schema1426;
+    updatedAt: Schema1427;
 };
 
 export type PreviewArtifactThemeResponse = {
-    html: Schema1430;
-    css: Schema1431;
+    html: Schema1432;
+    css: Schema1433;
 };
 
 export type SetDefaultArtifactThemeResponse = {
-    defaultTheme: Schema1432;
+    defaultTheme: Schema1434;
 };
 
 export type SkillDto = {
-    id: Schema1433;
-    name: Schema1434;
-    description: Schema1435;
-    gatewayUri: Schema1436;
-    visibility: Schema1437;
-    collectionId: Schema1438;
-    collectionName: Schema1440;
-    contentBytes: Schema1442;
-    createdByUserId: Schema1443;
-    createdByUserName: Schema1444;
-    createdByUserEmail: Schema1445;
-    sharedWithUserIds: Schema1446;
-    sharedWithTeamIds: Schema1448;
-    maintainerUserIds: Schema1450;
-    maintainerTeamIds: Schema1452;
-    sharedWithServerIds: Schema1454;
-    collectionVisibility: Schema1456;
-    collectionSharedWithUserIds: Schema1457;
-    collectionSharedWithTeamIds: Schema1459;
-    collectionMaintainerUserIds: Schema1461;
-    collectionMaintainerTeamIds: Schema1463;
-    createdAt: Schema1465;
-    updatedAt: Schema1466;
+    id: Schema1435;
+    name: Schema1436;
+    description: Schema1437;
+    gatewayUri: Schema1438;
+    visibility: Schema1439;
+    collectionId: Schema1440;
+    collectionName: Schema1442;
+    contentBytes: Schema1444;
+    createdByUserId: Schema1445;
+    createdByUserName: Schema1446;
+    createdByUserEmail: Schema1447;
+    sharedWithUserIds: Schema1448;
+    sharedWithTeamIds: Schema1450;
+    maintainerUserIds: Schema1452;
+    maintainerTeamIds: Schema1454;
+    sharedWithServerIds: Schema1456;
+    collectionVisibility: Schema1458;
+    collectionSharedWithUserIds: Schema1459;
+    collectionSharedWithTeamIds: Schema1461;
+    collectionMaintainerUserIds: Schema1463;
+    collectionMaintainerTeamIds: Schema1465;
+    createdAt: Schema1467;
+    updatedAt: Schema1468;
 };
 
 export type ListSkillsResponse = {
-    skills: Schema1467;
-    collections: Schema1468;
+    skills: Schema1469;
+    collections: Schema1470;
 };
 
 export type SkillCollectionDto = {
-    id: Schema1469;
-    name: Schema1470;
-    description: Schema1471;
-    visibility: Schema1437;
-    createdByUserId: Schema1472;
-    createdByUserName: Schema1473;
-    createdByUserEmail: Schema1474;
-    sharedWithUserIds: Schema1475;
-    sharedWithTeamIds: Schema1477;
-    maintainerUserIds: Schema1479;
-    maintainerTeamIds: Schema1481;
-    skillCount: Schema1483;
-    createdAt: Schema1484;
-    updatedAt: Schema1485;
+    id: Schema1471;
+    name: Schema1472;
+    description: Schema1473;
+    visibility: Schema1439;
+    createdByUserId: Schema1474;
+    createdByUserName: Schema1475;
+    createdByUserEmail: Schema1476;
+    sharedWithUserIds: Schema1477;
+    sharedWithTeamIds: Schema1479;
+    maintainerUserIds: Schema1481;
+    maintainerTeamIds: Schema1483;
+    skillCount: Schema1485;
+    createdAt: Schema1486;
+    updatedAt: Schema1487;
 };
 
 export type ListAllSkillsResponse = {
-    skills: Schema1486;
+    skills: Schema1488;
 };
 
 export type GetSkillResponse = {
-    id: Schema1433;
-    name: Schema1434;
-    description: Schema1435;
-    gatewayUri: Schema1436;
-    visibility: Schema1437;
-    collectionId: Schema1438;
-    collectionName: Schema1440;
-    contentBytes: Schema1442;
-    createdByUserId: Schema1443;
-    createdByUserName: Schema1444;
-    createdByUserEmail: Schema1445;
-    sharedWithUserIds: Schema1446;
-    sharedWithTeamIds: Schema1448;
-    maintainerUserIds: Schema1450;
-    maintainerTeamIds: Schema1452;
-    sharedWithServerIds: Schema1454;
-    collectionVisibility: Schema1456;
-    collectionSharedWithUserIds: Schema1457;
-    collectionSharedWithTeamIds: Schema1459;
-    collectionMaintainerUserIds: Schema1461;
-    collectionMaintainerTeamIds: Schema1463;
-    createdAt: Schema1465;
-    updatedAt: Schema1466;
-    content: Schema1490;
-    markdown: Schema1491;
-    createdByName: Schema1492;
+    id: Schema1435;
+    name: Schema1436;
+    description: Schema1437;
+    gatewayUri: Schema1438;
+    visibility: Schema1439;
+    collectionId: Schema1440;
+    collectionName: Schema1442;
+    contentBytes: Schema1444;
+    createdByUserId: Schema1445;
+    createdByUserName: Schema1446;
+    createdByUserEmail: Schema1447;
+    sharedWithUserIds: Schema1448;
+    sharedWithTeamIds: Schema1450;
+    maintainerUserIds: Schema1452;
+    maintainerTeamIds: Schema1454;
+    sharedWithServerIds: Schema1456;
+    collectionVisibility: Schema1458;
+    collectionSharedWithUserIds: Schema1459;
+    collectionSharedWithTeamIds: Schema1461;
+    collectionMaintainerUserIds: Schema1463;
+    collectionMaintainerTeamIds: Schema1465;
+    createdAt: Schema1467;
+    updatedAt: Schema1468;
+    content: Schema1492;
+    markdown: Schema1493;
+    createdByName: Schema1494;
 };
 
 export type ListSkillFilesResponse = {
-    files: Schema1493;
+    files: Schema1495;
 };
 
 export type SkillFileDto = {
-    path: Schema1494;
-    sizeBytes: Schema1495;
-    digest: Schema1496;
-    mimeType: Schema1497;
+    path: Schema1496;
+    sizeBytes: Schema1497;
+    digest: Schema1498;
+    mimeType: Schema1499;
 };
 
 export type ReplaceSkillFilesResponse = {
-    files: Schema1498;
-    updatedAt: Schema1499;
+    files: Schema1500;
+    updatedAt: Schema1501;
 };
 
 export type GetSkillFileResponse = {
-    file: Schema1500;
+    file: Schema1502;
 };
 
 export type SkillSharesResponse = {
-    users: Schema1503;
-    teams: Schema1506;
-    servers: Schema1508;
-    inherited: Schema1510;
+    users: Schema1505;
+    teams: Schema1508;
+    servers: Schema1510;
+    inherited: Schema1512;
 };
 
 export type ListSkillCollectionsResponse = {
-    collections: Schema1512;
+    collections: Schema1514;
 };
 
 export type SkillCollectionSharesResponse = {
-    users: Schema1503;
-    teams: Schema1506;
+    users: Schema1505;
+    teams: Schema1508;
 };
 
 export type ListServerSkillsResponse = {
-    skills: Schema1513;
-    servers: Schema1524;
+    skills: Schema1515;
+    servers: Schema1526;
 };
 
 export type ServerSkillDto = {
-    serverId: Schema1514;
-    serverSlug: Schema1515;
-    uri: Schema1516;
-    gatewayUri: Schema1517;
-    name: Schema1518;
-    description: Schema1519;
-    files: Schema1520;
+    serverId: Schema1516;
+    serverSlug: Schema1517;
+    uri: Schema1518;
+    gatewayUri: Schema1519;
+    name: Schema1520;
+    description: Schema1521;
+    files: Schema1522;
 };
 
 export type ListMcpServerSkillsResponse = {
-    skills: Schema1527;
+    skills: Schema1529;
 };
 
 export type GetMcpServerSkillFileResponse = {
-    file: Schema1528;
-    credentialPrompt: Schema1530;
+    file: Schema1530;
+    credentialPrompt: Schema1532;
 };
 
 export type GetMcpServerAppPageResponse = {
-    page: Schema1533;
-    credentialPrompt: Schema1536;
+    page: Schema1535;
+    credentialPrompt: Schema1538;
 };
 
 export type ListBuiltinSkillsResponse = {
-    skills: Schema1539;
+    skills: Schema1541;
 };
 
 export type BuiltinSkillDto = {
-    uri: Schema1540;
-    name: Schema1541;
-    description: Schema1542;
-    files: Schema1543;
+    uri: Schema1542;
+    name: Schema1543;
+    description: Schema1544;
+    files: Schema1545;
 };
 
 export type GetBuiltinSkillFileResponse = {
-    file: Schema1546;
+    file: Schema1548;
 };
 
 export type ListEmailDomainsResponse = {
-    emailDomains: Schema1547;
+    emailDomains: Schema1549;
 };
 
 export type EmailDomainResponse = {
-    id: Schema1548;
-    domain: Schema1549;
-    record: Schema1550;
-    verifiedAt: Schema1554;
-    createdAt: Schema1556;
+    id: Schema1550;
+    domain: Schema1551;
+    record: Schema1552;
+    verifiedAt: Schema1556;
+    createdAt: Schema1558;
 };
 
 export type CheckEmailDomainResponse = {
     emailDomain: EmailDomainResponse;
-    failure: Schema1557;
+    failure: Schema1559;
 };
 
 export type EmailDomainCheckFailure = {
-    reason: Schema1558;
-    message: Schema1559;
+    reason: Schema1560;
+    message: Schema1561;
 };
-
-export type Schema473 = boolean;
-
-export type Schema474 = boolean;
 
 export type Schema475 = boolean;
 
 export type Schema476 = boolean;
 
-/**
- * Whether the user has a password or an SSO identity
- */
 export type Schema477 = boolean;
 
-/**
- * Configured services and resources for the setup guide; use features to check feature availability
- */
-export type Schema478 = DeploymentCapabilities;
+export type Schema478 = boolean;
 
 /**
- * A Kubernetes cluster is configured for executable (npx, uvx) and hosted servers, sandboxes, server volumes and Code Mode worker pods
+ * Whether the user has a password or an SSO identity
  */
 export type Schema479 = boolean;
 
 /**
- * Hosted server code can be stored in a bucket (FUNCTIONS_STORAGE_BUCKET) or the database
+ * Configured services and resources for the setup guide; use features to check feature availability
  */
-export type Schema480 = boolean;
+export type Schema480 = DeploymentCapabilities;
 
 /**
- * Server pods can download stored files. False for database storage
+ * A Kubernetes cluster is configured for executable (npx, uvx) and hosted servers, sandboxes, server volumes and Code Mode worker pods
  */
 export type Schema481 = boolean;
 
 /**
- * A storage class for server volumes is configured (WORKLOAD_STORAGE_CLASS_NAME)
+ * Hosted server code can be stored in a bucket (FUNCTIONS_STORAGE_BUCKET) or the database
  */
 export type Schema482 = boolean;
 
 /**
- * A Tailscale sidecar image is configured (WORKLOAD_TAILSCALE_IMAGE)
+ * Server pods can download stored files. False for database storage
  */
 export type Schema483 = boolean;
 
 /**
- * An email provider is configured for invitations and notices (EMAIL_PROVIDER)
+ * A storage class for server volumes is configured (WORKLOAD_STORAGE_CLASS_NAME)
  */
 export type Schema484 = boolean;
 
 /**
- * The embedding service passed its health check (EMBEDDING_SERVICE_URL). Without it, searches of compressed results use keywords only
+ * A Tailscale sidecar image is configured (WORKLOAD_TAILSCALE_IMAGE)
  */
 export type Schema485 = boolean;
 
 /**
- * Code Mode can use a worker URL or start worker pods in Kubernetes
+ * An email provider is configured for invitations and notices (EMAIL_PROVIDER)
  */
 export type Schema486 = boolean;
 
 /**
+ * The embedding service passed its health check (EMBEDDING_SERVICE_URL). Without it, searches of compressed results use keywords only
+ */
+export type Schema487 = boolean;
+
+/**
+ * Code Mode can use a worker URL or start worker pods in Kubernetes
+ */
+export type Schema488 = boolean;
+
+/**
  * Executable (npx, uvx) servers
  */
-export type Schema487 = Feature;
+export type Schema489 = Feature;
 
 /**
  * The organization can use an `available` feature. The plan excludes an `upgrade` feature. An `unavailable` feature has a missing requirement or a switch that is off
  */
-export type Schema488 = 'available' | 'upgrade' | 'unavailable';
+export type Schema490 = 'available' | 'upgrade' | 'unavailable';
 
-export type Schema489 = FeatureUnavailableReason;
+export type Schema491 = FeatureUnavailableReason;
 
 /**
  * Hosted servers, which run code uploaded to Gatana
  */
-export type Schema490 = Feature;
+export type Schema492 = Feature;
 
 /**
  * Code mode
  */
-export type Schema491 = Feature;
+export type Schema493 = Feature;
 
 /**
  * Sandboxes
  */
-export type Schema492 = Feature;
+export type Schema494 = Feature;
 
 /**
  * Persistent volumes for servers
  */
-export type Schema493 = Feature;
+export type Schema495 = Feature;
 
 /**
  * Server access to the organization tailnet
  */
-export type Schema494 = Feature;
+export type Schema496 = Feature;
 
 /**
  * Files uploaded to executable and hosted servers
  */
-export type Schema495 = Feature;
+export type Schema497 = Feature;
 
 /**
  * Public MCP endpoints for the organization's customers
  */
-export type Schema496 = Feature;
+export type Schema498 = Feature;
 
-export type Schema497 = {
+export type Schema499 = {
     id: string;
     tenantId: string;
     name: string;
     email: string;
-    role: Schema498;
+    role: Schema500;
     isServiceAccount: boolean;
     createdAt: string;
     updatedAt: string;
     isSuperAdministrator?: boolean;
 };
 
-export type Schema498 = 'member' | 'owner';
+export type Schema500 = 'member' | 'owner';
 
-export type Schema499 = {
+export type Schema501 = {
     id: string;
     isMcpAuthorizationApiKeyEnabled: boolean;
     isOutputCompressionAllowed: boolean;
@@ -3678,10 +3682,10 @@ export type Schema499 = {
     subscriptionPlan: string;
     subscriptionSeats: number;
     numberOfEnabledUsers?: number;
-    memberDefaultRole: Schema500 | 'none';
+    memberDefaultRole: Schema502 | 'none';
     freeCredits: number;
     paidCredits: number;
-    defaultResourceLimits: Schema501;
+    defaultResourceLimits: Schema503;
     defaultResourceRequests: ServerResourceRequests;
     /**
      * Protection modes for the Add Server form, available to all users. Managing organization defaults requires the manage Tenant permission
@@ -3693,45 +3697,41 @@ export type Schema499 = {
     /**
      * When the organization logo last changed, or null when it has none. The logo is at /api/v1/tenant-logo
      */
-    logoUpdatedAt: Schema520 | null;
+    logoUpdatedAt: Schema522 | null;
 };
 
-export type Schema500 = 'member' | 'admin' | 'maintainer';
+export type Schema502 = 'member' | 'admin' | 'maintainer';
 
-export type Schema501 = {
-    cpu: Schema502;
-    memory: Schema503;
+export type Schema503 = {
+    cpu: Schema504;
+    memory: Schema505;
 };
 
 /**
  * CPU limit in Kubernetes quantity format (e.g. "500m" or "1")
  */
-export type Schema502 = string;
+export type Schema504 = string;
 
 /**
  * Memory limit in Kubernetes quantity format (e.g. "512Mi" or "1Gi")
  */
-export type Schema503 = string;
+export type Schema505 = string;
 
 /**
  * CPU reserved for the deployment, in Kubernetes quantity format (e.g. "250m" or "1"). This is the minimum the deployment is guaranteed when the hardware is busy; when capacity is free it may use more. Reserved capacity counts against the organization total even while the server idles, so keep it at what the server needs, not what it may burst to
  */
-export type Schema504 = string;
+export type Schema506 = string;
 
 /**
  * Memory reserved for the deployment, in Kubernetes quantity format (e.g. "384Mi" or "1Gi"). Unlike CPU this is also the hard ceiling: a process that exceeds it is terminated
  */
-export type Schema505 = string;
-
-export type Schema506 = boolean;
-
-export type Schema507 = boolean;
+export type Schema507 = string;
 
 export type Schema508 = boolean;
 
 export type Schema509 = boolean;
 
-export type Schema510 = number;
+export type Schema510 = boolean;
 
 export type Schema511 = boolean;
 
@@ -3739,7 +3739,7 @@ export type Schema512 = number;
 
 export type Schema513 = boolean;
 
-export type Schema514 = boolean;
+export type Schema514 = number;
 
 export type Schema515 = boolean;
 
@@ -3751,11 +3751,15 @@ export type Schema518 = boolean;
 
 export type Schema519 = boolean;
 
-export type Schema520 = string;
+export type Schema520 = boolean;
 
-export type Schema521 = Array<unknown>;
+export type Schema521 = boolean;
 
-export type Schema522 = {
+export type Schema522 = string;
+
+export type Schema523 = Array<unknown>;
+
+export type Schema524 = {
     enabledServers: {
         quota: number;
         current: number;
@@ -3763,28 +3767,24 @@ export type Schema522 = {
     };
 };
 
-export type Schema523 = Array<AuditLogFilterOption>;
+export type Schema525 = Array<AuditLogFilterOption>;
 
 /**
  * Value to filter by
  */
-export type Schema524 = string;
+export type Schema526 = string;
 
 /**
  * How the value reads to a person
  */
-export type Schema525 = string;
+export type Schema527 = string;
 
 /**
  * What tells two similar entries apart
  */
-export type Schema526 = Schema527;
+export type Schema528 = Schema529;
 
-export type Schema527 = string;
-
-export type Schema528 = Array<AuditLogFilterOption>;
-
-export type Schema529 = Array<AuditLogFilterOption>;
+export type Schema529 = string;
 
 export type Schema530 = Array<AuditLogFilterOption>;
 
@@ -3792,67 +3792,67 @@ export type Schema531 = Array<AuditLogFilterOption>;
 
 export type Schema532 = Array<AuditLogFilterOption>;
 
+export type Schema533 = Array<AuditLogFilterOption>;
+
+export type Schema534 = Array<AuditLogFilterOption>;
+
 /**
  * One entry per day of the window, including days with no calls
  */
-export type Schema533 = Array<ActivityDay>;
+export type Schema535 = Array<ActivityDay>;
 
 /**
  * The day, as YYYY-MM-DD, cut in the time zone the summary was asked for
  */
-export type Schema534 = string;
+export type Schema536 = string;
 
 /**
  * Tool calls made that day
  */
-export type Schema535 = number;
+export type Schema537 = number;
 
 /**
  * Tool calls over the whole window
  */
-export type Schema536 = number;
+export type Schema538 = number;
 
 /**
  * The most used servers, busiest first
  */
-export type Schema537 = Array<ActivityServer>;
+export type Schema539 = Array<ActivityServer>;
 
 /**
  * ID of the server the calls went to
  */
-export type Schema538 = string;
+export type Schema540 = string;
 
 /**
  * Slug of the server, as it reads on its page
  */
-export type Schema539 = string;
+export type Schema541 = string;
 
 /**
  * Tool calls made to that server
  */
-export type Schema540 = number;
+export type Schema542 = number;
 
-export type Schema541 = number;
+export type Schema543 = number;
 
-export type Schema542 = string;
+export type Schema544 = string;
 
-export type Schema543 = string;
+export type Schema545 = string;
 
-export type Schema544 = string | null;
-
-export type Schema545 = string | null;
-
-export type Schema546 = string;
+export type Schema546 = string | null;
 
 export type Schema547 = string | null;
 
-export type Schema548 = unknown;
+export type Schema548 = string;
 
-export type Schema549 = string;
+export type Schema549 = string | null;
 
-export type Schema550 = string | null;
+export type Schema550 = unknown;
 
-export type Schema551 = string | null;
+export type Schema551 = string;
 
 export type Schema552 = string | null;
 
@@ -3862,227 +3862,231 @@ export type Schema554 = string | null;
 
 export type Schema555 = string | null;
 
+export type Schema556 = string | null;
+
+export type Schema557 = string | null;
+
 /**
  * Pagination metadata
  */
-export type Schema556 = {
-    page: Schema557;
-    limit: Schema558;
-    total: Schema559;
-    totalPages: Schema560;
-    hasNext: Schema561;
-    hasPrev: Schema562;
+export type Schema558 = {
+    page: Schema559;
+    limit: Schema560;
+    total: Schema561;
+    totalPages: Schema562;
+    hasNext: Schema563;
+    hasPrev: Schema564;
 };
 
 /**
  * Current page number
  */
-export type Schema557 = number;
+export type Schema559 = number;
 
 /**
  * Maximum number of items per page
  */
-export type Schema558 = number;
+export type Schema560 = number;
 
 /**
  * Total number of items across all pages
  */
-export type Schema559 = number;
+export type Schema561 = number;
 
 /**
  * Total number of pages
  */
-export type Schema560 = number;
+export type Schema562 = number;
 
 /**
  * Whether a next page exists
  */
-export type Schema561 = boolean;
+export type Schema563 = boolean;
 
 /**
  * Whether a previous page exists
  */
-export type Schema562 = boolean;
+export type Schema564 = boolean;
 
 /**
  * Items on the current page
  */
-export type Schema563 = Array<AuditLogResponse>;
+export type Schema565 = Array<AuditLogResponse>;
 
 /**
  * The authenticated user
  */
-export type Schema564 = {
-    id: Schema565;
-    tenantId: Schema566;
-    name: Schema567;
-    email: Schema568;
-    role: Schema569;
-    isDisabled: Schema570;
-    isServiceAccount: Schema571;
-    isInvited: Schema572;
-    profileIds: Schema573;
-    isScimManaged: Schema580;
-    scimExternalId: Schema581;
-    createdAt: Schema582;
-    updatedAt: Schema583;
+export type Schema566 = {
+    id: Schema567;
+    tenantId: Schema568;
+    name: Schema569;
+    email: Schema570;
+    role: Schema571;
+    isDisabled: Schema572;
+    isServiceAccount: Schema573;
+    isInvited: Schema574;
+    profileIds: Schema575;
+    isScimManaged: Schema582;
+    scimExternalId: Schema583;
+    createdAt: Schema584;
+    updatedAt: Schema585;
 };
 
 /**
  * Unique ID of the user
  */
-export type Schema565 = string;
+export type Schema567 = string;
 
 /**
  * ID of the tenant that owns the user
  */
-export type Schema566 = string;
+export type Schema568 = string;
 
 /**
  * Display name of the user
  */
-export type Schema567 = string;
+export type Schema569 = string;
 
 /**
  * Email address of the user
  */
-export type Schema568 = string;
+export type Schema570 = string;
 
 /**
  * Role of the user in the tenant: member or owner
  */
-export type Schema569 = Schema498;
+export type Schema571 = Schema500;
 
 /**
  * Whether the user is disabled
  */
-export type Schema570 = boolean;
+export type Schema572 = boolean;
 
 /**
  * Whether the user is a service account
  */
-export type Schema571 = boolean;
+export type Schema573 = boolean;
 
 /**
  * Whether the user was invited and has not set a password yet
  */
-export type Schema572 = boolean;
+export type Schema574 = boolean;
 
 /**
  * Profile assignments of the user
  */
-export type Schema573 = Array<ProfileAssignment>;
+export type Schema575 = Array<ProfileAssignment>;
 
 /**
  * ID of the tenant that owns the assignment
  */
-export type Schema574 = string;
+export type Schema576 = string;
 
 /**
  * ID of the assigned user
  */
-export type Schema575 = string;
+export type Schema577 = string;
 
 /**
  * ID of the assigned profile
  */
-export type Schema576 = string;
+export type Schema578 = string;
 
 /**
  * Whether an organization owner locked the assignment; locked assignments take priority when the active profile is resolved
  */
-export type Schema577 = boolean;
+export type Schema579 = boolean;
 
 /**
  * Time when the assignment was created
  */
-export type Schema578 = string;
+export type Schema580 = string;
 
 /**
  * Time when the assignment was last updated
  */
-export type Schema579 = string;
+export type Schema581 = string;
 
 /**
  * Whether the user is managed through SCIM provisioning
  */
-export type Schema580 = boolean;
+export type Schema582 = boolean;
 
 /**
  * SCIM external ID of the user
  */
-export type Schema581 = string;
+export type Schema583 = string;
 
 /**
  * Time when the user was created
  */
-export type Schema582 = string;
+export type Schema584 = string;
 
 /**
  * Time when the user was last updated
  */
-export type Schema583 = string;
+export type Schema585 = string;
 
 /**
  * Sign-in identities linked to the user
  */
-export type Schema584 = Array<UserIdentity>;
+export type Schema586 = Array<UserIdentity>;
 
 /**
  * ID of the tenant that owns the identity
  */
-export type Schema585 = number;
+export type Schema587 = number;
 
 /**
  * Identifier of the user at the identity provider
  */
-export type Schema586 = string;
+export type Schema588 = string;
 
 /**
  * ID of the user the identity belongs to
  */
-export type Schema587 = string;
+export type Schema589 = string;
 
 /**
  * Type of the identity: external-oidc, external-saml, or native
  */
-export type Schema588 = 'external-oidc' | 'external-saml' | 'native';
+export type Schema590 = 'external-oidc' | 'external-saml' | 'native';
 
 /**
  * Time when the identity was created
  */
-export type Schema589 = string;
+export type Schema591 = string;
 
 /**
  * Time when the identity was last updated
  */
-export type Schema590 = string;
+export type Schema592 = string;
 
 /**
  * Whether the user is a super administrator
  */
-export type Schema591 = boolean;
+export type Schema593 = boolean;
 
 /**
  * The created user or service account
  */
-export type Schema592 = User;
+export type Schema594 = User;
 
 /**
  * Invitation link, returned only when email is disabled. Give it to the user. It is shown once and expires after 30 days
  */
-export type Schema593 = Schema594;
+export type Schema595 = Schema596;
 
-export type Schema594 = string;
+export type Schema596 = string;
 
 /**
  * The requested user
  */
-export type Schema595 = User;
+export type Schema597 = User;
 
-export type Schema596 = string;
+export type Schema598 = string;
 
-export type Schema597 = {
+export type Schema599 = {
     /**
      * Profile assignments of the user
      */
@@ -4096,34 +4100,34 @@ export type Schema597 = {
 /**
  * ID of the tenant that owns the assignment
  */
-export type Schema598 = string;
+export type Schema600 = string;
 
 /**
  * ID of the assigned team
  */
-export type Schema599 = string;
+export type Schema601 = string;
 
 /**
  * ID of the assigned profile
  */
-export type Schema600 = string;
+export type Schema602 = string;
 
 /**
  * Whether an organization owner locked the assignment; locked assignments take priority when the active profile is resolved
  */
-export type Schema601 = boolean;
+export type Schema603 = boolean;
 
 /**
  * Time when the assignment was created
  */
-export type Schema602 = string;
+export type Schema604 = string;
 
 /**
  * Time when the assignment was last updated
  */
-export type Schema603 = string;
+export type Schema605 = string;
 
-export type Schema604 = {
+export type Schema606 = {
     /**
      * Personal access tokens of the user, without API keys
      */
@@ -4133,55 +4137,55 @@ export type Schema604 = {
 /**
  * ID of the tenant that owns the token
  */
-export type Schema605 = string;
+export type Schema607 = string;
 
 /**
  * ID of the user the token belongs to
  */
-export type Schema606 = string;
+export type Schema608 = string;
 
 /**
  * Unique ID of the token
  */
-export type Schema607 = string;
+export type Schema609 = string;
 
 /**
  * Display name of the token
  */
-export type Schema608 = string;
+export type Schema610 = string;
 
 /**
  * API key of the token. Token lists return an empty string. Use the /secret endpoint of the token to get the key
  */
-export type Schema609 = string;
+export type Schema611 = string;
 
 /**
  * IDs of the profiles the token uses
  */
-export type Schema610 = Array<Schema611>;
+export type Schema612 = Array<Schema613>;
 
-export type Schema611 = string;
+export type Schema613 = string;
 
 /**
  * Time when the token was created
  */
-export type Schema612 = string;
+export type Schema614 = string;
 
 /**
  * Time when the token was last used, or null if never used
  */
-export type Schema613 = Schema614 | null;
+export type Schema615 = Schema616 | null;
 
-export type Schema614 = string;
+export type Schema616 = string;
 
-export type Schema615 = {
+export type Schema617 = {
     /**
      * The created token, including its API key
      */
     token: PersonalAccessToken;
 };
 
-export type Schema616 = {
+export type Schema618 = {
     /**
      * API key of the token
      */
@@ -4191,98 +4195,98 @@ export type Schema616 = {
 /**
  * Unique ID of the server
  */
-export type Schema617 = string;
+export type Schema619 = string;
 
 /**
  * URL-friendly name of the server, unique within the tenant
  */
-export type Schema618 = string;
+export type Schema620 = string;
 
 /**
  * ID of the tenant that owns the server
  */
-export type Schema619 = string;
+export type Schema621 = string;
 
 /**
  * Human-readable description of the server
  */
-export type Schema620 = string;
+export type Schema622 = string;
 
 /**
  * Authorization configuration for the server
  */
-export type Schema621 = ServerAuthorization;
+export type Schema623 = ServerAuthorization;
 
 /**
  * Authorization method that the server uses
  */
-export type Schema622 = 'none' | 'oauth' | 'oauth-client-credentials' | 'apikey' | 'token-forward' | 'token-exchange';
+export type Schema624 = 'none' | 'oauth' | 'oauth-client-credentials' | 'apikey' | 'token-forward' | 'token-exchange';
 
 /**
  * Whether credentials are shared for the whole server or stored per user
  */
-export type Schema623 = Schema624 | Schema625;
+export type Schema625 = Schema626 | Schema627;
 
-export type Schema624 = 'server';
+export type Schema626 = 'server';
 
-export type Schema625 = 'user';
+export type Schema627 = 'user';
 
 /**
  * Names of the API keys that the server expects
  */
-export type Schema626 = Schema627;
+export type Schema628 = Schema629;
 
-export type Schema627 = Array<string>;
+export type Schema629 = Array<string>;
 
-export type Schema628 = 'server-scoped' | 'skip' | 'any';
+export type Schema630 = 'server-scoped' | 'skip' | 'any';
 
 /**
  * Settings for token-exchange
  */
-export type Schema629 = ServerTokenExchangeSettingsOutput;
+export type Schema631 = ServerTokenExchangeSettingsOutput;
 
 /**
  * Exchange the caller's identity provider token with the configured OAuth client (RFC 8693)
  */
-export type Schema630 = Schema631;
+export type Schema632 = Schema633;
 
-export type Schema631 = 'rfc8693';
+export type Schema633 = 'rfc8693';
 
 /**
  * Optional audience for the token exchange
- */
-export type Schema632 = Schema633;
-
-export type Schema633 = string;
-
-/**
- * Optional resource for the token exchange (RFC 8707)
  */
 export type Schema634 = Schema635;
 
 export type Schema635 = string;
 
 /**
+ * Optional resource for the token exchange (RFC 8707)
+ */
+export type Schema636 = Schema637;
+
+export type Schema637 = string;
+
+/**
  * Transport configuration used to connect to the server
  */
-export type Schema636 = HttpStreamingTransportConfigOutput | StdioTransportConfigOutput | SseTransportConfigOutput | Schema669 | HostedTransportConfigOutput | OpenApiTransportConfigOutput | EmailTransportConfigOutput;
+export type Schema638 = HttpStreamingTransportConfigOutput | StdioTransportConfigOutput | SseTransportConfigOutput | Schema671 | HostedTransportConfigOutput | OpenApiTransportConfigOutput | EmailTransportConfigOutput;
 
 /**
  * Transport type discriminator, always "httpstreaming"
  */
-export type Schema637 = 'httpstreaming';
+export type Schema639 = 'httpstreaming';
 
 /**
  * URL of the MCP streamable HTTP endpoint
  */
-export type Schema638 = string;
+export type Schema640 = string;
 
 /**
  * Extra HTTP headers to send with each request, as [name, value] pairs
  */
-export type Schema639 = Schema640;
+export type Schema641 = Schema642;
 
-export type Schema640 = Array<[
+export type Schema642 = Array<[
     string,
     string
 ]>;
@@ -4290,26 +4294,26 @@ export type Schema640 = Array<[
 /**
  * Transport type discriminator, always "stdio"
  */
-export type Schema641 = 'stdio';
+export type Schema643 = 'stdio';
 
 /**
  * Command line that starts the MCP server process
  */
-export type Schema642 = string;
+export type Schema644 = string;
 
 /**
  * Docker image that the command runs in
  */
-export type Schema643 = Schema644;
+export type Schema645 = Schema646;
 
-export type Schema644 = string;
+export type Schema646 = string;
 
 /**
  * Environment variables for the process, as [name, value] pairs
  */
-export type Schema645 = Schema646;
+export type Schema647 = Schema648;
 
-export type Schema646 = Array<[
+export type Schema648 = Array<[
     string,
     string
 ]>;
@@ -4317,28 +4321,28 @@ export type Schema646 = Array<[
 /**
  * Protocol that the launched process speaks
  */
-export type Schema647 = 'sse' | 'httpstreaming' | 'stdio';
+export type Schema649 = 'sse' | 'httpstreaming' | 'stdio';
 
 /**
  * Port that the process listens on when transport is HTTP-based
  */
-export type Schema648 = Schema649 | null;
+export type Schema650 = Schema651 | null;
 
-export type Schema649 = number;
+export type Schema651 = number;
 
 /**
  * URL path of the MCP endpoint when transport is HTTP-based
  */
-export type Schema650 = Schema651 | null;
+export type Schema652 = Schema653 | null;
 
-export type Schema651 = string;
+export type Schema653 = string;
 
 /**
  * HTTP health check configuration for the process
  */
-export type Schema652 = Schema653;
+export type Schema654 = Schema655;
 
-export type Schema653 = {
+export type Schema655 = {
     /**
      * Whether the health check is active
      */
@@ -4346,41 +4350,31 @@ export type Schema653 = {
     /**
      * URL that the health check polls
      */
-    url: Schema654;
+    url: Schema656;
     /**
      * Seconds to wait before the first health check
      */
-    delaySeconds: Schema655 | null;
+    delaySeconds: Schema657 | null;
     /**
      * Seconds between health checks
      */
-    intervalSeconds: Schema656 | null;
+    intervalSeconds: Schema658 | null;
     /**
      * Number of consecutive failures before the process counts as unhealthy
      */
-    failureThreshold: Schema657 | null;
+    failureThreshold: Schema659 | null;
 };
 
-export type Schema654 = string;
-
-export type Schema655 = number;
-
-export type Schema656 = number;
+export type Schema656 = string;
 
 export type Schema657 = number;
 
+export type Schema658 = number;
+
+export type Schema659 = number;
+
 /**
  * Deprecated: former resource ceiling, no longer applied to deployments. Use requests to reserve capacity instead
- */
-export type Schema658 = Schema659 | null;
-
-export type Schema659 = {
-    cpu?: Schema502;
-    memory?: Schema503;
-};
-
-/**
- * Resources reserved for the process: the minimum it is guaranteed when the hardware is busy. Overrides the organization default
  */
 export type Schema660 = Schema661 | null;
 
@@ -4389,14 +4383,24 @@ export type Schema661 = {
     memory?: Schema505;
 };
 
-export type Schema662 = {
+/**
+ * Resources reserved for the process: the minimum it is guaranteed when the hardware is busy. Overrides the organization default
+ */
+export type Schema662 = Schema663 | null;
+
+export type Schema663 = {
+    cpu?: Schema506;
+    memory?: Schema507;
+};
+
+export type Schema664 = {
     /**
      * Whether the server gets a persistent volume
      */
     enabled: boolean;
 };
 
-export type Schema663 = {
+export type Schema665 = {
     /**
      * Whether the server joins the tailnet
      */
@@ -4408,32 +4412,32 @@ export type Schema663 = {
     /**
      * Machine name on the tailnet. Defaults to gatana-<server slug>
      */
-    hostname?: Schema664 | null;
+    hostname?: Schema666 | null;
 };
 
-export type Schema664 = string;
+export type Schema666 = string;
 
 /**
  * Transport type discriminator, always "sse"
  */
-export type Schema665 = 'sse';
+export type Schema667 = 'sse';
 
 /**
  * URL of the MCP SSE endpoint
  */
-export type Schema666 = string;
+export type Schema668 = string;
 
 /**
  * Extra HTTP headers to send with each request, as [name, value] pairs
  */
-export type Schema667 = Schema668;
+export type Schema669 = Schema670;
 
-export type Schema668 = Array<[
+export type Schema670 = Array<[
     string,
     string
 ]>;
 
-export type Schema669 = {
+export type Schema671 = {
     /**
      * Transport type discriminator, always "self"
      */
@@ -4447,35 +4451,25 @@ export type Schema669 = {
 /**
  * Transport type discriminator, always "hosted"
  */
-export type Schema670 = 'hosted';
+export type Schema672 = 'hosted';
 
 /**
  * Runtime that executes the hosted tool functions
  */
-export type Schema671 = 'node24' | 'python313';
+export type Schema673 = 'node24' | 'python313';
 
 /**
  * Environment variables for the hosted runtime, as [name, value] pairs
  */
-export type Schema672 = Schema673;
+export type Schema674 = Schema675;
 
-export type Schema673 = Array<[
+export type Schema675 = Array<[
     string,
     string
 ]>;
 
 /**
  * Deprecated: former resource ceiling, no longer applied to deployments. Use requests to reserve capacity instead
- */
-export type Schema674 = Schema675 | null;
-
-export type Schema675 = {
-    cpu?: Schema502;
-    memory?: Schema503;
-};
-
-/**
- * Resources reserved for the hosted runtime: the minimum it is guaranteed when the hardware is busy. Overrides the organization default
  */
 export type Schema676 = Schema677 | null;
 
@@ -4484,14 +4478,24 @@ export type Schema677 = {
     memory?: Schema505;
 };
 
-export type Schema678 = {
+/**
+ * Resources reserved for the hosted runtime: the minimum it is guaranteed when the hardware is busy. Overrides the organization default
+ */
+export type Schema678 = Schema679 | null;
+
+export type Schema679 = {
+    cpu?: Schema506;
+    memory?: Schema507;
+};
+
+export type Schema680 = {
     /**
      * Whether the server gets a persistent volume
      */
     enabled: boolean;
 };
 
-export type Schema679 = {
+export type Schema681 = {
     /**
      * Whether the server joins the tailnet
      */
@@ -4503,48 +4507,48 @@ export type Schema679 = {
     /**
      * Machine name on the tailnet. Defaults to gatana-<server slug>
      */
-    hostname?: Schema680 | null;
+    hostname?: Schema682 | null;
 };
 
-export type Schema680 = string;
+export type Schema682 = string;
 
 /**
  * Transport type discriminator, always "openapi"
  */
-export type Schema681 = 'openapi';
+export type Schema683 = 'openapi';
 
 /**
  * How the OpenAPI spec is supplied: from a URL or as inline content
  */
-export type Schema682 = 'specUrl' | 'spec';
+export type Schema684 = 'specUrl' | 'spec';
 
 /**
  * URL to fetch the OpenAPI spec from, used when method is "specUrl"
  */
-export type Schema683 = Schema684;
+export type Schema685 = Schema686;
 
-export type Schema684 = string | '';
+export type Schema686 = string | '';
 
 /**
  * Inline OpenAPI spec content, used when method is "spec"
  */
-export type Schema685 = Schema686;
+export type Schema687 = Schema688;
 
-export type Schema686 = string;
+export type Schema688 = string;
 
 /**
  * Base URL for the API requests generated from the spec
  */
-export type Schema687 = Schema688;
+export type Schema689 = Schema690;
 
-export type Schema688 = string | '';
+export type Schema690 = string | '';
 
 /**
  * Extra HTTP headers to send with each request, as [name, value] pairs
  */
-export type Schema689 = Schema690;
+export type Schema691 = Schema692;
 
-export type Schema690 = Array<[
+export type Schema692 = Array<[
     string,
     string
 ]>;
@@ -4552,16 +4556,16 @@ export type Schema690 = Array<[
 /**
  * Transport type discriminator, always "email"
  */
-export type Schema691 = 'email';
+export type Schema693 = 'email';
 
-export type Schema692 = EmailPreset | null;
+export type Schema694 = EmailPreset | null;
 
-export type Schema693 = EmailAccessLevel;
+export type Schema695 = EmailAccessLevel;
 
 /**
  * Mailbox connection settings. The protocol cannot change after server creation
  */
-export type Schema694 = ({
+export type Schema696 = ({
     protocol: 'imap';
 } & EmailImapConnectionOutput) | ({
     protocol: 'jmap';
@@ -4570,94 +4574,94 @@ export type Schema694 = ({
 /**
  * Protocol discriminator, always "imap"
  */
-export type Schema695 = 'imap';
+export type Schema697 = 'imap';
 
 /**
  * Host name of the IMAP server, for example imap.gmail.com
  */
-export type Schema696 = Schema697;
+export type Schema698 = Schema699;
 
-export type Schema697 = string;
+export type Schema699 = string;
 
 /**
  * Port of the IMAP server: usually 993 with "tls" and 143 with "starttls"
  */
-export type Schema698 = Schema699;
+export type Schema700 = Schema701;
 
-export type Schema699 = number;
+export type Schema701 = number;
 
 /**
  * Encryption method. "tls" encrypts from the start. "starttls" requires a TLS upgrade before sign-in and stops if the upgrade fails
  */
-export type Schema700 = Schema701;
+export type Schema702 = Schema703;
 
-export type Schema701 = 'tls' | 'starttls';
+export type Schema703 = 'tls' | 'starttls';
 
 /**
  * User name for the login, usually the email address. Can reference credentials and secrets
- */
-export type Schema702 = Schema703;
-
-export type Schema703 = string;
-
-/**
- * Password for the login, for example an app password. Can reference credentials and secrets
  */
 export type Schema704 = Schema705;
 
 export type Schema705 = string;
 
 /**
- * The server that sends mail. Without one, the server cannot send
+ * Password for the login, for example an app password. Can reference credentials and secrets
  */
 export type Schema706 = Schema707;
 
-export type Schema707 = EmailSmtpServerOutput | null;
+export type Schema707 = string;
+
+/**
+ * The server that sends mail. Without one, the server cannot send
+ */
+export type Schema708 = Schema709;
+
+export type Schema709 = EmailSmtpServerOutput | null;
 
 /**
  * Host name of the SMTP server, for example smtp.gmail.com
  */
-export type Schema708 = string;
+export type Schema710 = string;
 
 /**
  * Port of the SMTP server: usually 465 with "tls" and 587 with "starttls"
  */
-export type Schema709 = Schema710;
+export type Schema711 = Schema712;
 
-export type Schema710 = number;
+export type Schema712 = number;
 
 /**
  * How the connection is encrypted. "starttls" refuses to continue if the server cannot upgrade the connection
  */
-export type Schema711 = Schema712;
+export type Schema713 = Schema714;
 
-export type Schema712 = 'tls' | 'starttls';
+export type Schema714 = 'tls' | 'starttls';
 
 /**
  * Save a copy in Sent after sending. Disable if the SMTP server saves a copy automatically, as Gmail does
  */
-export type Schema713 = Schema714;
+export type Schema715 = Schema716;
 
-export type Schema714 = boolean;
+export type Schema716 = boolean;
 
 /**
  * Protocol discriminator, always "jmap"
  */
-export type Schema715 = 'jmap';
+export type Schema717 = 'jmap';
 
 /**
  * URL of the JMAP session resource, for example https://api.fastmail.com/jmap/session
  */
-export type Schema716 = Schema717;
+export type Schema718 = Schema719;
 
-export type Schema717 = string | '';
+export type Schema719 = string | '';
 
 /**
  * HTTP headers to send with each JMAP request, as [name, value] pairs. Values can reference credentials and secrets
  */
-export type Schema718 = Schema719;
+export type Schema720 = Schema721;
 
-export type Schema719 = Array<[
+export type Schema721 = Array<[
     string,
     string
 ]>;
@@ -4665,167 +4669,163 @@ export type Schema719 = Array<[
 /**
  * ID of the JMAP account to use. Defaults to the primary mail account of the session
  */
-export type Schema720 = Schema721 | null;
+export type Schema722 = Schema723 | null;
 
-export type Schema721 = string;
+export type Schema723 = string;
 
 /**
  * OAuth client configuration, or null when not configured
  */
-export type Schema722 = Schema723 | ServerOAuthClientConfiguration;
+export type Schema724 = Schema725 | ServerOAuthClientConfiguration;
 
-export type Schema723 = null;
+export type Schema725 = null;
 
 /**
  * OAuth client ID
- */
-export type Schema724 = Schema725;
-
-export type Schema725 = string;
-
-/**
- * OAuth client secret
  */
 export type Schema726 = Schema727;
 
 export type Schema727 = string;
 
 /**
+ * OAuth client secret
+ */
+export type Schema728 = Schema729;
+
+export type Schema729 = string;
+
+/**
  * OAuth grant type used to obtain tokens
  */
-export type Schema728 = OAuthGrantType;
+export type Schema730 = OAuthGrantType;
 
 /**
  * Client authentication method used at the token endpoint
  */
-export type Schema729 = Schema730 | Schema731 | Schema732 | Schema733;
+export type Schema731 = Schema732 | Schema733 | Schema734 | Schema735;
 
-export type Schema730 = 'client_secret_basic';
+export type Schema732 = 'client_secret_basic';
 
-export type Schema731 = 'client_secret_post';
+export type Schema733 = 'client_secret_post';
 
-export type Schema732 = 'none';
-
-export type Schema733 = string;
-
-/**
- * Space-separated OAuth scopes to request
- */
-export type Schema734 = Schema735;
+export type Schema734 = 'none';
 
 export type Schema735 = string;
 
 /**
- * Whether the client ID is the URL of the client ID metadata document that Gatana publishes for this server. Gatana sets it when the server is saved; a value in a request is ignored
+ * Space-separated OAuth scopes to request
  */
 export type Schema736 = Schema737;
 
-export type Schema737 = boolean;
+export type Schema737 = string;
+
+/**
+ * Whether the client ID is the URL of the client ID metadata document that Gatana publishes for this server. Gatana sets it when the server is saved; a value in a request is ignored
+ */
+export type Schema738 = Schema739;
+
+export type Schema739 = boolean;
 
 /**
  * Discovered OAuth metadata, or null when not discovered
  */
-export type Schema738 = Schema739 | ServerOAuthMetadata;
+export type Schema740 = Schema741 | ServerOAuthMetadata;
 
-export type Schema739 = null;
+export type Schema741 = null;
 
 /**
  * Discovered protected resource metadata (RFC 9728)
  */
-export type Schema740 = Schema741;
+export type Schema742 = Schema743;
 
-export type Schema741 = {
+export type Schema743 = {
     /**
      * Resource identifier from the protected resource metadata
      */
-    id: Schema742;
+    id: Schema744;
     /**
      * Scopes that the protected resource supports
      */
-    availableScopes: Schema743;
+    availableScopes: Schema745;
     /**
      * URL where the protected resource metadata was fetched from
      */
-    metadataUrl: Schema744;
+    metadataUrl: Schema746;
 };
 
-export type Schema742 = string;
-
-export type Schema743 = Array<string>;
-
 export type Schema744 = string;
+
+export type Schema745 = Array<string>;
+
+export type Schema746 = string;
 
 /**
  * Discovered authorization server metadata (RFC 8414)
  */
-export type Schema745 = Schema746;
+export type Schema747 = Schema748;
 
-export type Schema746 = {
+export type Schema748 = {
     /**
      * Issuer identifier of the authorization server
      */
-    issuer: Schema747;
+    issuer: Schema749;
     /**
      * URL of the authorization endpoint
      */
-    authorizeEndpoint: Schema748;
+    authorizeEndpoint: Schema750;
     /**
      * URL of the device authorization endpoint
      */
-    deviceAuthorizationEndpoint: Schema749;
+    deviceAuthorizationEndpoint: Schema751;
     /**
      * URL of the token endpoint
      */
-    tokenEndpoint: Schema750;
+    tokenEndpoint: Schema752;
     /**
      * Extra query parameters to add to the authorization request
      */
-    extraAuthorizationParameters: Schema751;
+    extraAuthorizationParameters: Schema753;
     /**
      * Omit the resource parameter (RFC 8707) from all OAuth requests if the authorization server rejects it
      */
-    omitResourceIndicator: Schema752;
+    omitResourceIndicator: Schema754;
     /**
      * URL of the dynamic client registration endpoint
      */
-    registrationEndpoint?: Schema753;
+    registrationEndpoint?: Schema755;
     /**
      * Whether the authorization server supports PKCE
      */
-    supportsPKCE: Schema754;
+    supportsPKCE: Schema756;
     /**
      * Client authentication methods that the token endpoint supports
      */
-    supportedClientAuthMethods: Schema755;
+    supportedClientAuthMethods: Schema757;
     /**
      * Whether the authorization server supports dynamic client registration
      */
-    supportsDynamicClientRegistration: Schema756;
+    supportsDynamicClientRegistration: Schema758;
     /**
      * Reason why dynamic client registration is not available
      */
-    noDynamicClientRegistrationReason?: Schema757;
+    noDynamicClientRegistrationReason?: Schema759;
     /**
      * Whether the authorization server accepts the URL of a client ID metadata document as client ID
      */
-    supportsClientIdMetadataDocument: Schema758;
+    supportsClientIdMetadataDocument: Schema760;
     /**
      * URL of the authorization server documentation
      */
-    serviceDocumentation: Schema759;
+    serviceDocumentation: Schema761;
     /**
      * URL where the authorization server metadata was fetched from
      */
-    metadataUrl: Schema760;
+    metadataUrl: Schema762;
     /**
      * Scopes that the authorization server supports
      */
-    availableScopes: Schema761;
+    availableScopes: Schema763;
 };
-
-export type Schema747 = string;
-
-export type Schema748 = string;
 
 export type Schema749 = string;
 
@@ -4833,138 +4833,142 @@ export type Schema750 = string;
 
 export type Schema751 = string;
 
-export type Schema752 = boolean;
+export type Schema752 = string;
 
 export type Schema753 = string;
 
 export type Schema754 = boolean;
 
-export type Schema755 = Array<string>;
+export type Schema755 = string;
 
 export type Schema756 = boolean;
 
-export type Schema757 = string | null;
+export type Schema757 = Array<string>;
 
 export type Schema758 = boolean;
 
-export type Schema759 = string;
+export type Schema759 = string | null;
 
-export type Schema760 = string;
+export type Schema760 = boolean;
 
-export type Schema761 = Array<string>;
+export type Schema761 = string;
+
+export type Schema762 = string;
+
+export type Schema763 = Array<string>;
 
 /**
  * Who can see the server: only members or the whole organization
  */
-export type Schema762 = ServerVisibility;
+export type Schema764 = ServerVisibility;
 
 /**
  * Whether the server is enabled
  */
-export type Schema763 = boolean;
+export type Schema765 = boolean;
 
 /**
  * Time of the last tool refresh, or null if tools were never refreshed
  */
-export type Schema764 = Schema765 | null;
+export type Schema766 = Schema767 | null;
 
-export type Schema765 = string;
+export type Schema767 = string;
 
 /**
  * Last detected MCP protocol version, or an empty string if unknown
  */
-export type Schema766 = string;
+export type Schema768 = string;
 
 /**
  * Time of the last MCP protocol detection, or null if unknown
  */
-export type Schema767 = Schema768 | null;
+export type Schema769 = Schema770 | null;
 
-export type Schema768 = string;
+export type Schema770 = string;
 
 /**
  * MCP capabilities from the last tool refresh. Extensions appear under "extensions". Null if no capabilities were recorded
  */
-export type Schema769 = Schema770 | null;
+export type Schema771 = Schema772 | null;
 
-export type Schema770 = {
+export type Schema772 = {
     [key: string]: unknown;
 };
 
 /**
  * Timeout in seconds for a single protocol request to the server
  */
-export type Schema771 = number;
+export type Schema773 = number;
 
 /**
  * Total timeout in seconds for a tool call, including progress notifications
  */
-export type Schema772 = number;
+export type Schema774 = number;
 
 /**
  * Whether a progress notification resets the protocol timeout
  */
-export type Schema773 = boolean;
+export type Schema775 = boolean;
 
 /**
  * Whether large tool outputs are compressed before they are returned to the client
  */
-export type Schema774 = boolean;
+export type Schema776 = boolean;
 
 /**
  * Whether the compression transform step is applied to tool outputs
  */
-export type Schema775 = boolean;
+export type Schema777 = boolean;
 
 /**
  * Minimum output size in bytes before compression is applied
  */
-export type Schema776 = number;
+export type Schema778 = number;
 
 /**
  * Whether to serve this server's MCP skills to agents with access to the server
  */
-export type Schema777 = boolean;
+export type Schema779 = boolean;
 
 /**
  * Whether clients can open MCP Apps from this server
  */
-export type Schema778 = boolean;
+export type Schema780 = boolean;
 
 /**
  * Tools of this server that a Code Mode session lists for a client that supports MCP Apps. "app-tools" lists the tools with an app. "all-tools" lists every tool. "no-tools" lists none, so the apps of this server do not open in Code Mode. Has an effect only when isAppServingEnabled is true and the server has a tool with an app
  */
-export type Schema779 = 'app-tools' | 'all-tools' | 'no-tools';
+export type Schema781 = 'app-tools' | 'all-tools' | 'no-tools';
 
 /**
  * Rules in order. Rules with a condition run before the call and the first deny stops it. A rule with a protection replaces the default of that protection for its tools
  */
-export type Schema780 = Array<Schema781>;
+export type Schema782 = Array<Schema783>;
 
-export type Schema781 = {
+export type Schema783 = {
     /**
      * Names of the tools that the rule applies to; empty applies it to every tool call
      */
-    tools: Schema782;
+    tools: Schema784;
     /**
      * CEL condition on the call; empty matches every call. Must be empty when check is set
      */
-    condition: Schema783;
+    condition: Schema785;
     /**
      * A protection instead of a condition. The rule then sets the action of that protection for its tools and replaces the default of the protection
      */
-    check?: Schema784;
+    check?: Schema786;
     /**
      * Condition actions: deny, audit or allow. Allow makes protections record matches without blocking or redacting. Deny rules still apply. Protection actions: block, redact or audit. Block refuses calls with argument matches or withholds results with matches. Redact replaces matched text. Audit records matches and changes nothing
      */
     action: 'deny' | 'audit' | 'block' | 'redact' | 'allow';
 };
 
-export type Schema782 = Array<string>;
+export type Schema784 = Array<string>;
 
-export type Schema783 = string;
+export type Schema785 = string;
 
-export type Schema784 = {
+export type Schema786 = {
     type: ProtectionCheckType;
     target: ProtectionCheckTarget;
 };
@@ -4972,82 +4976,82 @@ export type Schema784 = {
 /**
  * Built-in protections that scan tool calls and results. Replaces all protections on update
  */
-export type Schema785 = ServerProtectionsOutput;
+export type Schema787 = ServerProtectionsOutput;
 
-export type Schema786 = ServerProtectionOutput;
+export type Schema788 = ServerProtectionOutput;
 
 /**
  * off skips scans, audit records matches without changing text, on applies the protection actions
  */
-export type Schema787 = ProtectionMode;
+export type Schema789 = ProtectionMode;
 
-export type Schema788 = ProtectionActionsOutput;
+export type Schema790 = ProtectionActionsOutput;
 
 /**
  * The action on a match in the tool arguments
  */
-export type Schema789 = ProtectionOnAction;
+export type Schema791 = ProtectionOnAction;
 
 /**
  * The action on a match in the tool result, an upstream error message or a progress message
  */
-export type Schema790 = ProtectionOnAction;
+export type Schema792 = ProtectionOnAction;
 
 /**
  * Check options. These also apply to protection rules. Missing options use organization defaults or built-in values. Secrets: includeGeneric (boolean) also detects generic key=value secrets. Prompt injection: phrases (boolean, default true) detects injection phrases. Set false to scan only for hidden characters
  */
-export type Schema791 = Schema792;
+export type Schema793 = Schema794;
 
-export type Schema792 = {
+export type Schema794 = {
     [key: string]: unknown;
 };
 
-export type Schema793 = ServerProtectionOutput;
+export type Schema795 = ServerProtectionOutput;
 
-export type Schema794 = ServerProtectionOutput;
+export type Schema796 = ServerProtectionOutput;
 
 /**
  * Time when the server was created
  */
-export type Schema795 = string;
+export type Schema797 = string;
 
 /**
  * Time when the server was last updated
  */
-export type Schema796 = string;
+export type Schema798 = string;
 
 /**
  * Read-only. Actions and settings for On mode, with defaults applied
  */
-export type Schema797 = ResolvedProtections;
+export type Schema799 = ResolvedProtections;
 
 /**
  * Actions for each supported target in On mode, regardless of the current mode
  */
-export type Schema798 = {
+export type Schema800 = {
     arguments?: ResolvedProtectionAction;
     result?: ResolvedProtectionAction;
 };
 
-export type Schema799 = ResolvedProtectionAction;
+export type Schema801 = ResolvedProtectionAction;
 
 /**
  * The value used when the server has no override
  */
-export type Schema800 = ProtectionOnAction;
+export type Schema802 = ProtectionOnAction;
 
-export type Schema801 = ResolvedProtectionAction;
+export type Schema803 = ResolvedProtectionAction;
 
 /**
  * The value and source of each option
  */
-export type Schema802 = {
-    [key in Schema803]?: Schema804;
+export type Schema804 = {
+    [key in Schema805]?: Schema806;
 };
 
-export type Schema803 = string;
+export type Schema805 = string;
 
-export type Schema804 = {
+export type Schema806 = {
     value: unknown;
     source: ProtectionValueSource;
     /**
@@ -5059,80 +5063,80 @@ export type Schema804 = {
 /**
  * Read-only. Null when the server omits metadata or uses MCP before 2026-07-28
  */
-export type Schema805 = ServerInfo | null;
+export type Schema807 = ServerInfo | null;
 
 /**
  * Display name of the server, or an empty string
  */
-export type Schema806 = string;
+export type Schema808 = string;
 
 /**
  * Version of the server software
  */
-export type Schema807 = string;
+export type Schema809 = string;
 
 /**
  * http: or https: URL of the website, or an empty string
  */
-export type Schema808 = string;
+export type Schema810 = string;
 
 /**
  * Description of the server, or an empty string
  */
-export type Schema809 = string;
+export type Schema811 = string;
 
 /**
  * Server icons, up to one per theme. A signed-in browser can load an image from GET /api/v1/mcp-servers/{slug}/icon?theme=light|dark
  */
-export type Schema810 = Array<ServerInfoIcon>;
+export type Schema812 = Array<ServerInfoIcon>;
 
 /**
  * Image media type, if supplied by the server
  */
-export type Schema811 = Schema812;
+export type Schema813 = Schema814;
 
-export type Schema812 = string;
+export type Schema814 = string;
 
 /**
  * Image sizes, such as 48x48 or any
  */
-export type Schema813 = Schema814;
+export type Schema815 = Schema816;
 
-export type Schema814 = Array<string>;
+export type Schema816 = Array<string>;
 
 /**
  * Theme for the image
  */
-export type Schema815 = Schema816;
+export type Schema817 = Schema818;
 
-export type Schema816 = 'light' | 'dark';
+export type Schema818 = 'light' | 'dark';
 
 /**
  * Read-only. True if an enabled tool visible to models opens an MCP App
  */
-export type Schema817 = boolean;
+export type Schema819 = boolean;
 
 /**
  * Read-only. True if the server has an attached skill or published one at the last tool refresh
  */
-export type Schema818 = boolean;
+export type Schema820 = boolean;
 
 /**
  * Transport type and, when available, the built-in server ID.
  */
-export type Schema819 = {
+export type Schema821 = {
     type: TransportConfigType;
-    id?: Schema820;
+    id?: Schema822;
 };
 
 /**
  * Built-in server ID. The caller must have permission to update the server.
  */
-export type Schema820 = Schema821;
+export type Schema822 = Schema823;
 
-export type Schema821 = string;
+export type Schema823 = string;
 
-export type Schema822 = {
+export type Schema824 = {
     server: ServerDto;
     files: Array<ServerFile>;
 };
@@ -5140,96 +5144,96 @@ export type Schema822 = {
 /**
  * ID of the tenant that owns the file
  */
-export type Schema823 = string;
+export type Schema825 = string;
 
 /**
  * ID of the server that the file belongs to
  */
-export type Schema824 = string;
+export type Schema826 = string;
 
 /**
  * Unique ID of the file record
  */
-export type Schema825 = string;
+export type Schema827 = string;
 
 /**
  * Name of the file as exposed to the server
  */
-export type Schema826 = string;
+export type Schema828 = string;
 
 /**
  * Backing store that holds the file content
  */
-export type Schema827 = Schema828 | Schema829 | Schema830 | Schema831;
+export type Schema829 = Schema830 | Schema831 | Schema832 | Schema833;
 
-export type Schema828 = 'gcs';
+export type Schema830 = 'gcs';
 
-export type Schema829 = 's3';
+export type Schema831 = 's3';
 
-export type Schema830 = 'aws-ssm';
+export type Schema832 = 'aws-ssm';
 
-export type Schema831 = 'aws-secrets-manager';
+export type Schema833 = 'aws-secrets-manager';
 
 /**
  * Identifier of the file in the backing store
  */
-export type Schema832 = string;
+export type Schema834 = string;
 
 /**
  * File size in bytes, or null if unknown
  */
-export type Schema833 = Schema834 | null;
+export type Schema835 = Schema836 | null;
 
-export type Schema834 = number;
+export type Schema836 = number;
 
 /**
  * ID of the credential used to read the file, or null
  */
-export type Schema835 = Schema836 | null;
+export type Schema837 = Schema838 | null;
 
-export type Schema836 = string;
+export type Schema838 = string;
 
 /**
  * Time when the file record was created
  */
-export type Schema837 = string;
+export type Schema839 = string;
 
 /**
  * Time when the file record was last updated
  */
-export type Schema838 = string;
+export type Schema840 = string;
 
 /**
  * ID of the server
  */
-export type Schema839 = string;
+export type Schema841 = string;
 
 /**
  * MCP requests made to the server over the last seven days
  */
-export type Schema840 = number;
-
-export type Schema841 = boolean;
-
-export type Schema842 = boolean;
+export type Schema842 = number;
 
 export type Schema843 = boolean;
 
-export type Schema844 = Array<ServerPodStatus>;
+export type Schema844 = boolean;
 
-export type Schema845 = string;
+export type Schema845 = boolean;
 
-export type Schema846 = boolean;
+export type Schema846 = Array<ServerPodStatus>;
 
 export type Schema847 = string;
 
-export type Schema848 = string;
+export type Schema848 = boolean;
 
 export type Schema849 = string;
 
 export type Schema850 = string;
 
-export type Schema851 = {
+export type Schema851 = string;
+
+export type Schema852 = string;
+
+export type Schema853 = {
     success: true;
     /**
      * The title of the API as declared in the spec info object.
@@ -5263,48 +5267,39 @@ export type Schema851 = {
     }>;
 };
 
-export type Schema852 = {
+export type Schema854 = {
     success: false;
     error: string;
 };
 
-export type Schema853 = {
+export type Schema855 = {
     tools: Array<ServerToolDto>;
 };
 
 /**
  * ID of the tenant that owns the tool
  */
-export type Schema854 = string;
+export type Schema856 = string;
 
 /**
  * Tool name as reported by the MCP server
  */
-export type Schema855 = string;
+export type Schema857 = string;
 
 /**
  * Tool description as reported by the MCP server
  */
-export type Schema856 = string;
+export type Schema858 = string;
 
 /**
  * JSON schema for the tool input
  */
-export type Schema857 = {
-    [key: string]: never;
-};
-
-/**
- * JSON schema for the tool output, or null if the server does not provide one
- */
-export type Schema858 = Schema859 | null;
-
 export type Schema859 = {
     [key: string]: never;
 };
 
 /**
- * Tool annotations as reported by the MCP server, or null if none
+ * JSON schema for the tool output, or null if the server does not provide one
  */
 export type Schema860 = Schema861 | null;
 
@@ -5313,91 +5308,100 @@ export type Schema861 = {
 };
 
 /**
- * Tool metadata (_meta) from the MCP server, excluding Gatana keys. Null if absent
+ * Tool annotations as reported by the MCP server, or null if none
  */
 export type Schema862 = Schema863 | null;
 
 export type Schema863 = {
+    [key: string]: never;
+};
+
+/**
+ * Tool metadata (_meta) from the MCP server, excluding Gatana keys. Null if absent
+ */
+export type Schema864 = Schema865 | null;
+
+export type Schema865 = {
     [key: string]: unknown;
 };
 
 /**
  * Whether the tool is enabled and exposed to clients
  */
-export type Schema864 = boolean;
+export type Schema866 = boolean;
 
 /**
  * Replacement tool name, applied when overrideToolName is true
  */
-export type Schema865 = string;
+export type Schema867 = string;
 
 /**
  * Replacement description, applied when overrideDescription is true
  */
-export type Schema866 = string;
+export type Schema868 = string;
 
 /**
  * Use this schema when overrideInputSchema is true. Null means there is no replacement.
  */
-export type Schema867 = Schema868 | null;
+export type Schema869 = Schema870 | null;
 
-export type Schema868 = {
+export type Schema870 = {
     [key: string]: never;
 };
 
 /**
  * Whether toolNameOverride replaces the original tool name
  */
-export type Schema869 = boolean;
+export type Schema871 = boolean;
 
 /**
  * Whether descriptionOverride replaces the original description
  */
-export type Schema870 = boolean;
+export type Schema872 = boolean;
 
 /**
  * Whether inputSchemaOverride replaces the original input schema
  */
-export type Schema871 = Schema872 | null;
+export type Schema873 = Schema874 | null;
 
-export type Schema872 = boolean;
+export type Schema874 = boolean;
 
 /**
  * Whether to list an app-only tool for models
  */
-export type Schema873 = boolean;
+export type Schema875 = boolean;
 
-export type Schema874 = string;
+export type Schema876 = string;
 
-export type Schema875 = string;
+export type Schema877 = string;
 
-export type Schema876 = {
+export type Schema878 = {
     success: boolean;
     message: string;
 };
 
-export type Schema877 = {
+export type Schema879 = {
     [key: string]: unknown;
 };
 
-export type Schema878 = {
-    toolName: Schema855;
-    toolNameOverride: Schema865;
-    overrideToolName: Schema869;
-    description: Schema856;
-    descriptionOverride: Schema866;
-    serverSlug: Schema874;
-    isEnabled: Schema864;
+export type Schema880 = {
+    toolName: Schema857;
+    toolNameOverride: Schema867;
+    overrideToolName: Schema871;
+    description: Schema858;
+    descriptionOverride: Schema868;
+    serverSlug: Schema876;
+    isEnabled: Schema866;
 };
 
-export type Schema879 = Array<{
-    role: Schema500;
+export type Schema881 = Array<{
+    role: Schema502;
     id: string;
     name: string;
 }>;
 
-export type Schema880 = Array<{
-    role: Schema500;
+export type Schema882 = Array<{
+    role: Schema502;
     id: string;
     name: string;
     email: string;
@@ -5406,602 +5410,602 @@ export type Schema880 = Array<{
 /**
  * Unique ID of the credential record
  */
-export type Schema881 = string;
+export type Schema883 = string;
 
 /**
  * ID of the tenant that owns the credential
  */
-export type Schema882 = string;
+export type Schema884 = string;
 
 /**
  * Scope that the credential applies to: server, user, or profile
  */
-export type Schema883 = Schema884;
+export type Schema885 = Schema886;
 
-export type Schema884 = 'server' | 'user' | 'profile';
+export type Schema886 = 'server' | 'user' | 'profile';
 
 /**
  * ID of the owning user, or null
- */
-export type Schema885 = Schema886 | null;
-
-export type Schema886 = string;
-
-/**
- * ID of the owning profile when scope is "profile", otherwise null
  */
 export type Schema887 = Schema888 | null;
 
 export type Schema888 = string;
 
 /**
- * Time when the credential was last used, or null if never used
+ * ID of the owning profile when scope is "profile", otherwise null
  */
 export type Schema889 = Schema890 | null;
 
 export type Schema890 = string;
 
 /**
+ * Time when the credential was last used, or null if never used
+ */
+export type Schema891 = Schema892 | null;
+
+export type Schema892 = string;
+
+/**
  * Time when the credential was authorized
  */
-export type Schema891 = string;
+export type Schema893 = string;
 
 /**
  * Last authorizing user ID, or null if unknown
  */
-export type Schema892 = Schema893 | null;
+export type Schema894 = Schema895 | null;
 
-export type Schema893 = string;
+export type Schema895 = string;
 
 /**
  * Authorization method that the credential was created with
  */
-export type Schema894 = 'oauth' | 'apikey' | 'oauth-client-credentials';
+export type Schema896 = 'oauth' | 'apikey' | 'oauth-client-credentials';
 
 /**
  * Time when the credential record was created
  */
-export type Schema895 = string;
+export type Schema897 = string;
 
 /**
  * Time when the credential record was last updated
  */
-export type Schema896 = string;
+export type Schema898 = string;
 
 /**
  * Slug of the server that the credential authorizes access to
  */
-export type Schema897 = string;
-
-/**
- * Email address of the owning user, or null
- */
-export type Schema898 = Schema899 | null;
-
 export type Schema899 = string;
 
 /**
- * Display name of the owning user, or null
+ * Email address of the owning user, or null
  */
 export type Schema900 = Schema901 | null;
 
 export type Schema901 = string;
 
 /**
- * Name of the owning profile, or null
+ * Display name of the owning user, or null
  */
 export type Schema902 = Schema903 | null;
 
 export type Schema903 = string;
 
 /**
- * Last authorizing user name, or null
+ * Name of the owning profile, or null
  */
 export type Schema904 = Schema905 | null;
 
 export type Schema905 = string;
 
 /**
- * Last authorizing user email, or null
+ * Last authorizing user name, or null
  */
 export type Schema906 = Schema907 | null;
 
 export type Schema907 = string;
 
 /**
- * Names of the API keys that have a stored value, or null for OAuth credentials
+ * Last authorizing user email, or null
  */
 export type Schema908 = Schema909 | null;
 
-export type Schema909 = Array<string>;
+export type Schema909 = string;
 
 /**
- * Subject claim from the OAuth ID token, or null
+ * Names of the API keys that have a stored value, or null for OAuth credentials
  */
 export type Schema910 = Schema911 | null;
 
-export type Schema911 = string;
+export type Schema911 = Array<string>;
 
 /**
- * Email claim from the OAuth ID token, or null
+ * Subject claim from the OAuth ID token, or null
  */
 export type Schema912 = Schema913 | null;
 
 export type Schema913 = string;
 
-export type Schema914 = 'oauth' | 'apikey';
+/**
+ * Email claim from the OAuth ID token, or null
+ */
+export type Schema914 = Schema915 | null;
+
+export type Schema915 = string;
+
+export type Schema916 = 'oauth' | 'apikey';
 
 /**
  * If you omit `credentialsId`, Gatana returns the caller's identity provider access token for token forwarding or the token endpoint's access token for token exchange. Gatana refreshes stored OAuth access tokens if needed and possible. If an access token from the authorization code flow expires and there is no refresh token, authorize the server again.
  */
-export type Schema915 = Schema916;
+export type Schema917 = Schema918;
 
-export type Schema916 = string;
+export type Schema918 = string;
 
 /**
  * Unix timestamp (ms) when the access token expires.
  */
-export type Schema917 = Schema918;
+export type Schema919 = Schema920;
 
-export type Schema918 = number;
+export type Schema920 = number;
 
 /**
  * Array of [key, value] tuples for API key credentials.
  */
-export type Schema919 = Schema920;
+export type Schema921 = Schema922;
 
-export type Schema920 = Array<[
+export type Schema922 = Array<[
     string,
     string
 ]>;
 
-export type Schema921 = boolean;
+export type Schema923 = boolean;
 
-export type Schema922 = string;
+export type Schema924 = string;
 
-export type Schema923 = unknown;
+export type Schema925 = unknown;
 
 /**
  * Unique ID of the tenant
  */
-export type Schema924 = string;
+export type Schema926 = string;
 
 /**
  * Whether the tenant is a playground tenant
  */
-export type Schema925 = boolean;
+export type Schema927 = boolean;
 
 /**
  * Display name of the tenant
  */
-export type Schema926 = string;
+export type Schema928 = string;
 
 /**
  * External OIDC identity provider configuration, or null when not configured
  */
-export type Schema927 = TenantOidcConfiguration | null;
+export type Schema929 = TenantOidcConfiguration | null;
 
 /**
  * Whether sign-in through the OIDC provider is enabled
  */
-export type Schema928 = boolean;
+export type Schema930 = boolean;
 
 /**
  * Display name of the identity provider shown on the sign-in page
- */
-export type Schema929 = string;
-
-/**
- * Issuer identifier of the OIDC provider
- */
-export type Schema930 = string;
-
-/**
- * URL of the authorization endpoint
  */
 export type Schema931 = string;
 
 /**
- * Extra query parameters to add to the authorization request
+ * Issuer identifier of the OIDC provider
  */
 export type Schema932 = string;
 
 /**
- * URL of the token endpoint
+ * URL of the authorization endpoint
  */
 export type Schema933 = string;
 
 /**
- * URL of the userinfo endpoint
+ * Extra query parameters to add to the authorization request
  */
 export type Schema934 = string;
 
 /**
- * URL of the token introspection endpoint
+ * URL of the token endpoint
  */
 export type Schema935 = string;
 
 /**
- * URL of the JSON Web Key Set
+ * URL of the userinfo endpoint
  */
 export type Schema936 = string;
 
 /**
- * OAuth client ID
+ * URL of the token introspection endpoint
  */
 export type Schema937 = string;
 
 /**
- * OAuth client secret
+ * URL of the JSON Web Key Set
  */
 export type Schema938 = string;
 
 /**
- * Client authentication method used at the token endpoint
+ * OAuth client ID
  */
-export type Schema939 = 'client_secret_basic' | 'client_secret_post';
+export type Schema939 = string;
 
 /**
- * Space-separated OAuth scopes to request
+ * OAuth client secret
  */
 export type Schema940 = string;
 
 /**
+ * Client authentication method used at the token endpoint
+ */
+export type Schema941 = 'client_secret_basic' | 'client_secret_post';
+
+/**
+ * Space-separated OAuth scopes to request
+ */
+export type Schema942 = string;
+
+/**
  * External SAML identity provider configuration, or null when not configured
  */
-export type Schema941 = TenantSamlConfiguration | null;
+export type Schema943 = TenantSamlConfiguration | null;
 
 /**
  * Whether sign-in through the SAML provider is enabled
  */
-export type Schema942 = boolean;
+export type Schema944 = boolean;
 
 /**
  * Display name of the identity provider shown on the sign-in page
  */
-export type Schema943 = string;
+export type Schema945 = string;
 
 /**
  * URL to fetch the IdP metadata document from
  */
-export type Schema944 = string;
+export type Schema946 = string;
 
 /**
  * Raw IdP metadata XML document
  */
-export type Schema945 = string;
+export type Schema947 = string;
 
 /**
  * URL of the IdP single sign-on endpoint
  */
-export type Schema946 = string;
+export type Schema948 = string;
 
 /**
  * Certificate used to validate IdP signatures
  */
-export type Schema947 = string;
+export type Schema949 = string;
 
 /**
  * SAML name identifier format to request
  */
-export type Schema948 = string;
+export type Schema950 = string;
 
 /**
  * Signature algorithm for SAML requests
  */
-export type Schema949 = string;
+export type Schema951 = string;
 
 /**
  * Name of the assertion attribute that holds the email address
  */
-export type Schema950 = string;
+export type Schema952 = string;
 
 /**
  * Name of the assertion attribute that holds the first name
  */
-export type Schema951 = string;
+export type Schema953 = string;
 
 /**
  * Name of the assertion attribute that holds the last name
  */
-export type Schema952 = string;
+export type Schema954 = string;
 
 /**
  * Whether access tokens issued by the upstream OIDC provider are accepted for MCP authorization
  */
-export type Schema953 = boolean;
+export type Schema955 = boolean;
 
 /**
  * Whether the subscription seat count increases automatically when new members join
  */
-export type Schema954 = boolean;
+export type Schema956 = boolean;
 
 /**
  * Whether API keys can be used to authorize MCP access
  */
-export type Schema955 = boolean;
+export type Schema957 = boolean;
 
 /**
  * Whether newly discovered tools are enabled automatically
  */
-export type Schema956 = boolean;
+export type Schema958 = boolean;
 
 /**
  * Whether members can add remote servers (httpstreaming, sse, openapi)
  */
-export type Schema957 = boolean;
+export type Schema959 = boolean;
 
 /**
  * Whether members can add local (stdio) servers
  */
-export type Schema958 = boolean;
+export type Schema960 = boolean;
 
 /**
  * Whether members can add hosted servers
  */
-export type Schema959 = boolean;
+export type Schema961 = boolean;
 
 /**
  * Whether Google OAuth refresh tokens are saved for the tenant
  */
-export type Schema960 = boolean;
+export type Schema962 = boolean;
 
 /**
  * Whether tool output compression is allowed for servers of the tenant
  */
-export type Schema961 = boolean;
+export type Schema963 = boolean;
 
 /**
  * Whether AI-based output compression is enabled
  */
-export type Schema962 = boolean;
+export type Schema964 = boolean;
 
 /**
  * Whether code mode is enabled automatically when the tool count exceeds the threshold
  */
-export type Schema963 = boolean;
+export type Schema965 = boolean;
 
 /**
  * Number of tools above which code mode is enabled automatically, or null for the default
  */
-export type Schema964 = Schema965 | null;
+export type Schema966 = Schema967 | null;
 
-export type Schema965 = number;
+export type Schema967 = number;
 
 /**
  * Model variant used for AI-based output compression
  */
-export type Schema966 = 'english' | 'multilingual';
+export type Schema968 = 'english' | 'multilingual';
 
 /**
  * Default server role for members, or "none" for no default access
  */
-export type Schema967 = Schema500 | Schema968;
+export type Schema969 = Schema502 | Schema970;
 
-export type Schema968 = 'none';
+export type Schema970 = 'none';
 
 /**
  * Send all organization tools to owner MCP clients. When disabled, include only servers the owner has permission to use
  */
-export type Schema969 = boolean;
+export type Schema971 = boolean;
 
 /**
  * Verbosity of MCP audit logging
  */
-export type Schema970 = McpAuditLogVerbosity;
+export type Schema972 = McpAuditLogVerbosity;
 
 /**
  * Whether MCP audit log entries include the protocol messages
  */
-export type Schema971 = boolean;
+export type Schema973 = boolean;
 
 /**
  * Deprecated: former default resource ceiling, no longer applied to deployments
  */
-export type Schema972 = Schema501;
+export type Schema974 = Schema503;
 
 /**
  * Default resources reserved for an MCP server deployment, used when a server does not set its own. The reservation is the minimum the deployment is guaranteed when the hardware is busy; when capacity is free it may use more
  */
-export type Schema973 = ServerResourceRequests;
+export type Schema975 = ServerResourceRequests;
 
 /**
  * Total CPU and memory the organization may reserve across all its deployments, summed over their requests
  */
-export type Schema974 = Schema501;
+export type Schema976 = Schema503;
 
 /**
  * Total size of persistent volumes the organization may claim across its deployments, in Kubernetes quantity format (e.g. "20Gi"). This caps what may be claimed/allocated and not what is written/used.
  */
-export type Schema975 = string;
+export type Schema977 = string;
 
 /**
  * Whether the in-app AI assistant is available to members
  */
-export type Schema976 = boolean;
+export type Schema978 = boolean;
 
 /**
  * Whether the assistant uses the organization's own model endpoint instead of the platform's
  */
-export type Schema977 = boolean;
+export type Schema979 = boolean;
 
 /**
  * Time an owner instructed Gatana to process assistant conversations through Gatana's model provider, or null if never given
- */
-export type Schema978 = Schema979 | null;
-
-export type Schema979 = string;
-
-/**
- * ID of the user who gave that instruction, or null if it was never given
  */
 export type Schema980 = Schema981 | null;
 
 export type Schema981 = string;
 
 /**
+ * ID of the user who gave that instruction, or null if it was never given
+ */
+export type Schema982 = Schema983 | null;
+
+export type Schema983 = string;
+
+/**
  * Whether a paying organization has agreed that Gatana may keep a reduced copy of its assistant conversations to improve the assistant. Not written for an organization on the free plan, where sharing follows from the plan
  */
-export type Schema982 = boolean;
+export type Schema984 = boolean;
 
 /**
  * Time an owner agreed to that, or null if never given
- */
-export type Schema983 = Schema984 | null;
-
-export type Schema984 = string;
-
-/**
- * ID of the user who agreed to it, or null if it was never given
  */
 export type Schema985 = Schema986 | null;
 
 export type Schema986 = string;
 
 /**
- * Maximum number of AI assistant tokens the tenant may spend per day, or null for the default
+ * ID of the user who agreed to it, or null if it was never given
  */
 export type Schema987 = Schema988 | null;
 
-export type Schema988 = number;
+export type Schema988 = string;
+
+/**
+ * Maximum number of AI assistant tokens the tenant may spend per day, or null for the default
+ */
+export type Schema989 = Schema990 | null;
+
+export type Schema990 = number;
 
 /**
  * Whether SCIM provisioning is enabled
  */
-export type Schema989 = boolean;
+export type Schema991 = boolean;
 
 /**
  * What happens to a team when its SCIM group is deleted
  */
-export type Schema990 = 'delete' | 'keep';
+export type Schema992 = 'delete' | 'keep';
 
 /**
  * What happens to a user when it is deleted through SCIM
  */
-export type Schema991 = 'delete' | 'disable' | 'keep';
+export type Schema993 = 'delete' | 'disable' | 'keep';
 
-export type Schema992 = ProtectionDefault;
+export type Schema994 = ProtectionDefault;
 
 /**
  * Mode for new servers
  */
-export type Schema993 = ProtectionMode;
+export type Schema995 = ProtectionMode;
 
-export type Schema994 = ProtectionActionsOutput;
+export type Schema996 = ProtectionActionsOutput;
 
 /**
  * Settings for servers without their own values
  */
-export type Schema995 = Schema996;
+export type Schema997 = Schema998;
 
-export type Schema996 = {
+export type Schema998 = {
     [key: string]: unknown;
 };
 
-export type Schema997 = ProtectionDefault;
+export type Schema999 = ProtectionDefault;
 
-export type Schema998 = ProtectionDefault;
+export type Schema1000 = ProtectionDefault;
 
 /**
  * Whether the Gatehouse is on for the organization. The installation switch must also be on
  */
-export type Schema999 = boolean;
+export type Schema1001 = boolean;
 
 /**
  * Whether AI clients can connect people without a sign-in page. The clients send identity assertions from the trusted issuers
  */
-export type Schema1000 = boolean;
+export type Schema1002 = boolean;
 
 /**
  * URLs of the issuers whose identity assertions the organization accepts
  */
-export type Schema1001 = Array<Schema1002>;
+export type Schema1003 = Array<Schema1004>;
 
-export type Schema1002 = string;
+export type Schema1004 = string;
 
 /**
  * The organization's own model endpoint for the assistant without its credentials, or null when none is stored
  */
-export type Schema1003 = AssistantLlmConfigurationStatus | null;
+export type Schema1005 = AssistantLlmConfigurationStatus | null;
 
 /**
  * Kind of endpoint that is configured
  */
-export type Schema1004 = 'openai-compatible' | 'bedrock' | 'azure-openai';
+export type Schema1006 = 'openai-compatible' | 'bedrock' | 'azure-openai';
 
 /**
  * Configured model, deployment or inference profile identifier
  */
-export type Schema1005 = string;
-
-/**
- * Base URL of the endpoint, for an OpenAI-compatible provider
- */
-export type Schema1006 = Schema1007 | null;
-
 export type Schema1007 = string;
 
 /**
- * AWS region, for Bedrock
+ * Base URL of the endpoint, for an OpenAI-compatible provider
  */
 export type Schema1008 = Schema1009 | null;
 
 export type Schema1009 = string;
 
 /**
- * Azure OpenAI resource name, for Azure
+ * AWS region, for Bedrock
  */
 export type Schema1010 = Schema1011 | null;
 
 export type Schema1011 = string;
 
 /**
- * Azure API version, when one is pinned
+ * Azure OpenAI resource name, for Azure
  */
 export type Schema1012 = Schema1013 | null;
 
 export type Schema1013 = string;
 
 /**
+ * Azure API version, when one is pinned
+ */
+export type Schema1014 = Schema1015 | null;
+
+export type Schema1015 = string;
+
+/**
  * Whether a bearer API key is stored
  */
-export type Schema1014 = boolean;
+export type Schema1016 = boolean;
 
 /**
  * Whether an AWS access key pair is stored
  */
-export type Schema1015 = boolean;
+export type Schema1017 = boolean;
 
 /**
  * The logo shown in the sidebar as a base64 data: URL, or empty when there is none
  */
-export type Schema1016 = string;
+export type Schema1018 = string;
 
 /**
  * Sign-in button logos by provider type. Each value is a base64 data URL or an empty string
  */
-export type Schema1017 = {
-    [key in IdentityProviderType]?: Schema1018;
+export type Schema1019 = {
+    [key in IdentityProviderType]?: Schema1020;
 };
 
-export type Schema1018 = string;
+export type Schema1020 = string;
 
 /**
  * Name of the subscription plan
  */
-export type Schema1019 = string;
+export type Schema1021 = string;
 
 /**
  * Number of seats in the subscription
  */
-export type Schema1020 = number;
+export type Schema1022 = number;
 
 /**
  * Details of the Stripe subscription, or null when there is none
  */
-export type Schema1021 = Schema1022 | null;
+export type Schema1023 = Schema1024 | null;
 
-export type Schema1022 = {
+export type Schema1024 = {
     /**
      * Whether a default payment method is set
      */
@@ -6009,7 +6013,7 @@ export type Schema1022 = {
     /**
      * Time when the trial ends, or null if not in a trial
      */
-    trialEndsAt: Schema1023 | null;
+    trialEndsAt: Schema1025 | null;
     /**
      * Stripe subscription status
      */
@@ -6021,11 +6025,11 @@ export type Schema1022 = {
     /**
      * Stripe payment method type (e.g. "card"), or null
      */
-    paymentType?: Schema1024;
+    paymentType?: Schema1026;
     /**
      * Time when the subscription cancels, or null if it does not cancel
      */
-    cancelsAt: Schema1025 | null;
+    cancelsAt: Schema1027 | null;
     /**
      * Price per seat in the subscription currency
      */
@@ -6037,41 +6041,41 @@ export type Schema1022 = {
     /**
      * Discount on the subscription, or null when there is none
      */
-    discount: Schema1026 | null;
+    discount: Schema1028 | null;
     /**
      * Details of the default card, or null when no card is set
      */
-    card: Schema1030 | null;
+    card: Schema1032 | null;
 };
-
-export type Schema1023 = string;
-
-export type Schema1024 = string | null;
 
 export type Schema1025 = string;
 
-export type Schema1026 = {
+export type Schema1026 = string | null;
+
+export type Schema1027 = string;
+
+export type Schema1028 = {
     /**
      * Percentage taken off the price, or null for a fixed amount
      */
-    percentOff: Schema1027 | null;
+    percentOff: Schema1029 | null;
     /**
      * Fixed amount taken off the price, or null for a percentage
      */
-    amountOff: Schema1028 | null;
+    amountOff: Schema1030 | null;
     /**
      * Time when the discount ends, or null if it does not end
      */
-    endsAt: Schema1029 | null;
+    endsAt: Schema1031 | null;
 };
 
-export type Schema1027 = number;
+export type Schema1029 = number;
 
-export type Schema1028 = number;
+export type Schema1030 = number;
 
-export type Schema1029 = string;
+export type Schema1031 = string;
 
-export type Schema1030 = {
+export type Schema1032 = {
     /**
      * Whether the card is valid
      */
@@ -6097,107 +6101,107 @@ export type Schema1030 = {
 /**
  * Whether a deployment exists for the server or sandbox
  */
-export type Schema1031 = boolean;
+export type Schema1033 = boolean;
 
 /**
  * Whether the deployment is available and serving
  */
-export type Schema1032 = boolean;
+export type Schema1034 = boolean;
 
 /**
  * Whether the deployment is still rolling out or stabilizing
  */
-export type Schema1033 = boolean;
+export type Schema1035 = boolean;
 
 /**
  * A current pod cannot start, has crashed or had a container failure
  */
-export type Schema1034 = boolean;
+export type Schema1036 = boolean;
 
 /**
  * Name of the current replica set
  */
-export type Schema1035 = Schema1036;
+export type Schema1037 = Schema1038;
 
-export type Schema1036 = string;
+export type Schema1038 = string;
 
 /**
  * Status of the pods of the deployment
  */
-export type Schema1037 = Array<DeploymentStatus>;
+export type Schema1039 = Array<DeploymentStatus>;
 
 /**
  * Name of the pod
  */
-export type Schema1038 = string;
+export type Schema1040 = string;
 
 /**
  * Whether all containers of the pod are ready
  */
-export type Schema1039 = boolean;
+export type Schema1041 = boolean;
 
 /**
  * Whether a container is crash-looping or terminated with an error
  */
-export type Schema1040 = boolean;
+export type Schema1042 = boolean;
 
 /**
  * Kubernetes pod phase (e.g. Running, Pending)
- */
-export type Schema1041 = Schema1042;
-
-export type Schema1042 = string;
-
-/**
- * Reason for the current phase
  */
 export type Schema1043 = Schema1044;
 
 export type Schema1044 = string;
 
 /**
- * Time when the pod was created
+ * Reason for the current phase
  */
 export type Schema1045 = Schema1046;
 
 export type Schema1046 = string;
 
 /**
+ * Time when the pod was created
+ */
+export type Schema1047 = Schema1048;
+
+export type Schema1048 = string;
+
+/**
  * Number of container restarts
  */
-export type Schema1047 = number;
+export type Schema1049 = number;
 
 /**
  * Whether a previous container instance failed
  */
-export type Schema1048 = boolean;
+export type Schema1050 = boolean;
 
 /**
  * Pod condition of the last failure, or null
  */
-export type Schema1049 = Schema1050 | null;
+export type Schema1051 = Schema1052 | null;
 
-export type Schema1050 = {
+export type Schema1052 = {
     /**
      * Last time we probed the condition.
      */
-    lastProbeTime?: Schema1051;
+    lastProbeTime?: Schema1053;
     /**
      * Last time the condition transitioned from one status to another.
      */
-    lastTransitionTime?: Schema1052;
+    lastTransitionTime?: Schema1054;
     /**
      * Human-readable message indicating details about last transition.
      */
-    message?: Schema1053;
+    message?: Schema1055;
     /**
      * If set, this represents the .metadata.generation that the pod condition was set based upon. This is an alpha field. Enable PodObservedGenerationTracking to be able to use this field.
      */
-    observedGeneration?: Schema1054;
+    observedGeneration?: Schema1056;
     /**
      * Unique, one-word, CamelCase reason for the condition's last transition.
      */
-    reason?: Schema1055;
+    reason?: Schema1057;
     /**
      * Status is the status of the condition. Can be True, False, Unknown. More info: https://kubernetes.io/docs/concepts/workloads/pods/pod-lifecycle#pod-conditions
      */
@@ -6208,22 +6212,22 @@ export type Schema1050 = {
     type: string;
 };
 
-export type Schema1051 = string;
-
-export type Schema1052 = string;
-
 export type Schema1053 = string;
 
-export type Schema1054 = number;
+export type Schema1054 = string;
 
 export type Schema1055 = string;
+
+export type Schema1056 = number;
+
+export type Schema1057 = string;
 
 /**
  * Details of the last container failure
  */
-export type Schema1056 = Schema1057;
+export type Schema1058 = Schema1059;
 
-export type Schema1057 = {
+export type Schema1059 = {
     /**
      * Name of the failed container
      */
@@ -6231,131 +6235,131 @@ export type Schema1057 = {
     /**
      * Exit code of the container
      */
-    exitCode?: Schema1058;
+    exitCode?: Schema1060;
     /**
      * Reason for the termination
      */
-    reason?: Schema1059;
+    reason?: Schema1061;
     /**
      * Message of the termination
      */
-    message?: Schema1060;
+    message?: Schema1062;
     /**
      * Time when the container terminated
      */
-    finishedAt?: Schema1061;
+    finishedAt?: Schema1063;
 };
 
-export type Schema1058 = number;
-
-export type Schema1059 = string;
-
-export type Schema1060 = string;
+export type Schema1060 = number;
 
 export type Schema1061 = string;
 
-/**
- * Reason a container is waiting (e.g. ImagePullBackOff)
- */
-export type Schema1062 = Schema1063;
+export type Schema1062 = string;
 
 export type Schema1063 = string;
 
 /**
- * State of the persistent volume of the server, or null when it keeps no state
+ * Reason a container is waiting (e.g. ImagePullBackOff)
  */
 export type Schema1064 = Schema1065;
 
-export type Schema1065 = ServerStorageStatus | null;
+export type Schema1065 = string;
+
+/**
+ * State of the persistent volume of the server, or null when it keeps no state
+ */
+export type Schema1066 = Schema1067;
+
+export type Schema1067 = ServerStorageStatus | null;
 
 /**
  * Name of the underlying persistent volume claim
  */
-export type Schema1066 = string;
+export type Schema1068 = string;
 
 /**
  * Claim phase reported by Kubernetes (e.g. Bound, Pending)
  */
-export type Schema1067 = string;
+export type Schema1069 = string;
 
 /**
  * Size the claim asks for, in Kubernetes quantity format
  */
-export type Schema1068 = string;
+export type Schema1070 = string;
 
 /**
  * Last time the volume was attached to a deployment, or null if never
  */
-export type Schema1069 = Schema1070 | null;
+export type Schema1071 = Schema1072 | null;
 
-export type Schema1070 = string;
+export type Schema1072 = string;
 
 /**
  * Bytes held on the volume, or null when its storage backend reports no usage
  */
-export type Schema1071 = Schema1072 | null;
+export type Schema1073 = Schema1074 | null;
 
-export type Schema1072 = number;
+export type Schema1074 = number;
 
 /**
  * Standard output of the container
  */
-export type Schema1073 = string;
+export type Schema1075 = string;
 
 /**
  * Standard error of the container
  */
-export type Schema1074 = string;
+export type Schema1076 = string;
 
 /**
  * CPU usage in cores over time
  */
-export type Schema1075 = MetricsTimeSeries;
+export type Schema1077 = MetricsTimeSeries;
 
 /**
  * Sample times as Unix epoch timestamps in seconds
- */
-export type Schema1076 = Array<Schema1077>;
-
-export type Schema1077 = number;
-
-/**
- * Sampled values, aligned with timestamps
  */
 export type Schema1078 = Array<Schema1079>;
 
 export type Schema1079 = number;
 
 /**
+ * Sampled values, aligned with timestamps
+ */
+export type Schema1080 = Array<Schema1081>;
+
+export type Schema1081 = number;
+
+/**
  * Memory usage in bytes over time
  */
-export type Schema1080 = MetricsTimeSeries;
+export type Schema1082 = MetricsTimeSeries;
 
 /**
  * Resource limits of the deployment
  */
-export type Schema1081 = ResourceLimits;
+export type Schema1083 = ResourceLimits;
 
 /**
  * CPU reserved for the deployment in cores (its guaranteed minimum under load), or null
- */
-export type Schema1082 = Schema1083 | null;
-
-export type Schema1083 = number;
-
-/**
- * Memory reserved for the deployment in bytes (also its hard ceiling), or null
  */
 export type Schema1084 = Schema1085 | null;
 
 export type Schema1085 = number;
 
 /**
- * Usage of the server's persistent volume, or null when it keeps no state or reports no usage
+ * Memory reserved for the deployment in bytes (also its hard ceiling), or null
  */
 export type Schema1086 = Schema1087 | null;
 
-export type Schema1087 = {
+export type Schema1087 = number;
+
+/**
+ * Usage of the server's persistent volume, or null when it keeps no state or reports no usage
+ */
+export type Schema1088 = Schema1089 | null;
+
+export type Schema1089 = {
     /**
      * Bytes held on the persistent volume over time
      */
@@ -6363,12 +6367,12 @@ export type Schema1087 = {
     /**
      * Size the volume asks for in bytes, or null when unknown
      */
-    capacityBytes: Schema1088 | null;
+    capacityBytes: Schema1090 | null;
 };
 
-export type Schema1088 = number;
+export type Schema1090 = number;
 
-export type Schema1089 = {
+export type Schema1091 = {
     /**
      * Event type discriminator, always "error"
      */
@@ -6382,151 +6386,151 @@ export type Schema1089 = {
 /**
  * Event type discriminator, always "podInfo"
  */
-export type Schema1090 = 'podInfo';
+export type Schema1092 = 'podInfo';
 
 /**
  * Status of the pod
  */
-export type Schema1091 = 'Ready' | 'Pending' | 'Running' | 'Succeeded' | 'Failed' | 'Unknown';
+export type Schema1093 = 'Ready' | 'Pending' | 'Running' | 'Succeeded' | 'Failed' | 'Unknown';
 
 /**
  * Time when the pod was created
  */
-export type Schema1092 = string;
+export type Schema1094 = string;
 
 /**
  * Name of the pod
  */
-export type Schema1093 = string;
-
-/**
- * Names of the init containers
- */
-export type Schema1094 = Array<Schema1095>;
-
 export type Schema1095 = string;
 
 /**
- * Names of the init containers that are sidecars, and so keep running beside the server instead of terminating
+ * Names of the init containers
  */
 export type Schema1096 = Array<Schema1097>;
 
 export type Schema1097 = string;
 
 /**
- * Names of the containers whose logs can be read. The platform own init containers are not among them
+ * Names of the init containers that are sidecars, and so keep running beside the server instead of terminating
  */
 export type Schema1098 = Array<Schema1099>;
 
 export type Schema1099 = string;
 
 /**
+ * Names of the containers whose logs can be read. The platform own init containers are not among them
+ */
+export type Schema1100 = Array<Schema1101>;
+
+export type Schema1101 = string;
+
+/**
  * State of every container of the pod when the stream opened, so that a pod which is past its transitions still reports what it is doing
  */
-export type Schema1100 = Array<DeploymentContainerStatus>;
+export type Schema1102 = Array<DeploymentContainerStatus>;
 
 /**
  * Name of the container
  */
-export type Schema1101 = string;
+export type Schema1103 = string;
 
 /**
  * State of the container right now
  */
-export type Schema1102 = 'pending' | 'running' | 'completed' | 'failed' | 'ready' | 'crashBackOff';
+export type Schema1104 = 'pending' | 'running' | 'completed' | 'failed' | 'ready' | 'crashBackOff';
 
 /**
  * Time when the container started
- */
-export type Schema1103 = Schema1104;
-
-export type Schema1104 = string;
-
-/**
- * Time when the container terminated
  */
 export type Schema1105 = Schema1106;
 
 export type Schema1106 = string;
 
 /**
- * Exit code, when it has terminated
+ * Time when the container terminated
  */
 export type Schema1107 = Schema1108;
 
-export type Schema1108 = number;
+export type Schema1108 = string;
+
+/**
+ * Exit code, when it has terminated
+ */
+export type Schema1109 = Schema1110;
+
+export type Schema1110 = number;
 
 /**
  * Reason for the state it is in
  */
-export type Schema1109 = Schema1110;
+export type Schema1111 = Schema1112;
 
-export type Schema1110 = string;
+export type Schema1112 = string;
 
 /**
  * Number of times the container has restarted
  */
-export type Schema1111 = number;
+export type Schema1113 = number;
 
 /**
  * Names of the containers
  */
-export type Schema1112 = Array<Schema1113>;
-
-export type Schema1113 = string;
-
-/**
- * Reason a container is waiting, or null
- */
-export type Schema1114 = Schema1115 | null;
+export type Schema1114 = Array<Schema1115>;
 
 export type Schema1115 = string;
 
 /**
+ * Reason a container is waiting, or null
+ */
+export type Schema1116 = Schema1117 | null;
+
+export type Schema1117 = string;
+
+/**
  * Number of container restarts
  */
-export type Schema1116 = number;
+export type Schema1118 = number;
 
 /**
  * Whether a previous container instance failed
  */
-export type Schema1117 = boolean;
+export type Schema1119 = boolean;
 
 /**
  * Pod condition of the last failure, or null
  */
-export type Schema1118 = Schema1050 | null;
+export type Schema1120 = Schema1052 | null;
 
-export type Schema1119 = Schema1056;
+export type Schema1121 = Schema1058;
 
 /**
  * Whether the pod belongs to a sandbox
  */
-export type Schema1120 = boolean;
+export type Schema1122 = boolean;
 
 /**
  * Resources reserved for the pod
  */
-export type Schema1121 = {
-    cpuCores: Schema1122;
-    memoryBytes: Schema1124;
+export type Schema1123 = {
+    cpuCores: Schema1124;
+    memoryBytes: Schema1126;
 };
 
 /**
  * CPU reserved for the pod in cores (its guaranteed minimum under load), or null
  */
-export type Schema1122 = Schema1123 | null;
-
-export type Schema1123 = number;
-
-/**
- * Memory reserved for the pod in bytes (also its hard ceiling), or null
- */
 export type Schema1124 = Schema1125 | null;
 
 export type Schema1125 = number;
 
-export type Schema1126 = {
+/**
+ * Memory reserved for the pod in bytes (also its hard ceiling), or null
+ */
+export type Schema1126 = Schema1127 | null;
+
+export type Schema1127 = number;
+
+export type Schema1128 = {
     /**
      * Event type discriminator, always "initContainerRunning"
      */
@@ -6537,7 +6541,7 @@ export type Schema1126 = {
     name: string;
 };
 
-export type Schema1127 = {
+export type Schema1129 = {
     /**
      * Event type discriminator, always "initContainerTerminated"
      */
@@ -6553,7 +6557,7 @@ export type Schema1127 = {
     /**
      * Reason for the termination
      */
-    reason?: Schema1128;
+    reason?: Schema1130;
     /**
      * Time when the container started
      */
@@ -6564,9 +6568,9 @@ export type Schema1127 = {
     finishedAt: string;
 };
 
-export type Schema1128 = string;
+export type Schema1130 = string;
 
-export type Schema1129 = {
+export type Schema1131 = {
     /**
      * Event type discriminator, always "sidecarContainerStarted"
      */
@@ -6581,7 +6585,7 @@ export type Schema1129 = {
     startedAt: string;
 };
 
-export type Schema1130 = {
+export type Schema1132 = {
     /**
      * Event type discriminator, always "sidecarContainerFailed"
      */
@@ -6593,15 +6597,15 @@ export type Schema1130 = {
     /**
      * Exit code the container last ended with
      */
-    exitCode?: Schema1131;
+    exitCode?: Schema1133;
     /**
      * Reason for the failure, or why it is waiting
      */
-    reason?: Schema1132;
+    reason?: Schema1134;
     /**
      * Message of the last termination
      */
-    message?: Schema1133;
+    message?: Schema1135;
     /**
      * Number of times the container has restarted
      */
@@ -6612,13 +6616,13 @@ export type Schema1130 = {
     isBackingOff: boolean;
 };
 
-export type Schema1131 = number;
+export type Schema1133 = number;
 
-export type Schema1132 = string;
+export type Schema1134 = string;
 
-export type Schema1133 = string;
+export type Schema1135 = string;
 
-export type Schema1134 = {
+export type Schema1136 = {
     /**
      * Event type discriminator, always "mainContainerWaiting"
      */
@@ -6629,11 +6633,11 @@ export type Schema1134 = {
     reason: string;
 };
 
-export type Schema1135 = {
+export type Schema1137 = {
     /**
      * Event type discriminator: "mainContainerCrashBackOff" or "mainContainerImagePullBackOff"
      */
-    type: Schema1136 | Schema1137;
+    type: Schema1138 | Schema1139;
     /**
      * Reason for the back-off
      */
@@ -6641,34 +6645,34 @@ export type Schema1135 = {
     /**
      * Additional detail about the back-off
      */
-    detail?: Schema1138;
+    detail?: Schema1140;
     /**
      * Number of restarts
      */
     restarts: number;
 };
 
-export type Schema1136 = 'mainContainerCrashBackOff';
+export type Schema1138 = 'mainContainerCrashBackOff';
 
-export type Schema1137 = 'mainContainerImagePullBackOff';
+export type Schema1139 = 'mainContainerImagePullBackOff';
 
-export type Schema1138 = string;
+export type Schema1140 = string;
 
-export type Schema1139 = {
+export type Schema1141 = {
     /**
      * Event type discriminator, always "mainContainerRunning"
      */
     type: 'mainContainerRunning';
 };
 
-export type Schema1140 = {
+export type Schema1142 = {
     /**
      * Event type discriminator, always "mainContainerReady"
      */
     type: 'mainContainerReady';
 };
 
-export type Schema1141 = {
+export type Schema1143 = {
     /**
      * Event type discriminator, always "mainContainerCrashed"
      */
@@ -6680,7 +6684,7 @@ export type Schema1141 = {
     /**
      * Reason for the crash
      */
-    reason?: Schema1142;
+    reason?: Schema1144;
     /**
      * Time when the container started
      */
@@ -6691,9 +6695,9 @@ export type Schema1141 = {
     finishedAt: string;
 };
 
-export type Schema1142 = string;
+export type Schema1144 = string;
 
-export type Schema1143 = {
+export type Schema1145 = {
     /**
      * Event type discriminator, always "done"
      */
@@ -6703,61 +6707,61 @@ export type Schema1143 = {
 /**
  * Unique ID of the team
  */
-export type Schema1144 = string;
+export type Schema1146 = string;
 
 /**
  * ID of the tenant that owns the team
  */
-export type Schema1145 = string;
+export type Schema1147 = string;
 
 /**
  * Display name of the team, unique in the organization
  */
-export type Schema1146 = string;
+export type Schema1148 = string;
 
 /**
  * Human-readable description of the team
  */
-export type Schema1147 = string;
+export type Schema1149 = string;
 
 /**
  * Whether the team is managed through SCIM provisioning
  */
-export type Schema1148 = boolean;
+export type Schema1150 = boolean;
 
 /**
  * SCIM external ID of the team
  */
-export type Schema1149 = string;
+export type Schema1151 = string;
 
 /**
  * Time when the team was created
  */
-export type Schema1150 = string;
+export type Schema1152 = string;
 
 /**
  * Time when the team was last updated
  */
-export type Schema1151 = string;
+export type Schema1153 = string;
 
 /**
  * Number of members in the team
  */
-export type Schema1152 = number;
+export type Schema1154 = number;
 
 /**
  * Whether at least one profile is assigned to the team
  */
-export type Schema1153 = boolean;
+export type Schema1155 = boolean;
 
-export type Schema1154 = {
+export type Schema1156 = {
     /**
      * The requested team
      */
     team: TeamWithMemberCount;
 };
 
-export type Schema1155 = {
+export type Schema1157 = {
     /**
      * Membership record of the user in the team
      */
@@ -6771,90 +6775,90 @@ export type Schema1155 = {
 /**
  * ID of the team
  */
-export type Schema1156 = string;
+export type Schema1158 = string;
 
 /**
  * ID of the member user
  */
-export type Schema1157 = string;
+export type Schema1159 = string;
 
 /**
  * Role of the member in the team
  */
-export type Schema1158 = Schema1159;
+export type Schema1160 = Schema1161;
 
-export type Schema1159 = 'member' | 'maintainer';
+export type Schema1161 = 'member' | 'maintainer';
 
 /**
  * Time when the membership was created
  */
-export type Schema1160 = string;
+export type Schema1162 = string;
 
 /**
  * Time when the membership was last updated
  */
-export type Schema1161 = string;
+export type Schema1163 = string;
 
 /**
  * Unique ID of the invitation
  */
-export type Schema1162 = string;
+export type Schema1164 = string;
 
 /**
  * ID of the team the invitation is for
  */
-export type Schema1163 = string;
+export type Schema1165 = string;
 
 /**
  * ID of the tenant that owns the invitation
  */
-export type Schema1164 = string;
+export type Schema1166 = string;
 
 /**
  * ID of the user who sent the invitation, or null
  */
-export type Schema1165 = Schema1166 | null;
+export type Schema1167 = Schema1168 | null;
 
-export type Schema1166 = string;
+export type Schema1168 = string;
 
 /**
  * Email address the invitation was sent to
  */
-export type Schema1167 = string;
+export type Schema1169 = string;
 
 /**
  * Role the invited person gets in the team
  */
-export type Schema1168 = Schema1159;
+export type Schema1170 = Schema1161;
 
 /**
  * Token used to accept the invitation
  */
-export type Schema1169 = string;
+export type Schema1171 = string;
 
 /**
  * Time when the invitation expires
  */
-export type Schema1170 = string;
+export type Schema1172 = string;
 
 /**
  * Time when the invitation was accepted, or null
  */
-export type Schema1171 = Schema1172 | null;
+export type Schema1173 = Schema1174 | null;
 
-export type Schema1172 = string;
+export type Schema1174 = string;
 
 /**
  * Time when the invitation was created
  */
-export type Schema1173 = string;
+export type Schema1175 = string;
 
 /**
  * Time when the invitation was last updated
  */
-export type Schema1174 = string;
+export type Schema1176 = string;
 
-export type Schema1175 = {
+export type Schema1177 = {
     /**
      * Server membership granted to the team
      */
@@ -6865,12 +6869,12 @@ export type Schema1175 = {
     serverSlug: string;
 };
 
-export type Schema1176 = {
-    tenantId: Schema1177;
-    serverId: Schema1178;
-    role: Schema1179;
-    createdAt: Schema1180;
-    updatedAt: Schema1181;
+export type Schema1178 = {
+    tenantId: Schema1179;
+    serverId: Schema1180;
+    role: Schema1181;
+    createdAt: Schema1182;
+    updatedAt: Schema1183;
     /**
      * ID of the member user
      */
@@ -6884,34 +6888,34 @@ export type Schema1176 = {
 /**
  * ID of the tenant that owns the membership
  */
-export type Schema1177 = string;
+export type Schema1179 = string;
 
 /**
  * ID of the server that the membership grants access to
  */
-export type Schema1178 = string;
+export type Schema1180 = string;
 
 /**
  * Role of the member on the server
  */
-export type Schema1179 = Schema500;
+export type Schema1181 = Schema502;
 
 /**
  * Time when the membership was created
  */
-export type Schema1180 = string;
+export type Schema1182 = string;
 
 /**
  * Time when the membership was last updated
  */
-export type Schema1181 = string;
+export type Schema1183 = string;
 
-export type Schema1182 = {
-    tenantId: Schema1177;
-    serverId: Schema1178;
-    role: Schema1179;
-    createdAt: Schema1180;
-    updatedAt: Schema1181;
+export type Schema1184 = {
+    tenantId: Schema1179;
+    serverId: Schema1180;
+    role: Schema1181;
+    createdAt: Schema1182;
+    updatedAt: Schema1183;
     /**
      * Always null for a team membership
      */
@@ -6925,85 +6929,81 @@ export type Schema1182 = {
 /**
  * Unique ID of the claim mapping
  */
-export type Schema1183 = string;
+export type Schema1185 = string;
 
 /**
  * ID of the tenant that owns the claim mapping
  */
-export type Schema1184 = string;
+export type Schema1186 = string;
 
 /**
  * ID of the team that the mapping gives membership of
  */
-export type Schema1185 = string;
+export type Schema1187 = string;
 
 /**
  * Name of the identity provider claim to match
  */
-export type Schema1186 = string;
+export type Schema1188 = string;
 
 /**
  * Claim value that gives membership when it matches
  */
-export type Schema1187 = string;
+export type Schema1189 = string;
 
 /**
  * Time when the claim mapping was created
  */
-export type Schema1188 = string;
+export type Schema1190 = string;
 
-export type Schema1189 = {
+export type Schema1191 = {
     /**
      * Profile assignments of the team
      */
     profileAssignments: Array<ProfileTeamAssignment>;
 };
 
-export type Schema1190 = Array<SecretStoreResponse>;
+export type Schema1192 = Array<SecretStoreResponse>;
 
-export type Schema1191 = string;
+export type Schema1193 = string;
 
-export type Schema1192 = string;
+export type Schema1194 = string;
 
-export type Schema1193 = 'aws_secrets_manager' | 'gcp_secret_manager' | 'hashicorp_vault' | 'infisical' | 'azure_key_vault';
+export type Schema1195 = 'aws_secrets_manager' | 'gcp_secret_manager' | 'hashicorp_vault' | 'infisical' | 'azure_key_vault';
 
-export type Schema1194 = boolean;
+export type Schema1196 = boolean;
 
-export type Schema1195 = string;
+export type Schema1197 = string;
 
-export type Schema1196 = string;
+export type Schema1198 = string;
 
-export type Schema1197 = AwsSecretsManagerConfigurationOutput | GcpSecretManagerConfigurationOutput | HashiCorpVaultConfigurationOutput | InfisicalConfigurationOutput | AzureKeyVaultConfigurationOutput;
+export type Schema1199 = AwsSecretsManagerConfigurationOutput | GcpSecretManagerConfigurationOutput | HashiCorpVaultConfigurationOutput | InfisicalConfigurationOutput | AzureKeyVaultConfigurationOutput;
 
-export type Schema1198 = 'aws_secrets_manager';
-
-export type Schema1199 = string;
-
-export type Schema1200 = string;
+export type Schema1200 = 'aws_secrets_manager';
 
 export type Schema1201 = string;
 
-export type Schema1202 = 'gcp_secret_manager';
+export type Schema1202 = string;
 
 export type Schema1203 = string;
 
-export type Schema1204 = string;
+export type Schema1204 = 'gcp_secret_manager';
 
-export type Schema1205 = 'hashicorp_vault';
+export type Schema1205 = string;
 
 export type Schema1206 = string;
 
-export type Schema1207 = string;
+export type Schema1207 = 'hashicorp_vault';
 
 export type Schema1208 = string;
 
 export type Schema1209 = string;
 
-export type Schema1210 = 'infisical';
+export type Schema1210 = string;
 
 export type Schema1211 = string;
 
-export type Schema1212 = string;
+export type Schema1212 = 'infisical';
 
 export type Schema1213 = string;
 
@@ -7011,430 +7011,434 @@ export type Schema1214 = string;
 
 export type Schema1215 = string;
 
-export type Schema1216 = 'azure_key_vault';
+export type Schema1216 = string;
 
 export type Schema1217 = string;
 
-export type Schema1218 = string;
+export type Schema1218 = 'azure_key_vault';
 
 export type Schema1219 = string;
 
 export type Schema1220 = string;
 
-export type Schema1221 = Array<SecretMappingResponse>;
+export type Schema1221 = string;
 
 export type Schema1222 = string;
 
-export type Schema1223 = string;
+export type Schema1223 = Array<SecretMappingResponse>;
 
 export type Schema1224 = string;
 
 export type Schema1225 = string;
 
-export type Schema1226 = boolean;
+export type Schema1226 = string;
 
 export type Schema1227 = string;
 
-export type Schema1228 = string;
+export type Schema1228 = boolean;
+
+export type Schema1229 = string;
+
+export type Schema1230 = string;
 
 /**
  * The SIEM destination, or null when none is configured
  */
-export type Schema1229 = SiemDestinationResponse | null;
+export type Schema1231 = SiemDestinationResponse | null;
 
 /**
  * Unique ID of the destination
  */
-export type Schema1230 = string;
+export type Schema1232 = string;
 
 /**
  * Display name of the destination
  */
-export type Schema1231 = string;
+export type Schema1233 = string;
 
 /**
  * Destination type: HTTPS, S3, or GCS
  */
-export type Schema1232 = 'https' | 's3' | 'gcs';
+export type Schema1234 = 'https' | 's3' | 'gcs';
 
 /**
  * HTTPS delivery URL; empty for buckets
  */
-export type Schema1233 = string;
+export type Schema1235 = string;
 
 /**
  * Destination settings without credentials
  */
-export type Schema1234 = SiemTargetSettings;
+export type Schema1236 = SiemTargetSettings;
 
 /**
  * Send batches to an HTTPS endpoint
  */
-export type Schema1235 = 'https';
+export type Schema1237 = 'https';
 
 /**
  * Write batches to an S3 bucket
  */
-export type Schema1236 = 's3';
+export type Schema1238 = 's3';
 
 /**
  * Bucket name
- */
-export type Schema1237 = string;
-
-/**
- * Object key prefix; empty or ending in a slash
- */
-export type Schema1238 = string;
-
-/**
- * Bucket region, e.g. eu-west-1
  */
 export type Schema1239 = string;
 
 /**
+ * Object key prefix; empty or ending in a slash
+ */
+export type Schema1240 = string;
+
+/**
+ * Bucket region, e.g. eu-west-1
+ */
+export type Schema1241 = string;
+
+/**
  * Custom endpoint of an S3-compatible store, or null for Amazon S3
  */
-export type Schema1240 = Schema1241 | null;
+export type Schema1242 = Schema1243 | null;
 
-export type Schema1241 = string;
+export type Schema1243 = string;
 
 /**
  * Whether to address the bucket in the path instead of the host
  */
-export type Schema1242 = boolean;
+export type Schema1244 = boolean;
 
 /**
  * Access key ID used for uploads; the secret key is never returned
  */
-export type Schema1243 = string;
+export type Schema1245 = string;
 
 /**
  * Whether objects are gzipped
  */
-export type Schema1244 = Schema1245;
+export type Schema1246 = Schema1247;
 
-export type Schema1245 = 'none' | 'gzip';
+export type Schema1247 = 'none' | 'gzip';
 
 /**
  * Write batches to a Google Cloud Storage bucket
  */
-export type Schema1246 = 'gcs';
+export type Schema1248 = 'gcs';
 
 /**
  * Bucket name
  */
-export type Schema1247 = string;
+export type Schema1249 = string;
 
 /**
  * Object name prefix; empty or ending in a slash
  */
-export type Schema1248 = string;
+export type Schema1250 = string;
 
 /**
  * Service account email; its key is never returned
  */
-export type Schema1249 = string;
+export type Schema1251 = string;
 
 /**
  * Project the service account belongs to
  */
-export type Schema1250 = string;
+export type Schema1252 = string;
 
 /**
  * Whether objects are gzipped
  */
-export type Schema1251 = Schema1245;
+export type Schema1253 = Schema1247;
 
 /**
  * Whether bucket credentials are stored; credentials are never returned
  */
-export type Schema1252 = boolean;
+export type Schema1254 = boolean;
 
 /**
  * Name of the custom auth header, or null when none is configured
  */
-export type Schema1253 = Schema1254 | null;
+export type Schema1255 = Schema1256 | null;
 
-export type Schema1254 = string;
+export type Schema1256 = string;
 
 /**
  * Whether a custom auth header value is stored. The value itself is never returned
  */
-export type Schema1255 = boolean;
+export type Schema1257 = boolean;
 
 /**
  * The tenant admin's on/off switch
  */
-export type Schema1256 = boolean;
+export type Schema1258 = boolean;
 
 /**
  * Delivery status, maintained by the export job
  */
-export type Schema1257 = 'active' | 'unhealthy' | 'disabled_auto';
+export type Schema1259 = 'active' | 'unhealthy' | 'disabled_auto';
 
 /**
  * Whether audit log events are streamed
  */
-export type Schema1258 = boolean;
+export type Schema1260 = boolean;
 
 /**
  * Whether credential audit log events are streamed
  */
-export type Schema1259 = boolean;
+export type Schema1261 = boolean;
 
 /**
  * Number of delivery attempts that failed in a row
  */
-export type Schema1260 = number;
+export type Schema1262 = number;
 
 /**
  * Time when the current failure streak started, or null
- */
-export type Schema1261 = Schema1262 | null;
-
-export type Schema1262 = string;
-
-/**
- * Time of the next delivery attempt, or null
  */
 export type Schema1263 = Schema1264 | null;
 
 export type Schema1264 = string;
 
 /**
- * Time of the last delivery attempt, or null
+ * Time of the next delivery attempt, or null
  */
 export type Schema1265 = Schema1266 | null;
 
 export type Schema1266 = string;
 
 /**
- * Time of the last successful delivery, or null
+ * Time of the last delivery attempt, or null
  */
 export type Schema1267 = Schema1268 | null;
 
 export type Schema1268 = string;
 
 /**
- * Message of the last delivery error, or null
+ * Time of the last successful delivery, or null
  */
 export type Schema1269 = Schema1270 | null;
 
 export type Schema1270 = string;
 
 /**
+ * Message of the last delivery error, or null
+ */
+export type Schema1271 = Schema1272 | null;
+
+export type Schema1272 = string;
+
+/**
  * Time when the destination was created
  */
-export type Schema1271 = string;
+export type Schema1273 = string;
 
 /**
  * Time when the destination was last updated
  */
-export type Schema1272 = string;
+export type Schema1274 = string;
 
 /**
  * The created SIEM destination
  */
-export type Schema1273 = SiemDestinationResponse;
+export type Schema1275 = SiemDestinationResponse;
 
 /**
  * Secret used to compute the HMAC signature of delivered batches
  */
-export type Schema1274 = string;
+export type Schema1276 = string;
 
 /**
  * Secret used to compute the HMAC signature of delivered batches
  */
-export type Schema1275 = string;
+export type Schema1277 = string;
 
 /**
  * Whether the destination accepted the test event
  */
-export type Schema1276 = boolean;
+export type Schema1278 = boolean;
 
 /**
  * HTTP status the receiver answered with, or null when the request never completed
  */
-export type Schema1277 = Schema1278 | null;
+export type Schema1279 = Schema1280 | null;
 
-export type Schema1278 = number;
+export type Schema1280 = number;
 
 /**
  * First part of the response body, to help a tenant debug a rejection
- */
-export type Schema1279 = Schema1280 | null;
-
-export type Schema1280 = string;
-
-/**
- * Error message when the request failed, or null
  */
 export type Schema1281 = Schema1282 | null;
 
 export type Schema1282 = string;
 
 /**
- * Test object URL (s3://bucket/key or gs://bucket/key); null for HTTPS
+ * Error message when the request failed, or null
  */
 export type Schema1283 = Schema1284 | null;
 
 export type Schema1284 = string;
 
 /**
+ * Test object URL (s3://bucket/key or gs://bucket/key); null for HTTPS
+ */
+export type Schema1285 = Schema1286 | null;
+
+export type Schema1286 = string;
+
+/**
  * Duration of the test request in milliseconds
  */
-export type Schema1285 = number;
+export type Schema1287 = number;
 
 /**
  * ID of the tenant that owns the profile
  */
-export type Schema1286 = string;
+export type Schema1288 = string;
 
 /**
  * Unique ID of the profile
  */
-export type Schema1287 = string;
+export type Schema1289 = string;
 
 /**
  * ID of the user who created the profile
  */
-export type Schema1288 = string;
+export type Schema1290 = string;
 
 /**
  * Display name of the profile
  */
-export type Schema1289 = string;
+export type Schema1291 = string;
 
 /**
  * Human-readable description of the profile
  */
-export type Schema1290 = string;
+export type Schema1292 = string;
 
 /**
  * Whether all users in the tenant can use the profile without an explicit assignment
  */
-export type Schema1291 = boolean;
+export type Schema1293 = boolean;
 
 /**
  * Whether the profile restricts its users to only the servers in the profile; applies even to tenant owners
  */
-export type Schema1292 = boolean;
+export type Schema1294 = boolean;
 
 /**
  * Whether MCP sessions that use the profile are forced into code mode
  */
-export type Schema1293 = boolean;
+export type Schema1295 = boolean;
 
 /**
  * Time when the profile was created
  */
-export type Schema1294 = string;
+export type Schema1296 = string;
 
 /**
  * Time when the profile was last updated
  */
-export type Schema1295 = string;
+export type Schema1297 = string;
 
 /**
  * Time of the last MCP request that used the profile, accurate to 5 minutes; null when never used
  */
-export type Schema1296 = Schema1297 | null;
+export type Schema1298 = Schema1299 | null;
 
-export type Schema1297 = string;
+export type Schema1299 = string;
 
 /**
  * Number of servers included in the profile
  */
-export type Schema1298 = number;
+export type Schema1300 = number;
 
 /**
  * Number of distinct users assigned to the profile, directly or through a team
  */
-export type Schema1299 = number;
+export type Schema1301 = number;
 
 /**
  * Number of teams assigned to the profile
  */
-export type Schema1300 = number;
+export type Schema1302 = number;
 
 /**
  * Number of claim mappings that assign the profile
  */
-export type Schema1301 = number;
+export type Schema1303 = number;
 
 /**
  * Number of distinct users that reference the profile from a personal access token
  */
-export type Schema1302 = number;
+export type Schema1304 = number;
 
 /**
  * Servers included in the profile
  */
-export type Schema1303 = Array<Schema1304>;
+export type Schema1305 = Array<Schema1306>;
 
-export type Schema1304 = {
+export type Schema1306 = {
     /**
      * Name of the server; currently the same value as slug
      */
     name: string;
-    slug: Schema618;
-    authorization: Schema621;
+    slug: Schema620;
+    authorization: Schema623;
     /**
      * Number of API keys the server expects, or null when the server does not use API key authorization
      */
-    credentialsNumKeys: Schema1305 | null;
+    credentialsNumKeys: Schema1307 | null;
     /**
      * Scope of the credentials used for the server
      */
-    credentialScope: Schema884;
+    credentialScope: Schema886;
     /**
      * Credentials stored for the server in this profile, or null if none
      */
     credentials: ServerCredentialsDto | null;
 };
 
-export type Schema1305 = number;
+export type Schema1307 = number;
 
 /**
  * Unique ID of the claim mapping
  */
-export type Schema1306 = string;
+export type Schema1308 = string;
 
 /**
  * ID of the tenant that owns the claim mapping
  */
-export type Schema1307 = string;
+export type Schema1309 = string;
 
 /**
  * ID of the profile that the mapping assigns
  */
-export type Schema1308 = string;
+export type Schema1310 = string;
 
 /**
  * Name of the identity provider claim to match
  */
-export type Schema1309 = string;
+export type Schema1311 = string;
 
 /**
  * Claim value that assigns the profile when it matches
  */
-export type Schema1310 = string;
+export type Schema1312 = string;
 
 /**
  * Time when the claim mapping was created
  */
-export type Schema1311 = string;
+export type Schema1313 = string;
 
 /**
  * Users directly assigned to the profile
  */
-export type Schema1312 = Array<Schema1313>;
+export type Schema1314 = Array<Schema1315>;
 
-export type Schema1313 = {
-    id: Schema1314;
-    email: Schema1315;
-    name: Schema1316;
+export type Schema1315 = {
+    id: Schema1316;
+    email: Schema1317;
+    name: Schema1318;
     /**
      * Time when the profile was assigned
      */
@@ -7448,24 +7452,24 @@ export type Schema1313 = {
 /**
  * Unique ID of the user
  */
-export type Schema1314 = string;
+export type Schema1316 = string;
 
 /**
  * Email address of the user
  */
-export type Schema1315 = string;
+export type Schema1317 = string;
 
 /**
  * Display name of the user
  */
-export type Schema1316 = string;
+export type Schema1318 = string;
 
 /**
  * Teams assigned to the profile
  */
-export type Schema1317 = Array<Schema1318>;
+export type Schema1319 = Array<Schema1320>;
 
-export type Schema1318 = {
+export type Schema1320 = {
     /**
      * ID of the assigned team
      */
@@ -7487,12 +7491,12 @@ export type Schema1318 = {
 /**
  * Users who maintain the profile
  */
-export type Schema1319 = Array<Schema1320>;
+export type Schema1321 = Array<Schema1322>;
 
-export type Schema1320 = {
-    id: Schema1314;
-    email: Schema1315;
-    name: Schema1316;
+export type Schema1322 = {
+    id: Schema1316;
+    email: Schema1317;
+    name: Schema1318;
     /**
      * Time when the maintainer was added
      */
@@ -7502,338 +7506,338 @@ export type Schema1320 = {
 /**
  * Tool configuration of the profile, one entry per server of the profile
  */
-export type Schema1321 = Array<ProfileServerTools>;
+export type Schema1323 = Array<ProfileServerTools>;
 
 /**
  * Slug of the MCP server that the configuration applies to
  */
-export type Schema1322 = string;
+export type Schema1324 = string;
 
 /**
  * Whether every tool of the server is available to the profile
  */
-export type Schema1323 = boolean;
+export type Schema1325 = boolean;
 
 /**
  * Whether tools that the server adds later become available to the profile automatically
  */
-export type Schema1324 = boolean;
+export type Schema1326 = boolean;
 
 /**
  * Per-tool configuration of the profile for the server
  */
-export type Schema1325 = Array<ProfileToolEntry>;
+export type Schema1327 = Array<ProfileToolEntry>;
 
 /**
  * Name of the tool as the MCP server itself reports it
  */
-export type Schema1326 = string;
+export type Schema1328 = string;
 
 /**
  * Whether the tool stays listed while the session runs in code mode
  */
-export type Schema1327 = boolean;
+export type Schema1329 = boolean;
 
 /**
  * Name that the tool is exposed under to MCP clients, without the server-slug prefix; empty when the tool keeps its regular name
  */
-export type Schema1328 = string;
-
-export type Schema1329 = string;
-
 export type Schema1330 = string;
 
 export type Schema1331 = string;
 
-export type Schema1332 = boolean;
+export type Schema1332 = string;
 
 export type Schema1333 = string;
 
-export type Schema1334 = string;
+export type Schema1334 = boolean;
 
-export type Schema1335 = Array<SandboxDto>;
+export type Schema1335 = string;
 
 export type Schema1336 = string;
 
-export type Schema1337 = number;
+export type Schema1337 = Array<SandboxDto>;
 
 export type Schema1338 = string;
 
 export type Schema1339 = number;
 
-/**
- * Items on the current page
- */
-export type Schema1340 = Array<SandboxAuditLog>;
+export type Schema1340 = string;
 
 export type Schema1341 = number;
 
-export type Schema1342 = string;
+/**
+ * Items on the current page
+ */
+export type Schema1342 = Array<SandboxAuditLog>;
 
-export type Schema1343 = string;
+export type Schema1343 = number;
 
 export type Schema1344 = string;
 
-export type Schema1345 = {
-    [key: string]: unknown;
-};
+export type Schema1345 = string;
 
 export type Schema1346 = string;
 
-export type Schema1347 = boolean;
+export type Schema1347 = {
+    [key: string]: unknown;
+};
 
-export type Schema1348 = boolean;
+export type Schema1348 = string;
+
+export type Schema1349 = boolean;
+
+export type Schema1350 = boolean;
 
 /**
  * SCIM tokens of the organization
  */
-export type Schema1349 = Array<ScimToken>;
+export type Schema1351 = Array<ScimToken>;
 
 /**
  * Unique ID of the token
  */
-export type Schema1350 = string;
+export type Schema1352 = string;
 
 /**
  * ID of the tenant that owns the token
  */
-export type Schema1351 = string;
+export type Schema1353 = string;
 
 /**
  * Display name of the token
  */
-export type Schema1352 = string;
+export type Schema1354 = string;
 
 /**
  * Time when the token was last used, or null if never used
  */
-export type Schema1353 = Schema1354 | null;
+export type Schema1355 = Schema1356 | null;
 
-export type Schema1354 = string;
+export type Schema1356 = string;
 
 /**
  * Hash of the token secret
  */
-export type Schema1355 = string;
+export type Schema1357 = string;
 
 /**
  * Raw token secret; only included when explicitly requested
  */
-export type Schema1356 = Schema1357;
+export type Schema1358 = Schema1359;
 
-export type Schema1357 = string;
+export type Schema1359 = string;
 
 /**
  * Time when the token was created
  */
-export type Schema1358 = string;
+export type Schema1360 = string;
 
 /**
  * Time when the token was last updated
  */
-export type Schema1359 = string;
+export type Schema1361 = string;
 
 /**
  * The created SCIM token
  */
-export type Schema1360 = ScimToken;
+export type Schema1362 = ScimToken;
 
 /**
  * Raw token secret to configure in the identity provider
  */
-export type Schema1361 = string;
+export type Schema1363 = string;
 
 /**
  * Raw token secret
  */
-export type Schema1362 = string;
+export type Schema1364 = string;
 
 /**
  * Clients the user has authorized
  */
-export type Schema1363 = Array<ConnectedClient>;
+export type Schema1365 = Array<ConnectedClient>;
 
 /**
  * OAuth client ID the connection authenticates as
  */
-export type Schema1364 = string;
+export type Schema1366 = string;
 
 /**
  * Best available display name for the client
  */
-export type Schema1365 = string;
+export type Schema1367 = string;
 
 /**
  * Name the user gave the connection; empty when unnamed
  */
-export type Schema1366 = string;
+export type Schema1368 = string;
 
 /**
  * Name the client reported over MCP; empty when it never reported one
  */
-export type Schema1367 = string;
+export type Schema1369 = string;
 
 /**
  * Version the client reported over MCP; empty when unknown
  */
-export type Schema1368 = string;
+export type Schema1370 = string;
 
 /**
  * How the client describes itself, external for a client of the organization's identity provider, or slack for Slackbot
  */
-export type Schema1369 = 'cli' | 'native' | 'web' | 'external' | 'slack' | 'unknown';
+export type Schema1371 = 'cli' | 'native' | 'web' | 'external' | 'slack' | 'unknown';
 
 /**
  * Whether the connection can still be used: it holds a renewable refresh token, it sent an identity assertion recently, or for an external client, it made a request recently
  */
-export type Schema1370 = boolean;
+export type Schema1372 = boolean;
 
 /**
  * Profiles the user attached to this connection
  */
-export type Schema1371 = Array<Schema1372>;
-
-export type Schema1372 = string;
-
-/**
- * When the connection was first recorded; null before it authorizes or is used
- */
-export type Schema1373 = Schema1374 | null;
+export type Schema1373 = Array<Schema1374>;
 
 export type Schema1374 = string;
 
 /**
- * When the client last completed an authorization; null when not seen since recording began, and always null for an external client
+ * When the connection was first recorded; null before it authorizes or is used
  */
 export type Schema1375 = Schema1376 | null;
 
 export type Schema1376 = string;
 
 /**
- * When the client last made a request; null when it has not made one
+ * When the client last completed an authorization; null when not seen since recording began, and always null for an external client
  */
 export type Schema1377 = Schema1378 | null;
 
 export type Schema1378 = string;
 
 /**
- * When the client last listed skills over MCP (`skills/list`); null when it has not listed any since recording began
+ * When the client last made a request; null when it has not made one
  */
 export type Schema1379 = Schema1380 | null;
 
 export type Schema1380 = string;
 
 /**
+ * When the client last listed skills over MCP (`skills/list`); null when it has not listed any since recording began
+ */
+export type Schema1381 = Schema1382 | null;
+
+export type Schema1382 = string;
+
+/**
  * Version the client reported when it last listed skills; empty when unknown
  */
-export type Schema1381 = string;
+export type Schema1383 = string;
 
 /**
  * The connection as it now stands
  */
-export type Schema1382 = ConnectedClient;
-
-export type Schema1383 = string;
-
-export type Schema1384 = string;
+export type Schema1384 = ConnectedClient;
 
 export type Schema1385 = string;
+
+export type Schema1386 = string;
+
+export type Schema1387 = string;
 
 /**
  * Display name of the creator, empty when no name is set
  */
-export type Schema1386 = string;
+export type Schema1388 = string;
 
 /**
  * Email of the creator
  */
-export type Schema1387 = string;
+export type Schema1389 = string;
 
-export type Schema1388 = 'private' | 'tenant' | 'public';
+export type Schema1390 = 'private' | 'tenant' | 'public';
 
 /**
  * The theme the artifact is served with: 'gatana', 'none', or the id of an organization theme
  */
-export type Schema1389 = string;
+export type Schema1391 = string;
 
-export type Schema1390 = number;
+export type Schema1392 = number;
 
 /**
  * IDs of the users the artifact is shared with
- */
-export type Schema1391 = Array<Schema1392>;
-
-export type Schema1392 = string;
-
-/**
- * IDs of the teams the artifact is shared with
  */
 export type Schema1393 = Array<Schema1394>;
 
 export type Schema1394 = string;
 
-export type Schema1395 = string;
+/**
+ * IDs of the teams the artifact is shared with
+ */
+export type Schema1395 = Array<Schema1396>;
 
 export type Schema1396 = string;
+
+export type Schema1397 = string;
+
+export type Schema1398 = string;
 
 /**
  * The viewer URL of the artifact on the tenant domain
  */
-export type Schema1397 = string;
+export type Schema1399 = string;
 
-export type Schema1398 = Array<ArtifactDto>;
+export type Schema1400 = Array<ArtifactDto>;
 
 /**
  * Display name of the creator, or their email when no name is set
  */
-export type Schema1399 = string;
+export type Schema1401 = string;
 
-export type Schema1400 = Array<ArtifactVersionMetaDto>;
+export type Schema1402 = Array<ArtifactVersionMetaDto>;
 
-export type Schema1401 = number;
+export type Schema1403 = number;
 
-export type Schema1402 = number;
+export type Schema1404 = number;
 
-export type Schema1403 = 'text/html' | 'text/markdown';
+export type Schema1405 = 'text/html' | 'text/markdown';
 
-export type Schema1404 = string;
-
-export type Schema1405 = string;
-
-/**
- * URL of the sandboxed content frame for the requested version (the current one by default), carrying a short-lived view token. Absent when no frame domain is configured; the viewer then fetches the content endpoint and renders it in an opaque-origin iframe
- */
-export type Schema1406 = Schema1407;
+export type Schema1406 = string;
 
 export type Schema1407 = string;
 
 /**
+ * URL of the sandboxed content frame for the requested version (the current one by default), carrying a short-lived view token. Absent when no frame domain is configured; the viewer then fetches the content endpoint and renders it in an opaque-origin iframe
+ */
+export type Schema1408 = Schema1409;
+
+export type Schema1409 = string;
+
+/**
  * The served document: rendered to HTML when the version is Markdown, with the theme stylesheet linked in, as the content frame serves it
  */
-export type Schema1408 = string;
+export type Schema1410 = string;
 
 /**
  * What the version was uploaded as
  */
-export type Schema1409 = Schema1403;
+export type Schema1411 = Schema1405;
 
 /**
  * The Markdown as uploaded. Only present for Markdown versions
  */
-export type Schema1410 = Schema1411;
-
-export type Schema1411 = string;
-
-export type Schema1412 = number;
+export type Schema1412 = Schema1413;
 
 export type Schema1413 = string;
+
+export type Schema1414 = number;
+
+export type Schema1415 = string;
 
 /**
  * User accounts the artifact is shared with, oldest share first
  */
-export type Schema1414 = Array<Schema1415>;
+export type Schema1416 = Array<Schema1417>;
 
-export type Schema1415 = {
+export type Schema1417 = {
     id: string;
     name: string;
     email: string;
@@ -7842,9 +7846,9 @@ export type Schema1415 = {
 /**
  * Teams the artifact is shared with, oldest share first; every member of a team can open it
  */
-export type Schema1416 = Array<Schema1417>;
+export type Schema1418 = Array<Schema1419>;
 
-export type Schema1417 = {
+export type Schema1419 = {
     id: string;
     name: string;
     memberCount: number;
@@ -7853,248 +7857,248 @@ export type Schema1417 = {
 /**
  * The organization themes, by name
  */
-export type Schema1418 = Array<ArtifactThemeSummaryDto>;
+export type Schema1420 = Array<ArtifactThemeSummaryDto>;
 
-export type Schema1419 = string;
+export type Schema1421 = string;
 
-export type Schema1420 = string;
+export type Schema1422 = string;
 
 /**
  * Lowercase hex color, #rrggbb
  */
-export type Schema1421 = string;
+export type Schema1423 = string;
 
-export type Schema1422 = 'inter' | 'fraunces' | 'system-sans' | 'system-serif';
+export type Schema1424 = 'inter' | 'fraunces' | 'system-sans' | 'system-serif';
 
-export type Schema1423 = 'jetbrains-mono' | 'system-mono';
+export type Schema1425 = 'jetbrains-mono' | 'system-mono';
 
-export type Schema1424 = string;
+export type Schema1426 = string;
 
-export type Schema1425 = string;
+export type Schema1427 = string;
 
 /**
  * Whether the theme shows a logo at the top of the page
  */
-export type Schema1426 = boolean;
+export type Schema1428 = boolean;
 
 /**
  * The theme new artifacts get when their creator names none: 'gatana', 'none', or the id of an organization theme
  */
-export type Schema1427 = string;
+export type Schema1429 = string;
 
 /**
  * The logo as a base64 data: URL, or empty when the theme has none
  */
-export type Schema1428 = string;
+export type Schema1430 = string;
 
-export type Schema1429 = string;
+export type Schema1431 = string;
 
 /**
  * A sample Markdown document rendered and styled with the given theme, as one document with the stylesheet inlined. Render it in a sandboxed frame that allows scripts: it takes a later stylesheet from a message {type: "artifact-theme-css", css} of the embedding page
  */
-export type Schema1430 = string;
+export type Schema1432 = string;
 
 /**
  * The stylesheet of the given theme, as inlined in html; post it to a preview already shown to restyle it in place
  */
-export type Schema1431 = string;
+export type Schema1433 = string;
 
 /**
  * 'gatana', 'none', or the id of an organization theme
  */
-export type Schema1432 = string;
+export type Schema1434 = string;
 
-export type Schema1433 = string;
+export type Schema1435 = string;
 
 /**
  * Unique name in the organization; how agents address the skill
  */
-export type Schema1434 = string;
+export type Schema1436 = string;
 
 /**
  * One line saying when to use the skill
  */
-export type Schema1435 = string;
+export type Schema1437 = string;
 
 /**
  * URI that agents use to read SKILL.md through Gatana
  */
-export type Schema1436 = string;
+export type Schema1438 = string;
 
-export type Schema1437 = 'organization' | 'private';
+export type Schema1439 = 'organization' | 'private';
 
 /**
  * The collection the skill is in, or null at root
- */
-export type Schema1438 = Schema1439 | null;
-
-export type Schema1439 = string;
-
-/**
- * Name of that collection, or null at root
  */
 export type Schema1440 = Schema1441 | null;
 
 export type Schema1441 = string;
 
 /**
- * Size of the Markdown body in bytes
+ * Name of that collection, or null at root
  */
-export type Schema1442 = number;
+export type Schema1442 = Schema1443 | null;
 
 export type Schema1443 = string;
 
 /**
+ * Size of the Markdown body in bytes
+ */
+export type Schema1444 = number;
+
+export type Schema1445 = string;
+
+/**
  * Display name of the creator, empty when no name is set or the account is removed
  */
-export type Schema1444 = string;
+export type Schema1446 = string;
 
 /**
  * Email of the creator, empty when the account is removed
  */
-export type Schema1445 = string;
-
-/**
- * IDs of the users the skill is shared with, any role
- */
-export type Schema1446 = Array<Schema1447>;
-
 export type Schema1447 = string;
 
 /**
- * IDs of the teams the skill is shared with, any role
+ * IDs of the users the skill is shared with, any role
  */
 export type Schema1448 = Array<Schema1449>;
 
 export type Schema1449 = string;
 
 /**
- * IDs of the users that maintain the skill: the same rights as the creator
+ * IDs of the teams the skill is shared with, any role
  */
 export type Schema1450 = Array<Schema1451>;
 
 export type Schema1451 = string;
 
 /**
- * IDs of the teams whose members maintain the skill
+ * IDs of the users that maintain the skill: the same rights as the creator
  */
 export type Schema1452 = Array<Schema1453>;
 
 export type Schema1453 = string;
 
 /**
- * IDs of attached servers. Access to any of these servers grants read access to the skill
+ * IDs of the teams whose members maintain the skill
  */
 export type Schema1454 = Array<Schema1455>;
 
 export type Schema1455 = string;
 
 /**
+ * IDs of attached servers. Access to any of these servers grants read access to the skill
+ */
+export type Schema1456 = Array<Schema1457>;
+
+export type Schema1457 = string;
+
+/**
  * The collection's general access, null at root
  */
-export type Schema1456 = Schema1437 | null;
+export type Schema1458 = Schema1439 | null;
 
 /**
  * Users with access through the collection, any role
- */
-export type Schema1457 = Array<Schema1458>;
-
-export type Schema1458 = string;
-
-/**
- * Teams with access through the collection, any role
  */
 export type Schema1459 = Array<Schema1460>;
 
 export type Schema1460 = string;
 
 /**
- * Users that maintain the collection, and so this skill
+ * Teams with access through the collection, any role
  */
 export type Schema1461 = Array<Schema1462>;
 
 export type Schema1462 = string;
 
 /**
- * Teams that maintain the collection, and so this skill
+ * Users that maintain the collection, and so this skill
  */
 export type Schema1463 = Array<Schema1464>;
 
 export type Schema1464 = string;
 
-export type Schema1465 = string;
+/**
+ * Teams that maintain the collection, and so this skill
+ */
+export type Schema1465 = Array<Schema1466>;
 
 export type Schema1466 = string;
 
-export type Schema1467 = Array<SkillDto>;
+export type Schema1467 = string;
+
+export type Schema1468 = string;
+
+export type Schema1469 = Array<SkillDto>;
 
 /**
  * The collections the caller can see, whether or not a listed skill is in them
  */
-export type Schema1468 = Array<SkillCollectionDto>;
+export type Schema1470 = Array<SkillCollectionDto>;
 
-export type Schema1469 = string;
+export type Schema1471 = string;
 
 /**
  * Unique name in the organization; what the CLI subscribes to
  */
-export type Schema1470 = string;
+export type Schema1472 = string;
 
 /**
  * One line saying what the collection gathers
  */
-export type Schema1471 = string;
+export type Schema1473 = string;
 
-export type Schema1472 = string;
+export type Schema1474 = string;
 
 /**
  * Display name of the creator, empty when no name is set or the account is removed
  */
-export type Schema1473 = string;
+export type Schema1475 = string;
 
 /**
  * Email of the creator, empty when the account is removed
  */
-export type Schema1474 = string;
-
-/**
- * IDs of the users the collection is shared with, any role
- */
-export type Schema1475 = Array<Schema1476>;
-
 export type Schema1476 = string;
 
 /**
- * IDs of the teams the collection is shared with, any role
+ * IDs of the users the collection is shared with, any role
  */
 export type Schema1477 = Array<Schema1478>;
 
 export type Schema1478 = string;
 
 /**
- * IDs of the users that maintain the collection
+ * IDs of the teams the collection is shared with, any role
  */
 export type Schema1479 = Array<Schema1480>;
 
 export type Schema1480 = string;
 
 /**
- * IDs of the teams whose members maintain the collection
+ * IDs of the users that maintain the collection
  */
 export type Schema1481 = Array<Schema1482>;
 
 export type Schema1482 = string;
 
 /**
- * How many skills in it the caller can read
+ * IDs of the teams whose members maintain the collection
  */
-export type Schema1483 = number;
+export type Schema1483 = Array<Schema1484>;
 
 export type Schema1484 = string;
 
-export type Schema1485 = string;
+/**
+ * How many skills in it the caller can read
+ */
+export type Schema1485 = number;
 
-export type Schema1486 = Array<{
+export type Schema1486 = string;
+
+export type Schema1487 = string;
+
+export type Schema1488 = Array<{
     /**
      * 'organization' for a skill that the organization wrote, 'server' for a skill of a connected MCP server, 'builtin' for a skill that comes with Gatana
      */
@@ -8111,121 +8115,121 @@ export type Schema1486 = Array<{
     /**
      * Only for organization skills. Pass it as skillId to getSkill
      */
-    id?: Schema1487;
+    id?: Schema1489;
     /**
      * Only for server skills. Pass serverSlug and uri to getMcpServerSkillFile
      */
-    serverSlug?: Schema1488;
+    serverSlug?: Schema1490;
     /**
      * Only for server skills: URI of SKILL.md as the server publishes it
      */
-    uri?: Schema1489;
+    uri?: Schema1491;
 }>;
 
-export type Schema1487 = string;
-
-export type Schema1488 = string;
-
 export type Schema1489 = string;
+
+export type Schema1490 = string;
+
+export type Schema1491 = string;
 
 /**
  * The instructions as Markdown: the body of the SKILL.md without the frontmatter
  */
-export type Schema1490 = string;
+export type Schema1492 = string;
 
 /**
  * The whole skill as a SKILL.md document: name and description in the frontmatter, the instructions below. What the dashboard editor holds and what agents receive
  */
-export type Schema1491 = string;
+export type Schema1493 = string;
 
 /**
  * Display name of the creator, or their email when no name is set
  */
-export type Schema1492 = string;
+export type Schema1494 = string;
 
 /**
  * Every file of the skill, SKILL.md included
  */
-export type Schema1493 = Array<SkillFileDto>;
+export type Schema1495 = Array<SkillFileDto>;
 
 /**
  * Path in the skill folder, with / as the separator, e.g. "SKILL.md"
  */
-export type Schema1494 = string;
+export type Schema1496 = string;
 
-export type Schema1495 = number;
+export type Schema1497 = number;
 
 /**
  * SHA-256 digest of the file, as "sha256:<hex>"
  */
-export type Schema1496 = string;
+export type Schema1498 = string;
 
 /**
  * Set by Gatana from the file extension
  */
-export type Schema1497 = string;
+export type Schema1499 = string;
 
 /**
  * Every file of the skill after the write, SKILL.md included
  */
-export type Schema1498 = Array<SkillFileDto>;
+export type Schema1500 = Array<SkillFileDto>;
 
 /**
  * updatedAt of the skill as this write left it. Equal to the earlier value when the set changed nothing
  */
-export type Schema1499 = string;
+export type Schema1501 = string;
 
-export type Schema1500 = {
-    path: Schema1494;
-    sizeBytes: Schema1495;
-    digest: Schema1496;
-    mimeType: Schema1497;
-    encoding: Schema1501;
-    content: Schema1502;
+export type Schema1502 = {
+    path: Schema1496;
+    sizeBytes: Schema1497;
+    digest: Schema1498;
+    mimeType: Schema1499;
+    encoding: Schema1503;
+    content: Schema1504;
 };
 
 /**
  * base64 when the bytes are not valid UTF-8
  */
-export type Schema1501 = 'utf8' | 'base64';
+export type Schema1503 = 'utf8' | 'base64';
 
-export type Schema1502 = string;
+export type Schema1504 = string;
 
 /**
  * User accounts with access, oldest share first
  */
-export type Schema1503 = Array<Schema1504>;
+export type Schema1505 = Array<Schema1506>;
 
-export type Schema1504 = {
+export type Schema1506 = {
     id: string;
     name: string;
     email: string;
-    role: Schema1505;
+    role: Schema1507;
 };
 
 /**
  * 'read' (the default) opens it to the principal; 'maintain' gives them the same rights as the creator and the organization owners
  */
-export type Schema1505 = 'read' | 'maintain';
+export type Schema1507 = 'read' | 'maintain';
 
 /**
  * Teams with access, oldest share first; every member of a team has it
  */
-export type Schema1506 = Array<Schema1507>;
+export type Schema1508 = Array<Schema1509>;
 
-export type Schema1507 = {
+export type Schema1509 = {
     id: string;
     name: string;
     memberCount: number;
-    role: Schema1505;
+    role: Schema1507;
 };
 
 /**
  * Servers in order of attachment, oldest first. Server access grants read access to the skill
  */
-export type Schema1508 = Array<Schema1509>;
+export type Schema1510 = Array<Schema1511>;
 
-export type Schema1509 = {
+export type Schema1511 = {
     id: string;
     slug: string;
 };
@@ -8233,124 +8237,124 @@ export type Schema1509 = {
 /**
  * The collection's shares, which apply to this skill as well; null at root
  */
-export type Schema1510 = Schema1511 | null;
+export type Schema1512 = Schema1513 | null;
 
-export type Schema1511 = {
+export type Schema1513 = {
     collectionId: string;
     collectionName: string;
     /**
      * The collection's general access, which opens the skill too
      */
-    visibility: Schema1437;
-    users: Schema1503;
-    teams: Schema1506;
+    visibility: Schema1439;
+    users: Schema1505;
+    teams: Schema1508;
 };
 
-export type Schema1512 = Array<SkillCollectionDto>;
+export type Schema1514 = Array<SkillCollectionDto>;
 
-export type Schema1513 = Array<ServerSkillDto>;
+export type Schema1515 = Array<ServerSkillDto>;
 
-export type Schema1514 = string;
+export type Schema1516 = string;
 
-export type Schema1515 = string;
+export type Schema1517 = string;
 
 /**
  * URI of the SKILL.md as the server publishes it
  */
-export type Schema1516 = string;
+export type Schema1518 = string;
 
 /**
  * URI of the SKILL.md as agents read it through Gatana
  */
-export type Schema1517 = string;
+export type Schema1519 = string;
 
-export type Schema1518 = string;
+export type Schema1520 = string;
 
 /**
  * One line saying when to use the skill
  */
-export type Schema1519 = string;
+export type Schema1521 = string;
 
 /**
  * Every file of the skill, SKILL.md included
  */
-export type Schema1520 = Array<Schema1521>;
+export type Schema1522 = Array<Schema1523>;
 
-export type Schema1521 = {
-    path: Schema1522;
-    sizeBytes: Schema1495;
-    digest: Schema1496;
-    mimeType: Schema1497;
-    uri: Schema1523;
+export type Schema1523 = {
+    path: Schema1524;
+    sizeBytes: Schema1497;
+    digest: Schema1498;
+    mimeType: Schema1499;
+    uri: Schema1525;
 };
 
 /**
  * File path in the skill folder, as written in the URI
  */
-export type Schema1522 = string;
+export type Schema1524 = string;
 
 /**
  * URI of the file as the server publishes it
  */
-export type Schema1523 = string;
+export type Schema1525 = string;
 
 /**
  * The servers of the listed skills
  */
-export type Schema1524 = Array<Schema1525>;
+export type Schema1526 = Array<Schema1527>;
 
-export type Schema1525 = {
+export type Schema1527 = {
     id: string;
     slug: string;
     /**
      * Time of the last tool refresh, which also reads the skills
      */
-    lastToolRefreshAt: Schema1526 | null;
+    lastToolRefreshAt: Schema1528 | null;
 };
 
-export type Schema1526 = string;
+export type Schema1528 = string;
 
-export type Schema1527 = Array<ServerSkillDto>;
+export type Schema1529 = Array<ServerSkillDto>;
 
 /**
  * The file, verified against the skill entry of the server. null when credentials are missing
  */
-export type Schema1528 = Schema1529 | null;
+export type Schema1530 = Schema1531 | null;
 
-export type Schema1529 = {
-    path: Schema1522;
-    sizeBytes: Schema1495;
-    digest: Schema1496;
+export type Schema1531 = {
+    path: Schema1524;
+    sizeBytes: Schema1497;
+    digest: Schema1498;
     /**
      * MIME type from the server, or from the file extension if absent
      */
     mimeType: string;
-    encoding: Schema1501;
-    content: Schema1502;
-    uri: Schema1523;
+    encoding: Schema1503;
+    content: Schema1504;
+    uri: Schema1525;
 };
 
 /**
  * Set when the server needs credentials before the caller can read the file
  */
-export type Schema1530 = Schema1531 | null;
+export type Schema1532 = Schema1533 | null;
 
-export type Schema1531 = {
+export type Schema1533 = {
     message: string;
     /**
      * Link that stores the credential. null when the caller cannot set it
      */
-    authorizeUrl: Schema1532 | null;
+    authorizeUrl: Schema1534 | null;
 };
 
-export type Schema1532 = string;
+export type Schema1534 = string;
 
 /**
  * App page. Null if credentials are missing
  */
-export type Schema1533 = Schema1534 | null;
+export type Schema1535 = Schema1536 | null;
 
-export type Schema1534 = {
+export type Schema1536 = {
     /**
      * Page URI published by the MCP server
      */
@@ -8362,159 +8366,159 @@ export type Schema1534 = {
     /**
      * Page metadata from the MCP server, including network access, permissions and border preferences
      */
-    meta: Schema1535 | null;
+    meta: Schema1537 | null;
 };
 
-export type Schema1535 = {
+export type Schema1537 = {
     [key: string]: unknown;
 };
 
 /**
  * Prompt for missing server credentials
  */
-export type Schema1536 = Schema1537 | null;
+export type Schema1538 = Schema1539 | null;
 
-export type Schema1537 = {
+export type Schema1539 = {
     message: string;
     /**
      * Link to set credentials. Null if the caller lacks permission
      */
-    authorizeUrl: Schema1538 | null;
+    authorizeUrl: Schema1540 | null;
 };
 
-export type Schema1538 = string;
+export type Schema1540 = string;
 
-export type Schema1539 = Array<BuiltinSkillDto>;
+export type Schema1541 = Array<BuiltinSkillDto>;
 
 /**
  * SKILL.md URI for agents to use through Gatana
  */
-export type Schema1540 = string;
+export type Schema1542 = string;
 
-export type Schema1541 = string;
+export type Schema1543 = string;
 
 /**
  * One-line description of when to use the skill
  */
-export type Schema1542 = string;
+export type Schema1544 = string;
 
 /**
  * All skill files, including SKILL.md
  */
-export type Schema1543 = Array<Schema1544>;
+export type Schema1545 = Array<Schema1546>;
 
-export type Schema1544 = {
-    path: Schema1494;
-    sizeBytes: Schema1495;
-    digest: Schema1496;
-    mimeType: Schema1497;
-    uri: Schema1545;
+export type Schema1546 = {
+    path: Schema1496;
+    sizeBytes: Schema1497;
+    digest: Schema1498;
+    mimeType: Schema1499;
+    uri: Schema1547;
 };
 
 /**
  * File URI for agents to use through Gatana
  */
-export type Schema1545 = string;
+export type Schema1547 = string;
 
-export type Schema1546 = {
-    path: Schema1494;
-    sizeBytes: Schema1495;
-    digest: Schema1496;
-    mimeType: Schema1497;
-    encoding: Schema1501;
-    content: Schema1502;
-    uri: Schema1545;
+export type Schema1548 = {
+    path: Schema1496;
+    sizeBytes: Schema1497;
+    digest: Schema1498;
+    mimeType: Schema1499;
+    encoding: Schema1503;
+    content: Schema1504;
+    uri: Schema1547;
 };
 
 /**
  * Email domains of the organization
  */
-export type Schema1547 = Array<EmailDomainResponse>;
+export type Schema1549 = Array<EmailDomainResponse>;
 
 /**
  * ID of the email domain
  */
-export type Schema1548 = string;
+export type Schema1550 = string;
 
 /**
  * Lowercase domain name in ASCII format
  */
-export type Schema1549 = string;
+export type Schema1551 = string;
 
 /**
  * DNS record for domain verification
  */
-export type Schema1550 = {
-    type: Schema1551;
-    name: Schema1552;
-    value: Schema1553;
+export type Schema1552 = {
+    type: Schema1553;
+    name: Schema1554;
+    value: Schema1555;
 };
 
 /**
  * Type of the DNS record
  */
-export type Schema1551 = 'TXT';
+export type Schema1553 = 'TXT';
 
 /**
  * Full name of the DNS record
  */
-export type Schema1552 = string;
+export type Schema1554 = string;
 
 /**
  * Value of the DNS record. Each organization has its own value
  */
-export type Schema1553 = string;
+export type Schema1555 = string;
 
 /**
  * When Gatana verified the domain, or null if it is not verified
  */
-export type Schema1554 = Schema1555 | null;
+export type Schema1556 = Schema1557 | null;
 
-export type Schema1555 = string;
+export type Schema1557 = string;
 
 /**
  * When the domain was added
  */
-export type Schema1556 = string;
+export type Schema1558 = string;
 
 /**
  * Null if the domain is verified
  */
-export type Schema1557 = EmailDomainCheckFailure | null;
+export type Schema1559 = EmailDomainCheckFailure | null;
 
 /**
  * Why the check did not find the expected record
  */
-export type Schema1558 = 'record-not-found' | 'wrong-value' | 'dns-error';
+export type Schema1560 = 'record-not-found' | 'wrong-value' | 'dns-error';
 
 /**
  * Why verification failed and what the owner can do next
  */
-export type Schema1559 = string;
+export type Schema1561 = string;
 
 export type ServerTokenExchangeSettingsOutput = {
-    exchangeType: Schema630;
-    audience: Schema632;
-    resource: Schema634;
+    exchangeType: Schema632;
+    audience: Schema634;
+    resource: Schema636;
 };
 
 export type HttpStreamingTransportConfigOutput = {
-    type: Schema637;
-    url: Schema638;
-    headers?: Schema639;
+    type: Schema639;
+    url: Schema640;
+    headers?: Schema641;
 };
 
 export type StdioTransportConfigOutput = {
-    type: Schema641;
-    command: Schema642;
-    dockerImage?: Schema643;
-    env?: Schema645;
-    transport: Schema647;
-    httpPort?: Schema648;
-    urlPath?: Schema650;
-    healthCheck?: Schema652;
-    limits?: Schema658;
-    requests?: Schema660;
+    type: Schema643;
+    command: Schema644;
+    dockerImage?: Schema645;
+    env?: Schema647;
+    transport: Schema649;
+    httpPort?: Schema650;
+    urlPath?: Schema652;
+    healthCheck?: Schema654;
+    limits?: Schema660;
+    requests?: Schema662;
     storage?: StdioTransportStorageOutput;
     tailscale?: StdioTransportTailscaleOutput;
 };
@@ -8522,25 +8526,25 @@ export type StdioTransportConfigOutput = {
 /**
  * Persistent storage for the server. When enabled the server keeps one volume, mounted at the path in GATANA_DATA_DIR, which survives restarts and the idle stop. The size is fixed by the deployment and counts against the organization storage quota
  */
-export type StdioTransportStorageOutput = Schema662 | null;
+export type StdioTransportStorageOutput = Schema664 | null;
 
 /**
  * Egress-only Tailscale access. When enabled the server can open connections to hosts on your tailnet, and to the subnets its routers advertise. Nothing on the tailnet can reach the server
  */
-export type StdioTransportTailscaleOutput = Schema663 | null;
+export type StdioTransportTailscaleOutput = Schema665 | null;
 
 export type SseTransportConfigOutput = {
-    type: Schema665;
-    url: Schema666;
-    headers?: Schema667;
+    type: Schema667;
+    url: Schema668;
+    headers?: Schema669;
 };
 
 export type HostedTransportConfigOutput = {
-    type: Schema670;
-    runtime: Schema671;
-    env?: Schema672;
-    limits?: Schema674;
-    requests?: Schema676;
+    type: Schema672;
+    runtime: Schema673;
+    env?: Schema674;
+    limits?: Schema676;
+    requests?: Schema678;
     storage?: HostedTransportStorageOutput;
     tailscale?: HostedTransportTailscaleOutput;
 };
@@ -8548,68 +8552,68 @@ export type HostedTransportConfigOutput = {
 /**
  * Persistent storage for the server. When enabled the server keeps one volume, mounted at the path in GATANA_DATA_DIR, which survives restarts and the idle stop. The size is fixed by the deployment and counts against the organization storage quota
  */
-export type HostedTransportStorageOutput = Schema678 | null;
+export type HostedTransportStorageOutput = Schema680 | null;
 
 /**
  * Egress-only Tailscale access. When enabled the server can open connections to hosts on your tailnet, and to the subnets its routers advertise. Nothing on the tailnet can reach the server
  */
-export type HostedTransportTailscaleOutput = Schema679 | null;
+export type HostedTransportTailscaleOutput = Schema681 | null;
 
 export type OpenApiTransportConfigOutput = {
-    type: Schema681;
-    method: Schema682;
-    specUrl: Schema683;
-    spec: Schema685;
-    baseUrl: Schema687;
-    headers?: Schema689;
+    type: Schema683;
+    method: Schema684;
+    specUrl: Schema685;
+    spec: Schema687;
+    baseUrl: Schema689;
+    headers?: Schema691;
 };
 
 export type EmailTransportConfigOutput = {
-    type: Schema691;
-    preset?: Schema692;
-    access: Schema693;
-    connection: Schema694;
+    type: Schema693;
+    preset?: Schema694;
+    access: Schema695;
+    connection: Schema696;
 };
 
 export type EmailImapConnectionOutput = {
-    protocol: Schema695;
-    host: Schema696;
-    port: Schema698;
-    security: Schema700;
-    username: Schema702;
-    password: Schema704;
-    smtp: Schema706;
-    saveSentCopy: Schema713;
+    protocol: Schema697;
+    host: Schema698;
+    port: Schema700;
+    security: Schema702;
+    username: Schema704;
+    password: Schema706;
+    smtp: Schema708;
+    saveSentCopy: Schema715;
 };
 
 /**
  * SMTP server used to send mail. Uses the same credentials as IMAP
  */
 export type EmailSmtpServerOutput = {
-    host: Schema708;
-    port: Schema709;
-    security: Schema711;
+    host: Schema710;
+    port: Schema711;
+    security: Schema713;
 };
 
 export type EmailJmapConnectionOutput = {
-    protocol: Schema715;
-    sessionUrl: Schema716;
-    headers: Schema718;
-    accountId?: Schema720;
+    protocol: Schema717;
+    sessionUrl: Schema718;
+    headers: Schema720;
+    accountId?: Schema722;
 };
 
 export type ServerProtectionOutput = {
-    mode: Schema787;
+    mode: Schema789;
     actions?: ProtectionActionsOutput;
-    settings: Schema791;
+    settings: Schema793;
 };
 
 /**
  * Actions for On mode. Missing targets use organization defaults or built-in values
  */
 export type ProtectionActionsOutput = {
-    arguments?: Schema789;
-    result?: Schema790;
+    arguments?: Schema791;
+    result?: Schema792;
 };
 
 /**
@@ -8622,41 +8626,41 @@ export type ServerProtectionsOutput = {
 };
 
 export type AwsSecretsManagerConfigurationOutput = {
-    type: Schema1198;
-    region: Schema1199;
-    accessKeyId: Schema1200;
-    secretAccessKey: Schema1201;
+    type: Schema1200;
+    region: Schema1201;
+    accessKeyId: Schema1202;
+    secretAccessKey: Schema1203;
 };
 
 export type GcpSecretManagerConfigurationOutput = {
-    type: Schema1202;
-    projectId: Schema1203;
-    serviceAccountKey: Schema1204;
+    type: Schema1204;
+    projectId: Schema1205;
+    serviceAccountKey: Schema1206;
 };
 
 export type HashiCorpVaultConfigurationOutput = {
-    type: Schema1205;
-    address: Schema1206;
-    token: Schema1207;
-    namespace?: Schema1208;
-    mountPath: Schema1209;
+    type: Schema1207;
+    address: Schema1208;
+    token: Schema1209;
+    namespace?: Schema1210;
+    mountPath: Schema1211;
 };
 
 export type InfisicalConfigurationOutput = {
-    type: Schema1210;
-    siteUrl: Schema1211;
-    accessToken: Schema1212;
-    projectId: Schema1213;
-    environment: Schema1214;
-    secretPath: Schema1215;
+    type: Schema1212;
+    siteUrl: Schema1213;
+    accessToken: Schema1214;
+    projectId: Schema1215;
+    environment: Schema1216;
+    secretPath: Schema1217;
 };
 
 export type AzureKeyVaultConfigurationOutput = {
-    type: Schema1216;
-    vaultUrl: Schema1217;
-    tenantId: Schema1218;
-    clientId: Schema1219;
-    clientSecret: Schema1220;
+    type: Schema1218;
+    vaultUrl: Schema1219;
+    tenantId: Schema1220;
+    clientId: Schema1221;
+    clientSecret: Schema1222;
 };
 
 /**
@@ -8988,578 +8992,569 @@ export type Schema254Writable = Schema255;
 /**
  * Whether to lock the assignment; only organization owners can lock. Default is false
  */
-export type Schema281Writable = Schema282;
+export type Schema283Writable = Schema284;
 
 /**
  * Display name of the destination
  */
-export type Schema308Writable = Schema309;
+export type Schema310Writable = Schema311;
 
 /**
  * Object key prefix; defaults to gatana/. A trailing slash is added if missing
  */
-export type Schema315Writable = Schema316;
+export type Schema317Writable = Schema318;
 
 /**
  * Bucket region; defaults to us-east-1. Use the region required by your provider
  */
-export type Schema317Writable = Schema318;
+export type Schema319Writable = Schema320;
 
 /**
  * HTTPS endpoint of an S3-compatible store such as MinIO or OVH. Leave out for Amazon S3
  */
-export type Schema319Writable = Schema320;
+export type Schema321Writable = Schema322;
 
 /**
  * Address the bucket in the path (https://host/bucket/key). Most S3-compatible stores need this. Default is false
  */
-export type Schema321Writable = Schema322;
+export type Schema323Writable = Schema324;
 
 /**
  * Secret access key; encrypted and never returned. Required on creation; omit on update to keep it
  */
-export type Schema324Writable = Schema325;
+export type Schema326Writable = Schema327;
 
 /**
  * Object compression; defaults to none
  */
-export type Schema326Writable = Schema327;
+export type Schema328Writable = Schema329;
 
 /**
  * Service account JSON key with bucket write access; encrypted and never returned. Required on creation; omit on update to keep it
  */
-export type Schema330Writable = Schema331;
+export type Schema332Writable = Schema333;
 
 /**
  * Custom auth header name, such as Authorization; HTTPS only
  */
-export type Schema332Writable = Schema333;
+export type Schema334Writable = Schema335;
 
 /**
  * Stored encrypted and never returned
  */
-export type Schema334Writable = Schema335;
+export type Schema336Writable = Schema337;
 
 /**
  * Whether to stream audit log events. Default is true
  */
-export type Schema336Writable = Schema337;
+export type Schema338Writable = Schema339;
 
 /**
  * Whether to stream credential audit log events. Default is true
  */
-export type Schema338Writable = Schema339;
+export type Schema340Writable = Schema341;
 
-export type Schema340Writable = Schema308Writable;
+export type Schema342Writable = Schema310Writable;
 
-export type Schema341Writable = Schema310;
+export type Schema343Writable = Schema312;
 
-export type Schema343Writable = Schema332Writable;
+export type Schema345Writable = Schema334Writable;
 
-export type Schema344Writable = Schema334Writable;
+export type Schema346Writable = Schema336Writable;
 
-export type Schema345Writable = Schema336Writable;
+export type Schema347Writable = Schema338Writable;
 
-export type Schema346Writable = Schema338Writable;
+export type Schema348Writable = Schema340Writable;
 
 /**
  * Whether the destination is enabled
  */
-export type Schema347Writable = Schema348;
+export type Schema349Writable = Schema350;
 
 /**
  * Whether to clear an existing custom auth header
  */
-export type Schema349Writable = Schema350;
+export type Schema351Writable = Schema352;
 
 /**
  * Whether to clear the failure state of a destination that was disabled automatically. Cursors are kept, so delivery resumes where it stopped rather than skipping what was missed
  */
-export type Schema351Writable = Schema352;
+export type Schema353Writable = Schema354;
 
 /**
  * Organization ID to create. Reject unavailable IDs before sending a verification code
  */
-export type Schema369Writable = Schema370;
+export type Schema371Writable = Schema372;
 
 /**
  * Display name of the token. Default is "Unnamed Token"
  */
-export type Schema371Writable = Schema372;
+export type Schema373Writable = Schema374;
 
 /**
  * Name for the connection; pass an empty string to remove it
  */
-export type Schema376Writable = Schema377;
+export type Schema378Writable = Schema379;
 
 /**
  * Profiles to attach, replacing whatever was attached before; empty detaches all
  */
-export type Schema378Writable = Schema379;
+export type Schema380Writable = Schema381;
 
 /**
  * Title shown in the viewer and the list. When omitted, the first heading of the Markdown or the <title> of the HTML is used
  */
-export type Schema380Writable = Schema381;
-
 export type Schema382Writable = Schema383;
 
 export type Schema384Writable = Schema385;
 
-export type Schema386Writable = Schema387Writable;
+export type Schema386Writable = Schema387;
+
+export type Schema388Writable = Schema389Writable;
 
 /**
  * Stylesheet linked into the page when it is served. 'gatana' applies the Gatana fonts, colors and typography to plain HTML; an organization theme (by id or by name) is the Gatana theme in the organization's colors, fonts and logo; 'none' serves the document as published. A new artifact without one gets the organization default
  */
-export type Schema387Writable = Schema388;
+export type Schema389Writable = Schema390;
 
-export type Schema391Writable = Schema383;
+export type Schema393Writable = Schema385;
 
-export type Schema392Writable = Schema385;
+export type Schema394Writable = Schema387;
 
-export type Schema393Writable = Schema387Writable;
+export type Schema395Writable = Schema389Writable;
 
 /**
  * 'private': the creator and the users and teams it is shared with; 'tenant': every signed-in member; 'public': anyone with the link
  */
-export type Schema395Writable = Schema396;
+export type Schema397Writable = Schema398;
 
-export type Schema397Writable = Schema387Writable;
-
-export type Schema402Writable = Schema403;
+export type Schema399Writable = Schema389Writable;
 
 export type Schema404Writable = Schema405;
 
 export type Schema406Writable = Schema407;
 
-export type Schema408Writable = Schema409Writable;
+export type Schema408Writable = Schema409;
+
+export type Schema410Writable = Schema411Writable;
 
 /**
  * Font of headings
  */
-export type Schema409Writable = Schema410;
+export type Schema411Writable = Schema412;
 
-export type Schema411Writable = Schema412Writable;
+export type Schema413Writable = Schema414Writable;
 
 /**
  * Font of body text
  */
-export type Schema412Writable = Schema410;
-
-export type Schema413Writable = Schema414;
+export type Schema414Writable = Schema412;
 
 export type Schema415Writable = Schema416;
 
 export type Schema417Writable = Schema418;
 
-export type Schema419Writable = Schema403;
+export type Schema419Writable = Schema420;
 
-export type Schema420Writable = Schema405;
+export type Schema421Writable = Schema405;
 
-export type Schema421Writable = Schema407;
+export type Schema422Writable = Schema407;
 
-export type Schema422Writable = Schema409Writable;
+export type Schema423Writable = Schema409;
 
-export type Schema423Writable = Schema412Writable;
+export type Schema424Writable = Schema411Writable;
 
-export type Schema424Writable = Schema414;
+export type Schema425Writable = Schema414Writable;
 
-export type Schema425Writable = Schema416;
+export type Schema426Writable = Schema416;
 
-export type Schema426Writable = Schema418;
+export type Schema427Writable = Schema418;
 
-export type Schema427Writable = Schema401;
+export type Schema428Writable = Schema420;
 
-export type Schema428Writable = Schema429;
+export type Schema429Writable = Schema403;
 
-export type Schema430Writable = Schema431Writable;
+export type Schema430Writable = Schema431;
+
+export type Schema432Writable = Schema433Writable;
 
 /**
  * Name of the skill: lowercase letters, digits and single dashes, 1-64 characters, unique in the organization. The same rules as a Claude Code SKILL.md name
  */
-export type Schema431Writable = Schema432;
-
 export type Schema433Writable = Schema434;
 
 export type Schema435Writable = Schema436;
 
-export type Schema437Writable = Schema438Writable;
+export type Schema437Writable = Schema438;
+
+export type Schema439Writable = Schema440Writable;
 
 /**
  * 'organization' (the default): every member of the organization can read the skill; 'private': only the creator and the users and teams it is shared with
  */
-export type Schema438Writable = Schema439;
+export type Schema440Writable = Schema441;
 
-export type Schema440Writable = Schema441Writable;
+export type Schema442Writable = Schema443Writable;
 
 /**
  * ID of the collection to put the skill in, or null for a skill at root. You must be able to read the collection
  */
-export type Schema441Writable = Schema442 | null;
+export type Schema443Writable = Schema444 | null;
 
 /**
  * Case-insensitive text matched against the name and the description of each skill
  */
-export type Schema443Writable = Schema444;
+export type Schema445Writable = Schema446;
 
-export type Schema446Writable = Schema429;
+export type Schema448Writable = Schema431;
 
-export type Schema447Writable = Schema431Writable;
+export type Schema449Writable = Schema433Writable;
 
-export type Schema448Writable = Schema434;
+export type Schema450Writable = Schema436;
 
-export type Schema449Writable = Schema436;
+export type Schema451Writable = Schema438;
 
-export type Schema450Writable = Schema438Writable;
+export type Schema452Writable = Schema440Writable;
 
-export type Schema451Writable = Schema441Writable;
+export type Schema453Writable = Schema443Writable;
 
 /**
  * Name of the collection: lowercase letters, digits and single dashes, 1-64 characters, unique in the organization. What the CLI subscribes to
  */
-export type Schema458Writable = Schema432;
+export type Schema460Writable = Schema434;
 
-export type Schema459Writable = Schema460;
+export type Schema461Writable = Schema462;
 
-export type Schema461Writable = Schema462Writable;
+export type Schema463Writable = Schema464Writable;
 
 /**
  * 'organization' (the default): every member can read the collection and its skills; 'private': the creator and the users and teams it is shared with
  */
-export type Schema462Writable = Schema439;
+export type Schema464Writable = Schema441;
 
-export type Schema464Writable = Schema458Writable;
+export type Schema466Writable = Schema460Writable;
 
-export type Schema465Writable = Schema460;
+export type Schema467Writable = Schema462;
 
-export type Schema466Writable = Schema462Writable;
+export type Schema468Writable = Schema464Writable;
 
 export type AuditLogResponseWritable = {
-    tenantId: Schema542;
-    eventTime: Schema543;
-    entityType: Schema544;
-    entityId: Schema545;
-    eventName: Schema546;
-    userId: Schema547;
-    details: Schema548;
-    createdAt: Schema549;
-    userFullName: Schema550;
-    userEmail: Schema551;
-    teamName: Schema552;
-    serverSlug: Schema553;
-    profileName: Schema554;
-    targetUserName: Schema555;
+    tenantId: Schema544;
+    eventTime: Schema545;
+    entityType: Schema546;
+    entityId: Schema547;
+    eventName: Schema548;
+    userId: Schema549;
+    details: Schema550;
+    createdAt: Schema551;
+    userFullName: Schema552;
+    userEmail: Schema553;
+    teamName: Schema554;
+    serverSlug: Schema555;
+    profileName: Schema556;
+    targetUserName: Schema557;
 };
 
 export type PaginatedAuditLogResponseWritable = {
-    pagination: Schema556;
-    data: Schema563Writable;
+    pagination: Schema558;
+    data: Schema565Writable;
 };
 
 /**
  * "server-scoped" uses server credentials. "skip" uses no credentials. "any" tries up to five matching server, user, or profile credentials, most recently authorized first. For token-forward and token-exchange, use "skip" to omit the identity provider token or "any" to use the token for the caller. Defaults to "server-scoped".
  */
-export type ToolRefreshCredentialPolicyWritable = Schema628;
+export type ToolRefreshCredentialPolicyWritable = Schema630;
 
-export type Schema489Writable = FeatureUnavailableReason;
+export type Schema491Writable = FeatureUnavailableReason;
 
 /**
  * What tells two similar entries apart
  */
-export type Schema526Writable = Schema527;
+export type Schema528Writable = Schema529;
 
 /**
  * Items on the current page
  */
-export type Schema563Writable = Array<AuditLogResponseWritable>;
+export type Schema565Writable = Array<AuditLogResponseWritable>;
 
 /**
  * Role of the user in the tenant: member or owner
  */
-export type Schema569Writable = Schema498;
+export type Schema571Writable = Schema500;
 
 /**
  * Invitation link, returned only when email is disabled. Give it to the user. It is shown once and expires after 30 days
  */
-export type Schema593Writable = Schema594;
+export type Schema595Writable = Schema596;
 
 /**
  * IDs of the profiles the token uses
  */
-export type Schema610Writable = Array<Schema611>;
+export type Schema612Writable = Array<Schema613>;
 
 /**
  * Time when the token was last used, or null if never used
  */
-export type Schema613Writable = Schema614 | null;
+export type Schema615Writable = Schema616 | null;
 
 /**
  * Whether credentials are shared for the whole server or stored per user
  */
-export type Schema623Writable = Schema624 | Schema625;
+export type Schema625Writable = Schema626 | Schema627;
 
 /**
  * Names of the API keys that the server expects
  */
-export type Schema626Writable = Schema627;
+export type Schema628Writable = Schema629;
 
 /**
  * Exchange the caller's identity provider token with the configured OAuth client (RFC 8693)
  */
-export type Schema630Writable = Schema631;
+export type Schema632Writable = Schema633;
 
 /**
  * Optional audience for the token exchange
  */
-export type Schema632Writable = Schema633;
+export type Schema634Writable = Schema635;
 
 /**
  * Optional resource for the token exchange (RFC 8707)
  */
-export type Schema634Writable = Schema635;
+export type Schema636Writable = Schema637;
 
 /**
  * Extra HTTP headers to send with each request, as [name, value] pairs
  */
-export type Schema639Writable = Schema640;
+export type Schema641Writable = Schema642;
 
 /**
  * Docker image that the command runs in
  */
-export type Schema643Writable = Schema644;
+export type Schema645Writable = Schema646;
 
 /**
  * Environment variables for the process, as [name, value] pairs
  */
-export type Schema645Writable = Schema646;
+export type Schema647Writable = Schema648;
 
 /**
  * Port that the process listens on when transport is HTTP-based
  */
-export type Schema648Writable = Schema649 | null;
+export type Schema650Writable = Schema651 | null;
 
 /**
  * URL path of the MCP endpoint when transport is HTTP-based
  */
-export type Schema650Writable = Schema651 | null;
+export type Schema652Writable = Schema653 | null;
 
 /**
  * Extra HTTP headers to send with each request, as [name, value] pairs
  */
-export type Schema667Writable = Schema668;
+export type Schema669Writable = Schema670;
 
 /**
  * Environment variables for the hosted runtime, as [name, value] pairs
  */
-export type Schema672Writable = Schema673;
+export type Schema674Writable = Schema675;
 
 /**
  * URL to fetch the OpenAPI spec from, used when method is "specUrl"
  */
-export type Schema683Writable = Schema684;
+export type Schema685Writable = Schema686;
 
 /**
  * Inline OpenAPI spec content, used when method is "spec"
  */
-export type Schema685Writable = Schema686;
+export type Schema687Writable = Schema688;
 
 /**
  * Base URL for the API requests generated from the spec
  */
-export type Schema687Writable = Schema688;
+export type Schema689Writable = Schema690;
 
 /**
  * Extra HTTP headers to send with each request, as [name, value] pairs
  */
-export type Schema689Writable = Schema690;
+export type Schema691Writable = Schema692;
 
-export type Schema692Writable = EmailPreset | null;
+export type Schema694Writable = EmailPreset | null;
 
-export type Schema693Writable = EmailAccessLevel;
+export type Schema695Writable = EmailAccessLevel;
 
 /**
  * Host name of the IMAP server, for example imap.gmail.com
  */
-export type Schema696Writable = Schema697;
+export type Schema698Writable = Schema699;
 
 /**
  * Port of the IMAP server: usually 993 with "tls" and 143 with "starttls"
  */
-export type Schema698Writable = Schema699;
+export type Schema700Writable = Schema701;
 
 /**
  * Encryption method. "tls" encrypts from the start. "starttls" requires a TLS upgrade before sign-in and stops if the upgrade fails
  */
-export type Schema700Writable = Schema701;
+export type Schema702Writable = Schema703;
 
 /**
  * User name for the login, usually the email address. Can reference credentials and secrets
  */
-export type Schema702Writable = Schema703;
+export type Schema704Writable = Schema705;
 
 /**
  * Password for the login, for example an app password. Can reference credentials and secrets
  */
-export type Schema704Writable = Schema705;
+export type Schema706Writable = Schema707;
 
 /**
  * Port of the SMTP server: usually 465 with "tls" and 587 with "starttls"
  */
-export type Schema709Writable = Schema710;
+export type Schema711Writable = Schema712;
 
 /**
  * How the connection is encrypted. "starttls" refuses to continue if the server cannot upgrade the connection
  */
-export type Schema711Writable = Schema712;
+export type Schema713Writable = Schema714;
 
 /**
  * Save a copy in Sent after sending. Disable if the SMTP server saves a copy automatically, as Gmail does
  */
-export type Schema713Writable = Schema714;
+export type Schema715Writable = Schema716;
 
 /**
  * URL of the JMAP session resource, for example https://api.fastmail.com/jmap/session
  */
-export type Schema716Writable = Schema717;
+export type Schema718Writable = Schema719;
 
 /**
  * HTTP headers to send with each JMAP request, as [name, value] pairs. Values can reference credentials and secrets
  */
-export type Schema718Writable = Schema719;
+export type Schema720Writable = Schema721;
 
 /**
  * ID of the JMAP account to use. Defaults to the primary mail account of the session
  */
-export type Schema720Writable = Schema721 | null;
+export type Schema722Writable = Schema723 | null;
 
 /**
  * OAuth client ID
  */
-export type Schema724Writable = Schema725;
+export type Schema726Writable = Schema727;
 
 /**
  * OAuth client secret
  */
-export type Schema726Writable = Schema727;
+export type Schema728Writable = Schema729;
 
 /**
  * OAuth grant type used to obtain tokens
  */
-export type Schema728Writable = OAuthGrantType;
+export type Schema730Writable = OAuthGrantType;
 
 /**
  * Client authentication method used at the token endpoint
  */
-export type Schema729Writable = Schema730 | Schema731 | Schema732 | Schema733;
+export type Schema731Writable = Schema732 | Schema733 | Schema734 | Schema735;
 
 /**
  * Space-separated OAuth scopes to request
  */
-export type Schema734Writable = Schema735;
+export type Schema736Writable = Schema737;
 
 /**
  * Whether the client ID is the URL of the client ID metadata document that Gatana publishes for this server. Gatana sets it when the server is saved; a value in a request is ignored
  */
-export type Schema736Writable = Schema737;
+export type Schema738Writable = Schema739;
 
 /**
  * Who can see the server: only members or the whole organization
  */
-export type Schema762Writable = ServerVisibility;
+export type Schema764Writable = ServerVisibility;
 
 /**
  * Time of the last tool refresh, or null if tools were never refreshed
  */
-export type Schema764Writable = Schema765 | null;
+export type Schema766Writable = Schema767 | null;
 
 /**
  * Time of the last MCP protocol detection, or null if unknown
  */
-export type Schema767Writable = Schema768 | null;
+export type Schema769Writable = Schema770 | null;
 
 /**
  * MCP capabilities from the last tool refresh. Extensions appear under "extensions". Null if no capabilities were recorded
  */
-export type Schema769Writable = Schema770 | null;
+export type Schema771Writable = Schema772 | null;
 
 /**
  * off skips scans, audit records matches without changing text, on applies the protection actions
  */
-export type Schema787Writable = ProtectionMode;
+export type Schema789Writable = ProtectionMode;
 
 /**
  * The action on a match in the tool arguments
  */
-export type Schema789Writable = ProtectionOnAction;
+export type Schema791Writable = ProtectionOnAction;
 
 /**
  * The action on a match in the tool result, an upstream error message or a progress message
  */
-export type Schema790Writable = ProtectionOnAction;
+export type Schema792Writable = ProtectionOnAction;
 
 /**
  * Check options. These also apply to protection rules. Missing options use organization defaults or built-in values. Secrets: includeGeneric (boolean) also detects generic key=value secrets. Prompt injection: phrases (boolean, default true) detects injection phrases. Set false to scan only for hidden characters
  */
-export type Schema791Writable = Schema792;
+export type Schema793Writable = Schema794;
 
 /**
  * The value used when the server has no override
  */
-export type Schema800Writable = ProtectionOnAction;
+export type Schema802Writable = ProtectionOnAction;
 
 /**
  * Image media type, if supplied by the server
  */
-export type Schema811Writable = Schema812;
+export type Schema813Writable = Schema814;
 
 /**
  * Image sizes, such as 48x48 or any
  */
-export type Schema813Writable = Schema814;
+export type Schema815Writable = Schema816;
 
 /**
  * Theme for the image
  */
-export type Schema815Writable = Schema816;
+export type Schema817Writable = Schema818;
 
 /**
  * Built-in server ID. The caller must have permission to update the server.
  */
-export type Schema820Writable = Schema821;
+export type Schema822Writable = Schema823;
 
 /**
  * Backing store that holds the file content
  */
-export type Schema827Writable = Schema828 | Schema829 | Schema830 | Schema831;
+export type Schema829Writable = Schema830 | Schema831 | Schema832 | Schema833;
 
 /**
  * File size in bytes, or null if unknown
  */
-export type Schema833Writable = Schema834 | null;
+export type Schema835Writable = Schema836 | null;
 
 /**
  * ID of the credential used to read the file, or null
  */
-export type Schema835Writable = Schema836 | null;
+export type Schema837Writable = Schema838 | null;
 
 /**
  * JSON schema for the tool input
  */
-export type Schema857Writable = {
-    [key: string]: never;
-};
-
-/**
- * JSON schema for the tool output, or null if the server does not provide one
- */
-export type Schema858Writable = Schema859Writable | null;
-
 export type Schema859Writable = {
     [key: string]: never;
 };
 
 /**
- * Tool annotations as reported by the MCP server, or null if none
+ * JSON schema for the tool output, or null if the server does not provide one
  */
 export type Schema860Writable = Schema861Writable | null;
 
@@ -9568,535 +9563,544 @@ export type Schema861Writable = {
 };
 
 /**
+ * Tool annotations as reported by the MCP server, or null if none
+ */
+export type Schema862Writable = Schema863Writable | null;
+
+export type Schema863Writable = {
+    [key: string]: never;
+};
+
+/**
  * Tool metadata (_meta) from the MCP server, excluding Gatana keys. Null if absent
  */
-export type Schema862Writable = Schema863 | null;
+export type Schema864Writable = Schema865 | null;
 
 /**
  * Use this schema when overrideInputSchema is true. Null means there is no replacement.
  */
-export type Schema867Writable = Schema868Writable | null;
+export type Schema869Writable = Schema870Writable | null;
 
-export type Schema868Writable = {
+export type Schema870Writable = {
     [key: string]: never;
 };
 
 /**
  * Whether inputSchemaOverride replaces the original input schema
  */
-export type Schema871Writable = Schema872 | null;
+export type Schema873Writable = Schema874 | null;
 
 /**
  * Scope that the credential applies to: server, user, or profile
  */
-export type Schema883Writable = Schema884;
+export type Schema885Writable = Schema886;
 
 /**
  * ID of the owning user, or null
  */
-export type Schema885Writable = Schema886 | null;
+export type Schema887Writable = Schema888 | null;
 
 /**
  * ID of the owning profile when scope is "profile", otherwise null
  */
-export type Schema887Writable = Schema888 | null;
+export type Schema889Writable = Schema890 | null;
 
 /**
  * Time when the credential was last used, or null if never used
  */
-export type Schema889Writable = Schema890 | null;
+export type Schema891Writable = Schema892 | null;
 
 /**
  * Last authorizing user ID, or null if unknown
  */
-export type Schema892Writable = Schema893 | null;
+export type Schema894Writable = Schema895 | null;
 
 /**
  * Email address of the owning user, or null
  */
-export type Schema898Writable = Schema899 | null;
+export type Schema900Writable = Schema901 | null;
 
 /**
  * Display name of the owning user, or null
  */
-export type Schema900Writable = Schema901 | null;
+export type Schema902Writable = Schema903 | null;
 
 /**
  * Name of the owning profile, or null
  */
-export type Schema902Writable = Schema903 | null;
+export type Schema904Writable = Schema905 | null;
 
 /**
  * Last authorizing user name, or null
  */
-export type Schema904Writable = Schema905 | null;
+export type Schema906Writable = Schema907 | null;
 
 /**
  * Last authorizing user email, or null
  */
-export type Schema906Writable = Schema907 | null;
+export type Schema908Writable = Schema909 | null;
 
 /**
  * Names of the API keys that have a stored value, or null for OAuth credentials
  */
-export type Schema908Writable = Schema909 | null;
+export type Schema910Writable = Schema911 | null;
 
 /**
  * Subject claim from the OAuth ID token, or null
  */
-export type Schema910Writable = Schema911 | null;
+export type Schema912Writable = Schema913 | null;
 
 /**
  * Email claim from the OAuth ID token, or null
  */
-export type Schema912Writable = Schema913 | null;
+export type Schema914Writable = Schema915 | null;
 
 /**
  * If you omit `credentialsId`, Gatana returns the caller's identity provider access token for token forwarding or the token endpoint's access token for token exchange. Gatana refreshes stored OAuth access tokens if needed and possible. If an access token from the authorization code flow expires and there is no refresh token, authorize the server again.
  */
-export type Schema915Writable = Schema916;
+export type Schema917Writable = Schema918;
 
 /**
  * Unix timestamp (ms) when the access token expires.
  */
-export type Schema917Writable = Schema918;
+export type Schema919Writable = Schema920;
 
 /**
  * Array of [key, value] tuples for API key credentials.
  */
-export type Schema919Writable = Schema920;
+export type Schema921Writable = Schema922;
 
 /**
  * Number of tools above which code mode is enabled automatically, or null for the default
  */
-export type Schema964Writable = Schema965 | null;
+export type Schema966Writable = Schema967 | null;
 
 /**
  * Default server role for members, or "none" for no default access
  */
-export type Schema967Writable = Schema500 | Schema968;
+export type Schema969Writable = Schema502 | Schema970;
 
 /**
  * Verbosity of MCP audit logging
  */
-export type Schema970Writable = McpAuditLogVerbosity;
+export type Schema972Writable = McpAuditLogVerbosity;
 
 /**
  * Time an owner instructed Gatana to process assistant conversations through Gatana's model provider, or null if never given
  */
-export type Schema978Writable = Schema979 | null;
+export type Schema980Writable = Schema981 | null;
 
 /**
  * ID of the user who gave that instruction, or null if it was never given
  */
-export type Schema980Writable = Schema981 | null;
+export type Schema982Writable = Schema983 | null;
 
 /**
  * Time an owner agreed to that, or null if never given
  */
-export type Schema983Writable = Schema984 | null;
+export type Schema985Writable = Schema986 | null;
 
 /**
  * ID of the user who agreed to it, or null if it was never given
  */
-export type Schema985Writable = Schema986 | null;
+export type Schema987Writable = Schema988 | null;
 
 /**
  * Maximum number of AI assistant tokens the tenant may spend per day, or null for the default
  */
-export type Schema987Writable = Schema988 | null;
+export type Schema989Writable = Schema990 | null;
 
 /**
  * Mode for new servers
  */
-export type Schema993Writable = ProtectionMode;
+export type Schema995Writable = ProtectionMode;
 
 /**
  * Settings for servers without their own values
  */
-export type Schema995Writable = Schema996;
+export type Schema997Writable = Schema998;
 
 /**
  * URLs of the issuers whose identity assertions the organization accepts
  */
-export type Schema1001Writable = Array<Schema1002>;
+export type Schema1003Writable = Array<Schema1004>;
 
 /**
  * Base URL of the endpoint, for an OpenAI-compatible provider
  */
-export type Schema1006Writable = Schema1007 | null;
+export type Schema1008Writable = Schema1009 | null;
 
 /**
  * AWS region, for Bedrock
  */
-export type Schema1008Writable = Schema1009 | null;
+export type Schema1010Writable = Schema1011 | null;
 
 /**
  * Azure OpenAI resource name, for Azure
  */
-export type Schema1010Writable = Schema1011 | null;
+export type Schema1012Writable = Schema1013 | null;
 
 /**
  * Azure API version, when one is pinned
  */
-export type Schema1012Writable = Schema1013 | null;
+export type Schema1014Writable = Schema1015 | null;
 
 /**
  * Sign-in button logos by provider type. Each value is a base64 data URL or an empty string
  */
-export type Schema1017Writable = {
-    [key in IdentityProviderType]?: Schema1018;
+export type Schema1019Writable = {
+    [key in IdentityProviderType]?: Schema1020;
 };
 
 /**
  * Name of the current replica set
  */
-export type Schema1035Writable = Schema1036;
+export type Schema1037Writable = Schema1038;
 
 /**
  * Kubernetes pod phase (e.g. Running, Pending)
  */
-export type Schema1041Writable = Schema1042;
+export type Schema1043Writable = Schema1044;
 
 /**
  * Reason for the current phase
  */
-export type Schema1043Writable = Schema1044;
+export type Schema1045Writable = Schema1046;
 
 /**
  * Time when the pod was created
  */
-export type Schema1045Writable = Schema1046;
+export type Schema1047Writable = Schema1048;
 
 /**
  * Reason a container is waiting (e.g. ImagePullBackOff)
  */
-export type Schema1062Writable = Schema1063;
+export type Schema1064Writable = Schema1065;
 
 /**
  * Last time the volume was attached to a deployment, or null if never
  */
-export type Schema1069Writable = Schema1070 | null;
+export type Schema1071Writable = Schema1072 | null;
 
 /**
  * Bytes held on the volume, or null when its storage backend reports no usage
  */
-export type Schema1071Writable = Schema1072 | null;
+export type Schema1073Writable = Schema1074 | null;
 
 /**
  * Sample times as Unix epoch timestamps in seconds
  */
-export type Schema1076Writable = Array<Schema1077>;
+export type Schema1078Writable = Array<Schema1079>;
 
 /**
  * Sampled values, aligned with timestamps
  */
-export type Schema1078Writable = Array<Schema1079>;
+export type Schema1080Writable = Array<Schema1081>;
 
 /**
  * CPU reserved for the deployment in cores (its guaranteed minimum under load), or null
  */
-export type Schema1082Writable = Schema1083 | null;
+export type Schema1084Writable = Schema1085 | null;
 
 /**
  * Memory reserved for the deployment in bytes (also its hard ceiling), or null
  */
-export type Schema1084Writable = Schema1085 | null;
+export type Schema1086Writable = Schema1087 | null;
 
 /**
  * Names of the init containers
  */
-export type Schema1094Writable = Array<Schema1095>;
+export type Schema1096Writable = Array<Schema1097>;
 
 /**
  * Names of the init containers that are sidecars, and so keep running beside the server instead of terminating
  */
-export type Schema1096Writable = Array<Schema1097>;
+export type Schema1098Writable = Array<Schema1099>;
 
 /**
  * Names of the containers whose logs can be read. The platform own init containers are not among them
  */
-export type Schema1098Writable = Array<Schema1099>;
+export type Schema1100Writable = Array<Schema1101>;
 
 /**
  * Time when the container started
  */
-export type Schema1103Writable = Schema1104;
+export type Schema1105Writable = Schema1106;
 
 /**
  * Time when the container terminated
  */
-export type Schema1105Writable = Schema1106;
+export type Schema1107Writable = Schema1108;
 
 /**
  * Exit code, when it has terminated
  */
-export type Schema1107Writable = Schema1108;
+export type Schema1109Writable = Schema1110;
 
 /**
  * Reason for the state it is in
  */
-export type Schema1109Writable = Schema1110;
+export type Schema1111Writable = Schema1112;
 
 /**
  * Names of the containers
  */
-export type Schema1112Writable = Array<Schema1113>;
+export type Schema1114Writable = Array<Schema1115>;
 
 /**
  * Reason a container is waiting, or null
  */
-export type Schema1114Writable = Schema1115 | null;
+export type Schema1116Writable = Schema1117 | null;
 
 /**
  * CPU reserved for the pod in cores (its guaranteed minimum under load), or null
  */
-export type Schema1122Writable = Schema1123 | null;
+export type Schema1124Writable = Schema1125 | null;
 
 /**
  * Memory reserved for the pod in bytes (also its hard ceiling), or null
  */
-export type Schema1124Writable = Schema1125 | null;
+export type Schema1126Writable = Schema1127 | null;
 
 /**
  * Role of the member in the team
  */
-export type Schema1158Writable = Schema1159;
+export type Schema1160Writable = Schema1161;
 
 /**
  * ID of the user who sent the invitation, or null
  */
-export type Schema1165Writable = Schema1166 | null;
+export type Schema1167Writable = Schema1168 | null;
 
 /**
  * Role the invited person gets in the team
  */
-export type Schema1168Writable = Schema1159;
+export type Schema1170Writable = Schema1161;
 
 /**
  * Time when the invitation was accepted, or null
  */
-export type Schema1171Writable = Schema1172 | null;
+export type Schema1173Writable = Schema1174 | null;
 
 /**
  * Role of the member on the server
  */
-export type Schema1179Writable = Schema500;
+export type Schema1181Writable = Schema502;
 
 /**
  * Custom endpoint of an S3-compatible store, or null for Amazon S3
  */
-export type Schema1240Writable = Schema1241 | null;
+export type Schema1242Writable = Schema1243 | null;
 
 /**
  * Whether objects are gzipped
  */
-export type Schema1244Writable = Schema1245;
+export type Schema1246Writable = Schema1247;
 
 /**
  * Whether objects are gzipped
  */
-export type Schema1251Writable = Schema1245;
+export type Schema1253Writable = Schema1247;
 
 /**
  * Name of the custom auth header, or null when none is configured
  */
-export type Schema1253Writable = Schema1254 | null;
+export type Schema1255Writable = Schema1256 | null;
 
 /**
  * Time when the current failure streak started, or null
  */
-export type Schema1261Writable = Schema1262 | null;
+export type Schema1263Writable = Schema1264 | null;
 
 /**
  * Time of the next delivery attempt, or null
  */
-export type Schema1263Writable = Schema1264 | null;
+export type Schema1265Writable = Schema1266 | null;
 
 /**
  * Time of the last delivery attempt, or null
  */
-export type Schema1265Writable = Schema1266 | null;
+export type Schema1267Writable = Schema1268 | null;
 
 /**
  * Time of the last successful delivery, or null
  */
-export type Schema1267Writable = Schema1268 | null;
+export type Schema1269Writable = Schema1270 | null;
 
 /**
  * Message of the last delivery error, or null
  */
-export type Schema1269Writable = Schema1270 | null;
+export type Schema1271Writable = Schema1272 | null;
 
 /**
  * HTTP status the receiver answered with, or null when the request never completed
  */
-export type Schema1277Writable = Schema1278 | null;
+export type Schema1279Writable = Schema1280 | null;
 
 /**
  * First part of the response body, to help a tenant debug a rejection
  */
-export type Schema1279Writable = Schema1280 | null;
+export type Schema1281Writable = Schema1282 | null;
 
 /**
  * Error message when the request failed, or null
  */
-export type Schema1281Writable = Schema1282 | null;
+export type Schema1283Writable = Schema1284 | null;
 
 /**
  * Test object URL (s3://bucket/key or gs://bucket/key); null for HTTPS
  */
-export type Schema1283Writable = Schema1284 | null;
+export type Schema1285Writable = Schema1286 | null;
 
 /**
  * Time of the last MCP request that used the profile, accurate to 5 minutes; null when never used
  */
-export type Schema1296Writable = Schema1297 | null;
+export type Schema1298Writable = Schema1299 | null;
 
 /**
  * Time when the token was last used, or null if never used
  */
-export type Schema1353Writable = Schema1354 | null;
+export type Schema1355Writable = Schema1356 | null;
 
 /**
  * Raw token secret; only included when explicitly requested
  */
-export type Schema1356Writable = Schema1357;
+export type Schema1358Writable = Schema1359;
 
 /**
  * Profiles the user attached to this connection
  */
-export type Schema1371Writable = Array<Schema1372>;
+export type Schema1373Writable = Array<Schema1374>;
 
 /**
  * When the connection was first recorded; null before it authorizes or is used
  */
-export type Schema1373Writable = Schema1374 | null;
+export type Schema1375Writable = Schema1376 | null;
 
 /**
  * When the client last completed an authorization; null when not seen since recording began, and always null for an external client
  */
-export type Schema1375Writable = Schema1376 | null;
+export type Schema1377Writable = Schema1378 | null;
 
 /**
  * When the client last made a request; null when it has not made one
  */
-export type Schema1377Writable = Schema1378 | null;
+export type Schema1379Writable = Schema1380 | null;
 
 /**
  * When the client last listed skills over MCP (`skills/list`); null when it has not listed any since recording began
  */
-export type Schema1379Writable = Schema1380 | null;
+export type Schema1381Writable = Schema1382 | null;
 
 /**
  * IDs of the users the artifact is shared with
  */
-export type Schema1391Writable = Array<Schema1392>;
+export type Schema1393Writable = Array<Schema1394>;
 
 /**
  * IDs of the teams the artifact is shared with
  */
-export type Schema1393Writable = Array<Schema1394>;
+export type Schema1395Writable = Array<Schema1396>;
 
 /**
  * URL of the sandboxed content frame for the requested version (the current one by default), carrying a short-lived view token. Absent when no frame domain is configured; the viewer then fetches the content endpoint and renders it in an opaque-origin iframe
  */
-export type Schema1406Writable = Schema1407;
+export type Schema1408Writable = Schema1409;
 
 /**
  * What the version was uploaded as
  */
-export type Schema1409Writable = Schema1403;
+export type Schema1411Writable = Schema1405;
 
 /**
  * The Markdown as uploaded. Only present for Markdown versions
  */
-export type Schema1410Writable = Schema1411;
+export type Schema1412Writable = Schema1413;
 
 /**
  * The collection the skill is in, or null at root
  */
-export type Schema1438Writable = Schema1439 | null;
+export type Schema1440Writable = Schema1441 | null;
 
 /**
  * Name of that collection, or null at root
  */
-export type Schema1440Writable = Schema1441 | null;
+export type Schema1442Writable = Schema1443 | null;
 
 /**
  * IDs of the users the skill is shared with, any role
  */
-export type Schema1446Writable = Array<Schema1447>;
+export type Schema1448Writable = Array<Schema1449>;
 
 /**
  * IDs of the teams the skill is shared with, any role
  */
-export type Schema1448Writable = Array<Schema1449>;
+export type Schema1450Writable = Array<Schema1451>;
 
 /**
  * IDs of the users that maintain the skill: the same rights as the creator
  */
-export type Schema1450Writable = Array<Schema1451>;
+export type Schema1452Writable = Array<Schema1453>;
 
 /**
  * IDs of the teams whose members maintain the skill
  */
-export type Schema1452Writable = Array<Schema1453>;
+export type Schema1454Writable = Array<Schema1455>;
 
 /**
  * IDs of attached servers. Access to any of these servers grants read access to the skill
  */
-export type Schema1454Writable = Array<Schema1455>;
+export type Schema1456Writable = Array<Schema1457>;
 
 /**
  * The collection's general access, null at root
  */
-export type Schema1456Writable = Schema1437 | null;
+export type Schema1458Writable = Schema1439 | null;
 
 /**
  * Users with access through the collection, any role
  */
-export type Schema1457Writable = Array<Schema1458>;
+export type Schema1459Writable = Array<Schema1460>;
 
 /**
  * Teams with access through the collection, any role
  */
-export type Schema1459Writable = Array<Schema1460>;
+export type Schema1461Writable = Array<Schema1462>;
 
 /**
  * Users that maintain the collection, and so this skill
  */
-export type Schema1461Writable = Array<Schema1462>;
+export type Schema1463Writable = Array<Schema1464>;
 
 /**
  * Teams that maintain the collection, and so this skill
  */
-export type Schema1463Writable = Array<Schema1464>;
+export type Schema1465Writable = Array<Schema1466>;
 
 /**
  * IDs of the users the collection is shared with, any role
  */
-export type Schema1475Writable = Array<Schema1476>;
+export type Schema1477Writable = Array<Schema1478>;
 
 /**
  * IDs of the teams the collection is shared with, any role
  */
-export type Schema1477Writable = Array<Schema1478>;
+export type Schema1479Writable = Array<Schema1480>;
 
 /**
  * IDs of the users that maintain the collection
  */
-export type Schema1479Writable = Array<Schema1480>;
+export type Schema1481Writable = Array<Schema1482>;
 
 /**
  * IDs of the teams whose members maintain the collection
  */
-export type Schema1481Writable = Array<Schema1482>;
+export type Schema1483Writable = Array<Schema1484>;
 
 /**
  * When Gatana verified the domain, or null if it is not verified
  */
-export type Schema1554Writable = Schema1555 | null;
+export type Schema1556Writable = Schema1557 | null;
 
 export type GetAuthMeData = {
     body?: never;
@@ -10348,11 +10352,11 @@ export type GetUserResponses = {
      * Successful response
      */
     200: {
-        user: Schema595;
+        user: Schema597;
         /**
          * Last request time through a connected client or personal access token, or null if none exists or the caller cannot update the user
          */
-        lastActiveAt: Schema596 | null;
+        lastActiveAt: Schema598 | null;
     };
 };
 
@@ -10375,7 +10379,7 @@ export type UpdateUserResponses = {
      * Successful response
      */
     200: {
-        user: Schema595;
+        user: Schema597;
     };
 };
 
@@ -10397,7 +10401,7 @@ export type ListUserProfilesResponses = {
     /**
      * Successful response
      */
-    200: Schema597;
+    200: Schema599;
 };
 
 export type ListUserProfilesResponse = ListUserProfilesResponses[keyof ListUserProfilesResponses];
@@ -10418,7 +10422,7 @@ export type CreateUserProfileResponses = {
     /**
      * Successful response
      */
-    200: Schema597;
+    200: Schema599;
 };
 
 export type CreateUserProfileResponse = CreateUserProfileResponses[keyof CreateUserProfileResponses];
@@ -10470,7 +10474,7 @@ export type PatchUserProfileResponses = {
     /**
      * Successful response
      */
-    200: Schema597;
+    200: Schema599;
 };
 
 export type PatchUserProfileResponse = PatchUserProfileResponses[keyof PatchUserProfileResponses];
@@ -10491,7 +10495,7 @@ export type ListUserPersonalAccessTokensResponses = {
     /**
      * Successful response
      */
-    200: Schema604;
+    200: Schema606;
 };
 
 export type ListUserPersonalAccessTokensResponse = ListUserPersonalAccessTokensResponses[keyof ListUserPersonalAccessTokensResponses];
@@ -10512,7 +10516,7 @@ export type CreateUserPersonalAccessTokenResponses = {
     /**
      * Successful response
      */
-    200: Schema615;
+    200: Schema617;
 };
 
 export type CreateUserPersonalAccessTokenResponse = CreateUserPersonalAccessTokenResponses[keyof CreateUserPersonalAccessTokenResponses];
@@ -10537,7 +10541,7 @@ export type GetUserPersonalAccessTokenSecretResponses = {
     /**
      * Successful response
      */
-    200: Schema616;
+    200: Schema618;
 };
 
 export type GetUserPersonalAccessTokenSecretResponse = GetUserPersonalAccessTokenSecretResponses[keyof GetUserPersonalAccessTokenSecretResponses];
@@ -10612,7 +10616,7 @@ export type ListServiceAccountPersonalAccessTokensResponses = {
     /**
      * Successful response
      */
-    200: Schema604;
+    200: Schema606;
 };
 
 export type ListServiceAccountPersonalAccessTokensResponse = ListServiceAccountPersonalAccessTokensResponses[keyof ListServiceAccountPersonalAccessTokensResponses];
@@ -10633,7 +10637,7 @@ export type CreateServiceAccountPersonalAccessTokenResponses = {
     /**
      * Successful response
      */
-    200: Schema615;
+    200: Schema617;
 };
 
 export type CreateServiceAccountPersonalAccessTokenResponse = CreateServiceAccountPersonalAccessTokenResponses[keyof CreateServiceAccountPersonalAccessTokenResponses];
@@ -10658,7 +10662,7 @@ export type GetServiceAccountPersonalAccessTokenSecretResponses = {
     /**
      * Successful response
      */
-    200: Schema616;
+    200: Schema618;
 };
 
 export type GetServiceAccountPersonalAccessTokenSecretResponse = GetServiceAccountPersonalAccessTokenSecretResponses[keyof GetServiceAccountPersonalAccessTokenSecretResponses];
@@ -10752,7 +10756,7 @@ export type CreateMcpServerResponses = {
     /**
      * Successful response
      */
-    200: Schema822;
+    200: Schema824;
 };
 
 export type CreateMcpServerResponse = CreateMcpServerResponses[keyof CreateMcpServerResponses];
@@ -10791,7 +10795,7 @@ export type DeleteMcpServerResponses = {
     /**
      * Successful response
      */
-    200: Schema822;
+    200: Schema824;
 };
 
 export type DeleteMcpServerResponse = DeleteMcpServerResponses[keyof DeleteMcpServerResponses];
@@ -10809,7 +10813,7 @@ export type GetMcpServerResponses = {
     /**
      * Successful response
      */
-    200: Schema822;
+    200: Schema824;
 };
 
 export type GetMcpServerResponse = GetMcpServerResponses[keyof GetMcpServerResponses];
@@ -10827,7 +10831,7 @@ export type UpdateMcpServerResponses = {
     /**
      * Successful response
      */
-    200: Schema822;
+    200: Schema824;
 };
 
 export type UpdateMcpServerResponse = UpdateMcpServerResponses[keyof UpdateMcpServerResponses];
@@ -10900,7 +10904,7 @@ export type StartMcpServerResponses = {
         /**
          * Detailed information about why the server could not be started.
          */
-        detail?: Schema850;
+        detail?: Schema852;
     };
 };
 
@@ -11006,7 +11010,7 @@ export type ListMcpServerToolsResponses = {
     /**
      * Successful response
      */
-    200: Schema853;
+    200: Schema855;
 };
 
 export type ListMcpServerToolsResponse = ListMcpServerToolsResponses[keyof ListMcpServerToolsResponses];
@@ -11095,7 +11099,7 @@ export type UpdateMcpServerAllToolsIsEnabledResponses = {
     /**
      * Successful response
      */
-    200: Schema876;
+    200: Schema878;
 };
 
 export type UpdateMcpServerAllToolsIsEnabledResponse = UpdateMcpServerAllToolsIsEnabledResponses[keyof UpdateMcpServerAllToolsIsEnabledResponses];
@@ -11114,7 +11118,7 @@ export type UpdateMcpServerToolIsEnabledResponses = {
     /**
      * Successful response
      */
-    200: Schema876;
+    200: Schema878;
 };
 
 export type UpdateMcpServerToolIsEnabledResponse = UpdateMcpServerToolIsEnabledResponses[keyof UpdateMcpServerToolIsEnabledResponses];
@@ -11155,7 +11159,7 @@ export type CallMcpServerToolResponses = {
             /**
              * Tool result metadata from the MCP server. MCP Apps can read it
              */
-            _meta?: Schema877;
+            _meta?: Schema879;
         };
     };
 };
@@ -11179,7 +11183,7 @@ export type ListToolsResponses = {
     /**
      * Successful response
      */
-    200: Schema853;
+    200: Schema855;
 };
 
 export type ListToolsResponse = ListToolsResponses[keyof ListToolsResponses];
@@ -11206,11 +11210,11 @@ export type GetToolsSearchResponses = {
      * Successful response
      */
     200: {
-        pagination: Schema556;
+        pagination: Schema558;
         /**
          * Items on the current page
          */
-        data: Array<Schema878>;
+        data: Array<Schema880>;
     };
 };
 
@@ -11906,13 +11910,21 @@ export type ListDeploymentsLogsData = {
          */
         podName: string;
         /**
+         * Slug of the server that the pod belongs to
+         */
+        serverSlug?: Schema266;
+        /**
+         * ID of the sandbox that the pod belongs to
+         */
+        sandboxId?: Schema267;
+        /**
          * Name of the container to read. Defaults to the server container
          */
-        containerName?: Schema266;
+        containerName?: Schema268;
         /**
          * Set to "true" for the logs of the previous container instance
          */
-        previous?: Schema267;
+        previous?: Schema269;
     };
     url: '/deployments/logs';
 };
@@ -11926,8 +11938,8 @@ export type ListDeploymentsLogsResponses = {
          * Container logs
          */
         logs: {
-            stdout: Schema1073;
-            stderr: Schema1074;
+            stdout: Schema1075;
+            stderr: Schema1076;
         };
     };
 };
@@ -11941,15 +11953,15 @@ export type ListDeploymentsMetricsData = {
         /**
          * Slug of the server to get metrics for
          */
-        serverSlug?: Schema268;
+        serverSlug?: Schema270;
         /**
          * ID of the sandbox to get metrics for
          */
-        sandboxId?: Schema269;
+        sandboxId?: Schema271;
         /**
          * Time range of the metrics. Default is "1h"
          */
-        range?: Schema270;
+        range?: Schema272;
     };
     url: '/deployments/metrics';
 };
@@ -11970,15 +11982,15 @@ export type ListDeploymentsDeploymentLogsData = {
         /**
          * Deprecated; no longer supported
          */
-        hostedFunctionId?: Schema271;
+        hostedFunctionId?: Schema273;
         /**
          * Slug of the server
          */
-        serverSlug?: Schema272;
+        serverSlug?: Schema274;
         /**
          * Name of a specific pod to watch
          */
-        podName?: Schema273;
+        podName?: Schema275;
     };
     url: '/deployments/deployment-logs';
 };
@@ -11999,7 +12011,7 @@ export type ListTeamsData = {
         /**
          * Only return teams this user is a member of
          */
-        userId?: Schema274;
+        userId?: Schema276;
     };
     url: '/teams';
 };
@@ -12024,7 +12036,7 @@ export type CreateTeamData = {
          * Display name of the team, unique in the organization
          */
         name: string;
-        description: Schema275;
+        description: Schema277;
     };
     path?: never;
     query?: never;
@@ -12035,7 +12047,7 @@ export type CreateTeamResponses = {
     /**
      * Successful response
      */
-    200: Schema1154;
+    200: Schema1156;
 };
 
 export type CreateTeamResponse = CreateTeamResponses[keyof CreateTeamResponses];
@@ -12046,7 +12058,7 @@ export type DeleteTeamData = {
         /**
          * ID of the team
          */
-        teamId: Schema276;
+        teamId: Schema278;
     };
     query?: never;
     url: '/teams/{teamId}';
@@ -12069,7 +12081,7 @@ export type GetTeamData = {
         /**
          * ID of the team
          */
-        teamId: Schema276;
+        teamId: Schema278;
     };
     query?: never;
     url: '/teams/{teamId}';
@@ -12079,7 +12091,7 @@ export type GetTeamResponses = {
     /**
      * Successful response
      */
-    200: Schema1154;
+    200: Schema1156;
 };
 
 export type GetTeamResponse = GetTeamResponses[keyof GetTeamResponses];
@@ -12090,13 +12102,13 @@ export type UpdateTeamData = {
          * Display name of the team, unique in the organization
          */
         name: string;
-        description: Schema275;
+        description: Schema277;
     };
     path: {
         /**
          * ID of the team
          */
-        teamId: Schema276;
+        teamId: Schema278;
     };
     query?: never;
     url: '/teams/{teamId}';
@@ -12106,7 +12118,7 @@ export type UpdateTeamResponses = {
     /**
      * Successful response
      */
-    200: Schema1154;
+    200: Schema1156;
 };
 
 export type UpdateTeamResponse = UpdateTeamResponses[keyof UpdateTeamResponses];
@@ -12117,7 +12129,7 @@ export type ListTeamMembersData = {
         /**
          * ID of the team
          */
-        teamId: Schema276;
+        teamId: Schema278;
     };
     query?: never;
     url: '/teams/{teamId}/members';
@@ -12131,7 +12143,7 @@ export type ListTeamMembersResponses = {
         /**
          * Members of the team
          */
-        members: Array<Schema1155>;
+        members: Array<Schema1157>;
     };
 };
 
@@ -12146,13 +12158,13 @@ export type CreateTeamMemberData = {
         /**
          * Role of the user in the team
          */
-        role: Schema277;
+        role: Schema279;
     };
     path: {
         /**
          * ID of the team
          */
-        teamId: Schema276;
+        teamId: Schema278;
     };
     query?: never;
     url: '/teams/{teamId}/members';
@@ -12178,11 +12190,11 @@ export type DeleteTeamMemberData = {
         /**
          * ID of the team
          */
-        teamId: Schema278;
+        teamId: Schema280;
         /**
          * ID of the team member
          */
-        userId: Schema279;
+        userId: Schema281;
     };
     query?: never;
     url: '/teams/{teamId}/members/{userId}';
@@ -12207,17 +12219,17 @@ export type UpdateTeamMemberData = {
         /**
          * New role of the member in the team
          */
-        role: Schema277;
+        role: Schema279;
     };
     path: {
         /**
          * ID of the team
          */
-        teamId: Schema278;
+        teamId: Schema280;
         /**
          * ID of the team member
          */
-        userId: Schema279;
+        userId: Schema281;
     };
     query?: never;
     url: '/teams/{teamId}/members/{userId}';
@@ -12243,7 +12255,7 @@ export type ListTeamInvitationsData = {
         /**
          * ID of the team
          */
-        teamId: Schema276;
+        teamId: Schema278;
     };
     query?: never;
     url: '/teams/{teamId}/invitations';
@@ -12272,13 +12284,13 @@ export type CreateTeamInvitationData = {
         /**
          * Role the invited person gets in the team
          */
-        role: Schema277;
+        role: Schema279;
     };
     path: {
         /**
          * ID of the team
          */
-        teamId: Schema276;
+        teamId: Schema278;
     };
     query?: never;
     url: '/teams/{teamId}/invitations';
@@ -12334,7 +12346,7 @@ export type ListTeamServersData = {
         /**
          * ID of the team
          */
-        teamId: Schema276;
+        teamId: Schema278;
     };
     query?: never;
     url: '/teams/{teamId}/servers';
@@ -12348,7 +12360,7 @@ export type ListTeamServersResponses = {
         /**
          * MCP server permissions granted to the team
          */
-        permissions: Array<Schema1175>;
+        permissions: Array<Schema1177>;
     };
 };
 
@@ -12360,7 +12372,7 @@ export type ListTeamClaimMappingsData = {
         /**
          * ID of the team
          */
-        teamId: Schema276;
+        teamId: Schema278;
     };
     query?: never;
     url: '/teams/{teamId}/claim-mappings';
@@ -12395,7 +12407,7 @@ export type CreateTeamClaimMappingData = {
         /**
          * ID of the team
          */
-        teamId: Schema276;
+        teamId: Schema278;
     };
     query?: never;
     url: '/teams/{teamId}/claim-mappings';
@@ -12451,7 +12463,7 @@ export type ListTeamProfilesData = {
         /**
          * ID of the team
          */
-        teamId: Schema276;
+        teamId: Schema278;
     };
     query?: never;
     url: '/teams/{teamId}/profiles';
@@ -12461,7 +12473,7 @@ export type ListTeamProfilesResponses = {
     /**
      * Successful response
      */
-    200: Schema1189;
+    200: Schema1191;
 };
 
 export type ListTeamProfilesResponse = ListTeamProfilesResponses[keyof ListTeamProfilesResponses];
@@ -12472,7 +12484,7 @@ export type CreateTeamProfileData = {
         /**
          * ID of the team
          */
-        teamId: Schema276;
+        teamId: Schema278;
     };
     query?: never;
     url: '/teams/{teamId}/profiles';
@@ -12482,7 +12494,7 @@ export type CreateTeamProfileResponses = {
     /**
      * Successful response
      */
-    200: Schema1189;
+    200: Schema1191;
 };
 
 export type CreateTeamProfileResponse = CreateTeamProfileResponses[keyof CreateTeamProfileResponses];
@@ -12534,7 +12546,7 @@ export type CreateSecretStoreData = {
     body?: {
         name: string;
         type: 'aws_secrets_manager' | 'gcp_secret_manager' | 'hashicorp_vault' | 'infisical' | 'azure_key_vault';
-        configuration: Schema283;
+        configuration: Schema285;
     };
     path?: never;
     query?: never;
@@ -12587,7 +12599,7 @@ export type GetSecretStoreResponse = GetSecretStoreResponses[keyof GetSecretStor
 export type PatchSecretStoreData = {
     body?: {
         name?: string;
-        configuration?: Schema283;
+        configuration?: Schema285;
         isEnabled?: boolean;
     };
     path: {
@@ -12820,7 +12832,7 @@ export type ListProfilesData = {
         /**
          * Filter by maintainer user ID
          */
-        maintainerUserId?: Schema353;
+        maintainerUserId?: Schema355;
     };
     url: '/profiles';
 };
@@ -12846,9 +12858,9 @@ export type CreateProfileData = {
          * Human-readable description of the profile
          */
         description: string;
-        isOpenToAllUsers: Schema354;
-        isRestrictive: Schema355;
-        isCodeModeForced?: Schema356;
+        isOpenToAllUsers: Schema356;
+        isRestrictive: Schema357;
+        isCodeModeForced?: Schema358;
     };
     path?: never;
     query?: never;
@@ -12911,18 +12923,18 @@ export type UpdateProfileData = {
         /**
          * Display name of the profile
          */
-        name?: Schema357;
+        name?: Schema359;
         /**
          * Human-readable description of the profile
          */
         description?: string;
-        isOpenToAllUsers?: Schema354;
-        isRestrictive?: Schema355;
-        isCodeModeForced?: Schema356;
+        isOpenToAllUsers?: Schema356;
+        isRestrictive?: Schema357;
+        isCodeModeForced?: Schema358;
         /**
          * Servers of the profile, each given by its ID or its slug. Replaces the current list: a server that is not listed is removed from the profile, together with its tool configuration for the profile. A value that matches no server is refused
          */
-        serverIds?: Schema358;
+        serverIds?: Schema360;
     };
     path: {
         profileId: string;
@@ -13125,7 +13137,7 @@ export type UpdateProfileServerToolsData = {
         /**
          * Tools of the server that the profile enables, promotes or renames
          */
-        tools: Array<Schema359>;
+        tools: Array<Schema361>;
     };
     path: {
         profileId: string;
@@ -13263,7 +13275,7 @@ export type CreateSandboxWriteFileData = {
         sandboxId: string;
     };
     query: {
-        path: Schema365;
+        path: Schema367;
     };
     url: '/sandboxes/{sandboxId}/write-file';
 };
@@ -13285,7 +13297,7 @@ export type CreateSandboxReadFileData = {
         sandboxId: string;
     };
     query: {
-        path: Schema365;
+        path: Schema367;
     };
     url: '/sandboxes/{sandboxId}/read-file';
 };
@@ -13394,7 +13406,7 @@ export type GetScimConfigTokenSecretData = {
         /**
          * ID of the SCIM token
          */
-        tokenId: Schema373;
+        tokenId: Schema375;
     };
     query?: never;
     url: '/scim-config/tokens/{tokenId}/secret';
@@ -13415,7 +13427,7 @@ export type DeleteScimConfigTokenData = {
         /**
          * ID of the SCIM token
          */
-        tokenId: Schema373;
+        tokenId: Schema375;
     };
     query?: never;
     url: '/scim-config/tokens/{tokenId}';
@@ -13442,7 +13454,7 @@ export type ListConnectedClientsData = {
         /**
          * User ID; defaults to the signed-in user and requires update permission for another user
          */
-        userId?: Schema374;
+        userId?: Schema376;
     };
     url: '/connected-clients';
 };
@@ -13462,7 +13474,7 @@ export type DeleteConnectedClientData = {
         /**
          * OAuth client ID of the connection
          */
-        clientId: Schema375;
+        clientId: Schema377;
     };
     query?: never;
     url: '/connected-clients/{clientId}';
@@ -13485,7 +13497,7 @@ export type PatchConnectedClientData = {
         /**
          * OAuth client ID of the connection
          */
-        clientId: Schema375;
+        clientId: Schema377;
     };
     query?: never;
     url: '/connected-clients/{clientId}';
@@ -13561,7 +13573,7 @@ export type GetArtifactData = {
         /**
          * Version the frame URL should show. Defaults to the current version
          */
-        version?: Schema389;
+        version?: Schema391;
     };
     url: '/artifacts/{artifactId}';
 };
@@ -13652,15 +13664,15 @@ export type ListArtifactSharesResponse = ListArtifactSharesResponses[keyof ListA
 export type UnshareArtifactData = {
     body?: never;
     path: {
-        artifactId: Schema398;
+        artifactId: Schema400;
         /**
          * 'users' to share with one user account, 'teams' to share with every member of a team
          */
-        memberType: Schema399;
+        memberType: Schema401;
         /**
          * ID of the user or of the team
          */
-        memberId: Schema400;
+        memberId: Schema402;
     };
     query?: never;
     url: '/artifacts/{artifactId}/shares/{memberType}/{memberId}';
@@ -13678,15 +13690,15 @@ export type UnshareArtifactResponse = UnshareArtifactResponses[keyof UnshareArti
 export type ShareArtifactData = {
     body?: never;
     path: {
-        artifactId: Schema398;
+        artifactId: Schema400;
         /**
          * 'users' to share with one user account, 'teams' to share with every member of a team
          */
-        memberType: Schema399;
+        memberType: Schema401;
         /**
          * ID of the user or of the team
          */
-        memberId: Schema400;
+        memberId: Schema402;
     };
     query?: never;
     url: '/artifacts/{artifactId}/shares/{memberType}/{memberId}';
@@ -13828,11 +13840,11 @@ export type ListSkillsData = {
         /**
          * Case-insensitive text matched against the name and the description of each skill
          */
-        query?: Schema443Writable;
+        query?: Schema445Writable;
         /**
          * Name of a collection: only the skills in it
          */
-        collection?: Schema445;
+        collection?: Schema447;
     };
     url: '/skills';
 };
@@ -13869,7 +13881,7 @@ export type ListAllSkillsData = {
         /**
          * Case-insensitive text matched against the name and the description of each skill
          */
-        query?: Schema443Writable;
+        query?: Schema445Writable;
     };
     url: '/all-skills';
 };
@@ -14018,15 +14030,15 @@ export type ListSkillSharesResponse = ListSkillSharesResponses[keyof ListSkillSh
 export type UnshareSkillData = {
     body?: never;
     path: {
-        skillId: Schema454;
+        skillId: Schema456;
         /**
          * 'users' for one user, 'teams' for team members, 'servers' for users with server access
          */
-        memberType: Schema455;
+        memberType: Schema457;
         /**
          * User, team or server ID
          */
-        memberId: Schema456;
+        memberId: Schema458;
     };
     query?: never;
     url: '/skills/{skillId}/shares/{memberType}/{memberId}';
@@ -14044,15 +14056,15 @@ export type UnshareSkillResponse = UnshareSkillResponses[keyof UnshareSkillRespo
 export type ShareSkillData = {
     body?: ShareRoleBody;
     path: {
-        skillId: Schema454;
+        skillId: Schema456;
         /**
          * 'users' for one user, 'teams' for team members, 'servers' for users with server access
          */
-        memberType: Schema455;
+        memberType: Schema457;
         /**
          * User, team or server ID
          */
-        memberId: Schema456;
+        memberId: Schema458;
     };
     query?: never;
     url: '/skills/{skillId}/shares/{memberType}/{memberId}';
@@ -14102,7 +14114,7 @@ export type CreateSkillCollectionResponse = CreateSkillCollectionResponses[keyof
 export type DeleteSkillCollectionData = {
     body?: never;
     path: {
-        collectionId: Schema463;
+        collectionId: Schema465;
     };
     query?: never;
     url: '/skill-collections/{collectionId}';
@@ -14122,7 +14134,7 @@ export type DeleteSkillCollectionResponse = DeleteSkillCollectionResponses[keyof
 export type GetSkillCollectionData = {
     body?: never;
     path: {
-        collectionId: Schema463;
+        collectionId: Schema465;
     };
     query?: never;
     url: '/skill-collections/{collectionId}';
@@ -14140,7 +14152,7 @@ export type GetSkillCollectionResponse = GetSkillCollectionResponses[keyof GetSk
 export type UpdateSkillCollectionData = {
     body?: UpdateSkillCollectionBody;
     path: {
-        collectionId: Schema463;
+        collectionId: Schema465;
     };
     query?: never;
     url: '/skill-collections/{collectionId}';
@@ -14158,7 +14170,7 @@ export type UpdateSkillCollectionResponse = UpdateSkillCollectionResponses[keyof
 export type ListSkillCollectionSharesData = {
     body?: never;
     path: {
-        collectionId: Schema463;
+        collectionId: Schema465;
     };
     query?: never;
     url: '/skill-collections/{collectionId}/shares';
@@ -14176,15 +14188,15 @@ export type ListSkillCollectionSharesResponse = ListSkillCollectionSharesRespons
 export type UnshareSkillCollectionData = {
     body?: never;
     path: {
-        collectionId: Schema467;
+        collectionId: Schema469;
         /**
          * 'users' to share with one user account, 'teams' to share with every member of a team
          */
-        memberType: Schema468;
+        memberType: Schema470;
         /**
          * ID of the user or of the team
          */
-        memberId: Schema469;
+        memberId: Schema471;
     };
     query?: never;
     url: '/skill-collections/{collectionId}/shares/{memberType}/{memberId}';
@@ -14202,15 +14214,15 @@ export type UnshareSkillCollectionResponse = UnshareSkillCollectionResponses[key
 export type ShareSkillCollectionData = {
     body?: ShareRoleBody;
     path: {
-        collectionId: Schema467;
+        collectionId: Schema469;
         /**
          * 'users' to share with one user account, 'teams' to share with every member of a team
          */
-        memberType: Schema468;
+        memberType: Schema470;
         /**
          * ID of the user or of the team
          */
-        memberId: Schema469;
+        memberId: Schema471;
     };
     query?: never;
     url: '/skill-collections/{collectionId}/shares/{memberType}/{memberId}';
@@ -14244,7 +14256,7 @@ export type ListServerSkillsResponse2 = ListServerSkillsResponses[keyof ListServ
 export type ListMcpServerSkillsData = {
     body?: never;
     path: {
-        serverSlug: Schema470;
+        serverSlug: Schema472;
     };
     query?: never;
     url: '/mcp-servers/{serverSlug}/skills';
@@ -14262,7 +14274,7 @@ export type ListMcpServerSkillsResponse2 = ListMcpServerSkillsResponses[keyof Li
 export type GetMcpServerSkillFileData = {
     body?: never;
     path: {
-        serverSlug: Schema470;
+        serverSlug: Schema472;
     };
     query: {
         /**
@@ -14380,7 +14392,7 @@ export type CheckEmailDomainData = {
         /**
          * ID of the email domain
          */
-        emailDomainId: Schema472;
+        emailDomainId: Schema474;
     };
     query?: never;
     url: '/email-domains/{emailDomainId}/check';
@@ -14401,7 +14413,7 @@ export type DeleteEmailDomainData = {
         /**
          * ID of the email domain
          */
-        emailDomainId: Schema472;
+        emailDomainId: Schema474;
     };
     query?: never;
     url: '/email-domains/{emailDomainId}';

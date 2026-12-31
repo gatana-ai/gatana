@@ -35,9 +35,9 @@ class ServerRunningStatusResponse:
         is_stabilizing = self.is_stabilizing
 
         pods = []
-        for componentsschemas_schema844_item_data in self.pods:
-            componentsschemas_schema844_item = componentsschemas_schema844_item_data.to_dict()
-            pods.append(componentsschemas_schema844_item)
+        for componentsschemas_schema846_item_data in self.pods:
+            componentsschemas_schema846_item = componentsschemas_schema846_item_data.to_dict()
+            pods.append(componentsschemas_schema846_item)
 
         field_dict: dict[str, Any] = {}
 
@@ -65,10 +65,10 @@ class ServerRunningStatusResponse:
 
         pods = []
         _pods = d.pop("pods")
-        for componentsschemas_schema844_item_data in _pods:
-            componentsschemas_schema844_item = ServerPodStatus.from_dict(componentsschemas_schema844_item_data)
+        for componentsschemas_schema846_item_data in _pods:
+            componentsschemas_schema846_item = ServerPodStatus.from_dict(componentsschemas_schema846_item_data)
 
-            pods.append(componentsschemas_schema844_item)
+            pods.append(componentsschemas_schema846_item)
 
         server_running_status_response = cls(
             is_deployed=is_deployed,

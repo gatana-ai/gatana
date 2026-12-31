@@ -23,9 +23,9 @@ class ListEmailDomainsResponse:
 
     def to_dict(self) -> dict[str, Any]:
         email_domains = []
-        for componentsschemas_schema1547_item_data in self.email_domains:
-            componentsschemas_schema1547_item = componentsschemas_schema1547_item_data.to_dict()
-            email_domains.append(componentsschemas_schema1547_item)
+        for componentsschemas_schema1549_item_data in self.email_domains:
+            componentsschemas_schema1549_item = componentsschemas_schema1549_item_data.to_dict()
+            email_domains.append(componentsschemas_schema1549_item)
 
         field_dict: dict[str, Any] = {}
 
@@ -44,10 +44,10 @@ class ListEmailDomainsResponse:
         d = dict(src_dict)
         email_domains = []
         _email_domains = d.pop("emailDomains")
-        for componentsschemas_schema1547_item_data in _email_domains:
-            componentsschemas_schema1547_item = EmailDomainResponse.from_dict(componentsschemas_schema1547_item_data)
+        for componentsschemas_schema1549_item_data in _email_domains:
+            componentsschemas_schema1549_item = EmailDomainResponse.from_dict(componentsschemas_schema1549_item_data)
 
-            email_domains.append(componentsschemas_schema1547_item)
+            email_domains.append(componentsschemas_schema1549_item)
 
         list_email_domains_response = cls(
             email_domains=email_domains,

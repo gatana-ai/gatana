@@ -5,7 +5,7 @@ from typing import Any, TypeVar
 
 from attrs import define as _attrs_define
 
-from ..models.schema_1158 import Schema1158
+from ..models.schema_1160 import Schema1160
 
 T = TypeVar("T", bound="TeamMember")
 
@@ -16,14 +16,14 @@ class TeamMember:
     Attributes:
         team_id (str): ID of the team
         user_id (str): ID of the member user
-        role (Schema1158):
+        role (Schema1160):
         created_at (str): Time when the membership was created
         updated_at (str): Time when the membership was last updated
     """
 
     team_id: str
     user_id: str
-    role: Schema1158
+    role: Schema1160
     created_at: str
     updated_at: str
 
@@ -59,7 +59,7 @@ class TeamMember:
 
         user_id = d.pop("userId")
 
-        role = Schema1158(d.pop("role"))
+        role = Schema1160(d.pop("role"))
 
         created_at = d.pop("createdAt")
 

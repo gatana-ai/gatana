@@ -6,10 +6,10 @@ from typing import TYPE_CHECKING, Any, TypeVar, cast
 from attrs import define as _attrs_define
 
 if TYPE_CHECKING:
-    from ..models.schema_1075 import Schema1075
-    from ..models.schema_1080 import Schema1080
-    from ..models.schema_1081 import Schema1081
-    from ..models.schema_1087 import Schema1087
+    from ..models.schema_1077 import Schema1077
+    from ..models.schema_1082 import Schema1082
+    from ..models.schema_1083 import Schema1083
+    from ..models.schema_1089 import Schema1089
 
 
 T = TypeVar("T", bound="DeploymentMetricsResponse")
@@ -19,20 +19,20 @@ T = TypeVar("T", bound="DeploymentMetricsResponse")
 class DeploymentMetricsResponse:
     """
     Attributes:
-        cpu (Schema1075):
-        memory (Schema1080):
-        resource_limits (Schema1081):
-        storage (None | Schema1087): Usage of the server's persistent volume, or null when it keeps no state or reports
+        cpu (Schema1077):
+        memory (Schema1082):
+        resource_limits (Schema1083):
+        storage (None | Schema1089): Usage of the server's persistent volume, or null when it keeps no state or reports
             no usage
     """
 
-    cpu: Schema1075
-    memory: Schema1080
-    resource_limits: Schema1081
-    storage: None | Schema1087
+    cpu: Schema1077
+    memory: Schema1082
+    resource_limits: Schema1083
+    storage: None | Schema1089
 
     def to_dict(self) -> dict[str, Any]:
-        from ..models.schema_1087 import Schema1087
+        from ..models.schema_1089 import Schema1089
 
         cpu = self.cpu.to_dict()
 
@@ -41,7 +41,7 @@ class DeploymentMetricsResponse:
         resource_limits = self.resource_limits.to_dict()
 
         storage: dict[str, Any] | None
-        if isinstance(self.storage, Schema1087):
+        if isinstance(self.storage, Schema1089):
             storage = self.storage.to_dict()
         else:
             storage = self.storage
@@ -61,30 +61,30 @@ class DeploymentMetricsResponse:
 
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
-        from ..models.schema_1075 import Schema1075
-        from ..models.schema_1080 import Schema1080
-        from ..models.schema_1081 import Schema1081
-        from ..models.schema_1087 import Schema1087
+        from ..models.schema_1077 import Schema1077
+        from ..models.schema_1082 import Schema1082
+        from ..models.schema_1083 import Schema1083
+        from ..models.schema_1089 import Schema1089
 
         d = dict(src_dict)
-        cpu = Schema1075.from_dict(d.pop("cpu"))
+        cpu = Schema1077.from_dict(d.pop("cpu"))
 
-        memory = Schema1080.from_dict(d.pop("memory"))
+        memory = Schema1082.from_dict(d.pop("memory"))
 
-        resource_limits = Schema1081.from_dict(d.pop("resourceLimits"))
+        resource_limits = Schema1083.from_dict(d.pop("resourceLimits"))
 
-        def _parse_storage(data: object) -> None | Schema1087:
+        def _parse_storage(data: object) -> None | Schema1089:
             if data is None:
                 return data
             try:
                 if not isinstance(data, dict):
                     raise TypeError()
-                componentsschemas_schema1086_type_0 = Schema1087.from_dict(data)
+                componentsschemas_schema1088_type_0 = Schema1089.from_dict(data)
 
-                return componentsschemas_schema1086_type_0
+                return componentsschemas_schema1088_type_0
             except (TypeError, ValueError, AttributeError, KeyError):
                 pass
-            return cast(None | Schema1087, data)
+            return cast(None | Schema1089, data)
 
         storage = _parse_storage(d.pop("storage"))
 

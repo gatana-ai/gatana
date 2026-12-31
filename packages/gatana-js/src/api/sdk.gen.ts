@@ -832,7 +832,7 @@ export const getDeploymentsStatus = <ThrowOnError extends boolean = true>(option
 });
 
 /**
- * Get pod container logs with update permission on the server or read permission on the sandbox, with streaming available when the Accept header is text/event-stream
+ * Get the container logs of a pod that belongs to the given server or sandbox. Provide either serverSlug, which requires update permission on the server, or sandboxId, which requires read permission on the sandbox; the response is a stream when the Accept header is text/event-stream
  */
 export const listDeploymentsLogs = <ThrowOnError extends boolean = true>(options: Options<ListDeploymentsLogsData, ThrowOnError>) => (options.client ?? client).get<ListDeploymentsLogsResponses, unknown, ThrowOnError>({
     security: [{ scheme: 'bearer', type: 'http' }, { scheme: 'bearer', type: 'http' }],

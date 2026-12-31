@@ -12,34 +12,34 @@ T = TypeVar("T", bound="Schema1320")
 class Schema1320:
     """
     Attributes:
-        id (str): Unique ID of the user
-        email (str): Email address of the user
-        name (str): Display name of the user
-        added_at (str): Time when the maintainer was added
+        id (str): ID of the assigned team
+        name (str): Name of the assigned team
+        assigned_at (str): Time when the profile was assigned
+        is_locked_by_org_owner (bool): Whether an organization owner locked the assignment
     """
 
     id: str
-    email: str
     name: str
-    added_at: str
+    assigned_at: str
+    is_locked_by_org_owner: bool
 
     def to_dict(self) -> dict[str, Any]:
         id = self.id
 
-        email = self.email
-
         name = self.name
 
-        added_at = self.added_at
+        assigned_at = self.assigned_at
+
+        is_locked_by_org_owner = self.is_locked_by_org_owner
 
         field_dict: dict[str, Any] = {}
 
         field_dict.update(
             {
                 "id": id,
-                "email": email,
                 "name": name,
-                "addedAt": added_at,
+                "assignedAt": assigned_at,
+                "isLockedByOrgOwner": is_locked_by_org_owner,
             }
         )
 
@@ -50,17 +50,17 @@ class Schema1320:
         d = dict(src_dict)
         id = d.pop("id")
 
-        email = d.pop("email")
-
         name = d.pop("name")
 
-        added_at = d.pop("addedAt")
+        assigned_at = d.pop("assignedAt")
+
+        is_locked_by_org_owner = d.pop("isLockedByOrgOwner")
 
         schema_1320 = cls(
             id=id,
-            email=email,
             name=name,
-            added_at=added_at,
+            assigned_at=assigned_at,
+            is_locked_by_org_owner=is_locked_by_org_owner,
         )
 
         return schema_1320

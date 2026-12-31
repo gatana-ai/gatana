@@ -6,8 +6,8 @@ from typing import TYPE_CHECKING, Any, TypeVar
 from attrs import define as _attrs_define
 
 if TYPE_CHECKING:
-    from ..models.schema_1313 import Schema1313
-    from ..models.schema_1318 import Schema1318
+    from ..models.schema_1315 import Schema1315
+    from ..models.schema_1320 import Schema1320
 
 
 T = TypeVar("T", bound="ProfileAssignmentsResponse")
@@ -17,23 +17,23 @@ T = TypeVar("T", bound="ProfileAssignmentsResponse")
 class ProfileAssignmentsResponse:
     """
     Attributes:
-        accounts (list[Schema1313]): Users directly assigned to the profile
-        teams (list[Schema1318]): Teams assigned to the profile
+        accounts (list[Schema1315]): Users directly assigned to the profile
+        teams (list[Schema1320]): Teams assigned to the profile
     """
 
-    accounts: list[Schema1313]
-    teams: list[Schema1318]
+    accounts: list[Schema1315]
+    teams: list[Schema1320]
 
     def to_dict(self) -> dict[str, Any]:
         accounts = []
-        for componentsschemas_schema1312_item_data in self.accounts:
-            componentsschemas_schema1312_item = componentsschemas_schema1312_item_data.to_dict()
-            accounts.append(componentsschemas_schema1312_item)
+        for componentsschemas_schema1314_item_data in self.accounts:
+            componentsschemas_schema1314_item = componentsschemas_schema1314_item_data.to_dict()
+            accounts.append(componentsschemas_schema1314_item)
 
         teams = []
-        for componentsschemas_schema1317_item_data in self.teams:
-            componentsschemas_schema1317_item = componentsschemas_schema1317_item_data.to_dict()
-            teams.append(componentsschemas_schema1317_item)
+        for componentsschemas_schema1319_item_data in self.teams:
+            componentsschemas_schema1319_item = componentsschemas_schema1319_item_data.to_dict()
+            teams.append(componentsschemas_schema1319_item)
 
         field_dict: dict[str, Any] = {}
 
@@ -48,23 +48,23 @@ class ProfileAssignmentsResponse:
 
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
-        from ..models.schema_1313 import Schema1313
-        from ..models.schema_1318 import Schema1318
+        from ..models.schema_1315 import Schema1315
+        from ..models.schema_1320 import Schema1320
 
         d = dict(src_dict)
         accounts = []
         _accounts = d.pop("accounts")
-        for componentsschemas_schema1312_item_data in _accounts:
-            componentsschemas_schema1312_item = Schema1313.from_dict(componentsschemas_schema1312_item_data)
+        for componentsschemas_schema1314_item_data in _accounts:
+            componentsschemas_schema1314_item = Schema1315.from_dict(componentsschemas_schema1314_item_data)
 
-            accounts.append(componentsschemas_schema1312_item)
+            accounts.append(componentsschemas_schema1314_item)
 
         teams = []
         _teams = d.pop("teams")
-        for componentsschemas_schema1317_item_data in _teams:
-            componentsschemas_schema1317_item = Schema1318.from_dict(componentsschemas_schema1317_item_data)
+        for componentsschemas_schema1319_item_data in _teams:
+            componentsschemas_schema1319_item = Schema1320.from_dict(componentsschemas_schema1319_item_data)
 
-            teams.append(componentsschemas_schema1317_item)
+            teams.append(componentsschemas_schema1319_item)
 
         profile_assignments_response = cls(
             accounts=accounts,

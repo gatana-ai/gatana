@@ -5,8 +5,8 @@ from typing import Any, TypeVar
 
 from attrs import define as _attrs_define
 
-from ..models.schema_488 import Schema488
-from ..models.schema_489 import Schema489
+from ..models.schema_490 import Schema490
+from ..models.schema_491 import Schema491
 from ..types import UNSET, Unset
 
 T = TypeVar("T", bound="Schema495")
@@ -16,13 +16,13 @@ T = TypeVar("T", bound="Schema495")
 class Schema495:
     """
     Attributes:
-        status (Schema488): The organization can use an `available` feature. The plan excludes an `upgrade` feature. An
+        status (Schema490): The organization can use an `available` feature. The plan excludes an `upgrade` feature. An
             `unavailable` feature has a missing requirement or a switch that is off
-        reason (Schema489 | Unset): The missing installation requirement or the switch that is off
+        reason (Schema491 | Unset): The missing installation requirement or the switch that is off
     """
 
-    status: Schema488
-    reason: Schema489 | Unset = UNSET
+    status: Schema490
+    reason: Schema491 | Unset = UNSET
 
     def to_dict(self) -> dict[str, Any]:
         status = self.status.value
@@ -46,14 +46,14 @@ class Schema495:
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
         d = dict(src_dict)
-        status = Schema488(d.pop("status"))
+        status = Schema490(d.pop("status"))
 
         _reason = d.pop("reason", UNSET)
-        reason: Schema489 | Unset
+        reason: Schema491 | Unset
         if isinstance(_reason, Unset):
             reason = UNSET
         else:
-            reason = Schema489(_reason)
+            reason = Schema491(_reason)
 
         schema_495 = cls(
             status=status,

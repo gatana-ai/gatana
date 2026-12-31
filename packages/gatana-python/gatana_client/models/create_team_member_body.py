@@ -6,7 +6,7 @@ from typing import Any, TypeVar
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
 
-from ..models.schema_277 import Schema277
+from ..models.schema_279 import Schema279
 
 T = TypeVar("T", bound="CreateTeamMemberBody")
 
@@ -16,11 +16,11 @@ class CreateTeamMemberBody:
     """
     Attributes:
         user_id (str): ID of the user to add
-        role (Schema277):
+        role (Schema279):
     """
 
     user_id: str
-    role: Schema277
+    role: Schema279
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
@@ -44,7 +44,7 @@ class CreateTeamMemberBody:
         d = dict(src_dict)
         user_id = d.pop("userId")
 
-        role = Schema277(d.pop("role"))
+        role = Schema279(d.pop("role"))
 
         create_team_member_body = cls(
             user_id=user_id,

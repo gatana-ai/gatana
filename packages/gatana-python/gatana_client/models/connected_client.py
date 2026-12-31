@@ -5,7 +5,7 @@ from typing import Any, TypeVar, cast
 
 from attrs import define as _attrs_define
 
-from ..models.schema_1369 import Schema1369
+from ..models.schema_1371 import Schema1371
 
 T = TypeVar("T", bound="ConnectedClient")
 
@@ -19,7 +19,7 @@ class ConnectedClient:
         label (str): Name the user gave the connection; empty when unnamed
         client_info_name (str): Name the client reported over MCP; empty when it never reported one
         client_info_version (str): Version the client reported over MCP; empty when unknown
-        kind (Schema1369): How the client describes itself, external for a client of the organization's identity
+        kind (Schema1371): How the client describes itself, external for a client of the organization's identity
             provider, or slack for Slackbot
         is_active (bool): Whether the connection can still be used: it holds a renewable refresh token, it sent an
             identity assertion recently, or for an external client, it made a request recently
@@ -38,7 +38,7 @@ class ConnectedClient:
     label: str
     client_info_name: str
     client_info_version: str
-    kind: Schema1369
+    kind: Schema1371
     is_active: bool
     profile_ids: list[str]
     first_seen_at: None | str
@@ -113,7 +113,7 @@ class ConnectedClient:
 
         client_info_version = d.pop("clientInfoVersion")
 
-        kind = Schema1369(d.pop("kind"))
+        kind = Schema1371(d.pop("kind"))
 
         is_active = d.pop("isActive")
 

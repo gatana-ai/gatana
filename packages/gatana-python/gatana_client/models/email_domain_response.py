@@ -6,7 +6,7 @@ from typing import TYPE_CHECKING, Any, TypeVar, cast
 from attrs import define as _attrs_define
 
 if TYPE_CHECKING:
-    from ..models.schema_1550 import Schema1550
+    from ..models.schema_1552 import Schema1552
 
 
 T = TypeVar("T", bound="EmailDomainResponse")
@@ -18,14 +18,14 @@ class EmailDomainResponse:
     Attributes:
         id (str): ID of the email domain
         domain (str): Lowercase domain name in ASCII format
-        record (Schema1550): DNS record for domain verification
+        record (Schema1552): DNS record for domain verification
         verified_at (None | str): When Gatana verified the domain, or null if it is not verified
         created_at (str): When the domain was added
     """
 
     id: str
     domain: str
-    record: Schema1550
+    record: Schema1552
     verified_at: None | str
     created_at: str
 
@@ -57,14 +57,14 @@ class EmailDomainResponse:
 
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
-        from ..models.schema_1550 import Schema1550
+        from ..models.schema_1552 import Schema1552
 
         d = dict(src_dict)
         id = d.pop("id")
 
         domain = d.pop("domain")
 
-        record = Schema1550.from_dict(d.pop("record"))
+        record = Schema1552.from_dict(d.pop("record"))
 
         def _parse_verified_at(data: object) -> None | str:
             if data is None:

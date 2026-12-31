@@ -6,7 +6,7 @@ from typing import TYPE_CHECKING, Any, TypeVar
 from attrs import define as _attrs_define
 
 if TYPE_CHECKING:
-    from ..models.schema_1273 import Schema1273
+    from ..models.schema_1275 import Schema1275
 
 
 T = TypeVar("T", bound="CreateSiemDestinationResponse")
@@ -16,11 +16,11 @@ T = TypeVar("T", bound="CreateSiemDestinationResponse")
 class CreateSiemDestinationResponse:
     """
     Attributes:
-        destination (Schema1273):
+        destination (Schema1275):
         signing_secret (str): Secret used to compute the HMAC signature of delivered batches
     """
 
-    destination: Schema1273
+    destination: Schema1275
     signing_secret: str
 
     def to_dict(self) -> dict[str, Any]:
@@ -41,10 +41,10 @@ class CreateSiemDestinationResponse:
 
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
-        from ..models.schema_1273 import Schema1273
+        from ..models.schema_1275 import Schema1275
 
         d = dict(src_dict)
-        destination = Schema1273.from_dict(d.pop("destination"))
+        destination = Schema1275.from_dict(d.pop("destination"))
 
         signing_secret = d.pop("signingSecret")
 

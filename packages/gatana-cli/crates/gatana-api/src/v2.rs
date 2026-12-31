@@ -3910,6 +3910,25 @@ pub mod query {
             call
         }
     }
+    /// Optional query parameters of `listCredentialAuditLogsV2`.
+    #[derive(Debug, Clone, Default)]
+    pub struct ListCredentialAuditLogsV2 {
+        /// `page`. Page number (starts at 1)
+        pub page: Option<String>,
+        /// `limit`. Items per page (default 20, maximum 100)
+        pub limit: Option<String>,
+    }
+    impl ListCredentialAuditLogsV2 {
+        pub fn apply<'c, T>(&self, mut call: crate::Call<'c, T>) -> crate::Call<'c, T> {
+            if let Some(value) = &self.page {
+                call = call.query("page", value);
+            }
+            if let Some(value) = &self.limit {
+                call = call.query("limit", value);
+            }
+            call
+        }
+    }
 }
 use types::*;
 /// The operations of this API.
@@ -4012,10 +4031,12 @@ impl<'a> Api<'a> {
     pub fn list_credential_audit_logs_v2(
         &self,
         credential_id: &str,
+        query: &query::ListCredentialAuditLogsV2,
     ) -> crate::Call<'a, PaginatedCredentialAuditLog> {
         let credential_id = crate::encode_path_segment(credential_id);
         let path = format!("{}/credentials/{}/audit-logs", BASE_PATH, credential_id);
         let call = crate::Call::new(self.client, ::reqwest::Method::GET, path);
+        let call = query.apply(call);
         call
     }
     /** `GET /credentials/{credentialId}/audit-logs/{auditLogId}`

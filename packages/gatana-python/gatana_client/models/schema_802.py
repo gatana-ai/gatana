@@ -1,60 +1,11 @@
-from __future__ import annotations
-
-from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar
-
-from attrs import define as _attrs_define
-from attrs import field as _attrs_field
-
-if TYPE_CHECKING:
-    from ..models.schema_804 import Schema804
+from enum import Enum
 
 
-T = TypeVar("T", bound="Schema802")
+class Schema802(str, Enum):
+    AUDIT = "audit"
+    BLOCK = "block"
+    OFF = "off"
+    REDACT = "redact"
 
-
-@_attrs_define
-class Schema802:
-    """The value and source of each option"""
-
-    additional_properties: dict[str, Schema804] = _attrs_field(init=False, factory=dict)
-
-    def to_dict(self) -> dict[str, Any]:
-
-        field_dict: dict[str, Any] = {}
-        for prop_name, prop in self.additional_properties.items():
-            field_dict[prop_name] = prop.to_dict()
-
-        return field_dict
-
-    @classmethod
-    def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
-        from ..models.schema_804 import Schema804
-
-        d = dict(src_dict)
-        schema_802 = cls()
-
-        additional_properties = {}
-        for prop_name, prop_dict in d.items():
-            additional_property = Schema804.from_dict(prop_dict)
-
-            additional_properties[prop_name] = additional_property
-
-        schema_802.additional_properties = additional_properties
-        return schema_802
-
-    @property
-    def additional_keys(self) -> list[str]:
-        return list(self.additional_properties.keys())
-
-    def __getitem__(self, key: str) -> Schema804:
-        return self.additional_properties[key]
-
-    def __setitem__(self, key: str, value: Schema804) -> None:
-        self.additional_properties[key] = value
-
-    def __delitem__(self, key: str) -> None:
-        del self.additional_properties[key]
-
-    def __contains__(self, key: str) -> bool:
-        return key in self.additional_properties
+    def __str__(self) -> str:
+        return str(self.value)

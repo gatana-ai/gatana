@@ -1,9 +1,11 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import Any, TypeVar, cast
+from typing import Any, TypeVar
 
 from attrs import define as _attrs_define
+
+from ..models.schema_1503 import Schema1503
 
 T = TypeVar("T", bound="Schema1531")
 
@@ -12,25 +14,49 @@ T = TypeVar("T", bound="Schema1531")
 class Schema1531:
     """
     Attributes:
-        message (str):
-        authorize_url (None | str): Link that stores the credential. null when the caller cannot set it
+        path (str): File path in the skill folder, as written in the URI
+        size_bytes (float):
+        digest (str): SHA-256 digest of the file, as "sha256:<hex>"
+        mime_type (str): MIME type from the server, or from the file extension if absent
+        encoding (Schema1503): base64 when the bytes are not valid UTF-8
+        content (str):
+        uri (str): URI of the file as the server publishes it
     """
 
-    message: str
-    authorize_url: None | str
+    path: str
+    size_bytes: float
+    digest: str
+    mime_type: str
+    encoding: Schema1503
+    content: str
+    uri: str
 
     def to_dict(self) -> dict[str, Any]:
-        message = self.message
+        path = self.path
 
-        authorize_url: None | str
-        authorize_url = self.authorize_url
+        size_bytes = self.size_bytes
+
+        digest = self.digest
+
+        mime_type = self.mime_type
+
+        encoding = self.encoding.value
+
+        content = self.content
+
+        uri = self.uri
 
         field_dict: dict[str, Any] = {}
 
         field_dict.update(
             {
-                "message": message,
-                "authorizeUrl": authorize_url,
+                "path": path,
+                "sizeBytes": size_bytes,
+                "digest": digest,
+                "mimeType": mime_type,
+                "encoding": encoding,
+                "content": content,
+                "uri": uri,
             }
         )
 
@@ -39,18 +65,28 @@ class Schema1531:
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
         d = dict(src_dict)
-        message = d.pop("message")
+        path = d.pop("path")
 
-        def _parse_authorize_url(data: object) -> None | str:
-            if data is None:
-                return data
-            return cast(None | str, data)
+        size_bytes = d.pop("sizeBytes")
 
-        authorize_url = _parse_authorize_url(d.pop("authorizeUrl"))
+        digest = d.pop("digest")
+
+        mime_type = d.pop("mimeType")
+
+        encoding = Schema1503(d.pop("encoding"))
+
+        content = d.pop("content")
+
+        uri = d.pop("uri")
 
         schema_1531 = cls(
-            message=message,
-            authorize_url=authorize_url,
+            path=path,
+            size_bytes=size_bytes,
+            digest=digest,
+            mime_type=mime_type,
+            encoding=encoding,
+            content=content,
+            uri=uri,
         )
 
         return schema_1531

@@ -6,20 +6,26 @@ import httpx
 from ... import errors
 from ...client import AuthenticatedClient, Client
 from ...models.list_deployments_logs_response_200 import ListDeploymentsLogsResponse200
-from ...models.schema_267 import Schema267
+from ...models.schema_269 import Schema269
 from ...types import UNSET, Response, Unset
 
 
 def _get_kwargs(
     *,
     pod_name: str,
+    server_slug: str | Unset = UNSET,
+    sandbox_id: str | Unset = UNSET,
     container_name: str | Unset = UNSET,
-    previous: Schema267 | Unset = UNSET,
+    previous: Schema269 | Unset = UNSET,
 ) -> dict[str, Any]:
 
     params: dict[str, Any] = {}
 
     params["podName"] = pod_name
+
+    params["serverSlug"] = server_slug
+
+    params["sandboxId"] = sandbox_id
 
     params["containerName"] = container_name
 
@@ -69,16 +75,21 @@ def sync_detailed(
     *,
     client: AuthenticatedClient | Client,
     pod_name: str,
+    server_slug: str | Unset = UNSET,
+    sandbox_id: str | Unset = UNSET,
     container_name: str | Unset = UNSET,
-    previous: Schema267 | Unset = UNSET,
+    previous: Schema269 | Unset = UNSET,
 ) -> Response[ListDeploymentsLogsResponse200]:
-    """Get pod container logs with update permission on the server or read permission on the sandbox, with
-    streaming available when the Accept header is text/event-stream
+    """Get the container logs of a pod that belongs to the given server or sandbox. Provide either
+    serverSlug, which requires update permission on the server, or sandboxId, which requires read
+    permission on the sandbox; the response is a stream when the Accept header is text/event-stream
 
     Args:
         pod_name (str): Name of the pod
+        server_slug (str | Unset):
+        sandbox_id (str | Unset):
         container_name (str | Unset):
-        previous (Schema267 | Unset):
+        previous (Schema269 | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -90,6 +101,8 @@ def sync_detailed(
 
     kwargs = _get_kwargs(
         pod_name=pod_name,
+        server_slug=server_slug,
+        sandbox_id=sandbox_id,
         container_name=container_name,
         previous=previous,
     )
@@ -105,16 +118,21 @@ def sync(
     *,
     client: AuthenticatedClient | Client,
     pod_name: str,
+    server_slug: str | Unset = UNSET,
+    sandbox_id: str | Unset = UNSET,
     container_name: str | Unset = UNSET,
-    previous: Schema267 | Unset = UNSET,
+    previous: Schema269 | Unset = UNSET,
 ) -> ListDeploymentsLogsResponse200 | None:
-    """Get pod container logs with update permission on the server or read permission on the sandbox, with
-    streaming available when the Accept header is text/event-stream
+    """Get the container logs of a pod that belongs to the given server or sandbox. Provide either
+    serverSlug, which requires update permission on the server, or sandboxId, which requires read
+    permission on the sandbox; the response is a stream when the Accept header is text/event-stream
 
     Args:
         pod_name (str): Name of the pod
+        server_slug (str | Unset):
+        sandbox_id (str | Unset):
         container_name (str | Unset):
-        previous (Schema267 | Unset):
+        previous (Schema269 | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -127,6 +145,8 @@ def sync(
     return sync_detailed(
         client=client,
         pod_name=pod_name,
+        server_slug=server_slug,
+        sandbox_id=sandbox_id,
         container_name=container_name,
         previous=previous,
     ).parsed
@@ -136,16 +156,21 @@ async def asyncio_detailed(
     *,
     client: AuthenticatedClient | Client,
     pod_name: str,
+    server_slug: str | Unset = UNSET,
+    sandbox_id: str | Unset = UNSET,
     container_name: str | Unset = UNSET,
-    previous: Schema267 | Unset = UNSET,
+    previous: Schema269 | Unset = UNSET,
 ) -> Response[ListDeploymentsLogsResponse200]:
-    """Get pod container logs with update permission on the server or read permission on the sandbox, with
-    streaming available when the Accept header is text/event-stream
+    """Get the container logs of a pod that belongs to the given server or sandbox. Provide either
+    serverSlug, which requires update permission on the server, or sandboxId, which requires read
+    permission on the sandbox; the response is a stream when the Accept header is text/event-stream
 
     Args:
         pod_name (str): Name of the pod
+        server_slug (str | Unset):
+        sandbox_id (str | Unset):
         container_name (str | Unset):
-        previous (Schema267 | Unset):
+        previous (Schema269 | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -157,6 +182,8 @@ async def asyncio_detailed(
 
     kwargs = _get_kwargs(
         pod_name=pod_name,
+        server_slug=server_slug,
+        sandbox_id=sandbox_id,
         container_name=container_name,
         previous=previous,
     )
@@ -170,16 +197,21 @@ async def asyncio(
     *,
     client: AuthenticatedClient | Client,
     pod_name: str,
+    server_slug: str | Unset = UNSET,
+    sandbox_id: str | Unset = UNSET,
     container_name: str | Unset = UNSET,
-    previous: Schema267 | Unset = UNSET,
+    previous: Schema269 | Unset = UNSET,
 ) -> ListDeploymentsLogsResponse200 | None:
-    """Get pod container logs with update permission on the server or read permission on the sandbox, with
-    streaming available when the Accept header is text/event-stream
+    """Get the container logs of a pod that belongs to the given server or sandbox. Provide either
+    serverSlug, which requires update permission on the server, or sandboxId, which requires read
+    permission on the sandbox; the response is a stream when the Accept header is text/event-stream
 
     Args:
         pod_name (str): Name of the pod
+        server_slug (str | Unset):
+        sandbox_id (str | Unset):
         container_name (str | Unset):
-        previous (Schema267 | Unset):
+        previous (Schema269 | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -193,6 +225,8 @@ async def asyncio(
         await asyncio_detailed(
             client=client,
             pod_name=pod_name,
+            server_slug=server_slug,
+            sandbox_id=sandbox_id,
             container_name=container_name,
             previous=previous,
         )

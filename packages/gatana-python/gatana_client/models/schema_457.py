@@ -2,8 +2,9 @@ from enum import Enum
 
 
 class Schema457(str, Enum):
-    MAINTAIN = "maintain"
-    READ = "read"
+    SERVERS = "servers"
+    TEAMS = "teams"
+    USERS = "users"
 
     def __str__(self) -> str:
         return str(self.value)

@@ -6,7 +6,7 @@ import httpx
 
 from ... import errors
 from ...client import AuthenticatedClient, Client
-from ...models.schema_616 import Schema616
+from ...models.schema_618 import Schema618
 from ...types import Response
 
 
@@ -26,9 +26,9 @@ def _get_kwargs(
     return _kwargs
 
 
-def _parse_response(*, client: AuthenticatedClient | Client, response: httpx.Response) -> Schema616 | None:
+def _parse_response(*, client: AuthenticatedClient | Client, response: httpx.Response) -> Schema618 | None:
     if response.status_code == 200:
-        response_200 = Schema616.from_dict(response.json())
+        response_200 = Schema618.from_dict(response.json())
 
         return response_200
 
@@ -38,7 +38,7 @@ def _parse_response(*, client: AuthenticatedClient | Client, response: httpx.Res
         return None
 
 
-def _build_response(*, client: AuthenticatedClient | Client, response: httpx.Response) -> Response[Schema616]:
+def _build_response(*, client: AuthenticatedClient | Client, response: httpx.Response) -> Response[Schema618]:
     return Response(
         status_code=HTTPStatus(response.status_code),
         content=response.content,
@@ -52,7 +52,7 @@ def sync_detailed(
     pat_id: str,
     *,
     client: AuthenticatedClient | Client,
-) -> Response[Schema616]:
+) -> Response[Schema618]:
     """Reveal the API key of a personal access token of a service account you may update, from a browser
     session or a token
 
@@ -65,7 +65,7 @@ def sync_detailed(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[Schema616]
+        Response[Schema618]
     """
 
     kwargs = _get_kwargs(
@@ -85,7 +85,7 @@ def sync(
     pat_id: str,
     *,
     client: AuthenticatedClient | Client,
-) -> Schema616 | None:
+) -> Schema618 | None:
     """Reveal the API key of a personal access token of a service account you may update, from a browser
     session or a token
 
@@ -98,7 +98,7 @@ def sync(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Schema616
+        Schema618
     """
 
     return sync_detailed(
@@ -113,7 +113,7 @@ async def asyncio_detailed(
     pat_id: str,
     *,
     client: AuthenticatedClient | Client,
-) -> Response[Schema616]:
+) -> Response[Schema618]:
     """Reveal the API key of a personal access token of a service account you may update, from a browser
     session or a token
 
@@ -126,7 +126,7 @@ async def asyncio_detailed(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[Schema616]
+        Response[Schema618]
     """
 
     kwargs = _get_kwargs(
@@ -144,7 +144,7 @@ async def asyncio(
     pat_id: str,
     *,
     client: AuthenticatedClient | Client,
-) -> Schema616 | None:
+) -> Schema618 | None:
     """Reveal the API key of a personal access token of a service account you may update, from a browser
     session or a token
 
@@ -157,7 +157,7 @@ async def asyncio(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Schema616
+        Schema618
     """
 
     return (

@@ -8268,6 +8268,9 @@ pub mod types {
         ///Whether code mode is enabled automatically when the tool count exceeds the threshold
         #[serde(rename = "isCodeModeAutoTriggerEnabled")]
         pub is_code_mode_auto_trigger_enabled: bool,
+        ///Whether AI clients can connect people without a sign-in page. The clients send identity assertions from the trusted issuers
+        #[serde(rename = "isEnterpriseManagedAuthorizationEnabled")]
+        pub is_enterprise_managed_authorization_enabled: bool,
         ///Whether the Gatehouse is on for the organization. The installation switch must also be on
         #[serde(rename = "isGatehouseEnabled")]
         pub is_gatehouse_enabled: bool,
@@ -8318,6 +8321,9 @@ pub mod types {
         ///What happens to a user when it is deleted through SCIM
         #[serde(rename = "scimUserDeleteBehavior")]
         pub scim_user_delete_behavior: TenantDtoScimUserDeleteBehavior,
+        ///URLs of the issuers whose identity assertions the organization accepts
+        #[serde(rename = "trustedIssuers")]
+        pub trusted_issuers: ::std::vec::Vec<::std::string::String>,
         ///External OIDC identity provider configuration, or null when not configured
         #[serde(
             rename = "upstreamOidcConfiguration",
@@ -9422,6 +9428,12 @@ pub mod types {
             skip_serializing_if = "::std::option::Option::is_none"
         )]
         pub is_code_mode_auto_trigger_enabled: ::std::option::Option<bool>,
+        ///Set to true to let AI clients connect people without a sign-in page. A playground organization cannot turn it on
+        #[serde(
+            rename = "isEnterpriseManagedAuthorizationEnabled",
+            skip_serializing_if = "::std::option::Option::is_none"
+        )]
+        pub is_enterprise_managed_authorization_enabled: ::std::option::Option<bool>,
         ///Set the organization switch. A change from off to on requires the installation switch to be on
         #[serde(
             rename = "isGatehouseEnabled",
@@ -9528,6 +9540,13 @@ pub mod types {
         pub scim_user_delete_behavior: ::std::option::Option<
             UpdateTenantRequestScimUserDeleteBehavior,
         >,
+        ///Complete list of trusted issuers. It replaces the stored list. Each URL has the form https://identity.anthropic.com/issuers/<issuer-id> or https://auth.openai.com/issuers/<workspace_id>
+        #[serde(
+            rename = "trustedIssuers",
+            default,
+            skip_serializing_if = "::std::vec::Vec::is_empty"
+        )]
+        pub trusted_issuers: ::std::vec::Vec<::std::string::String>,
         ///External OIDC identity provider configuration, or null when not configured
         #[serde(
             rename = "upstreamOidcConfiguration",
@@ -10900,7 +10919,7 @@ impl<'a> Api<'a> {
     }
     /** `GET /skills`
 
- List the skills the caller can read and the collections they can see, optionally narrowed to one collection or to a text in the name or description*/
+ List only the skills that the organization wrote and the caller can read, not the server and built-in skills (use listAllSkills to list all three types), with the collections they can see, optionally narrowed to one collection or to a text in the name or description*/
     pub fn list_skills(
         &self,
         query: &query::ListSkills,

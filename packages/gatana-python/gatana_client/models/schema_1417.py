@@ -14,19 +14,19 @@ class Schema1417:
     Attributes:
         id (str):
         name (str):
-        member_count (float):
+        email (str):
     """
 
     id: str
     name: str
-    member_count: float
+    email: str
 
     def to_dict(self) -> dict[str, Any]:
         id = self.id
 
         name = self.name
 
-        member_count = self.member_count
+        email = self.email
 
         field_dict: dict[str, Any] = {}
 
@@ -34,7 +34,7 @@ class Schema1417:
             {
                 "id": id,
                 "name": name,
-                "memberCount": member_count,
+                "email": email,
             }
         )
 
@@ -47,12 +47,12 @@ class Schema1417:
 
         name = d.pop("name")
 
-        member_count = d.pop("memberCount")
+        email = d.pop("email")
 
         schema_1417 = cls(
             id=id,
             name=name,
-            member_count=member_count,
+            email=email,
         )
 
         return schema_1417

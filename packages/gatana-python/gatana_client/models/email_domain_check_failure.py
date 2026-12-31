@@ -5,7 +5,7 @@ from typing import Any, TypeVar
 
 from attrs import define as _attrs_define
 
-from ..models.schema_1558 import Schema1558
+from ..models.schema_1560 import Schema1560
 
 T = TypeVar("T", bound="EmailDomainCheckFailure")
 
@@ -14,11 +14,11 @@ T = TypeVar("T", bound="EmailDomainCheckFailure")
 class EmailDomainCheckFailure:
     """
     Attributes:
-        reason (Schema1558): Why the check did not find the expected record
+        reason (Schema1560): Why the check did not find the expected record
         message (str): Why verification failed and what the owner can do next
     """
 
-    reason: Schema1558
+    reason: Schema1560
     message: str
 
     def to_dict(self) -> dict[str, Any]:
@@ -40,7 +40,7 @@ class EmailDomainCheckFailure:
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
         d = dict(src_dict)
-        reason = Schema1558(d.pop("reason"))
+        reason = Schema1560(d.pop("reason"))
 
         message = d.pop("message")
 

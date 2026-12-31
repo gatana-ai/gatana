@@ -5,7 +5,7 @@ from typing import Any, TypeVar
 
 from attrs import define as _attrs_define
 
-from ..models.schema_630 import Schema630
+from ..models.schema_632 import Schema632
 
 T = TypeVar("T", bound="ServerTokenExchangeSettingsOutput")
 
@@ -14,12 +14,12 @@ T = TypeVar("T", bound="ServerTokenExchangeSettingsOutput")
 class ServerTokenExchangeSettingsOutput:
     """
     Attributes:
-        exchange_type (Schema630):
+        exchange_type (Schema632):
         audience (str):
         resource (str):
     """
 
-    exchange_type: Schema630
+    exchange_type: Schema632
     audience: str
     resource: str
 
@@ -45,7 +45,7 @@ class ServerTokenExchangeSettingsOutput:
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
         d = dict(src_dict)
-        exchange_type = Schema630(d.pop("exchangeType"))
+        exchange_type = Schema632(d.pop("exchangeType"))
 
         audience = d.pop("audience")
 

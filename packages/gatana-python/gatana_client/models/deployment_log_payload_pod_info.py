@@ -5,14 +5,14 @@ from typing import TYPE_CHECKING, Any, Literal, TypeVar, cast
 
 from attrs import define as _attrs_define
 
-from ..models.schema_1091 import Schema1091
+from ..models.schema_1093 import Schema1093
 from ..types import UNSET, Unset
 
 if TYPE_CHECKING:
     from ..models.deployment_container_status import DeploymentContainerStatus
-    from ..models.schema_1050 import Schema1050
-    from ..models.schema_1119 import Schema1119
+    from ..models.schema_1052 import Schema1052
     from ..models.schema_1121 import Schema1121
+    from ..models.schema_1123 import Schema1123
 
 
 T = TypeVar("T", bound="DeploymentLogPayloadPodInfo")
@@ -23,7 +23,7 @@ class DeploymentLogPayloadPodInfo:
     """
     Attributes:
         type_ (Literal['podInfo']): Event type discriminator, always "podInfo"
-        status (Schema1091): Status of the pod
+        status (Schema1093): Status of the pod
         created_at (str): Time when the pod was created
         pod (str): Name of the pod
         init_containers (list[str]): Names of the init containers
@@ -37,14 +37,14 @@ class DeploymentLogPayloadPodInfo:
         waiting_reason (None | str): Reason a container is waiting, or null
         restart_count (float): Number of container restarts
         has_previous_failure (bool): Whether a previous container instance failed
-        last_fail_condition (None | Schema1050): Pod condition of the last failure, or null
+        last_fail_condition (None | Schema1052): Pod condition of the last failure, or null
         is_sandbox (bool): Whether the pod belongs to a sandbox
-        resource_limits (Schema1121): Resources reserved for the pod
-        last_failure (Schema1119 | Unset):
+        resource_limits (Schema1123): Resources reserved for the pod
+        last_failure (Schema1121 | Unset):
     """
 
     type_: Literal["podInfo"]
-    status: Schema1091
+    status: Schema1093
     created_at: str
     pod: str
     init_containers: list[str]
@@ -55,13 +55,13 @@ class DeploymentLogPayloadPodInfo:
     waiting_reason: None | str
     restart_count: float
     has_previous_failure: bool
-    last_fail_condition: None | Schema1050
+    last_fail_condition: None | Schema1052
     is_sandbox: bool
-    resource_limits: Schema1121
-    last_failure: Schema1119 | Unset = UNSET
+    resource_limits: Schema1123
+    last_failure: Schema1121 | Unset = UNSET
 
     def to_dict(self) -> dict[str, Any]:
-        from ..models.schema_1050 import Schema1050
+        from ..models.schema_1052 import Schema1052
 
         type_ = self.type_
 
@@ -78,9 +78,9 @@ class DeploymentLogPayloadPodInfo:
         readable_containers = self.readable_containers
 
         container_statuses = []
-        for componentsschemas_schema1100_item_data in self.container_statuses:
-            componentsschemas_schema1100_item = componentsschemas_schema1100_item_data.to_dict()
-            container_statuses.append(componentsschemas_schema1100_item)
+        for componentsschemas_schema1102_item_data in self.container_statuses:
+            componentsschemas_schema1102_item = componentsschemas_schema1102_item_data.to_dict()
+            container_statuses.append(componentsschemas_schema1102_item)
 
         containers = self.containers
 
@@ -92,7 +92,7 @@ class DeploymentLogPayloadPodInfo:
         has_previous_failure = self.has_previous_failure
 
         last_fail_condition: dict[str, Any] | None
-        if isinstance(self.last_fail_condition, Schema1050):
+        if isinstance(self.last_fail_condition, Schema1052):
             last_fail_condition = self.last_fail_condition.to_dict()
         else:
             last_fail_condition = self.last_fail_condition
@@ -134,16 +134,16 @@ class DeploymentLogPayloadPodInfo:
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
         from ..models.deployment_container_status import DeploymentContainerStatus
-        from ..models.schema_1050 import Schema1050
-        from ..models.schema_1119 import Schema1119
+        from ..models.schema_1052 import Schema1052
         from ..models.schema_1121 import Schema1121
+        from ..models.schema_1123 import Schema1123
 
         d = dict(src_dict)
         type_ = cast(Literal["podInfo"], d.pop("type"))
         if type_ != "podInfo":
             raise ValueError(f"type must match const 'podInfo', got '{type_}'")
 
-        status = Schema1091(d.pop("status"))
+        status = Schema1093(d.pop("status"))
 
         created_at = d.pop("createdAt")
 
@@ -157,12 +157,12 @@ class DeploymentLogPayloadPodInfo:
 
         container_statuses = []
         _container_statuses = d.pop("containerStatuses")
-        for componentsschemas_schema1100_item_data in _container_statuses:
-            componentsschemas_schema1100_item = DeploymentContainerStatus.from_dict(
-                componentsschemas_schema1100_item_data
+        for componentsschemas_schema1102_item_data in _container_statuses:
+            componentsschemas_schema1102_item = DeploymentContainerStatus.from_dict(
+                componentsschemas_schema1102_item_data
             )
 
-            container_statuses.append(componentsschemas_schema1100_item)
+            container_statuses.append(componentsschemas_schema1102_item)
 
         containers = cast(list[str], d.pop("containers"))
 
@@ -177,31 +177,31 @@ class DeploymentLogPayloadPodInfo:
 
         has_previous_failure = d.pop("hasPreviousFailure")
 
-        def _parse_last_fail_condition(data: object) -> None | Schema1050:
+        def _parse_last_fail_condition(data: object) -> None | Schema1052:
             if data is None:
                 return data
             try:
                 if not isinstance(data, dict):
                     raise TypeError()
-                componentsschemas_schema1118_type_0 = Schema1050.from_dict(data)
+                componentsschemas_schema1120_type_0 = Schema1052.from_dict(data)
 
-                return componentsschemas_schema1118_type_0
+                return componentsschemas_schema1120_type_0
             except (TypeError, ValueError, AttributeError, KeyError):
                 pass
-            return cast(None | Schema1050, data)
+            return cast(None | Schema1052, data)
 
         last_fail_condition = _parse_last_fail_condition(d.pop("lastFailCondition"))
 
         is_sandbox = d.pop("isSandbox")
 
-        resource_limits = Schema1121.from_dict(d.pop("resourceLimits"))
+        resource_limits = Schema1123.from_dict(d.pop("resourceLimits"))
 
         _last_failure = d.pop("lastFailure", UNSET)
-        last_failure: Schema1119 | Unset
+        last_failure: Schema1121 | Unset
         if isinstance(_last_failure, Unset):
             last_failure = UNSET
         else:
-            last_failure = Schema1119.from_dict(_last_failure)
+            last_failure = Schema1121.from_dict(_last_failure)
 
         deployment_log_payload_pod_info = cls(
             type_=type_,

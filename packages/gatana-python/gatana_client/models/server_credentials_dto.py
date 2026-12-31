@@ -5,8 +5,8 @@ from typing import Any, TypeVar, cast
 
 from attrs import define as _attrs_define
 
-from ..models.schema_883 import Schema883
-from ..models.schema_894 import Schema894
+from ..models.schema_885 import Schema885
+from ..models.schema_896 import Schema896
 
 T = TypeVar("T", bound="ServerCredentialsDto")
 
@@ -17,13 +17,13 @@ class ServerCredentialsDto:
     Attributes:
         id (str): Unique ID of the credential record
         tenant_id (str): ID of the tenant that owns the credential
-        scope (Schema883):
+        scope (Schema885):
         user_id (None | str): ID of the owning user, or null
         profile_id (None | str): ID of the owning profile when scope is "profile", otherwise null
         last_used_at (None | str): Time when the credential was last used, or null if never used
         authorized_at (str): Time when the credential was authorized
         authorized_by_user_id (None | str): Last authorizing user ID, or null if unknown
-        type_ (Schema894): Authorization method that the credential was created with
+        type_ (Schema896): Authorization method that the credential was created with
         created_at (str): Time when the credential record was created
         updated_at (str): Time when the credential record was last updated
         server_slug (str): Slug of the server that the credential authorizes access to
@@ -40,13 +40,13 @@ class ServerCredentialsDto:
 
     id: str
     tenant_id: str
-    scope: Schema883
+    scope: Schema885
     user_id: None | str
     profile_id: None | str
     last_used_at: None | str
     authorized_at: str
     authorized_by_user_id: None | str
-    type_: Schema894
+    type_: Schema896
     created_at: str
     updated_at: str
     server_slug: str
@@ -152,7 +152,7 @@ class ServerCredentialsDto:
 
         tenant_id = d.pop("tenantId")
 
-        scope = Schema883(d.pop("scope"))
+        scope = Schema885(d.pop("scope"))
 
         def _parse_user_id(data: object) -> None | str:
             if data is None:
@@ -184,7 +184,7 @@ class ServerCredentialsDto:
 
         authorized_by_user_id = _parse_authorized_by_user_id(d.pop("authorizedByUserId"))
 
-        type_ = Schema894(d.pop("type"))
+        type_ = Schema896(d.pop("type"))
 
         created_at = d.pop("createdAt")
 
@@ -233,9 +233,9 @@ class ServerCredentialsDto:
             try:
                 if not isinstance(data, list):
                     raise TypeError()
-                componentsschemas_schema908_type_0 = cast(list[str], data)
+                componentsschemas_schema910_type_0 = cast(list[str], data)
 
-                return componentsschemas_schema908_type_0
+                return componentsschemas_schema910_type_0
             except (TypeError, ValueError, AttributeError, KeyError):
                 pass
             return cast(list[str] | None, data)
